@@ -26,6 +26,8 @@ Reconsiderar la pausa únicamente si cambia una limitación documentada en la ma
 
 ## Trazabilidad
 
+[Commit de implementación verificado en main](https://github.com/Muriciod/quant-backtest/commit/96506db5df87211911446d502e41508cc376190b) · `96506db5df87211911446d502e41508cc376190b` · 528 pruebas aprobadas.
+
 La revisión partió de main limpio y sincronizado en [c2fcccf](https://github.com/Muriciod/quant-backtest/commit/c2fcccf8a32eae39fcfaefbbdb501364b9bd8718). Las 528 pruebas pasaron antes y después de los cambios. Se verificaron los 20 campos de la matriz para cada propuesta, la aritmética de costos y espacio y los enlaces locales. Se usó la política de 0.23.0 sobre los inventarios del proyecto y publicaciones externas anteriores a 2025. Context7 se consultó para la lectura de la matriz CSV, sin usarlo como evidencia económica. Los costos de adquisición y el tamaño completo de los archivos faltantes son desconocidos. Las estimaciones de espacio solo dimensionan tablas normalizadas.
 
 No se implementaron estrategias, herramientas, simuladores ni dependencias. El único cambio en el paquete es la versión. No hubo nuevos backtests, consultas de retornos posteriores, descargas de mercado, servicios pagos, aprendizaje automático ni operaciones reales.

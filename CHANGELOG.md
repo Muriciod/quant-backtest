@@ -2,6 +2,8 @@
 
 ## 0.24.0 · Research Feasibility & Strategic Decision
 
+[Commit de implementación verificado en main](https://github.com/Muriciod/quant-backtest/commit/96506db5df87211911446d502e41508cc376190b) · `96506db5df87211911446d502e41508cc376190b` · 528 pruebas aprobadas.
+
 - [Revisión documental](docs/feasibility-0.24.0.md) y [matriz](results/feasibility-0.24.0/decision_matrix.csv) sobre liberación de tokens, convergencia al vencimiento y sorpresas monetarias. Tres NO-GO por factibilidad actual. Potencia y rentabilidad indeterminadas.
 - [Decisión de pausar](docs/informe-0.24.0.md) y [política prospectiva](docs/research-policy.md) incorporada en AGENTS.md y los dos skills propios. Se preservaron los protocolos, OI-01 sin etiquetas, L2I-01 pendiente y la reserva de 2025. Sin backtests nuevos.
 
