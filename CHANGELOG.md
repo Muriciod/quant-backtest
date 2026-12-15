@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.25.0 · Quant Terminal
+
+- [Aplicación de escritorio para Windows x64](docs/quant-terminal-user-guide.md) con bienvenida, dos niveles de experiencia, modos claro y oscuro, preferencias locales, accesibilidad y glosario. [Compilación portable](docs/quant-terminal-build.md) sin servidor.
+- Mercado histórico con seis intervalos, replay causal y capas según cobertura. Huella de operaciones y libro L2 de pilotos anteriores. Monitor público manual con cuota, reserva y parada segura. Gestor de fuentes con verificación de integridad.
+- Dos demostraciones sintéticas con el motor original y siete reglas disponibles. Biblioteca de 37 fichas con decisiones, protocolos, informes y gráficos. Sin cambios científicos, campañas ni acceso a la reserva de 2025.
+- [Informe de pruebas y limitaciones](docs/informe-0.25.0.md). 660 pruebas aprobadas, incluidas las 528 originales. Verificación visual del EXE, del ZIP extraído y del recopilador con transporte sintético.
+
 ## 0.24.0 · Research Feasibility & Strategic Decision
 
 [Commit de implementación verificado en main](https://github.com/Muriciod/quant-backtest/commit/96506db5df87211911446d502e41508cc376190b) · `96506db5df87211911446d502e41508cc376190b` · 528 pruebas aprobadas.

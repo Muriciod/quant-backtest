@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-@NONCE@' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src about:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quant Terminal</title>
+  <style>@STYLES@</style>
+</head>
+<body>
+  <template id="brand">@MARK@</template>
+  <a href="#main" class="skip">Saltar al contenido</a>
+  <aside id="sidebar"></aside>
+  <div id="workspace">
+    <header id="bar"></header>
+    <main id="main" tabindex="-1">
+      <div class="launch" role="status">@MARK@<b>Quant Terminal</b><progress aria-label="Abriendo el área de trabajo"></progress></div>
+    </main>
+  </div>
+  <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script nonce="@NONCE@">
+    (() => {
+      'use strict';
+      @CODE@
+    })();
+  </script>
+</body>
+</html>

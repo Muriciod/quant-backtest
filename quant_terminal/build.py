@@ -1,0 +1,130 @@
+"""Compila desde la raíz con el Python aislado indicado en la guía de compilación."""
+import argparse
+import hashlib
+from importlib import metadata
+import json
+from pathlib import Path
+import struct
+import subprocess
+import sys
+from zipfile import ZIP_DEFLATED, ZipFile
+
+from .library import archive
+
+ROOT = Path(__file__).resolve().parents[1]
+HERE = ROOT / "quant_terminal"
+ASSETS = ROOT / "build" / "terminal-assets"
+VERSION = "0.25.0"
+
+
+def version_info():
+    v = tuple(int(p) for p in VERSION.split(".")) + (0,)
+    return f"""VSVersionInfo(ffi=FixedFileInfo(filevers={v}, prodvers={v},
+ mask=0x3f, flags=0, OS=0x40004, fileType=1, subtype=0, date=(0,0)),
+ kids=[StringFileInfo([StringTable('040904B0', [
+ StringStruct('CompanyName', 'Quant Backtest'),
+ StringStruct('FileDescription', 'Quant Terminal'),
+ StringStruct('FileVersion', '{VERSION}'),
+ StringStruct('InternalName', 'QuantTerminal'),
+ StringStruct('OriginalFilename', 'QuantTerminal.exe'),
+ StringStruct('ProductName', 'Quant Terminal'),
+ StringStruct('ProductVersion', '{VERSION}')])]),
+ VarFileInfo([VarStruct('Translation',[1033,1200])])])"""
+
+
+def notices():
+    yield "Quant Terminal · Componentes y avisos de terceros"
+    yield "Microsoft Edge WebView2 SDK · " + (
+        "https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3856.49/License\n"
+        "El runtime del sistema se distribuye por separado por Microsoft.")
+    yield (HERE / "WebView2-LICENSE.txt").read_text(encoding="utf8")
+    yield "Python " + sys.version
+    yield (Path(sys.base_prefix) / "LICENSE.txt").read_text(encoding="utf8")
+    for package in (HERE / "requirements-build.txt").read_text(encoding="utf8").splitlines():
+        if "==" not in package:
+            continue
+        name, version = package.split("==")
+        dist = metadata.distribution(name)
+        if dist.version != version:
+            raise ValueError(f"Se esperaba {package}.")
+        yield f"{name} · {version}"
+        for file in dist.files or ():
+            if ".dist-info/" in str(file) and any(k in str(file).upper() for k in ("LICENSE", "COPYING", "NOTICE")):
+                yield file.locate().read_text(encoding="utf8", errors="replace")
+        if name == "proxy_tools":
+            yield (HERE / "proxy_tools-LICENSE.txt").read_text(encoding="utf8")
+
+
+def prepare():
+    ASSETS.mkdir(exist_ok=True, parents=True)
+    raw = archive(ROOT)
+    (ASSETS / "library.json").write_text(json.dumps(raw, ensure_ascii=False, allow_nan=False), encoding="utf8")
+    (ASSETS / "version.txt").write_text(version_info(), encoding="utf8")
+    (ASSETS / "avisos.txt").write_text("\n\n".join(notices()), encoding="utf8")
+
+
+def check_bundle(bundle):
+    allowed_zip = bundle / "_internal/base_library.zip"
+    for file in bundle.rglob("*"):
+        if not file.is_file():
+            continue
+        name = file.name.lower()
+        if name in ("btc_usdt_sintetico.csv", "eth_usdt_sintetico.csv"):
+            if (file == bundle / "_internal/examples" / name
+                    and file.read_bytes() == (ROOT / "examples" / name).read_bytes()):
+                continue
+        if file != allowed_zip and (name.endswith((".csv", ".zip", ".parquet", ".zst", ".gz", ".pem",
+                                                    ".key", ".env", ".jsonl", ".db", ".pfx"))
+                                    or name in ("preferences.json", "live-state.json")):
+            raise ValueError(f"Archivo inesperado en la distribución: {name}")
+    files = ["quant_terminal/icon.ico", "library.json", "quant_terminal/ui/index.html", "avisos.txt",
+             "webview/lib/Microsoft.Web.WebView2.Core.dll", "webview/lib/Microsoft.Web.WebView2.WinForms.dll",
+             "pythonnet/runtime/Python.Runtime.dll", "examples/btc_usdt_sintetico.csv",
+             "examples/eth_usdt_sintetico.csv"]
+    files += [f"webview/lib/runtimes/win-{arch}/native/WebView2Loader.dll" for arch in ("x64", "x86", "arm64")]
+    for path in [bundle / "QuantTerminal.exe", *(bundle / "_internal" / f for f in files)]:
+        if not path.is_file() or not path.stat().st_size:
+            raise ValueError(f"Recurso requerido ausente: {path.name}")
+
+
+def package(destination):
+    bundle = destination / "QuantTerminal"
+    check_bundle(bundle)
+    (bundle / "LEEME.txt").write_text(
+        "Quant Terminal " + VERSION + " · Windows x64\n\n"
+        "1. Extraé la carpeta completa. Dejá el ejecutable junto a la carpeta _internal.\n"
+        "2. Abrí QuantTerminal.exe con doble clic. Requiere WebView2 Runtime y .NET Framework 4.6.2 o posterior.\n"
+        "3. Probá el modo simple y la demostración con datos ficticios.\n"
+        "4. En Datos > Localizar carpetas elegí la raíz de Quant Backtest si moviste la aplicación.\n"
+        "5. Encontrá la guía de uso en Configuración. F1 abre el glosario.\n\n"
+        "El inicio es local. La conexión pública solo se activa al confirmar una demo breve del monitor.\n"
+        "Esta aplicación no opera con dinero real. No hay una ventaja económica confirmada.\n"
+        "Avisos de terceros en _internal\\avisos.txt.\n", encoding="utf-8-sig")
+    target = destination / f"QuantTerminal-{VERSION}-windows-x64.zip"
+    with ZipFile(target, "x", ZIP_DEFLATED, compresslevel=6) as z:
+        for path in sorted(bundle.rglob("*")):
+            if path.is_file():
+                z.write(path, path.relative_to(destination))
+    with target.open("rb") as f:
+        digest = hashlib.file_digest(f, "sha256").hexdigest()
+    target.with_suffix(".zip.sha256").write_text(f"{digest}  {target.name}\n", encoding="ascii")
+    print(target, target.stat().st_size, digest)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dist", default=ROOT / "dist", type=Path)
+    args = parser.parse_args()
+    destination = args.dist.resolve()
+    if (destination / "QuantTerminal").exists() or any(destination.glob("QuantTerminal-*.zip*")):
+        raise SystemExit("Elegí una carpeta de destino nueva mediante --dist.")
+    if sys.platform != "win32" or struct.calcsize("P") != 8:
+        raise SystemExit("Se requiere Python de 64 bits en Windows.")
+    prepare()
+    subprocess.run([sys.executable, "-m", "PyInstaller", "--clean", "--distpath", str(destination),
+                    str(HERE / "QuantTerminal.spec")], cwd=ROOT, check=True)
+    package(destination)
+
+
+if __name__ == "__main__":
+    main()

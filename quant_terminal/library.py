@@ -31,6 +31,22 @@ GROUPS = [
     ("Interés abierto", "Eventos", "OI-01", "La comprobación previa detuvo el estudio antes de medir retornos posteriores."),
 ]
 
+PAUSES = {
+    "DES-01": "Cuando se liberan monedas, sus dueños pueden venderlas o guardarlas. Faltaba saber qué fechas conocía el mercado en ese momento.",
+    "VEN-01": "Faltaban los precios de cada contrato con vencimiento y las garantías exigidas para mantenerlo abierto.",
+    "MON-01": "Para saber si una noticia sorprendió al mercado, necesitamos conocer qué se esperaba justo antes del anuncio. Faltaba ese registro.",
+}
+
+# Solo documentos publicados hasta 0.24.0 y la guía local. No empaquetar notas nuevas de docs/.
+ANNEXES = {
+    "aclaraciones-0.15.0", "activos-0.12.0", "addenda-carry-0.13.0", "almacenamiento-0.20.0",
+    "calidad-0.15.0", "calidad-temporal-0.20.0", "continuidad-0.20.0", "datos-0.7.0",
+    "economia-0.21.0", "factibilidad-0.22.0", "feasibility-0.24.0", "mercados-0.8.0",
+    "microestructura-0.14.0", "plan-0.1.0", "plan-0.2.0", "presupuesto-0.22.0",
+    "protocolo-futuro-2025", "quant-terminal-user-guide", "research-audit", "research-policy",
+    "sizing-0.4.0", "statistical-calibration", "tecnica-0.13.0", "tooling-audit",
+}
+
 PANELS = {
     "costos-0.8.0.html": ("Costos de ejecución", "docs/costos-0.8.0.html",
                           "9281d907a68693abf5c2e122103c437bcd1d14430e8a5719b2e262b104c4ce62"),
@@ -75,7 +91,7 @@ def _studies(root):
                             limits=r["impedimentos"], kind=r["linea"], family="Factibilidad",
                             power=r["factibilidad_estadistica"], gross="", net="", unit_scope="",
                             costs=r["costos_equilibrio_pb_base_adverso"] + " (supuesto, pb)",
-                            lesson=r["impedimentos"] + ". Se decidió mantener la pausa."))
+                            lesson=PAUSES[r["id"]], reopening=r["condicion_reapertura"]))
     return studies[::-1]
 
 
@@ -129,8 +145,10 @@ def archive(root: Path):
     if getattr(sys, "frozen", False):
         return json.loads((root / "library.json").read_text(encoding="utf8"))
     docs = root / "docs"
-    texts = {f.name: f.read_text(encoding="utf-8-sig") for f in sorted(docs.glob("*.md"))
-             if not re.search(r"0\.(?:2[5-9]|[3-9]\d)\.", f.name) and f.name != "quant-terminal-build.md"}
+    reports = {f"informe-0.{n}.0" for n in range(2, 25)}
+    protocols = {f"protocolo-0.{n}.0" for n in range(3, 24) if n not in (15, 19, 20)}
+    titles = ANNEXES | reports | protocols | {"informe-0.4.1", "protocolo-0.4.1"}
+    texts = {f.name: f.read_text(encoding="utf-8-sig") for f in sorted(docs / (k+".md") for k in titles)}
     allowed = set(texts) | {f + ".svg" for f in FIGURES} | set(PANELS)
     files = {}
     for key, source in texts.items():

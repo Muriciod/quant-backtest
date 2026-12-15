@@ -1,6 +1,7 @@
 """Consulta local de perpetuos USDⓈ-M. La terminal solo acepta las fuentes registradas."""
 from bisect import bisect_left
 from calendar import monthrange
+from collections import deque
 import csv
 from datetime import UTC, datetime
 from functools import lru_cache
@@ -186,7 +187,7 @@ def _status(root, local, dataset, check):
                     continue
                 if path.stat().st_size != item.size:
                     raise ValueError(f"Tamaño incorrecto · {item.name}")
-                if check or dataset == _MINUTES:
+                if check:
                     item.payload(path)
                 size += item.size
                 found += 1
@@ -195,7 +196,7 @@ def _status(root, local, dataset, check):
             raise ValueError(f"Faltan archivos locales ({found}/{total} disponibles).")
         quality = "Sin verificar" if found == total else "Cobertura local parcial"
         info.update(available=True, bytes=size, quality=quality)
-        if check or dataset != _OI and found == total:
+        if check or dataset == _HOURLY:
             info.update(verified=datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z"),
                         quality="SHA-256 verificado")
     except (ValueError, OSError) as exc:
@@ -248,9 +249,8 @@ def _time(value):
     return t
 
 
-@lru_cache(maxsize=1)
-def _panel(raw):
-    prices = {asset: [] for asset in _ASSETS}
+def _read_hourly(raw, *, overview=False):
+    prices = {asset: deque(maxlen=48) if overview else [] for asset in _ASSETS}
     payments = {asset: [] for asset in _ASSETS}
     with gzip.open(BytesIO(raw), "rt", encoding="utf-8") as stream:
         for row in csv.DictReader(stream):
@@ -267,19 +267,25 @@ def _panel(raw):
                 paid, rate = _time(row["paid_at"]), float(row["rate"])
                 if not t <= paid < t+_HOUR or not math.isfinite(rate):
                     raise ValueError("Pago de financiación inválido.")
-                payments[asset].append((paid, rate))
+                if not overview:
+                    payments[asset].append((paid, rate))
     if not all(prices.values()):
         raise ValueError("Panel horario incompleto.")
     return prices, payments
 
 
+@lru_cache(maxsize=1)
+def _panel(raw):
+    return _read_hourly(raw)
+
+
 def latest(root: Path, *, local: Path | None = None) -> dict:
     """Últimas 48 horas archivadas por símbolo, sin calcular rendimientos."""
     try:
-        prices, _ = _panel(_source(root, _HOURLY))
+        prices, _ = _read_hourly(_source(root, _HOURLY), overview=True)
     except OSError as exc:
         raise ValueError("Panel horario ausente o inaccesible.") from exc
-    return {asset: dict(t=bars[-1].t, price=bars[-1].c, closes=[b.c for b in bars[-48:]])
+    return {asset: dict(t=bars[-1].t, price=bars[-1].c, closes=[b.c for b in bars])
             for asset, bars in prices.items()}
 
 

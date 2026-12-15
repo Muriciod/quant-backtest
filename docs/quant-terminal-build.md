@@ -1,0 +1,82 @@
+# Compilar Quant Terminal 0.25.0 para Windows
+
+Si ya tenés el ejecutable, seguí la [guía de uso](quant-terminal-user-guide.md). Esta página está destinada a quien quiera reconstruirlo desde el código.
+
+## Qué se distribuye
+
+Una carpeta portable para Windows x64. `QuantTerminal.exe` lleva el icono y la versión del producto, solicita permisos de usuario normal y se inicia sin consola. `_internal` contiene el intérprete, las bibliotecas, la interfaz, el material de lectura, los dos CSV sintéticos y `avisos.txt`. `LEEME.txt` resume los primeros pasos. No se incluye el entorno de desarrollo, el código de QA ni la carpeta del proyecto con sus históricos.
+
+Se necesita **Windows x64 con .NET Framework 4.6.2 o posterior y Microsoft Edge WebView2 Runtime**. Se probó en Windows 11. Si el runtime falta, usá el [instalador oficial de Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/). Para un equipo sin conexión se puede llevar el instalador independiente de Evergreen. El programa comprueba los requisitos al iniciarse y no intenta instalarlos.
+
+## Elección de interfaz
+
+| Alternativa | Requisitos y distribución | Decisión |
+|---|---|---|
+| [pywebview](https://pywebview.flowrl.com/guide/installation) | [Licencia BSD de tres cláusulas](https://pypi.org/project/pywebview/). En esta compilación, WinForms, Python.NET y WebView2 del equipo. Admite [empaquetado con PyInstaller](https://pywebview.flowrl.com/guide/freezing). | Elegida. Permite usar HTML, SVG y Canvas locales, diálogos de Windows y el motor Python existente. |
+| [PySide6](https://doc.qt.io/qt-6/licensing.html) | Qt ofrece licencias comerciales y abiertas. Las condiciones LGPLv3 o GPL dependen del módulo. [pyside6-deploy](https://doc.qt.io/qtforpython-6/deployment/deployment-pyside6-deploy.html) usa Nuitka. | Viable para controles nativos. Reutilizar los paneles interactivos con Qt WebEngine sumaría otra distribución del navegador y sus recursos. |
+| [Tkinter](https://docs.python.org/3/library/tkinter.html) | Interfaz de Python a Tcl/Tk. Requiere sus bibliotecas al distribuir. | Adecuado para formularios. Los gráficos existentes necesitarían otro visor o una reimplementación. |
+
+La ventana carga un documento en memoria. El motor de presentación es [WebView2 del sistema](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution). La API expone una única llamada con operaciones enumeradas en `quant_terminal/service.py`. No hay servidor local, CDN, telemetría de la aplicación, ejecución de comandos en la interfaz ni cuenta. La política de contenido admite el código local identificado por un valor aleatorio por inicio y la evaluación dinámica requerida por el puente de pywebview. Bloquea conexiones del documento. Se impide la navegación externa, la descarga y la apertura de archivos libres. Los cuatro paneles HTML se contrastan con sus huellas y se abren aislados, sin acceso al origen de la ventana. El lector Markdown deshabilita HTML crudo y solo convierte referencias locales aprobadas en botones.
+
+Se usa [PyInstaller en carpeta](https://pyinstaller.org/en/stable/operating-mode.html) con [su excepción para distribuir ejecutables](https://pyinstaller.org/en/stable/license.html). La compilación incorpora los textos de licencia de las dependencias, incluidos los [términos del SDK WebView2](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3856.49/License). Los avisos de `proxy_tools` conservan la declaración MIT de sus metadatos y la atribución BSD al código de Werkzeug. La compilación personal no lleva firma Authenticode.
+
+## Construcción reproducible
+
+Usá una copia completa del repositorio de esta versión, incluido `results/research-audit-0.23.0`, `results/feasibility-0.24.0`, `docs` y `examples`. Los históricos privados no son necesarios para compilar. Trabajá en la raíz con PowerShell y CPython **3.11.8 de 64 bits**. Los comandos no activan entornos, no cambian la política de ejecución y no necesitan una cuenta financiera. La instalación de paquetes requiere acceso a un índice de Python o un repositorio local de ruedas.
+
+```powershell
+py -3.11 -m venv build\desktop
+.\build\desktop\Scripts\python.exe -m pip install -r quant_terminal\requirements-build.txt
+.\build\desktop\Scripts\python.exe -m pip check
+.\build\desktop\Scripts\python.exe -m quant_terminal.build
+```
+
+Versiones fijadas en [requirements-build.txt](../quant_terminal/requirements-build.txt). El proceso prepara la biblioteca offline y los avisos en `build\terminal-assets`, valida versiones, aplica [QuantTerminal.spec](../quant_terminal/QuantTerminal.spec), comprueba recursos críticos y archivos prohibidos y crea las siguientes salidas.
+
+- `dist\QuantTerminal\QuantTerminal.exe` y sus dependencias.
+- `dist\QuantTerminal-0.25.0-windows-x64.zip` con la carpeta completa.
+- `dist\QuantTerminal-0.25.0-windows-x64.zip.sha256` para comprobar el ZIP concreto.
+
+Una compilación conserva las salidas anteriores. Si ya existen, usá por ejemplo `.\build\desktop\Scripts\python.exe -m quant_terminal.build --dist build\segunda-entrega`. Extraé el ZIP nuevo antes de probarlo. La detección automática del proyecto busca junto al ejecutable y hasta dos directorios superiores. Fuera de esa ubicación elegí **Datos → Localizar carpetas**. Las marcas de tiempo de Windows y del ZIP pueden cambiar el hash entre compilaciones.
+
+Para contrastar el ZIP local con su archivo de control, compará las dos cadenas hexadecimales.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\dist\QuantTerminal-0.25.0-windows-x64.zip
+Get-Content -LiteralPath .\dist\QuantTerminal-0.25.0-windows-x64.zip.sha256
+```
+
+La marca original está en [mark.svg](../quant_terminal/ui/mark.svg). El archivo `icon.ico` de varias resoluciones ya está versionado. Para regenerarlo opcionalmente, instalá `Pillow==13.0.0` en el entorno de pruebas y ejecutá `.\.venv\Scripts\python.exe -m quant_terminal.make_icon`. La aplicación distribuida no usa Pillow.
+
+## Pruebas y revisión de la ventana
+
+Separá el entorno de QA del de compilación. La batería de Pytest usa pruebas sintéticas y registros versionados. La prueba de ciclo de vida sustituye el transporte del recopilador y rechaza llamadas de red.
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[test]" pywebview==6.2.1 playwright==1.66.0
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m qa.test_live_window
+.\.venv\Scripts\python.exe -m qa.native
+```
+
+Los siguientes recorridos completos están preparados para el equipo que tiene las fuentes originales anteriores a 2025. Requieren los datos de minutos, interés abierto y los dos visores locales que se describen en la [guía](quant-terminal-user-guide.md). No descargan mercado. La prueba portable necesita el ZIP y su huella. La revisión interactiva y las capturas esperan el ejecutable en `dist`.
+
+```powershell
+.\.venv\Scripts\python.exe -m qa.portable dist\QuantTerminal-0.25.0-windows-x64.zip
+.\.venv\Scripts\python.exe -m qa.exercise
+.\.venv\Scripts\python.exe -m qa.coverage
+.\.venv\Scripts\python.exe -m qa.review --all --extra --output "$HOME\QuantBacktest\QuantTerminal-QA\0.25.0\revision"
+.\.venv\Scripts\python.exe -m qa.review --all --accessible --output "$HOME\QuantBacktest\QuantTerminal-QA\0.25.0\accesibilidad"
+```
+
+`qa.native` inicia el EXE sin depuración, comprueba ventana, procesos y puertos TCP en escucha y envía el cierre normal. Los demás recorridos conectan Playwright al control WebView2 del proceso de prueba usando temporalmente un puerto de depuración de bucle local y un perfil separado. No se inicia un navegador adicional. El binario de uso normal no habilita este puerto.
+
+`qa.review` captura el contenido de la **ventana real** a tres resoluciones y tres escalas mediante emulación de métricas del control. Escribe PNG en píxeles CSS y `dimensiones.json` con tamaños lógicos, densidad, lienzos, controles recortados y etiquetas faltantes. No modifica el escalado de Windows. Guardá esta evidencia fuera de Git y de OneDrive por los gráficos del piloto externo y las rutas personales. Las imágenes públicas seleccionadas están en el [informe](informe-0.25.0.md).
+
+## Diagnóstico
+
+- Si la ventana no abre, conservá la carpeta completa, verificá los requisitos y revisá `%LOCALAPPDATA%\QuantTerminal\inicio.log` si existe.
+- Si la compilación indica versiones incompatibles, verificá que usás el Python de `build\desktop`. Evitá mezclar bibliotecas del entorno de investigación.
+- pywebview 6.2.1 busca los directorios de cargadores x64, x86 y ARM64 incluso al ejecutar x64. El verificador exige los tres. El producto generado sigue siendo x64.
+- Si faltan históricos, usá la demostración sintética o localizá sus carpetas. Los originales externos, las capturas y las preferencias quedan separados del ZIP.

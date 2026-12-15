@@ -1,0 +1,110 @@
+"""Ventana Windows. Todo el documento se entrega en memoria, sin servidor web."""
+from base64 import b64encode
+import os
+from pathlib import Path
+from secrets import token_urlsafe
+import sys
+
+from quant_terminal.service import Terminal
+
+
+def page(root):
+    ui = root / "quant_terminal" / "ui"
+
+    def bundle(extension):
+        return "\n".join(f.read_text(encoding="utf8") for f in sorted(ui.glob("*." + extension)))
+
+    return ((ui / "index.html").read_text(encoding="utf8")
+            .replace("@MARK@", (ui / "mark.svg").read_text(encoding="utf8"))
+            .replace("@STYLES@", bundle("css")).replace("@CODE@", bundle("js"))
+            .replace("@NONCE@", token_urlsafe(24)))
+
+
+def navigation(sender, args, html=None):
+    # NavigateToString anuncia el propio documento como una URL de datos en WebView2.
+    uri = str(args.Uri)
+    if uri == "about:blank":
+        return
+    if not html or uri != "data:text/html;charset=utf-8;base64," + b64encode(html.encode()).decode():
+        args.Cancel = True
+
+
+def _protect(window):
+    browser = window.native.webview
+    browser.NavigationStarting += lambda sender, args: navigation(sender, args, window.html)
+    browser.AllowExternalDrop = False
+
+
+def run(terminal=None):
+    import webview
+
+    root = Path(__file__).resolve().parents[1]
+    app_dir = Path(os.environ["LOCALAPPDATA"]) / "QuantTerminal"
+    webview.settings["ALLOW_FILE_URLS"] = False
+    webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = False
+    webview.settings["ALLOW_DOWNLOADS"] = False
+    window = webview.create_window(
+        "Quant Terminal", html=page(root), background_color="#101418",
+        width=1280, height=760, min_size=(760, 480), maximized=True, text_select=True,
+    )
+
+    def choose(key):
+        folders = window.create_file_dialog(webview.FileDialog.FOLDER, allow_multiple=False)
+        return Path(folders[0]) if folders else None
+
+    app = terminal or Terminal(root, app_dir / "preferences.json", choose=choose)
+
+    def request(action, payload):
+        return app.call(action, payload)
+
+    window.expose(request)
+    window.events.before_show += _protect
+    window.events.closing += app.close
+    try:
+        webview.start(gui="edgechromium", debug=False, http_server=False, private_mode=True,
+                      icon=str(root / "quant_terminal" / "icon.ico"))
+    finally:
+        app.close()
+
+
+def main():
+    import ctypes
+    import winreg
+
+    try:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full") as k:
+            if winreg.QueryValueEx(k, "Release")[0] < 394802:
+                raise OSError
+        for hive, prefix in ((winreg.HKEY_LOCAL_MACHINE, "WOW6432Node\\"), (winreg.HKEY_CURRENT_USER, "")):
+            key = rf"SOFTWARE\{prefix}Microsoft\EdgeUpdate\Clients\{{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}}"
+            try:
+                with winreg.OpenKey(hive, key) as k:
+                    if winreg.QueryValueEx(k, "pv")[0] not in ("", "0.0.0.0"):
+                        break
+            except OSError:
+                continue
+        else:
+            raise OSError
+    except OSError:
+        ctypes.windll.user32.MessageBoxW(None, "Se necesita Microsoft Edge WebView2 Runtime y .NET Framework "
+                                         "4.6.2 o posterior. Consultá la guía de instalación.",
+                                         "Quant Terminal", 48)
+        return 1
+    try:
+        run()
+    except Exception as error:
+        if not getattr(sys, "frozen", False):
+            raise
+        import traceback
+        detail = type(error).__name__
+        try:
+            output = Path(os.environ["LOCALAPPDATA"]) / "QuantTerminal" / "inicio.log"
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text(traceback.format_exc(), encoding="utf8")
+            detail += r" · %LOCALAPPDATA%\QuantTerminal\inicio.log"
+        except OSError:
+            pass
+        ctypes.windll.user32.MessageBoxW(None, "No se pudo abrir la aplicación. Extraé la carpeta completa "
+                                         "y comprobá los requisitos de la guía.\n\n" + detail, "Quant Terminal", 16)
+        return 1
+    return 0

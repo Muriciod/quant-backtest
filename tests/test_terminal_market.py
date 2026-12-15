@@ -101,6 +101,23 @@ def test_inventory_missing_and_verified_files(monkeypatch, tmp_path):
         market.verify(tmp_path, "../market.csv.gz", local=local)
 
 
+def test_overview_does_not_retain_full_history_or_read_monthly_archives(monkeypatch, tmp_path):
+    panel(monkeypatch, tmp_path)
+    minute_files(monkeypatch, tmp_path)
+    market._panel.cache_clear()
+    assert len(market.latest(tmp_path)["ETH"]["closes"]) == 48
+    assert market._panel.cache_info().currsize == 0
+    original = market._File.payload
+
+    def no_archives(self, path):
+        assert path.suffix != ".zip"
+        return original(self, path)
+
+    monkeypatch.setattr(market._File, "payload", no_archives)
+    minute = next(i for i in market.inventory(tmp_path, local=tmp_path/"cache") if i["id"] == "um-minute")
+    assert minute["available"] and minute["verified"] is None
+
+
 def test_last_prices_and_centered_utc_window(monkeypatch, tmp_path):
     panel(monkeypatch, tmp_path)
     latest = market.latest(tmp_path)

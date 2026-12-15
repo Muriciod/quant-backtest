@@ -30,6 +30,19 @@ def test_library_covers_all_versions_and_original_decisions():
     assert document(raw, ROOT, "momentum-0.12.0.html")["kind"] == "panel"
 
 
+def test_offline_package_is_limited_to_reviewed_material_and_explains_pauses():
+    raw = archive(ROOT)
+    files = raw["documents"]
+    assert len(files) == 78
+    assert "quant-terminal-user-guide.md" in files
+    assert "informe-0.25.0.md" not in files
+    assert {k for k, d in files.items() if d["body"] is None} == {"ofa-0.15.0.html", "carry-0.13.0.html"}
+    for r in raw["studies"][:3]:
+        assert r["category"] == "NO-GO"
+        assert r["limits"] not in r["lesson"]
+        assert r["reopening"] and r["original_decision"] == "NO-GO"
+
+
 def test_no_url_or_active_html_in_reader():
     body = render('<script>bad()</script>\n\n[web](https://example.com/) ![x](https://example.com/b.png)'
                   ' [local](file:///C:/some-file) [ok](informe-0.21.0.md#intro)', {"informe-0.21.0.md"})

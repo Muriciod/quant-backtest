@@ -139,6 +139,12 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 - DES-01 requiere restricciones de transferencia históricas versionadas. VEN-01 requiere contratos individuales, garantías y suficientes vencimientos. MON-01 requiere medición contemporánea de sorpresas y ejecución en noticias. Ver [matriz y condiciones de reapertura](results/feasibility-0.24.0/decision_matrix.csv).
 - Reconsiderar solo ante evidencia nueva que permita cumplir la [política adoptada](docs/research-policy.md), incluida una reserva independiente. Mantener L2I-01 pendiente con su calendario original y OI-01 sin etiquetas. Aplazar simulación de fondeo hasta contar con evidencia independiente y supuestos de ejecución verificados.
 
+## 0.25.0 · Quant Terminal
+
+- [Aplicación personal de Windows](docs/quant-terminal-user-guide.md) con inicio local, perfiles simple y avanzado, velas y replay causal, Order Flow, simulaciones sintéticas, biblioteca y gestor de datos. [Compilación reproducible](docs/quant-terminal-build.md) y [pruebas de la entrega](docs/informe-0.25.0.md).
+- Mantener la compatibilidad con los archivos originales y repetir las pruebas de la distribución al actualizar el motor, el puente o los recursos. Próximas comprobaciones de producto entre equipos con distintas escalas físicas de pantalla y tecnologías de asistencia. Considerar firma del ejecutable si se amplía su distribución.
+- Mantener la pausa científica de 0.24.0. El uso cotidiano de la interfaz no habilita evaluaciones sobre históricos, una captura prolongada ni la campaña de L2I-01. OI-01 continúa sin retornos posteriores. Todo 2025 sigue reservado.
+
 ## Criterios para investigaciones posteriores
 
 - Para una hipótesis independiente, registrar primero el mecanismo, el calendario, la incertidumbre, los costos y la regla de decisión. El signo inverso de CSM-01 y los regímenes que rindieron mejor ya se observaron y no son pruebas independientes.

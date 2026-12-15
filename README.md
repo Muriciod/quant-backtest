@@ -1,4 +1,20 @@
-# Quant Backtest 0.24.0 · Research Feasibility & Strategic Decision
+# Quant Backtest 0.25.0 · Quant Terminal
+
+**Quant Terminal** es la aplicación de escritorio de Quant Backtest para Windows x64. Permite explorar gráficos históricos, reproducir velas, distinguir operaciones ejecutadas de órdenes visibles, practicar con dos ejemplos ficticios y consultar las investigaciones del proyecto. Se inicia en español, en modo simple y sin conectarse al mercado.
+
+## Abrir la aplicación
+
+En el equipo donde se compiló, hacé doble clic en **`dist\QuantTerminal\QuantTerminal.exe`**. Si recibiste el ZIP, elegí **Extraer todo** y conservá `_internal` junto al ejecutable. Elegí **Ver demostración** para empezar sin históricos ni cuenta. En **Datos → Localizar carpetas** podés señalar los archivos que ya tenés.
+
+[Guía para principiantes](docs/quant-terminal-user-guide.md) · [Informe y capturas reales](docs/informe-0.25.0.md) · [Compilación y requisitos](docs/quant-terminal-build.md)
+
+![Inicio de Quant Terminal con 48 cierres históricos y las cinco monedas favoritas](docs/quant-terminal/inicio.png)
+
+Los gráficos históricos de Mercado usan perpetuos de Binance USDⓈ-M. Los datos de contado tienen un catálogo independiente. El laboratorio usa únicamente los dos ejemplos sintéticos del motor. El monitor público es opcional, exige confirmación y limita cada demo a 30 o 60 segundos de BTC y ETH. No hay cuentas, dinero real ni capturas automáticas.
+
+El repositorio contiene el código, el icono, los ejemplos pequeños y los materiales de lectura. Los binarios, el ZIP y los históricos se mantienen fuera de Git. Si descargaste solo las fuentes, consultá la [guía de compilación](docs/quant-terminal-build.md).
+
+## Estado de la investigación
 
 **Investigación en pausa.** La revisión de tres mecanismos independientes concluyó sin candidatos GO. La reapertura requiere insumos verificables, presupuesto suficiente y una reserva confirmatoria viable. OI-01 permanece sin retornos posteriores y L2I-01 pendiente de factibilidad. Todo 2025 sigue cerrado.
 
@@ -10,7 +26,7 @@ Simulador histórico basado en eventos para evaluar estrategias sobre velas OHLC
 
 El proyecto investiga ventajas sostenibles exclusivamente en criptomonedas. La línea principal es **day trading sistemático** con estructura, acción del precio, VWAP, flujo de órdenes y gestión del riesgo. La línea complementaria estudia **estrategias cuantitativas cripto** en distintos horizontes. BTC, ETH, NEAR, AVAX y LINK tienen prioridad de cobertura y comparten los mismos criterios. Todo 2025 permanece reservado. El trabajo es local, sin cuentas reales, préstamos, apalancamiento adicional ni aprendizaje automático.
 
-## Instalación y ejecución
+## Instalación y ejecución del motor desde Python
 
 Desde este directorio, con Python 3.11 o posterior, creá y activá un entorno virtual o ejecutá directamente su intérprete. En PowerShell:
 

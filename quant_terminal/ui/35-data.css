@@ -1,0 +1,36 @@
+.wide { width:min(730px,92vw); }
+#dataRows { overflow:hidden; }
+.data-row { display:grid; grid-template-columns:minmax(155px,1.28fr) minmax(125px,1fr) minmax(156px,1.18fr) minmax(90px,.48fr) minmax(118px,.55fr) 20px; width:100%; text-align:left; align-items:center; gap:12px; padding:14px var(--pad); font-size:.92rem; font-weight:455; border-bottom:1px solid var(--line); color:var(--body); }
+button.data-row:hover { background:var(--sub); }
+button.data-row:last-child { border-bottom:0; }
+button.data-row:focus-visible { outline-offset:-4px; }
+.data-row b { color:var(--ink); font-weight:570; font-size:.96rem; }
+.data-row small { display:block; line-height:1.4; margin-top:2px; font-size:.85rem; }
+.quality { gap:6px; font-size:.88rem; }
+.data-caption { color:var(--muted); font-size:.87rem; padding-block:11px; background:var(--sub); }
+.source-path { margin:20px 0; }
+.source-path+.note { margin-bottom:12px; }
+.path { margin-top:6px; }
+.prefs-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:var(--space); align-items:start; }
+.prefs-layout .panel>h2+.coins { margin-top:16px; }
+.setting-list { margin-top:13px; }
+.setting-row { padding:14px 0; border-top:1px solid var(--line); display:flex; align-items:center; gap:15px; justify-content:space-between; }
+.setting-row>.fill { min-width:min(155px,40%); }
+.setting-row p { font-size:.9rem; margin-top:3px; }
+.setting-row:last-child { padding-bottom:0; }
+.setting-row>.btn { flex:none; }
+#folderRows { padding-bottom:14px; }
+.switch { min-width:40px; width:40px; height:23px; border-radius:99px; padding:3px; background:var(--bold-line); justify-content:flex-start; }
+.switch span { width:17px; height:17px; border-radius:50%; background:var(--ink); transition:transform .15s ease; }
+.switch[aria-checked=true] { background:var(--primary); }
+.switch[aria-checked=true] span { transform:translateX(17px); background:var(--on-primary); }
+.switch:hover { outline:2px solid var(--bold-line); outline-offset:2px; }
+@media(max-width:1140px) {
+  .data-row { gap:8px; padding-inline:14px; }
+  .setting-row { flex-wrap:wrap; }
+}
+@media(max-width:950px) {
+  .prefs-layout { grid-template-columns:1fr; }
+  .data-row { grid-template-columns:minmax(140px,1fr) 1fr 120px 18px; }
+  .data-row>span:nth-child(2),.data-row>span:nth-child(4) { display:none; }
+}

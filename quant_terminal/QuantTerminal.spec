@@ -1,0 +1,35 @@
+# -*- mode: python ; coding: utf-8 -*-
+from pathlib import Path
+
+root = Path(SPECPATH).parent
+app = root / "quant_terminal"
+assets = root / "build" / "terminal-assets"
+files = [(app / "ui", "quant_terminal/ui"), (app / "icon.ico", "quant_terminal"),
+         (assets / "library.json", "."), (assets / "avisos.txt", ".")]
+files += [(root / "examples" / f"{coin}_usdt_sintetico.csv", "examples") for coin in ("btc", "eth")]
+
+a = Analysis(
+    [str(app / "__main__.py")],
+    pathex=[str(root), str(root / "src")],
+    binaries=[],
+    datas=[(str(file), path) for file, path in files],
+    hiddenimports=["webview.platforms.winforms", "webview.platforms.edgechromium", "clr"],
+    hookspath=[], hooksconfig={}, runtime_hooks=[],
+    excludes=["tkinter", "PIL", "pytest", "IPython", "notebook", "matplotlib",
+              "pyarrow", "markdown_it", "scipy", "playwright", "webview.platforms.cef",
+              "webview.platforms.qt", "webview.platforms.cocoa", "webview.platforms.gtk"],
+    noarchive=False,
+)
+
+# pywebview 6.2.1 exige los tres directorios de WebView2 incluso en Windows x64.
+def required(record):
+    name = record[0].replace("\\", "/").lower()
+    return not name.endswith((".jar", "webbrowserinterop.x86.dll"))
+
+
+pyz = PYZ(a.pure)
+exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="QuantTerminal",
+          icon=str(app / "icon.ico"), version=str(assets / "version.txt"),
+          console=False, debug=False, strip=False, upx=False, uac_admin=False)
+coll = COLLECT(exe, list(filter(required, a.binaries)), list(filter(required, a.datas)),
+               strip=False, upx=False, name="QuantTerminal")

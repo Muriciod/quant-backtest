@@ -1,0 +1,62 @@
+.home-grid { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(345px,1fr); gap:var(--space); }
+.home-chart { display:flex; flex-direction:column; padding:var(--pad) var(--pad) 10px; gap:8px; min-height:clamp(312px,39vh,570px); }
+.home-chart>.empty,.home-chart>.loading { margin:auto; }
+.chart-title h2 { font-weight:630; }
+.chart-title h2 span { font-size:.89rem; margin-left:6px; color:var(--muted); font-weight:480; letter-spacing:0; }
+.home-quote strong { font-weight:575; font-size:2rem; line-height:1.24; letter-spacing:-.035em; }
+.home-quote .row { align-items:baseline; gap:7px; }
+.home-quote .row span { font-size:.91rem; color:var(--muted); }
+.canvas-wrap { position:relative; min-height:120px; flex:auto; }
+.canvas-wrap>canvas { width:100%; height:100%; display:block; position:absolute; inset:0; cursor:crosshair; touch-action:none; }
+.home-chart-foot { gap:5px; }
+.watch { display:flex; flex-direction:column; }
+.watch .panel-head { padding-block:11px; }
+#favList { flex:1; display:flex; flex-direction:column; gap:1px; }
+.watch-item { display:grid; grid-template-columns:auto 1fr 22% minmax(82px,auto); gap:11px; padding:8px var(--pad); align-items:center; width:100%; text-align:left; flex:1; max-height:86px; position:relative; }
+.watch-item[aria-pressed=true] { background:color-mix(in srgb,var(--teal-deep) 38%,var(--panel)); }
+.watch-item[aria-pressed=true]::before { content:""; position:absolute; top:14%; bottom:14%; left:0; width:3px; background:var(--teal); border-radius:0 3px 3px 0; }
+.watch-item:hover,.study-link:hover { background:var(--sub); }
+.watch-name b,.study-link b,.history-item b { display:block; font-size:.97rem; font-weight:590; line-height:1.3; }
+.watch-name small,.study-link small,.history-item small { display:block; font-size:.84rem; font-weight:430; margin-top:2px; }
+.watch-price { text-align:right; font-weight:560; grid-column:4; }
+.spark { width:100%; height:28px; color:var(--teal); }
+.watch-caption { display:flex; padding:12px var(--pad); color:var(--muted); font-size:.83rem; gap:7px; align-items:center; }
+.quick-actions { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--space); }
+.quick-actions .btn { min-height:46px; background:var(--panel); color:var(--body); }
+.quick-actions .btn svg { color:var(--teal); }
+.lower { grid-template-columns:1.25fr 1fr; }
+.lower .panel { overflow:hidden; }
+.lower .panel-head { height:55px; padding-block:12px; border-bottom:1px solid var(--line); }
+.study-link,.history-item { width:100%; text-align:left; display:flex; align-items:center; gap:13px; padding:11px var(--pad); border-bottom:1px solid var(--line); }
+.study-link:last-child,.history-item:last-child { border:0; }
+.study-link>svg { color:var(--muted); }
+.doc-icon { padding:7px; display:grid; place-items:center; background:var(--sub); color:var(--body); border-radius:7px; }
+.first-sim { display:flex; gap:10px; padding:var(--pad); flex-direction:column; align-items:flex-start; }
+.first-sim p { max-width:55ch; font-size:.96rem; }
+.first-sim button { margin-top:4px; }
+.home-state { color:var(--muted); font-size:.88rem; padding:2px 0 6px; }
+.home-state .row>svg { color:var(--teal); }
+.home-state button { font-weight:460; padding-left:10px; border-left:1px solid var(--bold-line); }
+.home-state button:hover { color:var(--teal); }
+@media(min-height:950px) { .study-link,.history-item { padding-block:16px; } .first-sim { gap:16px; } .lower .panel-head { height:65px; } }
+@media(max-height:800px) {
+  .home-chart { min-height:290px; padding-top:14px; gap:5px; }
+  .home-quote strong { font-size:1.8rem; }
+  .watch-item { padding-block:5px; }
+  .watch .panel-head,.watch-caption { padding-block:7px; }
+  .quick-actions .btn { min-height:40px; }
+  .lower .panel-head { height:44px; }
+  .study-link,.history-item { padding-block:7px; }
+  .first-sim { padding:14px var(--pad); gap:6px; }
+}
+@media(max-width:1320px) {
+  .watch-item { gap:8px; }
+  .quick-actions .btn { font-size:.9rem; }
+}
+@media(max-width:980px) {
+  .home-grid { grid-template-columns:1fr; }
+  .quick-actions { grid-template-columns:1fr 1fr; }
+  .watch-item { grid-template-columns:auto 1fr 120px minmax(90px,auto); }
+  #favList { flex-direction:row; flex-wrap:wrap; }
+  .watch-item { flex:1 1 46%; grid-template-columns:auto 1fr 20% minmax(75px,auto); }
+}
