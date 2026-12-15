@@ -30,6 +30,8 @@ La prioridad ordena gasto de investigación y dependencias técnicas. No predice
 
 ## Verificación y límites
 
+[Commit de implementación verificado en main](https://github.com/Muriciod/quant-backtest/commit/ba7585b05a5e945feda76d7f64fae350f9b97ba0) · `ba7585b05a5e945feda76d7f64fae350f9b97ba0` · 528 pruebas aprobadas.
+
 Se ejecutaron las 522 pruebas iniciales sobre la base sincronizada 8ef190a. Pasaron las 528 pruebas finales, incluidas seis nuevas comprobaciones de calibración y registro. Dos corridas produjeron siete archivos idénticos byte por byte entre simulación, proyección histórica y gráficos. La auditoría depende de los resúmenes preservados y del entorno documentado. Para extraer de nuevo las tablas antiguas hacen falta algunos agregados locales excluidos de Git. La calibración y sus pruebas funcionan sin ellos.
 
 No se efectuaron backtests nuevos, consultas de etiquetas de OI-01, descargas de históricos, modificaciones del reloj o los protocolos anteriores, ni inferencia conjunta retrospectiva entre estudios. No se utilizaron credenciales financieras, operaciones reales ni aprendizaje automático.
