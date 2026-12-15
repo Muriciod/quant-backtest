@@ -1,5 +1,7 @@
 # Quant Backtest 0.25.0 · Quant Terminal
 
+[Commit de implementación verificado en main](https://github.com/Muriciod/quant-backtest/commit/4461eec5e0a277759ed0ab273df69d82f5989121) · `4461eec5e0a277759ed0ab273df69d82f5989121` · 660 pruebas aprobadas.
+
 15 de diciembre de 2026 · Windows x64 · Base [0.24.0](https://github.com/Muriciod/quant-backtest/commit/c63e3a41927ba02cdae012f0ef52c536cafcfdc1).
 
 **Para empezar**, abrí `dist\QuantTerminal\QuantTerminal.exe` con doble clic. La bienvenida permite elegir el nivel de detalle, marcar favoritas, localizar el proyecto y probar una simulación sin conexión. [Guía de uso](quant-terminal-user-guide.md) · [Requisitos, licencias, compilación y reproducción de las pruebas](quant-terminal-build.md).
@@ -67,6 +69,7 @@ Equipo de prueba con Windows 11 Pro x64, compilación 26300, WebView2 158.0.4370
 | Interacción | F1, Ctrl+K, Esc, glosario, cambio de activo, zoom, desplazamiento, mira, capas, pantalla ampliada, paso, reinicio, velocidad, pausa, cambio de sesión, POC, segundo sin libro, búsqueda, filtros, siete SVG y cuatro paneles HTML. |
 | Monitor | Se abrió y canceló la vista previa en el EXE. Desde las fuentes se recorrieron dos sesiones con transporte sintético y red bloqueada, pérdida de sincronía, parada manual y cierre con el monitor activo. Cada sesión dejó dos registros de fin, sin archivos parciales ni errores de secuencia. |
 | Cierre normal | Sin puertos TCP en escucha en la comprobación de arranque sin depuración. El proceso y sus hijos terminaron al cerrar la ventana. |
+| Recompilación independiente | Se exportaron con `git archive` las fuentes y referencias necesarias del commit publicado a una carpeta temporal sin históricos. Se repitieron el arranque nativo, la extracción del ZIP, la demostración sin proyecto, la selección de datos, el cierre y la reapertura. Los nombres de los 840 archivos coincidieron. El EXE y `base_library.zip` difirieron en bytes, por lo que las huellas de abajo identifican únicamente la distribución entregada. |
 
 ### Revisión visual
 

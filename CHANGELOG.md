@@ -2,6 +2,8 @@
 
 ## 0.25.0 · Quant Terminal
 
+[Commit de implementación verificado en main](https://github.com/Muriciod/quant-backtest/commit/4461eec5e0a277759ed0ab273df69d82f5989121) · `4461eec5e0a277759ed0ab273df69d82f5989121` · 660 pruebas aprobadas.
+
 - [Aplicación de escritorio para Windows x64](docs/quant-terminal-user-guide.md) con bienvenida, dos niveles de experiencia, modos claro y oscuro, preferencias locales, accesibilidad y glosario. [Compilación portable](docs/quant-terminal-build.md) sin servidor.
 - Mercado histórico con seis intervalos, replay causal y capas según cobertura. Huella de operaciones y libro L2 de pilotos anteriores. Monitor público manual con cuota, reserva y parada segura. Gestor de fuentes con verificación de integridad.
 - Dos demostraciones sintéticas con el motor original y siete reglas disponibles. Biblioteca de 37 fichas con decisiones, protocolos, informes y gráficos. Sin cambios científicos, campañas ni acceso a la reserva de 2025.
