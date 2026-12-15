@@ -32,6 +32,7 @@ STREAM_ERRORS = (OSError, WebSocketException, KeyError, ValueError, TypeError, D
 MIB = 1024**2
 # Límites operativos para pilotos largos, independientes de la hipótesis.
 BUDGET_PER_SECOND = {"FULL": 200_000, "RESEARCH": 80_000}
+SYMBOLS = ("BTCUSDT", "ETHUSDT")
 
 
 def monotonic_us():
@@ -55,7 +56,12 @@ async def preflight(root, seconds, limit, reserve, profile):
     free = shutil.disk_usage(root).free
     budget = seconds*BUDGET_PER_SECOND[profile]
     rest = Rest()
-    samples = [await rest.get(None,"time") for _ in range(3)]
+    samples = []
+    for _ in range(3):
+        try:
+            samples.append(await rest.get(None, "time"))
+        except (OSError, KeyError, ValueError, TypeError) as exc:
+            samples.append(dict(ok=False, error=str(exc)))
     return dict(profile=profile, seconds=seconds, free=free, used=current, limit=limit,
                 reserve=reserve, budget=budget, samples=samples,
                 storage_ok=free >= reserve+budget and current+budget <= limit,
@@ -118,11 +124,12 @@ class Collector:
         self.errors = deque(maxlen=20)
         self.clock = None
         self.started = self.last = now()
-        self.mono = monotonic_us()
+        self.started_mono = self.mono = monotonic_us()
         self.cut = self.started//SECOND*SECOND
         self.process = psutil.Process()
         self.process.cpu_percent()
         self.peak_ram = self.peak_cpu = 0
+        self.window_ram = self.window_cpu = 0
 
     def advance(self):
         t = now()
@@ -329,6 +336,8 @@ class Collector:
         cpu = self.process.cpu_percent()
         self.peak_ram = max(self.peak_ram,ram)
         self.peak_cpu = max(self.peak_cpu,cpu)
+        self.window_ram = max(self.window_ram, ram)
+        self.window_cpu = max(self.window_cpu, cpu)
         assets = {}
         for s,a in self.assets.items():
             n = a.stats["messages"]
@@ -348,16 +357,26 @@ class Collector:
     def publish(self, reason=None):
         state = self.status(reason)
         path = self.archive.root/STATE
-        tmp = path.with_suffix(".tmp")
-        tmp.write_bytes(encode(dict(state, rows={s:a.row for s,a in self.assets.items()})))
-        for retry in range(4):
-            try:
-                tmp.replace(path)
-                break
-            except PermissionError:
-                if retry == 3:
-                    raise
-                time.sleep(.01)
+        tmp = path.with_suffix(f".{self.archive.session}.tmp")
+        data = encode(dict(state, rows={s:a.row for s,a in self.assets.items()}))
+        if (self.archive.used+len(data) > self.archive.limit
+                or shutil.disk_usage(path.parent).free < self.archive.reserve+len(data)):
+            raise OSError(errno.ENOSPC, "Límite de almacenamiento del estado local")
+        old_size = path.stat().st_size if path.exists() else 0
+        try:
+            with tmp.open("xb") as f:
+                f.write(data)
+            for retry in range(4):
+                try:
+                    tmp.replace(path)
+                    break
+                except PermissionError:
+                    if retry == 3:
+                        raise
+                    time.sleep(.01)
+        finally:
+            tmp.unlink(missing_ok=True)
+        self.archive.used += len(data)-old_size
         return state
 
 
@@ -384,7 +403,8 @@ async def run(root, symbols, seconds, limit, profile=None, reserve=256*MIB, *, a
         with archive:
             for a in c.assets.values():
                 c.log(a,"start",dict(previous_us=prior.get("updated_us"), prior_running=prior.get("running"),
-                                      profile=profile, symbols=symbols, preflight=check))
+                                      profile=profile, symbols=symbols, preflight=check,
+                                      started_us=c.started, planned_s=seconds))
                 tasks.extend(asyncio.create_task(c.stream(a,r)) for r in ROUTES)
                 if "market" in ROUTES:
                     tasks.append(asyncio.create_task(c.interest(a)))
@@ -394,7 +414,7 @@ async def run(root, symbols, seconds, limit, profile=None, reserve=256*MIB, *, a
             c.publish()
             deadline = time.monotonic()+seconds
             report = time.monotonic()+1
-            metrics = time.monotonic()+60
+            metrics = time.monotonic()+10
             try:
                 while not stop.exists() and time.monotonic()<deadline:
                     await asyncio.sleep(.1)
@@ -409,8 +429,9 @@ async def run(root, symbols, seconds, limit, profile=None, reserve=256*MIB, *, a
                         if time.monotonic() >= metrics:
                             for s in symbols:
                                 archive.add(s,c.last,"metrics",dict(asset=current["assets"][s],
-                                    rss=current["rss"],cpu=current["cpu_percent"],bytes=archive.used), c.mono)
-                            metrics = time.monotonic()+60
+                                    rss=c.window_ram,cpu=c.window_cpu,bytes=archive.used), c.mono)
+                            c.window_ram = c.window_cpu = 0
+                            metrics = time.monotonic()+10
                         report += max(1,int(time.monotonic()-report)+1)
                 reason = "stop" if stop.exists() else "duration"
             finally:
@@ -421,7 +442,8 @@ async def run(root, symbols, seconds, limit, profile=None, reserve=256*MIB, *, a
                         c.advance()
                         for a in c.assets.values():
                             archive.add(a.symbol,c.last,"end",dict(reason=reason,counts=a.stats,
-                                        peak_cpu=c.peak_cpu,peak_rss=c.peak_ram), c.mono)
+                                        peak_cpu=c.peak_cpu,peak_rss=c.peak_ram,
+                                        elapsed_us=c.mono-c.started_mono), c.mono)
                 finally:
                     await asyncio.gather(*tasks, return_exceptions=True)
     except OSError as exc:
@@ -431,7 +453,13 @@ async def run(root, symbols, seconds, limit, profile=None, reserve=256*MIB, *, a
         reason = "disk_limit"
         print(f"Captura detenida: {exc}", file=sys.stderr)
     finally:
-        state = c.publish(reason)
+        try:
+            state = c.publish(reason)
+        except OSError as exc:
+            if exc.errno != errno.ENOSPC:
+                raise
+            state = c.status("disk_limit")
+            print(f"Estado final sin espacio: {exc}", file=sys.stderr)
     return state
 
 
@@ -481,7 +509,7 @@ def main():
     elif action == "start":
         with exclusive(root):
             signal.signal(signal.SIGINT, lambda *_: (root/"stop").touch())
-            result = asyncio.run(run(root,["BTCUSDT","ETHUSDT"],args.seconds,
+            result = asyncio.run(run(root,SYMBOLS,args.seconds,
                                      limit,args.profile,reserve,authorized=args.authorize_long))
     elif action == "stop":
         (root/"stop").touch()

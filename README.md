@@ -1,4 +1,4 @@
-# Quant Backtest 0.19.0 · Almacenamiento y confiabilidad de la captura L2
+# Quant Backtest 0.20.0 · Market Data Reliability
 
 Simulador histórico basado en eventos para evaluar estrategias sobre velas OHLCV. Su objetivo es verificar la calidad de la simulación y facilitar experimentos reproducibles. Los resultados históricos por sí solos no permiten inferir rentabilidad futura.
 
@@ -22,9 +22,9 @@ La ruta `data.csv` es relativa al TOML, salvo que sea absoluta. `--output` se re
 
 La [auditoría de herramientas](docs/tooling-audit.md) reúne los benchmarks locales, los skills de auditoría y la configuración opcional de Context7.
 
-## Captura en vivo · 0.19.0
+## Captura en vivo · 0.20.0
 
-Solo BTCUSDT y ETHUSDT perpetuos de Binance USDⓈ-M, en primer plano y sin credenciales. **L2I-01 continúa en piloto técnico**. El reloj del equipo falló la comprobación. Ninguna captura se inicia automáticamente. [Mediciones, límites y pruebas](docs/informe-0.19.0.md) · [Protocolo](docs/protocolo-0.17.0.md) · [Calendario](docs/protocolo-0.18.0.md).
+Solo BTCUSDT y ETHUSDT perpetuos de Binance USDⓈ-M, sin credenciales. **L2I-01 continúa en piloto técnico.** El reloj sigue fuera de tolerancia tras iniciar Windows Time y resincronizarlo. [Informe 0.20.0](docs/informe-0.20.0.md) · [Protocolo](docs/protocolo-0.17.0.md) · [Calendario](docs/protocolo-0.18.0.md).
 
 | Perfil | Puntas nativas | Resto del archivo |
 |---|---|---|
@@ -35,24 +35,24 @@ RESEARCH pierde la trayectoria intrasegundo de las puntas nativas. Conserva ínt
 
 ### Piloto breve y control
 
-Usá el entorno de pruebas o instalá el extra `live`. Desde la raíz del clon en PowerShell, elegí un directorio local externo a Git y OneDrive. El predeterminado es `$HOME\QuantBacktest\Live-0190\pilot`. El ejemplo dura 60 segundos.
+Usá el entorno de pruebas o instalá el extra `live`. Desde la raíz del clon en PowerShell, usá un directorio local externo a Git y OneDrive. El ejemplo dura 60 segundos y genera una sesión nueva.
 
 ```powershell
-$py = '.\.venv\Scripts\python.exe'
+$py = (Resolve-Path '.\.venv\Scripts\python.exe').Path
+$base = "$HOME\QuantBacktest\Market-Data-0200"
 & $py -m pip install -e '.[live]'
-& $py -m research.live start --profile RESEARCH --seconds 60 --mib 128 --reserve-mib 4096
+& $py -m research.live start --base "$base/brief" --profile RESEARCH --seconds 60 --mib 128 --reserve-mib 4096
 ```
 
 En otra consola usá el mismo intérprete y destino. `status`, `assets`, `errors`, `storage` y `panel` informan actividad, recursos y cobertura. El [panel local](http://127.0.0.1:8765/) conserva hasta diez minutos desde su apertura. Usá `stop` o Ctrl+C para terminar antes. Tras el cierre, verificá y exportá una sesión concreta.
 
 ```powershell
-$py = '.\.venv\Scripts\python.exe'
-$s = (& $py -m research.live status | ConvertFrom-Json).session
-& $py -m research.live quality --session $s
-& $py -m research.live features --session $s --output "$HOME/QuantBacktest/Features-0190/$s.jsonl.zst"
+$brief = (& $py -m research.live status --base "$base/brief" | ConvertFrom-Json).session
+& $py -m research.live quality --base "$base/brief" --session $brief
+& $py -m research.live_audit --root "$base/brief/pilot" --session $brief --output "$base/audits/$brief"
 ```
 
-Revisá `sequence_errors`, `unfinished`, `timing`, interrupciones y cobertura por activo. Sin `--session`, `quality` inspecciona la serie completa. Un `.part` obliga a revisar esa sesión. Un reinicio crea otra con snapshot nuevo. No empalmes los tramos. Los derivados son JSONL Zstandard por símbolo y corte UTC. Verificá `clock_ok` además de sincronización, cobertura y continuidad. [Esquema y reproducción](docs/informe-0.19.0.md#archivos-y-reproducción).
+Revisá `sequence_errors`, `unfinished`, `timing`, interrupciones y cobertura por activo. Sin `--session`, `quality` inspecciona la serie completa. Un `.part` obliga a revisar esa sesión. Un reinicio crea otra con snapshot nuevo. Conservá los tramos independientes. El auditor toma la ventana completa, registra cortes ausentes y contrasta dos replays. La exportación `research.live features` sigue disponible para derivados por corte. [Esquema de exportación](docs/informe-0.19.0.md#archivos-y-reproducción).
 
 <a id="captura-en-vivo--0180"></a>
 
@@ -60,27 +60,44 @@ Los gzip anteriores siguen disponibles con `--base "$HOME/QuantBacktest/Live-018
 
 ### Reloj de Windows y piloto de 24 horas pendiente
 
-1. Con autorización del responsable del equipo, abrí **Configuración → Hora e idioma → Fecha y hora**, activá la hora automática y elegí **Sincronizar ahora**. En equipos administrados consultá al administrador si está bloqueado. [Guía de Microsoft](https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/troubleshoot-problems-updating-windows).
-2. Comprobá la fuente, la última sincronización y la diferencia externa con [w32tm](https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings). Si el servicio sigue detenido o no hay fuente fiable, resolvelo antes de continuar. Cambiar la zona horaria no corrige el desfase UTC.
-3. Repetí el piloto breve y el siguiente control. El control solo consulta disco y hora. Exigí `clock_ok` y `storage_ok`, equipo despierto, energía y red estables. Un fallo da salida distinta de cero.
+Con autorización del responsable del equipo, sincronizá Windows. Repetí el piloto breve y consultá el siguiente preflight. Revisa W32Time, dos referencias NTP, tres GET de Binance, suspensión, almacenamiento y evidencia de red, reloj y archivo en la sesión breve. `approved: true` habilita la solicitud de autorización para la captura de 24 horas. Un fallo da salida distinta de cero. [Guía de Microsoft](https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings).
 
 ```powershell
-w32tm /query /source
-w32tm /query /status
-w32tm /stripchart /computer:time.windows.com /samples:5 /dataonly
-$py = '.\.venv\Scripts\python.exe'
-$destino = @('--base', "$HOME/QuantBacktest/Live-0190-day", '--series', 'pilot')
-$opciones = @('--profile','RESEARCH','--seconds','86400','--mib','8192','--reserve-mib','4096')
-& $py -m research.live preflight @destino @opciones
+& $py -m research.live_pilot preflight --base $base --brief-session $brief
 ```
 
-**Solo tras aprobación explícita y controles favorables**, el comando preparado para el piloto de 24 h es el siguiente. Repite automáticamente las comprobaciones. La sesión queda separada de `prospective`.
+**Solo tras autorización explícita y preflight favorable**, ejecutá el siguiente bloque en una consola de PowerShell local. Arranca un proceso independiente de la consola y de Codex. El proceso repite los controles y usa un destino vacío bajo `day/pilot`, BTCUSDT y ETHUSDT, RESEARCH, 86.400 segundos, 8 GiB de cuota y 4 GiB de reserva. Guardá los logs en la base externa.
 
 ```powershell
-& $py -m research.live start @destino @opciones --authorize-long
+$logs = New-Item -ItemType Directory -Path (Join-Path $base ('logs-' + [guid]::NewGuid().ToString('N')))
+$piloto = '-m research.live_pilot start --base "{0}" --brief-session {1} --authorize-long' -f $base, $brief
+Start-Process -FilePath $py -ArgumentList $piloto -WorkingDirectory (Get-Location).Path `
+  -WindowStyle Hidden -RedirectStandardOutput (Join-Path $logs.FullName 'pilot.log') `
+  -RedirectStandardError (Join-Path $logs.FullName 'pilot.err') -PassThru
 ```
 
-Usá `@destino` también para los controles, por ejemplo `& $py -m research.live status @destino`. Toda duración desde 3.600 s exige autorización explícita, presupuesto y tres mediciones horarias favorables. Se exige duración positiva. La cuota de la serie incluye archivos anteriores. La reserva libre predeterminada es de 4.096 MiB y se controla por bloque. Un límite en ejecución produce `disk_limit` y código 2, sin limpieza automática. Reservá margen adicional para derivados y otros procesos.
+Consultá el proceso en marcha con el mismo destino.
+
+```powershell
+$day = "$base/day"
+& $py -m research.live status --base $day
+```
+
+Para interrumpir la captura antes del vencimiento, usá la parada ordenada.
+
+```powershell
+& $py -m research.live stop --base $day
+```
+
+Para auditar, esperá a que el estado informe el cierre.
+
+```powershell
+$session = (& $py -m research.live status --base $day | ConvertFrom-Json).session
+& $py -m research.live quality --base $day --session $session
+& $py -m research.live_audit --root "$day/pilot" --session $session --output "$base/audits/$session"
+```
+
+Dejá que el cierre finalice antes de auditar. Archivá `audit.json` fuera de los originales y usá `--compare` con esa copia al verificar de nuevo en una salida nueva. Para una captura interrumpida revisá el estado, los logs y `quality` antes de intentar el replay. Un cierre sin manifiesto o con `.part` requiere conservar la evidencia. El límite de escritura produce `disk_limit` y salida 2. [Informe de continuidad](docs/continuidad-0.20.0.md) · [Presupuesto y copias](docs/almacenamiento-0.20.0.md).
 
 ## Datos históricos y reproducción
 

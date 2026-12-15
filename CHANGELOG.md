@@ -1,8 +1,12 @@
 # Changelog
 
-## Cambios posteriores a 0.19.0
+## 0.20.0 · Market Data Reliability
 
 - [Auditoría de herramientas](docs/tooling-audit.md) con benchmarks reproducibles de Parquet y replay, y dos skills locales de auditoría científica e integridad L2.
+- [Informe de la versión](docs/informe-0.20.0.md). Preflight Windows con prueba breve, reloj, conexión, almacenamiento y energía. Lanzamiento independiente con autorización expresa para BTCUSDT y ETHUSDT durante 86.400 s.
+- Auditoría de cobertura bilateral, intervalos ausentes, recursos, inventario y doble replay. La prueba de 60 s verificó ambos archivos. Los 120 cortes quedaron inválidos por reloj y el piloto largo sigue pendiente.
+- Presupuesto hasta 181 días con margen y copia independiente. La capacidad y la calidad temporal observadas impiden iniciar la campaña de 2027.
+- Pasaron 478 pruebas. Los protocolos L2I-01 conservaron sus hashes.
 
 ## 0.19.0 · Almacenamiento y confiabilidad de la captura L2
 

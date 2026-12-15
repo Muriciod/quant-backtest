@@ -108,15 +108,15 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 
 - [Perfiles y pilotos limitados](docs/informe-0.19.0.md). RESEARCH redujo 75,62 % el archivo del mismo piloto de referencia. Se conservaron secuencias y métricas y se perdió granularidad de bookTicker. Se corrigieron empates UTC con secuencia nativa. El reloj sigue fuera de tolerancia.
 
-## 0.20.0 · Factibilidad antes de inferencia
+<a id="0200--factibilidad-antes-de-inferencia"></a>
 
-- Usar la [auditoría de herramientas](docs/tooling-audit.md) como referencia de replay y consultas. Evaluar derivados columnares ante una consulta recurrente y medirlos con la cobertura disponible de un piloto autorizado.
+## 0.20.0 · Market Data Reliability
 
-- Sincronizar Windows con autorización y repetir la comprobación. Tras aprobar reloj, capacidad y permiso, ejecutar el [piloto de 24 horas](README.md#reloj-de-windows-y-piloto-de-24-horas-pendiente) solo con BTC y ETH. Medir la renovación por alcance, errores de red, financiación efectiva y tasas de almacenamiento durante actividad variable. Dimensionar un volumen externo y copias antes de la campaña.
+- [Preflight, auditoría y prueba breve](docs/informe-0.20.0.md) implementados. Windows Time recibió una orden de sincronización con autorización. El desfase persiste y la captura de 24 horas está bloqueada.
 
-- Comprobar el reloj UTC, la continuidad durante varios días y el espacio externo antes de una campaña manual. Auditar los 181 días del primer semestre de 2027, incluidos días ausentes. Exigir al menos 90 días comunes completos, cobertura y potencia registradas antes de autorizar otra fase. No mezclar pilotos ni proveedores con la muestra prospectiva.
+- Obtener preflight favorable y autorización explícita para el [piloto de 24 horas](README.md#reloj-de-windows-y-piloto-de-24-horas-pendiente). Medir renovaciones, errores de red, financiación y recursos bajo actividad variable. Evaluar derivados columnares cuando haya una consulta recurrente con costo integral medible. [Auditoría de herramientas](docs/tooling-audit.md).
 
-- Buscar un calendario representativo anterior a 2025 con secuencias nativas y snapshots que cubran la banda registrada. Auditar presupuesto, integridad, cobertura y potencia con datos causales. Los primeros de mes y los contratos adicionales no resuelven el sesgo de calendario. Si falla el preflight, detenerse sin medir retornos ni modificar los parámetros.
+- La campaña de 181 días queda pendiente de estabilidad, [capacidad y copias](docs/almacenamiento-0.20.0.md). El calendario conserva los días ausentes y el mínimo de 90 días comunes completos con cobertura y potencia registradas. NEAR, AVAX y LINK siguen como prioridades para futuras ampliaciones. [Registro prospectivo](docs/protocolo-0.18.0.md).
 
 ## Criterios para investigaciones posteriores
 
