@@ -1,0 +1,55 @@
+{
+  "BTCUSDT": {
+    "batches": 11344,
+    "coverage": {
+      "10": 245,
+      "25": 0,
+      "5": 443
+    },
+    "crossed": 0,
+    "empty": 0,
+    "gaps": 0,
+    "matched": 8452,
+    "missing": 1,
+    "outside_snapshot": 19,
+    "persistent": [
+      12,
+      83
+    ],
+    "quotes": 8452,
+    "rows": 515391,
+    "signals": 225,
+    "skipped": 0,
+    "snapshots": 1,
+    "ticker": 886,
+    "trades": 14100,
+    "valid": 599
+  },
+  "ETHUSDT": {
+    "batches": 11271,
+    "coverage": {
+      "10": 599,
+      "25": 289,
+      "5": 599
+    },
+    "crossed": 0,
+    "empty": 0,
+    "gaps": 0,
+    "matched": 8819,
+    "missing": 1,
+    "outside_snapshot": 0,
+    "persistent": [
+      14,
+      220
+    ],
+    "quotes": 8819,
+    "rows": 495462,
+    "signals": 595,
+    "skipped": 0,
+    "snapshots": 1,
+    "ticker": 896,
+    "trades": 18181,
+    "valid": 599
+  },
+  "panel_sha256": "f0f76dc968ec5112c809e42c9e819f571eb2ead3137081507e1a8bab4414193d"
+}

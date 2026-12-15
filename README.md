@@ -1,4 +1,4 @@
-# Quant Backtest 0.16.0 · Señales continuas de microestructura
+# Quant Backtest 0.17.0 · Liquidez histórica L2
 
 Simulador histórico basado en eventos para evaluar estrategias sobre velas OHLCV. Su objetivo es verificar la calidad de la simulación y facilitar experimentos reproducibles. Los resultados históricos por sí solos no permiten inferir rentabilidad futura.
 
@@ -34,6 +34,36 @@ quant-backtest data verify --root market-data-reproducido
 Contrastá el SHA-256 de la descarga procesada y las huellas de los originales con el [manifiesto histórico del mismo tramo](market-data/processed/ETHUSDT/4h/2024-06-01_2024-06-03/manifest.json). Si el proveedor revisó un archivo o ya no lo ofrece, necesitás la copia histórica para una réplica exacta. Usá las versiones de software que figuran en el registro del estudio correspondiente.
 
 Las secciones por versión describen las fuentes y el orden de ejecución para perpetuos, funding y microestructura. Los estudios que dependen de rutas fijas esperan sus originales en `market-data/raw/` y los resultados de etapas previas en `results/`. Conservá los registros versionados y elegí directorios nuevos para cada réplica. OFA-01 también requiere la [caché externa de originales](docs/informe-0.15.0.md#reproducción).
+
+## Liquidez histórica · 0.17.0
+
+**L2I-01 se limita a un piloto técnico.** BTCUSDT y ETHUSDT, Binance USDⓈ-M, 1 de junio de 2024, primeros diez minutos UTC. El panel local combina libro pendiente, puntas, OBI, spread y máximos persistentes con footprint y CVD de operaciones individuales. Un guion indica una medida ausente. Las fechas gratuitas del primero de mes incumplen el [protocolo](docs/protocolo-0.17.0.md). No se evaluaron retornos. [Calidad y recursos](docs/informe-0.17.0.md) · [Inventario](results/l2-0.17.0/inventory.csv)
+
+### Reproducir L2I-01
+
+Con el entorno activado, usá un directorio local ajeno al proyecto y a toda carpeta sincronizada. En el equipo del piloto, abrí `$base/0.17.0/liquidez.html` directamente o generá otra copia sin red con los originales disponibles.
+
+```powershell
+$base = Join-Path $HOME 'QuantBacktest/L2-0170'
+python -m research.pilot_0170 "$base/raw" "$base/nueva"
+Compare-Object (Get-Content results/l2-0.17.0/quality.json) (Get-Content "$base/nueva/quality.json")
+Start-Process "$base/nueva/liquidez.html"
+```
+
+Desde un clon sin datos, antes de ejecutar Python, recuperá solo los ocho prefijos gratuitos con el siguiente bloque. Requiere curl con soporte de rangos. Usá una carpeta nueva y conservá los originales. Si cambia un hash, la réplica se detiene. No publiques originales, capturas ni el HTML con datos. Consultá las [condiciones de Tardis](https://docs.tardis.dev/legal/terms-of-service).
+
+```powershell
+$base = Join-Path $HOME 'QuantBacktest/L2-0170'
+New-Item -ItemType Directory -Path "$base/raw" -ErrorAction Stop
+foreach ($r in Import-Csv results/l2-0.17.0/inventory.csv) {
+    $n = [long]$r.prefix_bytes
+    $path = Join-Path "$base/raw" "$($r.symbol)-$($r.feed).part"
+    $http = curl.exe -fsSL --max-filesize $n --range "0-$($n-1)" -w "%{response_code}" -o $path $r.url
+    if ($LASTEXITCODE -ne 0 -or $http -ne '206' -or (Get-FileHash $path).Hash -ne $r.sha256) {
+        throw "Verificá el prefijo $path antes de continuar"
+    }
+}
+```
 
 ## Flow-Price Response · 0.16.0
 

@@ -21,6 +21,7 @@ La línea principal es **Systematic Day Trading**. La línea complementaria es *
 - Mantené las etiquetas de régimen fuera de las señales y usá únicamente cierres anteriores al día clasificado. Conservá la distinción entre tramos ya estudiados y datos nuevos.
 - Preservá los registros y protocolos históricos. Usá salidas nuevas para las réplicas. Compartí índices de remuestreo solo entre series alineadas y evitá empalmar ventanas o huecos. No uses los resultados de sensibilidad para recalibrar la decisión.
 - OFA-01 quedó archivada como inconclusa y FPR-01 como económicamente desfavorable en 0.16.0. Preservá la distinción entre velas continuas y sesiones de detalle preseleccionadas. No reutilices noviembre de 2023 a enero de 2024 como reserva independiente.
+- L2I-01 quedó en piloto técnico en 0.17.0. Mantené su protocolo previo y la separación entre liquidez pendiente y flujo ejecutado. Conservá los prefijos de Tardis y los visores con datos fuera de Git y de OneDrive. No habilites retornos con una muestra sesgada al primero de mes.
 - Conservá cada original de mercado y su procedencia fuera de los resultados procesados. Mantené fuera del proyecto el trading real, las credenciales, la optimización automatizada y el aprendizaje automático. No operes con dinero real ni conectes cuentas financieras reales.
 
 ## Gestión automática de Git y GitHub

@@ -44,6 +44,8 @@ htmlcov/
 # Visores generados con series históricas embebidas
 /docs/flujo-0.14.0.html
 /docs/ofa-0.15.0.html
+liquidez.html
+*.part
 
 # Credenciales y archivos locales
 .env

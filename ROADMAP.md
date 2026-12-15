@@ -96,9 +96,13 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 - OFA-01 se archiva inconclusa. [FPR-01](docs/informe-0.16.0.md) se archiva por economía desfavorable con costos supuestos. La pequeña asociación observada no acreditó valor incremental ni viabilidad operativa.
 - La evaluación usa 62 fechas ya estudiadas fuera del ajuste mensual. El histórico de noviembre de 2023 a enero de 2024 sigue siendo exploratorio.
 
-## Después de 0.16.0
+## 0.17.0 · Libro histórico L2
 
-- Sin reglas operativas de FPR-01 para 0.17.0 ni ampliación de Book Ticker. Investigar solo preguntas nuevas con protocolo separado, sin recalibrar estos resultados. Mantener 2025 reservado.
+- [Piloto técnico](docs/informe-0.17.0.md) con prefijos reales de BTC y ETH. Reconstrucción por recepción, conciliación de puntas, profundidad, OBI y mapa con huecos. Sin retornos por cobertura insuficiente según [L2I-01](docs/protocolo-0.17.0.md). FPR-01 y OFA-01 siguen archivadas.
+
+## 0.18.0 · Factibilidad antes de inferencia
+
+- Buscar un calendario representativo anterior a 2025 con secuencias nativas y snapshots que cubran la banda registrada. Auditar presupuesto, integridad, cobertura y potencia con datos causales. Los primeros de mes y los contratos adicionales no resuelven el sesgo de calendario. Si falla el preflight, detenerse sin medir retornos ni modificar los parámetros.
 
 ## Criterios para investigaciones posteriores
 

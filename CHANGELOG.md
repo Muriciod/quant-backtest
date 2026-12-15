@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.0 · Liquidez histórica L2
+
+- Publicó el [protocolo L2I-01](docs/protocolo-0.17.0.md) antes de descargar las muestras. La cobertura del primero de mes limita la versión al piloto técnico. Sin retornos ni cambios en OFA-01, FPR-01 o la reserva de 2025.
+- Reconstruyó 1.010.853 filas L2 de BTC y ETH del 1 de junio de 2024 y concilió 17.271 puntas. Agregó un panel local con mapa, precio, flujo ejecutado, profundidad, persistencia, OBI y spread.
+- Publicó el [inventario](results/l2-0.17.0/inventory.csv) y el [informe de calidad](docs/informe-0.17.0.md). Se verificaron dos réplicas idénticas y 429 pruebas, incluidas las 404 anteriores.
+
 ## 0.16.0 · Microstructure Signal Research
 
 [Commit de la versión verificado en main](https://github.com/Muriciod/quant-backtest/commit/838c1c531c25867b431af86aafa06b52e02fa61e) · `838c1c531c25867b431af86aafa06b52e02fa61e`

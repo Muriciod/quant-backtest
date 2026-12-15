@@ -1,0 +1,9 @@
+symbol,feed,url,status,gzip_day_bytes,prefix_bytes,expanded_bytes,download_s,sha256
+BTCUSDT,derivative_ticker,https://datasets.tardis.dev/v1/binance-futures/derivative_ticker/2024/06/01/BTCUSDT.csv.gz,206,1732367,65536,525529,1.942114,9e4cd21a98a7f639238b7b6d0d6ec6c72cda533310f1cf5ff9c34fd08f62036c
+BTCUSDT,incremental_book_L2,https://datasets.tardis.dev/v1/binance-futures/incremental_book_L2/2024/06/01/BTCUSDT.csv.gz,206,250916612,4194304,60877544,4.463586,3c0124e584cbb60b82da8447a172352cab0f45e338cf07a09673c405bbb180a0
+BTCUSDT,quotes,https://datasets.tardis.dev/v1/binance-futures/quotes/2024/06/01/BTCUSDT.csv.gz,206,14062921,524288,3308910,2.579446,ad6c297181b99e600df7d9f4b9e4800816cdf5bbacc827feca50e6e2f8e5c859
+BTCUSDT,trades,https://datasets.tardis.dev/v1/binance-futures/trades/2024/06/01/BTCUSDT.csv.gz,206,8478257,524288,4632835,2.672714,71058e1c1f73fbcbbf4ac6b5cd174d6e0c81e28a319f18797b6e4732e5cd86d7
+ETHUSDT,derivative_ticker,https://datasets.tardis.dev/v1/binance-futures/derivative_ticker/2024/06/01/ETHUSDT.csv.gz,206,1837598,65536,562677,1.984735,83911bdb50779f2edaa1fd221f29e357cf398013ee5c0a898a1c587e496a55c2
+ETHUSDT,incremental_book_L2,https://datasets.tardis.dev/v1/binance-futures/incremental_book_L2/2024/06/01/ETHUSDT.csv.gz,206,308851857,4194304,56235393,4.313421,bb2d4dfac9cbdd3198c50b7eaf51d3e876a80dce8157fe8177fcdda53170764e
+ETHUSDT,quotes,https://datasets.tardis.dev/v1/binance-futures/quotes/2024/06/01/ETHUSDT.csv.gz,206,16695636,524288,3141808,2.568669,5df2f066b0f5b21ca67afc518f9717b9e25688c140ffd73e3e7ec6ec6ded6545
+ETHUSDT,trades,https://datasets.tardis.dev/v1/binance-futures/trades/2024/06/01/ETHUSDT.csv.gz,206,16549172,524288,4725262,2.820335,9747deb1b0f1b80492409da35eee9943802cd7fdd400d2d98a875feb1be6a643

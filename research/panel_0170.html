@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquidez histórica · Quant Backtest</title>
+__STYLE__
+<style>
+header{margin:5px 0 18px}h1{font-size:30px}nav{align-items:end}
+.grid{grid-template-columns:minmax(0,2.5fr) minmax(332px,1fr);align-items:start}
+#right{display:grid;gap:12px}#scroll{height:auto;max-height:180px}#scroll:empty{display:none}
+canvas{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
+#chartbox{position:relative}#focus{position:absolute;top:0;bottom:6%;width:1px;background:#13354199;pointer-events:none}
+#hint{display:block;min-height:23px;margin:5px 0;color:var(--ink)}
+.legend{margin:12px 0 5px;gap:12px}.legend b{display:flex;gap:5px;align-items:center}
+i{display:inline-block;width:38px;height:9px;border-radius:2px}
+#levels tr:first-child{font-weight:600}#right table{margin-top:8px}#right small{display:block;margin-top:6px}
+#seconds{font:600 16px ui-monospace,monospace;margin:0 9px}
+#scale{margin-left:auto}#status{padding:5px 9px;background:#e8f1f2;border-radius:4px}
+#readout{margin:5px 0 3px;display:flex;gap:14px;flex-wrap:wrap}
+#flow{font-size:13px}#stamp{overflow-wrap:anywhere}footer{max-width:130ch}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+@media(max-width:680px){.plot{overflow:auto}#chartbox{min-width:740px}#scale{margin:0}#seconds{font-size:14px}}
+</style>
+<main>
+<header><div><div class="eyebrow">QUANT BACKTEST &nbsp; / &nbsp; 0.17.0 &nbsp; / &nbsp; BINANCE USDⓈ-M</div>
+<h1>Liquidez histórica</h1><small>1 jun 2024 &nbsp; · &nbsp; 00:00–00:10 UTC &nbsp; · &nbsp; Recepción local cada segundo</small></div>
+<nav><label>Perpetuo<select id="asset"></select></label>
+<label>Ventana<select id="span"><option value="60">1 minuto</option><option value="120" selected>2 minutos</option><option value="600">10 minutos</option></select></label>
+<label>Profundidad<select id="band"><option value="5">5 pb</option><option value="10" selected>10 pb</option><option value="25">25 pb</option></select></label>
+<button id="reset">Inicio</button></nav></header>
+<div id="summary" class="summary" aria-live="polite"></div>
+<div class="grid">
+<article>
+<div class="line"><h2>Libro L2 · USDT</h2><div><button id="prev" aria-label="Segundo anterior">←</button><span id="seconds"></span><button id="next" aria-label="Segundo siguiente">→</button></div></div>
+<div class="legend"><b class="green"><i style="background:linear-gradient(90deg,#dcf6ee,#008a7b)"></i>Bid</b>
+<b class="red"><i style="background:linear-gradient(90deg,#ffe9de,#dd6142)"></i>Ask</b>
+<b>━ Punto medio</b><b class="gold">◆ Máximo ≥ 5 s</b><span>▧ Sin cobertura</span><span id="scale"></span></div>
+<div class="plot"><div id="chartbox"><canvas id="chart" width="1920" height="1160" role="img" aria-label="Liquidez pendiente por banda de precio, mejores puntas, OBI, señal, spread y CVD"></canvas><div id="focus"></div></div></div>
+<small id="hint">Pasá el puntero sobre una celda para leer cantidades. Hacé clic para seleccionar el segundo.</small>
+<input type="range" min="0" id="cursor" aria-label="Segundo de la sesión">
+<div class="line"><small>00:00:01</small><small>Sesión completa · UTC</small><small>00:10:00</small></div>
+</article>
+<div id="right">
+<article><div class="line"><h2>Profundidad</h2><small id="status"></small></div>
+<table><thead><tr><th>Desde medio</th><th class="green">Bid</th><th class="red">Ask</th><th>B/A</th></tr></thead><tbody id="depth"></tbody></table>
+<small id="stamp"></small></article>
+<article><h2>Concentraciones · 10 pb</h2>
+<table><thead><tr><th>Lado</th><th>Precio</th><th>Cant.</th><th>Dist. pb</th><th>Racha</th></tr></thead><tbody id="peaks"></tbody></table>
+<small>Mayor cantidad por nivel. El rombo marca cinco o más cortes seguidos al mismo precio.</small></article>
+<article><div class="line"><h2>Footprint · 1 s</h2><small id="count"></small></div>
+<div id="readout"></div>
+<div id="scroll"><table><thead><tr><th>Precio</th><th class="red">Venta</th><th class="green">Compra</th><th>Delta</th></tr></thead><tbody id="levels"></tbody></table></div>
+<small id="flow"></small></article>
+</div></div>
+<footer><b>Piloto técnico L2I-01</b> · Tardis.dev · La intensidad usa la raíz de la cantidad pendiente por celda, normalizada al máximo de la vista. Puntas en verde y rojo, medio en tinta. El rayado delimita zonas fuera del alcance analizado. Los huecos cortan las series. El selector de profundidad solo modifica el mapa.
+<br>OBI y S usan 10 pb. S promedia cinco segundos consecutivos. Footprint y CVD suman únicamente operaciones recibidas desde medianoche, en activo base. Las retiradas del libro no identifican manipulación y la profundidad visible no garantiza ejecución. Uso local.</footer>
+</main>
+<script>
+__HELPERS__
+const data=__DATA__, widths=__WIDTH__;
+const canvas=$('chart'), ctx=canvas.getContext('2d'), left=14, width=847, topY=13, height=290;
+ctx.scale(2,2);
+let rows,unit,pos,start,span,step,low,high,band;
+const time=i=>new Date((i+1)*1000).toISOString().slice(11,19);
+const price=n=>fmt(n,3);
+const point=i=>left+width*(i-start+.5)/span;
+const y=p=>topY+height*(high-p)/(high-low);
+const baseHint='Pasá el puntero por el mapa para leer una celda. Hacé clic para seleccionar el segundo.';
+function line(x1,y1,x2,y2,color,size=1){
+ ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=size;ctx.stroke()
+}
+function text(x,y,label,color=muted){ctx.fillStyle=color;ctx.fillText(label,x,y)}
+function draw(){
+ const view=rows.slice(start,start+span),dx=width/span, books=view.map(r=>r.book).filter(Boolean);
+ band=+$('band').value;
+ low=Math.min(...books.map(b=>b.mid*(1-band/1e4)))-step;
+ high=Math.max(...books.map(b=>b.mid*(1+band/1e4)))+step;
+ if(!books.length){low=0;high=1}
+ ctx.clearRect(0,0,960,580);ctx.font='13px system-ui';
+ const inside=(b,p)=>p+step>b.mid*(1-band/1e4)&&p<=b.mid*(1+band/1e4);
+ let max=0;
+ for(const b of books)for(const [p,bq,aq] of b.heat)if(inside(b,p))max=Math.max(max,bq,aq);
+ $('scale').textContent=fmt(step)+' USDT / celda · máx. '+fmt(max)+' '+unit;
+ ctx.save();ctx.beginPath();ctx.rect(left,topY,width,height);ctx.clip();
+ ctx.fillStyle='#eef2f3';ctx.fillRect(left,topY,width,height);
+ for(let x=-height;x<width;x+=8)line(left+x,topY+height,left+x+height,topY,'#dfe6e7');
+ for(let i=0;i<span;i++){
+  const b=view[i].book,x=left+i*dx;
+  if(!b?.edges)continue;
+  const hi=Math.min(b.edges[1],b.mid*(1+band/1e4)),lo=Math.max(b.edges[0],b.mid*(1-band/1e4));
+  ctx.fillStyle='white';ctx.fillRect(x,y(hi),dx+.1,y(lo)-y(hi));
+  for(const [p,bq,aq] of b.heat){
+   if(!inside(b,p))continue;
+   for(const [j,q] of [bq,aq].entries()){
+    if(!q)continue;
+    ctx.fillStyle=j?'#d94c2f':'#008778';ctx.globalAlpha=.12+.88*Math.sqrt(q/max);
+    const w=bq&&aq?dx/2:dx;
+    ctx.fillRect(x+(bq&&aq?j*w:0),y(p+step),w+.05,y(p)-y(p+step)+.08)
+   }
+  }
+  ctx.globalAlpha=1;
+ }
+ for(const [key,color,w] of [['bid',teal,3.5],['ask',red,2.3],['mid',ink,1.2]]){
+  view.forEach(({book:b},i)=>{
+   if(!b)return;
+   const x=left+dx*i,py=y(b[key]);
+   line(x,py,x+dx,py,color,w);
+   if(i&&!b.restart&&view[i-1].book)line(x,y(view[i-1].book[key]),x,py,color,w)
+  })
+ }
+ for(let i=0;i<span;i++)for(const peak of view[i].book?.peaks||[]){
+  if(!peak||peak[3]<5||peak[2]>band)continue;
+  ctx.save();ctx.translate(point(i+start),y(peak[0]));ctx.rotate(Math.PI/4);
+  ctx.fillStyle='#a26504';ctx.fillRect(-2,-2,4,4);ctx.restore()
+ }
+ ctx.restore();
+ if(!books.length)text(340,155,'Sin libro en esta ventana');
+ else for(let i=0;i<=6;i++)text(871,topY+height*i/6+4,fmt(high-(high-low)*i/6,2));
+ function series(label,keys,t,h,limits,fromBook=true){
+  text(left,t-8,label,ink);
+  const vs=view.flatMap(r=>keys.map(([get])=>get(r))).filter(n=>n!=null);
+  if(!vs.length){text(365,t+h/2,'Sin cobertura');return}
+  let [min,max]=limits||[Math.min(...vs),Math.max(...vs)];
+  if(min===max){min-=.001;max+=.001}
+  const by=n=>t+h*(max-n)/(max-min);
+  for(const n of [max,min]){line(left,by(n),left+width,by(n),'#dde6e8');text(871,by(n)+4,fmt(n,max-min<.001?7:4))}
+  if(min<0&&max>0)line(left,by(0),left+width,by(0),'#bccdd1');
+  for(const [get,c] of keys){
+   let last;
+   view.forEach((r,i)=>{
+    const v=get(r),x=point(start+i);
+    if(v!=null){
+     if(last!=null&&!(fromBook&&r.book?.restart))line(x-dx,by(last),x,by(v),c,1.6);
+     else line(x-1,by(v),x+1,by(v),c,2)
+    }
+    last=v
+   })
+  }
+ }
+ series('OBI · 10 pb',[[r=>r.book?.obi,teal],[r=>r.book?.signal,purple]],337,54,[-1,1]);
+ text(112,329,'━ OBI',teal);text(175,329,'━ S · 5 s',purple);
+ series('Spread · pb',[[r=>r.book?.spread,gold]],422,43);
+ series('CVD · '+unit,[[r=>r.cvd,ink]],496,49,null,false);
+ for(let i=0;i<6;i++){
+  const n=start+Math.floor((span-1)*i/5);
+  text(Math.max(left,point(n)-26),570,time(n))
+ }
+ $('hint').textContent=baseHint
+}
+function select(i,move=true){
+ pos=Math.max(0,Math.min(rows.length-1,i));$('cursor').value=pos;
+ if(move&&(pos<start||pos>=start+span)){start=Math.max(0,Math.min(rows.length-span,pos-Math.floor(span/2)));draw()}
+ $('focus').style.left=point(pos)/9.6+'%';$('seconds').textContent=time(pos);
+ const {book:b,prints,cvd}=rows[pos];
+ $('summary').innerHTML=[['Medio · USDT',price(b?.mid),''],['Mejor bid',price(b?.bid),'green'],['Mejor ask',price(b?.ask),'red'],
+ ['Spread · pb',fmt(b?.spread,4),'gold'],['OBI · 10 pb',fmt(b?.obi),''],['S · 5 s',fmt(b?.signal),'']]
+ .map(([k,v,c])=>'<div><small>'+k+'</small><strong class="'+c+'">'+v+'</strong></div>').join('');
+ $('status').textContent=!b?'Sin libro':b.edges?unit+' pendientes':'Fuera del snapshot';
+ $('depth').innerHTML=[5,10,25,'Δ 10 pb · 1 s'].map((d,j)=>{
+  const [buy,sell]=(j===3?b?.change:b?.depth[j])||[];
+  return '<tr><td>'+d+(j<3?' pb':'')+'</td><td>'+fmt(buy)+'</td><td>'+fmt(sell)+'</td><td>'+fmt(j<3&&buy!=null&&sell?buy/sell:null,2)+'</td></tr>'
+ }).join('');
+ const stamp=t=>new Date(t/1000).toISOString().slice(11,19)+'.'+String(t%1000000).padStart(6,'0');
+ $('stamp').textContent=b?'Exchange '+stamp(b.exchange)+' · Recepción '+stamp(b.local):'Esperando snapshot válido';
+ $('peaks').innerHTML=['Bid','Ask'].map((label,j)=>{
+  const p=b?.peaks[j];
+  return '<tr><td class="'+(j?'red':'green')+'">'+label+'</td><td>'+price(p?.[0])+'</td><td>'+fmt(p?.[1])+'</td><td>'+fmt(p?.[2],2)+'</td><td>'+(p?(p[3]>=5?'◆ ':'')+p[3]+' s':'—')+'</td></tr>'
+ }).join('');
+ const delta=prints.reduce((v,[,q,a])=>v+q-a,0);
+ $('count').textContent=prints.length+' precios';
+ $('readout').innerHTML='<b class="'+sign(delta)+'">Δ '+fmt(delta)+'</b><b>CVD '+fmt(cvd)+' '+unit+'</b>';
+ $('levels').innerHTML=prints.map(([p,buy,sell])=>'<tr><td>'+price(p)+'</td><td class="red">'+fmt(sell)+'</td><td class="green">'+fmt(buy)+'</td><td>'+fmt(buy-sell)+'</td></tr>').join('');
+ $('scroll').scrollTop=0;$('flow').textContent=prints.length?'Volumen ejecutado · '+unit:'Sin operaciones recibidas'
+}
+function reset(){
+ const s=$('asset').value;
+ rows=data[s];unit=s.slice(0,-4);step=widths[s];span=Math.min(rows.length,+$('span').value);
+ $('cursor').max=rows.length-1;start=0;draw();select(Math.min(29,span-1))
+}
+function index(e){
+ const box=canvas.getBoundingClientRect();
+ return start+Math.floor(((e.clientX-box.left)*960/box.width-left)/width*span)
+}
+canvas.onclick=e=>{const i=index(e);if(i>=start&&i<start+span)select(i,false)};
+canvas.onmousemove=e=>{
+ const i=index(e),box=canvas.getBoundingClientRect(),a=((e.clientY-box.top)*580/box.height-topY)/height;
+ if(i<start||i>=start+span||a<0||a>1){$('hint').textContent=baseHint;return}
+ const b=rows[i].book,p=Math.floor((high-a*(high-low))/step)*step;
+ const cell=b?.heat.find(([v])=>Math.abs(v-p)<step/2&&v+step>b.mid*(1-band/1e4)&&v<=b.mid*(1+band/1e4));
+ $('hint').textContent=time(i)+' · ['+price(p)+' a '+price(p+step)+') USDT · '+
+ (!b?'Sin libro':!cell?'Sin cantidad representada':'Bid '+fmt(cell[1])+' / Ask '+fmt(cell[2])+' '+unit)
+};
+canvas.onmouseleave=()=>$('hint').textContent=baseHint;
+for(const s of Object.keys(data))$('asset').add(new Option(s,s));
+$('asset').onchange=$('reset').onclick=reset;
+$('band').onchange=draw;
+$('span').onchange=()=>{span=Math.min(rows.length,+$('span').value);start=-span;select(pos)};
+$('cursor').oninput=e=>select(+e.target.value);
+$('prev').onclick=()=>select(pos-1);$('next').onclick=()=>select(pos+1);
+reset();
+</script></html>
