@@ -24,7 +24,7 @@ La [auditoría de herramientas](docs/tooling-audit.md) reúne los benchmarks loc
 
 ## Captura en vivo · 0.20.0
 
-Solo BTCUSDT y ETHUSDT perpetuos de Binance USDⓈ-M, sin credenciales. **L2I-01 continúa en piloto técnico.** El reloj sigue fuera de tolerancia tras iniciar Windows Time y resincronizarlo. [Informe 0.20.0](docs/informe-0.20.0.md) · [Protocolo](docs/protocolo-0.17.0.md) · [Calendario](docs/protocolo-0.18.0.md).
+Solo BTCUSDT y ETHUSDT perpetuos de Binance USDⓈ-M, sin credenciales. **L2I-01 continúa en piloto técnico.** El preflight del piloto de 24 horas aprobó tras corregir el reloj de Windows. La cobertura diaria sigue pendiente. [Informe 0.20.0](docs/informe-0.20.0.md) · [Protocolo](docs/protocolo-0.17.0.md) · [Calendario](docs/protocolo-0.18.0.md).
 
 | Perfil | Puntas nativas | Resto del archivo |
 |---|---|---|
@@ -89,15 +89,15 @@ Para interrumpir la captura antes del vencimiento, usá la parada ordenada.
 & $py -m research.live stop --base $day
 ```
 
-Para auditar, esperá a que el estado informe el cierre.
+Después del cierre normal, el proceso escribe automáticamente `audit.json` y `recursos.svg` bajo `audits/<sesión>`. Para verificar una vez más en una salida nueva:
 
 ```powershell
 $session = (& $py -m research.live status --base $day | ConvertFrom-Json).session
 & $py -m research.live quality --base $day --session $session
-& $py -m research.live_audit --root "$day/pilot" --session $session --output "$base/audits/$session"
+& $py -m research.live_audit --root "$day/pilot" --session $session --compare "$base/audits/$session/audit.json" --output "$base/audits/$session-replica"
 ```
 
-Dejá que el cierre finalice antes de auditar. Archivá `audit.json` fuera de los originales y usá `--compare` con esa copia al verificar de nuevo en una salida nueva. Para una captura interrumpida revisá el estado, los logs y `quality` antes de intentar el replay. Un cierre sin manifiesto o con `.part` requiere conservar la evidencia. El límite de escritura produce `disk_limit` y salida 2. [Informe de continuidad](docs/continuidad-0.20.0.md) · [Presupuesto y copias](docs/almacenamiento-0.20.0.md).
+Guardá una copia del inventario fuera del volumen de los originales. Para una captura interrumpida revisá el estado, los logs y `quality` antes de reintentar el replay. Un cierre sin manifiesto o con `.part` requiere conservar la evidencia. El límite de escritura produce `disk_limit` y salida 2. [Informe de continuidad](docs/continuidad-0.20.0.md) · [Presupuesto y copias](docs/almacenamiento-0.20.0.md).
 
 ## Datos históricos y reproducción
 

@@ -7,7 +7,7 @@ import pytest
 
 from research import live_pilot
 from research.live import SYMBOLS
-from research.live_audit import audit, charts
+from research.live_audit import audit, write_report
 from research.live_store import Archive
 
 T = 1798761600000000
@@ -43,8 +43,9 @@ def make_session(root):
 
 
 def test_audit_keeps_scheduled_denominator_and_checks_external_inventory(tmp_path):
-    session = make_session(tmp_path)
-    report = audit(tmp_path, session)
+    root = tmp_path/"capture"
+    session = make_session(root)
+    report = audit(root, session)
     btc = report["assets"]["BTCUSDT"]
     assert report["deterministic"] and not report["pilot_complete"] and not report["technical_95pct"]
     assert btc["coverage"] == dict(replayed=7, book=6, clock_ok=7, signal=2, both_5=6, both_10=6,
@@ -52,10 +53,13 @@ def test_audit_keeps_scheduled_denominator_and_checks_external_inventory(tmp_pat
     assert [g["seconds"] for g in btc["gaps"]["valid"]] == [4, 2]
     assert btc["received"]["bookTicker"] == 2 and btc["records"]["bookTicker"] == 1
     assert btc["interruptions"] == {"public": 1}
-    assert ElementTree.fromstring(charts(report)).tag.endswith("svg")
-    assert audit(tmp_path, session, report["inventory"]) == report
+    output = write_report(root, session, tmp_path/"audit", report["inventory"])
+    assert ElementTree.parse(output/"recursos.svg").getroot().tag.endswith("svg")
+    assert audit(root, session, report["inventory"]) == report
     with pytest.raises(ValueError, match="inventario"):
-        audit(tmp_path, session, report["inventory"][:-1])
+        audit(root, session, report["inventory"][:-1])
+    with pytest.raises(ValueError, match="directorio nuevo"):
+        write_report(root, session, output)
 
 
 def test_diagnostics_parse_windows_values():
@@ -64,6 +68,10 @@ def test_diagnostics_parse_windows_values():
     output = live_pilot.SLEEP_IDLE + "\n0x00000000\n0xffffffff\n0x00000001\n0x00000000\n"
     assert live_pilot.idle_disabled(output + "0x00000000")
     assert not live_pilot.idle_disabled(output + "0x0000012c")
+    status = "Indicador de salto: 0(ninguna advertencia)\nCapa: 5 (SNTP)\nOrigen: time.windows.com,0x9"
+    assert live_pilot.synchronized_source(status) == "time.windows.com,0x9"
+    assert live_pilot.synchronized_source(status.replace("0(", "3(")) is None
+    assert live_pilot.synchronized_source(status.replace("5 (", "0 (")) is None
 
 
 def test_required_clock_and_explicit_authorization(tmp_path, monkeypatch):

@@ -9,7 +9,7 @@ import signal
 import subprocess
 
 from research.live import MIB, SYMBOLS, exclusive, preflight, run
-from research.live_audit import audit
+from research.live_audit import audit, write_report
 from research.live_store import location
 
 BASE = Path.home()/"QuantBacktest"/"Market-Data-0200"
@@ -45,6 +45,13 @@ def idle_disabled(output):
     return settings[3:5] == ["00000000", "00000000"]
 
 
+def synchronized_source(output):
+    leap = re.search(r"(?mi)^(?:Leap Indicator|Indicador de salto)\s*:\s*([0-2])\s*\(", output)
+    stratum = re.search(r"(?mi)^(?:Stratum|Capa)\s*:\s*([1-9]|1[0-5])\s*\(", output)
+    source = re.search(r"(?mi)^(?:Source|Origen)\s*:\s*(\S+)\s*$", output)
+    return source[1] if leap and stratum and source and "." in source[1] else None
+
+
 def host_checks():
     if os.name != "nt":
         return dict(clock_ok=False, power_ok=False, error="Preflight de Windows requerido")
@@ -53,8 +60,7 @@ def host_checks():
     service = command("sc.exe", "query", "W32Time")
     running = service["ok"] and bool(re.search(r"(?mi)^\s*(?:STATE|ESTADO)\s*:\s*4\s", service["output"]))
     status = command("w32tm", "/query", "/status", "/verbose")
-    source = re.search(r"(?mi)^\s*(?:Source|Origen)\s*:\s*(\S+)\s*$", status["output"])
-    source = source[1] if source else None
+    source = synchronized_source(status["output"])
     ntp = {host: command("w32tm", "/stripchart", f"/computer:{host}", "/samples:3")
            for host in REFERENCES}
     for result in ntp.values():
@@ -65,7 +71,7 @@ def host_checks():
             hibernate = winreg.QueryValueEx(key, "HibernateEnabled")[0]
     except OSError:
         hibernate = None
-    clock_ok = running and status["ok"] and bool(source and "." in source) and all(
+    clock_ok = running and status["ok"] and bool(source) and all(
         result["ok"] and len(result["samples"]) == 3 and all(
             abs(sample["offset_ms"]) <= 100 and sample["rtt_ms"] > 0 for sample in result["samples"])
         for result in ntp.values())
@@ -122,9 +128,10 @@ def main():
         if args.action == "start":
             signal.signal(signal.SIGINT, lambda *_: (root/"stop").touch())
             state = asyncio.run(run(root, SYMBOLS, SECONDS, QUOTA, "RESEARCH", RESERVE, authorized=True))
-            print(json.dumps(state, indent=2))
+            print(json.dumps(state, indent=2), flush=True)
             if state["reason"] == "disk_limit":
                 raise SystemExit(2)
+            print(write_report(root, state["session"], base/"audits"/state["session"], reserve=RESERVE))
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@ import hashlib
 from itertools import groupby
 import json
 from pathlib import Path
+import shutil
 from statistics import median
 
 from quant_backtest.l2 import BANDS, SECOND
@@ -237,6 +238,21 @@ def charts(report):
     return "\n".join([*svg, "</g></svg>", ""])
 
 
+def write_report(root, session, output, prior_inventory=None, *, reserve=0):
+    output = location(output)
+    if output.is_relative_to(root.resolve()) or root.resolve().is_relative_to(output) or output.exists():
+        raise ValueError("Usá un directorio nuevo fuera de los originales")
+    report = audit(root, session, prior_inventory)
+    summary, graphic = encode(report), charts(report).encode("utf8")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    if shutil.disk_usage(output.parent).free < reserve+len(summary)+len(graphic):
+        raise OSError("Espacio insuficiente para auditar y conservar la reserva")
+    output.mkdir()
+    (output/"audit.json").write_bytes(summary)
+    (output/"recursos.svg").write_bytes(graphic)
+    return output
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True, type=Path)
@@ -244,15 +260,8 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--compare", type=Path, help="Informe guardado con el inventario externo")
     args = parser.parse_args()
-    output = location(args.output)
-    if output.is_relative_to(args.root.resolve()) or args.root.resolve().is_relative_to(output):
-        parser.error("Usá un directorio nuevo fuera de los originales")
     prior = json.loads(args.compare.read_bytes())["inventory"] if args.compare else None
-    report = audit(args.root, args.session, prior)
-    output.mkdir(parents=True)
-    (output/"audit.json").write_bytes(encode(report))
-    (output/"recursos.svg").write_bytes(charts(report).encode("utf8"))
-    print(output)
+    print(write_report(args.root, args.session, args.output, prior))
 
 
 if __name__ == "__main__":

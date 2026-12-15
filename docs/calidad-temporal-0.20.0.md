@@ -1,6 +1,6 @@
 # Calidad temporal · 0.20.0
 
-**Resultado del 15/12/2026.** El reloj falló las tres mediciones de Binance antes y después de la intervención. Windows Time empezó detenido en modo manual. Con autorización, se inició W32Time y se ejecutó `w32tm /resync /rediscover` con elevación. Windows informó sincronización correcta a las 13:05:48 local (UTC−03), origen `time.windows.com,0x9`, estrato 5 y sondeo de 1.024 s. Se conservó la configuración del servicio. Los eventos 35 y 37 corroboraron el origen y la recepción NTP.
+**Diagnóstico del 15/12/2026.** Windows Time empezó detenido en modo manual. Con autorización, se inició W32Time y se ejecutó `w32tm /resync /rediscover` con elevación. Windows informó sincronización correcta a las 13:05:48 local (UTC−03), origen `time.windows.com,0x9`, estrato 5 y sondeo de 1.024 s. Los eventos 35 y 37 corroboraron el origen y la recepción NTP. El desfase persistió durante esta primera intervención.
 
 | Referencia · 3 muestras por intervalo | Desfase antes, ms | Desfase después, ms | RTT después, ms |
 | --- | ---: | ---: | ---: |
@@ -22,3 +22,17 @@ La repetición de las 16:16 UTC registró +929,608, +926,714 y +919,539 ms, con 
 Se usan tres muestras con desfase absoluto ≤100 ms, RTT positivo ≤500 ms y discrepancia entre intervalos UTC y monotónico ≤50 ms. Cada cinco minutos el recopilador renueva la comprobación. El reloj del derivado caduca a 310 s. Los saltos >50 ms o pausas >2 s cortan el tramo y un retroceso detiene la sesión. [Criterios 0.19.0](informe-0.19.0.md#reloj-y-cobertura).
 
 El desfase de Binance es la hora del servidor menos el punto medio UTC de un GET HTTPS. El RTT usa el contador monotónico e incluye la solicitud completa. TLS, colas y asimetría pueden mover la estimación. Entre registros retenidos, la máxima diferencia entre intervalos UTC y monotónico fue 1.478 µs en BTC y 1.469 µs en ETH. El contador observado usa `QueryPerformanceCounter`, con resolución declarada de 100 ns. La comprobación de un minuto verifica el orden y detecta saltos en esa ventana. Todos los timestamps de recepción quedaron tal como se registraron. [API pública de Binance](https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Check-Server-Time).
+
+## Corrección temporal autorizada
+
+Con autorización adicional se bajó temporalmente `MaxAllowedPhaseOffset` de 1 s a 0 para que W32Time aplicara la corrección desde su fuente NTP. Se restauró y verificó el valor original de 1 s. Windows informó inicialmente estrato 0 tras recargar la configuración. Una resincronización normal posterior devolvió estrato 5, indicador de salto 0, error 0 y fase de +4,13 ms a las 16:18:51 UTC. El preflight verifica indicador y estrato además del origen y las referencias.
+
+| Referencia tras el ajuste | Desfase, ms | RTT, ms |
+| --- | ---: | ---: |
+| `time.windows.com` | +2,54 a +12,59 | 175,07 a 197,99 |
+| `time.cloudflare.com` | −3,77 a −2,90 | 13,12 a 14,02 |
+| Binance USDⓈ-M | +73,80 a +92,45 | 445,40 a 488,46 |
+
+Los tres GET de Binance de las 16:18 UTC aprobaron. Su máxima discrepancia entre intervalos fue 164 µs.
+
+El preflight integrado de las 16:20 UTC aprobó. Binance devolvió +94,708, +76,598 y +89,065 ms, con RTT de 489,441, 444,759 y 474,502 ms, y máxima discrepancia de 885 µs. Las referencias NTP quedaron entre −1,66 y +5,90 ms. La captura breve posterior a la corrección registró +73,204 ms frente a Binance, 432,942 ms de RTT y 58 de 60 cortes con reloj apto por activo. Los dos cortes iniciales precedieron al primer control aceptado.

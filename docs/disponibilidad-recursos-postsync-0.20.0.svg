@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 540" role="img" aria-labelledby="title"><title id="title">Disponibilidad y recursos RESEARCH</title>
+<rect width="820" height="540" fill="#f8fafc"/>
+<g font-family="system-ui, sans-serif" fill="#162737">
+<text x="24" y="33" font-size="21">Disponibilidad y recursos  ·  RESEARCH</text>
+<text x="24" y="84" font-size="14">BTCUSDT</text>
+<text x="24" y="104" font-size="12">Bilateral 10 pb / válido</text>
+<text x="777" y="72" font-size="11">100 %</text>
+<path d="M265 64H775 M265 111H775" stroke="#cbd5e1"/>
+<rect x="265.00" y="111.00" width="63.39" height="0.00" fill="#94a3b8"/>
+<rect x="337.86" y="82.80" width="63.39" height="28.20" fill="#94a3b8"/>
+<rect x="410.71" y="64.00" width="63.39" height="47.00" fill="#94a3b8"/>
+<rect x="483.57" y="87.50" width="63.39" height="23.50" fill="#94a3b8"/>
+<rect x="556.43" y="87.50" width="63.39" height="23.50" fill="#94a3b8"/>
+<rect x="629.29" y="64.00" width="63.39" height="47.00" fill="#94a3b8"/>
+<rect x="702.14" y="64.00" width="63.39" height="47.00" fill="#94a3b8"/>
+<path d="M265 64H775 M265 111H775" stroke="#cbd5e1"/>
+<rect x="265.00" y="111.00" width="63.39" height="0.00" fill="#115e59"/>
+<rect x="337.86" y="101.60" width="63.39" height="9.40" fill="#115e59"/>
+<rect x="410.71" y="64.00" width="63.39" height="47.00" fill="#115e59"/>
+<rect x="483.57" y="87.50" width="63.39" height="23.50" fill="#115e59"/>
+<rect x="556.43" y="106.30" width="63.39" height="4.70" fill="#115e59"/>
+<rect x="629.29" y="64.00" width="63.39" height="47.00" fill="#115e59"/>
+<rect x="702.14" y="64.00" width="63.39" height="47.00" fill="#115e59"/>
+<text x="24" y="175" font-size="14">ETHUSDT</text>
+<text x="24" y="195" font-size="12">Bilateral 10 pb / válido</text>
+<text x="777" y="163" font-size="11">100 %</text>
+<path d="M265 155H775 M265 202H775" stroke="#cbd5e1"/>
+<rect x="265.00" y="186.33" width="63.39" height="15.67" fill="#94a3b8"/>
+<rect x="337.86" y="155.00" width="63.39" height="47.00" fill="#94a3b8"/>
+<rect x="410.71" y="155.00" width="63.39" height="47.00" fill="#94a3b8"/>
+<rect x="483.57" y="155.00" width="63.39" height="47.00" fill="#94a3b8"/>
+<rect x="556.43" y="155.00" width="63.39" height="47.00" fill="#94a3b8"/>
+<rect x="629.29" y="155.00" width="63.39" height="47.00" fill="#94a3b8"/>
+<rect x="702.14" y="155.00" width="63.39" height="47.00" fill="#94a3b8"/>
+<path d="M265 155H775 M265 202H775" stroke="#cbd5e1"/>
+<rect x="265.00" y="202.00" width="63.39" height="0.00" fill="#115e59"/>
+<rect x="337.86" y="164.40" width="63.39" height="37.60" fill="#115e59"/>
+<rect x="410.71" y="155.00" width="63.39" height="47.00" fill="#115e59"/>
+<rect x="483.57" y="155.00" width="63.39" height="47.00" fill="#115e59"/>
+<rect x="556.43" y="155.00" width="63.39" height="47.00" fill="#115e59"/>
+<rect x="629.29" y="155.00" width="63.39" height="47.00" fill="#115e59"/>
+<rect x="702.14" y="155.00" width="63.39" height="47.00" fill="#115e59"/>
+<text x="265" y="220" font-size="11">2026-12-15 16:19:10 UTC</text>
+<text x="646" y="220" font-size="11">2026-12-15 16:20:10 UTC</text>
+<text x="24" y="266" font-size="14">CPU · % de un núcleo</text>
+<text x="24" y="286" font-size="12">Pico de bloques: 33.3 %</text>
+<path d="M265 246H775 M265 293H775" stroke="#cbd5e1"/>
+<rect x="265.00" y="249.67" width="88.74" height="43.33" fill="#1d4ed8"/>
+<rect x="367.00" y="251.36" width="88.74" height="41.64" fill="#1d4ed8"/>
+<rect x="469.00" y="254.47" width="88.74" height="38.53" fill="#1d4ed8"/>
+<rect x="571.00" y="250.23" width="88.74" height="42.77" fill="#1d4ed8"/>
+<rect x="673.00" y="246.00" width="88.74" height="47.00" fill="#1d4ed8"/>
+<text x="24" y="357" font-size="14">RAM residente · MiB</text>
+<text x="24" y="377" font-size="12">Pico de bloques: 55.0 MiB</text>
+<path d="M265 337H775 M265 384H775" stroke="#cbd5e1"/>
+<rect x="265.00" y="338.43" width="88.74" height="45.57" fill="#7c3aed"/>
+<rect x="367.00" y="337.40" width="88.74" height="46.60" fill="#7c3aed"/>
+<rect x="469.00" y="337.69" width="88.74" height="46.31" fill="#7c3aed"/>
+<rect x="571.00" y="337.35" width="88.74" height="46.65" fill="#7c3aed"/>
+<rect x="673.00" y="337.00" width="88.74" height="47.00" fill="#7c3aed"/>
+<text x="24" y="448" font-size="14">Archivo por hora UTC · MiB</text>
+<text x="24" y="468" font-size="12">Máximo: 1.32 MiB</text>
+<path d="M265 428H775 M265 475H775" stroke="#cbd5e1"/>
+<rect x="265.00" y="428.00" width="443.70" height="47.00" fill="#9a3412"/>
+<text x="24" y="520" font-size="12">Gris: bilateral · verde: válido · CPU y RAM en bloques de ~10 s</text>
+</g></svg>

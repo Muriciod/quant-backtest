@@ -2,10 +2,12 @@
 
 ## 0.20.0 · Market Data Reliability
 
+[Commit de la versión verificado en main](https://github.com/Muriciod/quant-backtest/commit/fd2b8f3ea73b29a07b07257ca7d60851b6812854) · `fd2b8f3ea73b29a07b07257ca7d60851b6812854`
+
 - [Auditoría de herramientas](docs/tooling-audit.md) con benchmarks reproducibles de Parquet y replay, y dos skills locales de auditoría científica e integridad L2.
 - [Informe de la versión](docs/informe-0.20.0.md). Preflight Windows con prueba breve, reloj, conexión, almacenamiento y energía. Lanzamiento independiente con autorización expresa para BTCUSDT y ETHUSDT durante 86.400 s.
-- Auditoría de cobertura bilateral, intervalos ausentes, recursos, inventario y doble replay. La prueba de 60 s verificó ambos archivos. Los 120 cortes quedaron inválidos por reloj y el piloto largo sigue pendiente.
-- Presupuesto hasta 181 días con margen y copia independiente. La capacidad y la calidad temporal observadas impiden iniciar la campaña de 2027.
+- Auditoría de cobertura bilateral, intervalos ausentes, recursos, inventario y doble replay. La primera prueba falló por reloj. Tras corregirlo, el preflight aprobó y la prueba breve registró 32/60 cortes válidos para BTC y 52/60 para ETH.
+- Presupuesto hasta 181 días con margen y copia independiente. La capacidad y la evidencia de cobertura disponibles son insuficientes para aprobar la campaña de 2027.
 - Pasaron 478 pruebas. Los protocolos L2I-01 conservaron sus hashes.
 
 ## 0.19.0 · Almacenamiento y confiabilidad de la captura L2

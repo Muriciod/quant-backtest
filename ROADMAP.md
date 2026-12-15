@@ -112,7 +112,7 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 
 ## 0.20.0 · Market Data Reliability
 
-- [Preflight, auditoría y prueba breve](docs/informe-0.20.0.md) implementados. Windows Time recibió una orden de sincronización con autorización. El desfase persiste y la captura de 24 horas está bloqueada.
+- [Preflight, auditoría y pruebas breves](docs/informe-0.20.0.md) implementados. El preflight aprobó tras la corrección autorizada del reloj. La cobertura diaria sigue por verificar.
 
 - Obtener preflight favorable y autorización explícita para el [piloto de 24 horas](README.md#reloj-de-windows-y-piloto-de-24-horas-pendiente). Medir renovaciones, errores de red, financiación y recursos bajo actividad variable. Evaluar derivados columnares cuando haya una consulta recurrente con costo integral medible. [Auditoría de herramientas](docs/tooling-audit.md).
 
