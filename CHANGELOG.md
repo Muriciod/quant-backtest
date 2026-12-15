@@ -2,6 +2,8 @@
 
 ## 0.21.0 · Cross-Market Lead-Lag Research
 
+[Commit de implementación verificado en main](https://github.com/Muriciod/quant-backtest/commit/491a361020d6473bc846ddabc3c3d1d343e104fc) · `491a361020d6473bc846ddabc3c3d1d343e104fc` · 496 pruebas aprobadas.
+
 - [Registro previo de CML-01](docs/protocolo-0.21.0.md) y [auditoría](docs/informe-0.21.0.md) de perpetuos USDT en 15 min, 1 h y 4 h. Preflight horario aprobado con cota de potencia conjunta de 86,27 %.
 - Evaluación exploratoria con controles cronológicos y bootstrap conjunto. En 2.243 eventos la mejora del MSE fue −31,67 pb². [Economía](docs/economia-0.21.0.md) de −14,32 pb netos base y −19,32 pb adversos por evento. Clasificación C.
 - [Gráficos reproducibles](docs/leadlag-0.21.0.svg) y [resúmenes](results/leadlag-0.21.0/). Se preservan la reserva de 2025, las líneas archivadas y L2I-01 pendiente de factibilidad.

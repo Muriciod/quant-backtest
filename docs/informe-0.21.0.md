@@ -1,5 +1,7 @@
 # Quant Backtest 0.21.0 · Cross-Market Lead-Lag Research
 
+[Commit de implementación verificado en main](https://github.com/Muriciod/quant-backtest/commit/491a361020d6473bc846ddabc3c3d1d343e104fc) · `491a361020d6473bc846ddabc3c3d1d343e104fc` · 496 pruebas aprobadas.
+
 **CML-01 · C, económicamente desfavorable.** En 2.243 eventos de 2024, seguir el signo de BTC durante la hora siguiente dio **−2,28 pb brutos y −14,32 pb netos** por evento. El límite superior del neto base fue −11,27 pb. Agregar el movimiento de BTC al control aumentó el error cuadrático medio en 31,67 pb². El intervalo de esa diferencia incluye cero. La evidencia exploratoria no justifica una estrategia ni demuestra que haya una relación causal.
 
 [Registro previo](protocolo-0.21.0.md) · [Preflight](../results/leadlag-0.21.0/preflight.json) · [Intervalos y decisión](../results/leadlag-0.21.0/decision.json) · [Factibilidad económica](economia-0.21.0.md) · [Desglose completo](../results/leadlag-0.21.0/evaluation_summary.csv)
