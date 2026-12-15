@@ -12,6 +12,7 @@ class Book:
         self.snapshot_limit = snapshot_limit
         self.stats = Counter()
         self.local = self.exchange = self.cut = -1
+        self._just_snapshot = False
         self._reset()
 
     def _reset(self):
@@ -23,9 +24,11 @@ class Book:
     def top(self):
         return self.bbo
 
-    def apply(self, local: int, exchange: int, snapshot: bool, changes):
+    def apply(self, local: int, exchange: int, snapshot: bool, changes, *, buffered=False):
         """Lote completo en orden de recepción. Nunca exponer estados intermedios."""
-        if local <= max(self.local, self.cut) or exchange < 0 or not changes:
+        # Un solo lote retenido puede acompañar al snapshot antes del primer corte.
+        attached = buffered and self._just_snapshot and not snapshot and local == self.local
+        if local <= self.cut or (local <= self.local and not attached) or exchange < 0 or not changes:
             raise ValueError("Lote vacío o fuera de orden")
         for side, price, size in changes:
             if (side not in SIDES or not price.is_finite() or price <= 0
@@ -35,6 +38,7 @@ class Book:
             self.stats["gaps"] += 1
             self._reset()
         self.local, self.exchange = local, exchange
+        self._just_snapshot = snapshot
         self.stats["batches"] += 1
         self.stats["rows"] += len(changes)
         if snapshot:

@@ -46,6 +46,9 @@ htmlcov/
 /docs/ofa-0.15.0.html
 liquidez.html
 *.part
+*.jsonl.gz
+*.jsonl.meta
+live-state.json
 
 # Credenciales y archivos locales
 .env

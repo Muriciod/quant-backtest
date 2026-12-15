@@ -127,14 +127,16 @@ def session(raw, symbol, hashes, seconds=600):
     return rows, report
 
 
-def panel(data):
+def panel(data, *, widths=WIDTH, live_script=""):
     base = Path(__file__).with_name("panel_0140.html").read_text(encoding="utf8")
     template = Path(__file__).with_name("panel_0170.html").read_text(encoding="utf8")
     style = base[base.index("<style>"):base.index("</style>")+8]
     helpers = base[base.index("const $="):base.index("const list=")]
     payload = json.dumps(data, separators=(",", ":"), allow_nan=False)
     return template.replace("__STYLE__", style).replace("__HELPERS__", helpers).replace(
-        "__WIDTH__", json.dumps({s: float(WIDTH[s]) for s in data})).replace("__DATA__", payload)
+        "__WIDTH__", json.dumps({s: float(widths[s]) for s in data})).replace(
+        "__DATA__", payload).replace("__BOOT__", live_script or "reset();").replace(
+        "__TIME__", "rows[i].cut/1000" if live_script else "(i+1)*1000")
 
 
 def build(raw, out):

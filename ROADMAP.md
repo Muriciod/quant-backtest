@@ -100,7 +100,13 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 
 - [Piloto técnico](docs/informe-0.17.0.md) con prefijos reales de BTC y ETH. Reconstrucción por recepción, conciliación de puntas, profundidad, OBI y mapa con huecos. Sin retornos por cobertura insuficiente según [L2I-01](docs/protocolo-0.17.0.md). FPR-01 y OFA-01 siguen archivadas.
 
-## 0.18.0 · Factibilidad antes de inferencia
+## 0.18.0 · Captura pública independiente
+
+- [Recopilador y pilotos](docs/informe-0.18.0.md) con secuencias USDⓈ-M, panel local, almacenamiento externo y [calendario prospectivo](docs/protocolo-0.18.0.md). El desfase horario y la cobertura a 10 pb impiden usar el piloto para inferencia. Todo 2025 permanece cerrado.
+
+## 0.19.0 · Factibilidad antes de inferencia
+
+- Comprobar el reloj UTC, la continuidad durante varios días y el espacio externo antes de una campaña manual. Auditar los 181 días del primer semestre de 2027, incluidos días ausentes. Exigir al menos 90 días comunes completos, cobertura y potencia registradas antes de autorizar otra fase. No mezclar pilotos ni proveedores con la muestra prospectiva.
 
 - Buscar un calendario representativo anterior a 2025 con secuencias nativas y snapshots que cubran la banda registrada. Auditar presupuesto, integridad, cobertura y potencia con datos causales. Los primeros de mes y los contratos adicionales no resuelven el sesgo de calendario. Si falla el preflight, detenerse sin medir retornos ni modificar los parámetros.
 

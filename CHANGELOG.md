@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.18.0 · Recopilador público de microestructura
+
+- Registró el [calendario prospectivo de L2I-01](docs/protocolo-0.18.0.md) antes de los pilotos. Sin retornos, cambios de hipótesis ni uso de 2025.
+- Añadió captura pública de Binance USDⓈ-M con validación U/u/pu, snapshots REST, rotación UTC, gzip, SHA-256, cuota y controles de PowerShell. Reutilizó el motor y el visor L2.
+- En el [piloto principal](docs/informe-0.18.0.md) se recibieron 284.853 mensajes WebSocket de BTC y ETH en 90,025 s. La cobertura bilateral de 10 pb alcanzó 70 y 85 de 90 cortes. El reloj local requiere revisión antes de la campaña.
+- Se conservaron las 429 pruebas previas y se añadieron 24. Pasaron las 453.
+
 ## 0.17.0 · Liquidez histórica L2
 
 [Commit de la versión verificado en main](https://github.com/Muriciod/quant-backtest/commit/217a924865d7cd306f82fe91fb4c6ee12b48ccff) · `217a924865d7cd306f82fe91fb4c6ee12b48ccff`

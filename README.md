@@ -1,4 +1,4 @@
-# Quant Backtest 0.17.0 · Liquidez histórica L2
+# Quant Backtest 0.18.0 · Captura pública de microestructura
 
 Simulador histórico basado en eventos para evaluar estrategias sobre velas OHLCV. Su objetivo es verificar la calidad de la simulación y facilitar experimentos reproducibles. Los resultados históricos por sí solos no permiten inferir rentabilidad futura.
 
@@ -19,6 +19,50 @@ python -m venv .venv
 En Linux o macOS usá `.venv/bin/python` y `.venv/bin/quant-backtest`. También podés ejecutar `python -m quant_backtest` desde el entorno instalado. Ambos CSV de `examples/` son sintéticos. Para correr un experimento con datos propios, copiá un TOML y ajustá `[data]`, `[account]`, `[costs]` y `[strategy]`.
 
 La ruta `data.csv` es relativa al TOML, salvo que sea absoluta. `--output` se resuelve desde el directorio de ejecución y por defecto apunta a `results/backtest`. Elegí un directorio nuevo para repetir una corrida. Los archivos se publican juntos y las corridas repetidas con el mismo TOML, los mismos bytes del CSV y el mismo entorno producen reportes idénticos. `experiment.json` guarda los parámetros efectivos, las versiones de software y el SHA-256 del CSV.
+
+## Captura en vivo · 0.18.0
+
+Programa independiente de Codex, de solo lectura. [Informe, proveedores y límites](docs/informe-0.18.0.md) · [Calendario de L2I-01](docs/protocolo-0.18.0.md). No hay órdenes, cuentas, claves, servicios ni inicio automático. Todo 2025 sigue reservado.
+
+Desde la raíz del clon en PowerShell con Python 3.11 o posterior, usá el entorno anterior. Si solo querés el recopilador, basta instalar el extra `live`. El primer comando instala, el segundo hace un piloto de cinco minutos en primer plano.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e '.[live]'
+.\.venv\Scripts\python.exe -m research.live start --seconds 300 --mib 2048
+```
+
+En otra ventana de PowerShell en la misma carpeta, ejecutá el comando que necesites. El panel permanece en primer plano hasta Ctrl+C. Abrí [127.0.0.1:8765](http://127.0.0.1:8765/) mientras está activo.
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+& $py -m research.live status
+& $py -m research.live assets
+& $py -m research.live errors
+& $py -m research.live storage
+& $py -m research.live panel
+& $py -m research.live stop
+& $py -m research.live quality
+```
+
+- `status` incluye actividad, canales, cobertura, desfase horario y recursos. `assets` detalla conexiones y últimas recepciones. `errors` lista hasta 20 incidencias de la sesión. `storage` mide el directorio. El panel mantiene hasta diez minutos desde que se abrió, muestra la última lectura con su estado y corta la serie ante saltos. Usá «En vivo» para volver al último corte.
+- `stop` solicita cierre. También sirve Ctrl+C en la consola de captura. Esperá la salida antes de `quality`, que relee todos los segmentos, valida SHA-256, gzip, recuentos y secuencias. Revisá `sequence_errors`, `unfinished`, interrupciones y segundos bilaterales. Un `.part` después de un fallo requiere revisión manual. Nunca se sobrescribe al reanudar.
+- Los datos se guardan por defecto en `$HOME\QuantBacktest\Live-0180\pilot`. Usá una unidad local sin sincronización y fuera de Git. La cuota por serie incluye históricos anteriores. Si se alcanza o quedan menos de 256 MiB libres más el bloque, se detiene con `disk_limit`, aviso y código 2. No se borra histórico. Aumentá la cuota solo tras medir el espacio disponible.
+
+### Captura prolongada manual
+
+Primero sincronizá el reloj del equipo y repetí un piloto. No usar las diferencias negativas como latencias. Asegurá espacio, energía, red, equipo despierto y consola abierta. En el piloto principal, 2 GiB equivalieron a unas 6,7 horas y 181 días a unos 1,4 TB. Son extrapolaciones muy sensibles a la actividad. Para la campaña usá un disco dimensionado y una cuota explícita. El siguiente ejemplo conserva el límite prudente y requiere una unidad D disponible. Repetí las dos asignaciones en la consola de control.
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+$destino = @('--base', 'D:\QuantBacktest\Live-0180', '--series', 'prospective')
+& $py -m research.live start @destino --seconds 0 --mib 2048
+# En la segunda consola, con las mismas variables
+& $py -m research.live status @destino
+& $py -m research.live stop @destino
+& $py -m research.live quality @destino
+```
+
+Usá el mismo destino para todos los comandos, incluido `panel`. `--seconds 0` continúa hasta la parada o el límite. Repetir `start` abre otra sesión con un snapshot nuevo. El calendario se controla manualmente y solo los cortes en la ventana registrada son elegibles. BTCUSDT y ETHUSDT son los predeterminados. `--all` añade NEARUSDT, AVAXUSDT y LINKUSDT tras dimensionar recursos. No se probaron los cinco simultáneamente.
 
 ## Datos históricos y reproducción
 

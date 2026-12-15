@@ -59,7 +59,7 @@ const data=__DATA__, widths=__WIDTH__;
 const canvas=$('chart'), ctx=canvas.getContext('2d'), left=14, width=847, topY=13, height=290;
 ctx.scale(2,2);
 let rows,unit,pos,start,span,step,low,high,band;
-const time=i=>new Date((i+1)*1000).toISOString().slice(11,19);
+const time=i=>new Date(__TIME__).toISOString().slice(11,19);
 const price=n=>fmt(n,3);
 const point=i=>left+width*(i-start+.5)/span;
 const y=p=>topY+height*(high-p)/(high-low);
@@ -195,5 +195,5 @@ $('band').onchange=draw;
 $('span').onchange=()=>{span=Math.min(rows.length,+$('span').value);start=-span;select(pos)};
 $('cursor').oninput=e=>select(+e.target.value);
 $('prev').onclick=()=>select(pos-1);$('next').onclick=()=>select(pos+1);
-reset();
+__BOOT__
 </script></html>
