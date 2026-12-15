@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.0 · Research Program Audit & Statistical Calibration
+
+- [Auditoría histórica](docs/research-audit.md) de 0.1.0 a 0.22.0 con 34 entradas, 3.720 filas de detalle y matrices de reutilización y factibilidad.
+- [Calibración registrada](docs/protocolo-0.23.0.md) de los métodos de planificación y remuestreo. [Resultados](docs/statistical-calibration.md) con incertidumbre Monte Carlo y validación del MDE del motor de factibilidad.
+- [Informe ejecutivo](docs/informe-0.23.0.md) y [política propuesta](docs/research-policy.md). Pausa de nuevas evaluaciones económicas. Se mantienen las decisiones históricas, OI-01 sin etiquetas, L2I-01 pendiente y 2025 reservado.
+
 ## 0.22.0 · Open Interest Shock & Recovery
 
 [Commit de implementación verificado en main](https://github.com/Muriciod/quant-backtest/commit/1fc5f19b17bcfdc59e8e33212d2f10b522831620) · `1fc5f19b17bcfdc59e8e33212d2f10b522831620`

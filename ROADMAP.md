@@ -129,6 +129,16 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 - [OI-01](docs/informe-0.22.0.md) se detuvo en el preflight con clasificación B. Los 233 grupos superaron el mínimo de frecuencia. El [efecto mínimo detectable](docs/factibilidad-0.22.0.md) fue 68,42 pb con dependencia, por encima de la meta de 20 pb. Sin retornos posteriores.
 - Antes de una réplica, acreditar disponibilidad temporal y proyectar potencia sobre una muestra independiente. Preservar el [registro](docs/protocolo-0.22.0.md), los eventos sin control, la reserva de 2025 y la separación de L2I-01.
 
+## 0.23.0 · Auditoría y calibración
+
+- [Registro y auditoría del programa](docs/research-audit.md), [calibración externa sintética](docs/statistical-calibration.md) y [política propuesta](docs/research-policy.md). Mantener la pausa de nuevas evaluaciones económicas hasta que una propuesta supere las condiciones científicas y de recursos.
+
+## Prioridades condicionadas desde 0.24.0
+
+1. Revisar novedad, literatura, costos, presupuesto, potencia de la decisión y posibilidad de una reserva independiente. Si ninguna pregunta resulta factible, terminar la revisión sin nuevos backtests.
+2. Comparar documentalmente swing cuantitativo de baja rotación y mecanismos no direccionales nuevos. En Systematic Day Trading exigir margen bruto y controles incrementales antes de destinar recursos a ejecución realista.
+3. Mantener L2I-01 pendiente con su calendario y límites originales. Aplazar scalping y una eventual simulación de cuentas de fondeo según las [dependencias y condiciones de parada](docs/informe-0.23.0.md).
+
 ## Criterios para investigaciones posteriores
 
 - Para una hipótesis independiente, registrar primero el mecanismo, el calendario, la incertidumbre, los costos y la regla de decisión. El signo inverso de CSM-01 y los regímenes que rindieron mejor ya se observaron y no son pruebas independientes.

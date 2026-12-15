@@ -1,0 +1,36 @@
+{
+  "assets": 4,
+  "clocks_per_day": 2,
+  "days": 182,
+  "draws": 499,
+  "engine_draws": 5000,
+  "engine_seeds": [
+    2301,
+    2302
+  ],
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "panels": 2000,
+  "planners": {
+    "cml": {
+      "effective": 298.3606557377049,
+      "excess": 0.4186192613667816,
+      "joint_lower": 0.07064784120617884,
+      "mde_bp": 17.86994059898639,
+      "net": 0.6520285798393972
+    },
+    "oi": {
+      "effective_excess": 298.3606557377049,
+      "effective_net": 298.3606557377049,
+      "excess": 0.8913984762772557,
+      "excess_sd": 120.0,
+      "joint_lower": 0.8837750039139931,
+      "mde_bp": 17.86994059898599,
+      "net": 0.9923765276367373,
+      "net_sd": 84.8528137423857
+    }
+  },
+  "protocol": "8ba8021581ddc59728ae69f999ab610512da9188",
+  "python": "3.11.8",
+  "seed": 2300
+}

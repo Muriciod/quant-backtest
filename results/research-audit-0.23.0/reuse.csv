@@ -1,0 +1,24 @@
+version,ids,market,assets,shared,2017,2018,2019,2020,2021,2022,2023,2024,2026,dependence
+0.1.0,fixture-btc fixture-eth,sintético,BTC ETH,precios,–,–,–,–,–,–,–,–,–,solo motor
+0.2.0,historical,spot,BTC ETH,OHLC EMA,–,–,–,–,–,–,T,T,–,desde 25 marzo conocido en laboratorio
+0.3.0,ema_crossover donchian bollinger rsi macd momentum,spot,BTC ETH,OHLC tendencias reversión,–,–,–,–,–,E,E,V,–,comparte con historical y las seis reglas
+0.4.0,historical ema_crossover donchian bollinger rsi macd momentum,spot,BTC ETH,OHLC tamaños parámetros ventanas,–,–,–,–,–,R,R,R,–,reproduce 0.2 y 0.3 y perturba
+0.4.1,ema_crossover donchian,spot,BTC ETH,OHLC tendencia y régimen,E,E,E,E,E,R,R,R,–,desde agosto 2017 con huecos y 96 referencias
+0.5.0,pressure,spot,BTC ETH,volumen taker régimen,D,E,E,E,E,E,E,E,–,sin par 2021 y mecanismo próximo a OFA
+0.6.0,compression session strength pressure,spot,BTC ETH,rango hora volumen,D,P,P,P,P,P,P,P,–,recuento pressure sin retornos y ranking afín a CSM
+0.7.0,A B C,spot,BTC ETH,estructura y VWAP,–,–,–,–,–,–,E,E,–,mismo tramo de historical desde marzo
+0.8.0,A B C D D0,spot,BTC ETH,estructura y VWAP,–,–,–,–,–,–,R,R,–,réplica ABC más D y su control
+0.9.0,D-entry D-exit,spot,BTC ETH,entradas D y controles,–,–,–,–,–,–,R,R,–,mismos disparadores y horizontes anidados
+0.10.0,FRC-01,UM,BTC ETH,tasas marca precio,–,–,–,–,–,–,E,E,–,comparte con FRC-02 y CAR
+0.11.0,FRC-02,UM,BTC ETH,tasas marca base OI,–,–,–,–,–,D,R,R,–,diciembre 2022 calentamiento y OI de primeros días
+0.12.0,CSM-01,UM,universo dinámico,precio liquidez funding,–,–,D,E,E,E,E,E,–,calendario desde sep 2019 y economía desde jul 2020 con exposición a shocks comunes
+0.13.0,CAR-01,spot y UM,cinco,base funding marca,–,–,–,–,–,–,E,E,–,comparte contratos y pagos con FRC y CSM
+0.14.0,micro,UM,cinco,trades delta BBO,–,–,–,–,–,–,–,T,–,dos fechas de febrero fuera de OFA
+0.15.0,OFA-01,UM,cinco,flujo desplazamiento BBO,–,–,–,–,–,–,E,E,–,noviembre a enero detalle elegido
+0.16.0,FPR-01,UM,cinco,delta desplazamiento,–,–,–,–,–,–,R,R,–,misma ventana de OFA con ajuste creciente
+0.17.0,L2-history L2I-01,UM,BTC ETH,libro pendiente,–,–,–,–,–,–,–,T,–,1 junio parcial
+0.18.0,L2-live L2I-01,UM,BTC ETH,secuencia reloj,–,–,–,–,–,–,–,–,T,fuera de calendario
+0.19.0,L2-storage L2I-01,UM,BTC ETH,replay puntas,–,–,–,–,–,–,–,–,T,referencia 0.18
+0.20.0,L2-clock L2I-01,UM,BTC ETH,reloj cobertura,–,–,–,–,–,–,–,–,T,sin campaña
+0.21.0,CML-01,UM,cinco,precio momentum RMS funding,–,–,–,–,–,–,E,V,–,panel de CAR y cuatro destinos comunes
+0.22.0,OI-01,UM,cinco,precio cantidad OI marca liquidez,–,–,–,–,–,–,D,P,–,calendario de CML y diagnóstico FRC-02 sin etiquetas de OI-01

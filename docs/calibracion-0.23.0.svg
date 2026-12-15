@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 682" role="img">
+<title>Cuándo falla la planificación de potencia</title>
+<rect width="100%" height="100%" fill="#f7f9fc"/>
+<g font-family="Segoe UI, sans-serif" fill="#172f49" font-size="15">
+<text x="24" y="38" font-size="24" font-weight="bold">Cuándo falla la planificación de potencia</text>
+<text x="25" y="72" fill="#1054a1" font-weight="bold">● Plan normal</text>
+<text x="230" y="72" fill="#007465" font-weight="bold">● Bloques de 7 días</text>
+<text x="435" y="72" fill="#b84a17" font-weight="bold">● Independencia ingenua</text>
+<text x="675" y="72">Trazo horizontal · IC Monte Carlo del 95 %</text>
+<text x="180" y="115" font-weight="bold">Falsos positivos del exceso</text>
+<path d="M180.0 149v480" stroke="#d1dbe5" stroke-dasharray="4 3"/>
+<text x="180.0" y="140" text-anchor="middle" font-size="12">0%</text>
+<path d="M204.5 149v480" stroke="#708199" stroke-dasharray="4 3"/>
+<text x="204.5" y="140" text-anchor="middle" font-size="12">5%</text>
+<path d="M425.0 149v480" stroke="#d1dbe5" stroke-dasharray="4 3"/>
+<text x="425.0" y="140" text-anchor="middle" font-size="12">50%</text>
+<text x="470" y="115" font-weight="bold">Cobertura del exceso</text>
+<path d="M470.0 149v480" stroke="#d1dbe5" stroke-dasharray="4 3"/>
+<text x="470.0" y="140" text-anchor="middle" font-size="12">0%</text>
+<path d="M690.5 149v480" stroke="#708199" stroke-dasharray="4 3"/>
+<text x="690.5" y="140" text-anchor="middle" font-size="12">90%</text>
+<path d="M715.0 149v480" stroke="#d1dbe5" stroke-dasharray="4 3"/>
+<text x="715.0" y="140" text-anchor="middle" font-size="12">100%</text>
+<text x="760" y="115" font-weight="bold">Potencia conjunta a 17,87 pb</text>
+<path d="M760.0 149v480" stroke="#d1dbe5" stroke-dasharray="4 3"/>
+<text x="760.0" y="140" text-anchor="middle" font-size="12">0%</text>
+<path d="M956.0 149v480" stroke="#708199" stroke-dasharray="4 3"/>
+<text x="956.0" y="140" text-anchor="middle" font-size="12">80%</text>
+<path d="M1005.0 149v480" stroke="#d1dbe5" stroke-dasharray="4 3"/>
+<text x="1005.0" y="140" text-anchor="middle" font-size="12">100%</text>
+<text x="24" y="184">Reloj común</text>
+<path d="M194.929123965063 165H203.178838361959" stroke="#1054a1" stroke-width="3"/>
+<circle cx="198.62" cy="165" r="4" fill="#1054a1"><title>3.80%</title></circle>
+<path d="M695.034891901925 165H700.5057165593701" stroke="#1054a1" stroke-width="3"/>
+<circle cx="697.9725" cy="165" r="4" fill="#1054a1"><title>93.05%</title></circle>
+<path d="M964.3792599327501 165H972.036496781725" stroke="#1054a1" stroke-width="3"/>
+<circle cx="968.3725" cy="165" r="4" fill="#1054a1"><title>85.05%</title></circle>
+<path d="M264.73359422598 193H281.55974409091" stroke="#b84a17" stroke-width="3"/>
+<circle cx="272.855" cy="193" r="4" fill="#b84a17"><title>18.95%</title></circle>
+<path d="M612.80808770844 193H623.29874988547" stroke="#b84a17" stroke-width="3"/>
+<circle cx="618.1025" cy="193" r="4" fill="#b84a17"><title>60.45%</title></circle>
+<path d="M998.77828215409 193H1001.70441929557" stroke="#b84a17" stroke-width="3"/>
+<circle cx="1000.4675" cy="193" r="4" fill="#b84a17"><title>98.15%</title></circle>
+<path d="M206.277159503994 179H216.77289581154" stroke="#007465" stroke-width="3"/>
+<circle cx="211.115" cy="179" r="4" fill="#007465"><title>6.35%</title></circle>
+<path d="M682.18813348733 179H689.14397295581" stroke="#007465" stroke-width="3"/>
+<circle cx="685.845" cy="179" r="4" fill="#007465"><title>88.10%</title></circle>
+<path d="M974.6343692353 179H981.34381335283" stroke="#007465" stroke-width="3"/>
+<circle cx="978.1725" cy="179" r="4" fill="#007465"><title>89.05%</title></circle>
+<text x="24" y="244">Día y semana</text>
+<path d="M201.341933842299 225H210.948787242884" stroke="#1054a1" stroke-width="3"/>
+<circle cx="205.725" cy="225" r="4" fill="#1054a1"><title>5.25%</title></circle>
+<path d="M687.4768028306651 225H693.88104687242" stroke="#1054a1" stroke-width="3"/>
+<circle cx="690.8675" cy="225" r="4" fill="#1054a1"><title>90.15%</title></circle>
+<path d="M958.908670638965 225H966.99228216884" stroke="#1054a1" stroke-width="3"/>
+<circle cx="963.105" cy="225" r="4" fill="#1054a1"><title>82.90%</title></circle>
+<path d="M285.5855196711 253H303.74515556739004" stroke="#b84a17" stroke-width="3"/>
+<circle cx="294.415" cy="253" r="4" fill="#b84a17"><title>23.35%</title></circle>
+<path d="M599.512603475115 253H610.18495919001" stroke="#b84a17" stroke-width="3"/>
+<circle cx="604.8725" cy="253" r="4" fill="#b84a17"><title>55.05%</title></circle>
+<path d="M994.3588961666051 253H998.29883493374" stroke="#b84a17" stroke-width="3"/>
+<circle cx="996.5475" cy="253" r="4" fill="#b84a17"><title>96.55%</title></circle>
+<path d="M210.348722660844 239H221.50442429765098" stroke="#007465" stroke-width="3"/>
+<circle cx="215.525" cy="239" r="4" fill="#007465"><title>7.25%</title></circle>
+<path d="M677.955888776615 239H685.306716993725" stroke="#007465" stroke-width="3"/>
+<circle cx="681.8025" cy="239" r="4" fill="#007465"><title>86.45%</title></circle>
+<path d="M961.1956522307551 239H969.106846398555" stroke="#007465" stroke-width="3"/>
+<circle cx="965.31" cy="239" r="4" fill="#007465"><title>83.80%</title></circle>
+<text x="24" y="304">Factor común</text>
+<path d="M185.158278038179 285H190.45289453459299" stroke="#1054a1" stroke-width="3"/>
+<circle cx="187.35" cy="285" r="4" fill="#1054a1"><title>1.50%</title></circle>
+<path d="M705.449235582785 285H709.16473810495" stroke="#1054a1" stroke-width="3"/>
+<circle cx="707.5275" cy="285" r="4" fill="#1054a1"><title>96.95%</title></circle>
+<path d="M973.98989192987 285H980.76563904108" stroke="#1054a1" stroke-width="3"/>
+<circle cx="977.56" cy="285" r="4" fill="#1054a1"><title>88.80%</title></circle>
+<path d="M250.61306021349998 313H266.33663929401" stroke="#b84a17" stroke-width="3"/>
+<circle cx="258.155" cy="313" r="4" fill="#b84a17"><title>15.95%</title></circle>
+<path d="M630.267828548065 313H640.317784647675" stroke="#b84a17" stroke-width="3"/>
+<circle cx="635.375" cy="313" r="4" fill="#b84a17"><title>67.50%</title></circle>
+<path d="M1001.37635612727 313H1003.507891143895" stroke="#b84a17" stroke-width="3"/>
+<circle cx="1002.6725" cy="313" r="4" fill="#b84a17"><title>99.05%</title></circle>
+<path d="M204.027660367438 299H214.131788479719" stroke="#007465" stroke-width="3"/>
+<circle cx="208.665" cy="299" r="4" fill="#007465"><title>5.85%</title></circle>
+<path d="M681.67406552278 299H688.679919626665" stroke="#007465" stroke-width="3"/>
+<circle cx="685.355" cy="299" r="4" fill="#007465"><title>87.90%</title></circle>
+<path d="M993.14050916422 299H997.316449025495" stroke="#007465" stroke-width="3"/>
+<circle cx="995.4449999999999" cy="299" r="4" fill="#007465"><title>96.10%</title></circle>
+<text x="24" y="364">AR(1)</text>
+<path d="M237.28966963419 345H251.78357300387" stroke="#1054a1" stroke-width="3"/>
+<circle cx="244.19" cy="345" r="4" fill="#1054a1"><title>13.10%</title></circle>
+<path d="M644.22844092171 345H653.74456849651" stroke="#1054a1" stroke-width="3"/>
+<circle cx="649.095" cy="345" r="4" fill="#1054a1"><title>73.10%</title></circle>
+<path d="M927.73575068656 345H937.521681914115" stroke="#1054a1" stroke-width="3"/>
+<circle cx="932.725" cy="345" r="4" fill="#1054a1"><title>70.50%</title></circle>
+<path d="M321.91431987187 373H341.75357368548" stroke="#b84a17" stroke-width="3"/>
+<circle cx="331.655" cy="373" r="4" fill="#b84a17"><title>30.95%</title></circle>
+<path d="M556.8610267595 373H567.250922709885" stroke="#b84a17" stroke-width="3"/>
+<circle cx="561.9975" cy="373" r="4" fill="#b84a17"><title>37.55%</title></circle>
+<path d="M972.059587307995 373H979.02798881166" stroke="#b84a17" stroke-width="3"/>
+<circle cx="975.7225" cy="373" r="4" fill="#b84a17"><title>88.05%</title></circle>
+<path d="M212.621670404841 359H224.122083021933" stroke="#007465" stroke-width="3"/>
+<circle cx="217.975" cy="359" r="4" fill="#007465"><title>7.75%</title></circle>
+<path d="M674.124244732835 359H681.80245133516" stroke="#007465" stroke-width="3"/>
+<circle cx="678.1275" cy="359" r="4" fill="#007465"><title>84.95%</title></circle>
+<path d="M889.266997113835 359H899.94150490432" stroke="#007465" stroke-width="3"/>
+<circle cx="894.6275" cy="359" r="4" fill="#007465"><title>54.95%</title></circle>
+<text x="24" y="424">Solapamiento</text>
+<path d="M273.48220615587 405H290.9063760945" stroke="#1054a1" stroke-width="3"/>
+<circle cx="281.92" cy="405" r="4" fill="#1054a1"><title>20.80%</title></circle>
+<path d="M600.8638275086801 405H611.523568714045" stroke="#1054a1" stroke-width="3"/>
+<circle cx="606.22" cy="405" r="4" fill="#1054a1"><title>55.60%</title></circle>
+<path d="M904.16593615074 405H914.630735001015" stroke="#1054a1" stroke-width="3"/>
+<circle cx="909.45" cy="405" r="4" fill="#1054a1"><title>61.00%</title></circle>
+<path d="M340.20126421508996 433H360.63523850071" stroke="#b84a17" stroke-width="3"/>
+<circle cx="350.275" cy="433" r="4" fill="#b84a17"><title>34.75%</title></circle>
+<path d="M530.897034404255 433H540.3963652073151" stroke="#b84a17" stroke-width="3"/>
+<circle cx="535.5375" cy="433" r="4" fill="#b84a17"><title>26.75%</title></circle>
+<path d="M943.88139846615 433H952.920445855025" stroke="#b84a17" stroke-width="3"/>
+<circle cx="948.5275" cy="433" r="4" fill="#b84a17"><title>76.95%</title></circle>
+<path d="M212.621670404841 419H224.122083021933" stroke="#007465" stroke-width="3"/>
+<circle cx="217.975" cy="419" r="4" fill="#007465"><title>7.75%</title></circle>
+<path d="M670.55995777034 419H678.519889242035" stroke="#007465" stroke-width="3"/>
+<circle cx="674.6975" cy="419" r="4" fill="#007465"><title>83.55%</title></circle>
+<path d="M837.9317259358049 419H848.084979600835" stroke="#007465" stroke-width="3"/>
+<circle cx="842.9325" cy="419" r="4" fill="#007465"><title>33.85%</title></circle>
+<text x="24" y="484">Student t₃</text>
+<path d="M183.3701648166263 465H187.839461934675" stroke="#1054a1" stroke-width="3"/>
+<circle cx="185.145" cy="465" r="4" fill="#1054a1"><title>1.05%</title></circle>
+<path d="M707.23950928454 465H710.553358607765" stroke="#1054a1" stroke-width="3"/>
+<circle cx="709.12" cy="465" r="4" fill="#1054a1"><title>97.60%</title></circle>
+<path d="M973.0885125852 465H979.9553061216" stroke="#1054a1" stroke-width="3"/>
+<circle cx="976.7025" cy="465" r="4" fill="#1054a1"><title>88.45%</title></circle>
+<path d="M250.61306021349998 493H266.33663929401" stroke="#b84a17" stroke-width="3"/>
+<circle cx="258.155" cy="493" r="4" fill="#b84a17"><title>15.95%</title></circle>
+<path d="M628.28041582661 493H638.39271219435" stroke="#b84a17" stroke-width="3"/>
+<circle cx="633.415" cy="493" r="4" fill="#b84a17"><title>66.70%</title></circle>
+<path d="M1001.227995077545 493H1003.411721870135" stroke="#b84a17" stroke-width="3"/>
+<circle cx="1002.55" cy="493" r="4" fill="#b84a17"><title>99.00%</title></circle>
+<path d="M204.027660367438 479H214.131788479719" stroke="#007465" stroke-width="3"/>
+<circle cx="208.665" cy="479" r="4" fill="#007465"><title>5.85%</title></circle>
+<path d="M681.0319122212 479H688.099421311065" stroke="#007465" stroke-width="3"/>
+<circle cx="684.7425" cy="479" r="4" fill="#007465"><title>87.65%</title></circle>
+<path d="M992.19803495476 479H996.5472109710499" stroke="#007465" stroke-width="3"/>
+<circle cx="994.5875" cy="479" r="4" fill="#007465"><title>95.75%</title></circle>
+<text x="24" y="544">Cambio de escala</text>
+<path d="M191.240037669973 525H198.553893660911" stroke="#1054a1" stroke-width="3"/>
+<circle cx="194.455" cy="525" r="4" fill="#1054a1"><title>2.95%</title></circle>
+<path d="M699.25979475693 525H704.105784053435" stroke="#1054a1" stroke-width="3"/>
+<circle cx="701.8925" cy="525" r="4" fill="#1054a1"><title>94.65%</title></circle>
+<path d="M968.595899114155 525H975.88935827312" stroke="#1054a1" stroke-width="3"/>
+<circle cx="972.415" cy="525" r="4" fill="#1054a1"><title>86.70%</title></circle>
+<path d="M280.12113783525 553H297.96114252587" stroke="#b84a17" stroke-width="3"/>
+<circle cx="288.78" cy="553" r="4" fill="#b84a17"><title>22.20%</title></circle>
+<path d="M608.61545933284 553H619.17734726503" stroke="#b84a17" stroke-width="3"/>
+<circle cx="613.9375" cy="553" r="4" fill="#b84a17"><title>58.75%</title></circle>
+<path d="M999.34516452707 553H1002.115658216285" stroke="#b84a17" stroke-width="3"/>
+<circle cx="1000.9575" cy="553" r="4" fill="#b84a17"><title>98.35%</title></circle>
+<path d="M210.575686151766 539H221.766521453552" stroke="#007465" stroke-width="3"/>
+<circle cx="215.76999999999998" cy="539" r="4" fill="#007465"><title>7.30%</title></circle>
+<path d="M678.723951957815 539H686.00583575319" stroke="#007465" stroke-width="3"/>
+<circle cx="682.5375" cy="539" r="4" fill="#007465"><title>86.75%</title></circle>
+<path d="M982.02486601491 539H987.891545007945" stroke="#007465" stroke-width="3"/>
+<circle cx="985.155" cy="539" r="4" fill="#007465"><title>91.90%</title></circle>
+<text x="24" y="604">Deriva persistente</text>
+<path d="M324.79671853633 585H344.7399027827" stroke="#1054a1" stroke-width="3"/>
+<circle cx="334.595" cy="585" r="4" fill="#1054a1"><title>31.55%</title></circle>
+<path d="M552.15088759997 585H562.424379256195" stroke="#1054a1" stroke-width="3"/>
+<circle cx="557.22" cy="585" r="4" fill="#1054a1"><title>35.60%</title></circle>
+<path d="M881.66392448315 585H892.383697483345" stroke="#1054a1" stroke-width="3"/>
+<circle cx="887.0325" cy="585" r="4" fill="#1054a1"><title>51.85%</title></circle>
+<path d="M369.21959363951 613H390.30418669652" stroke="#b84a17" stroke-width="3"/>
+<circle cx="379.67499999999995" cy="613" r="4" fill="#b84a17"><title>40.75%</title></circle>
+<path d="M506.127896771015 613H514.0586652464" stroke="#b84a17" stroke-width="3"/>
+<circle cx="509.935" cy="613" r="4" fill="#b84a17"><title>16.30%</title></circle>
+<path d="M908.491031835615 613H918.86420063542" stroke="#b84a17" stroke-width="3"/>
+<circle cx="913.7375" cy="613" r="4" fill="#b84a17"><title>62.75%</title></circle>
+<path d="M287.96428028022 599H306.2570014265" stroke="#007465" stroke-width="3"/>
+<circle cx="296.865" cy="599" r="4" fill="#007465"><title>23.85%</title></circle>
+<path d="M590.561971354265 599H601.284877701355" stroke="#007465" stroke-width="3"/>
+<circle cx="595.9300000000001" cy="599" r="4" fill="#007465"><title>51.40%</title></circle>
+<path d="M850.974626602545 599H861.45135386288" stroke="#007465" stroke-width="3"/>
+<circle cx="856.1625" cy="599" r="4" fill="#007465"><title>39.25%</title></circle>
+<text x="24" y="660">2.000 paneles por escenario · Guías del 5 %, 90 % y 80 %. La potencia pierde valor si el error excede el nominal.</text>
+</g></svg>
