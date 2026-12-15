@@ -1,5 +1,7 @@
 # 0.19.0 · Presupuesto y confiabilidad de L2I-01
 
+**Publicación verificada.** Tras el push de la versión, GitHub y el clon local coincidieron en main en [14b9159b3535118db8f98c44e4246a6e78caf8f9](https://github.com/Muriciod/quant-backtest/commit/14b9159b3535118db8f98c44e4246a6e78caf8f9) antes de registrar esta constancia.
+
 **Decisión del 15/12/2026.** Mantener el piloto técnico. RESEARCH conservó todos los eventos L2 y reprodujo los 180 cortes técnicos del piloto de referencia. Redujo el archivo un 75,62 % con pérdida explícita de granularidad de bookTicker. El reloj local falló las comprobaciones. Queda pendiente el [piloto de 24 horas](../README.md#reloj-de-windows-y-piloto-de-24-horas-pendiente), sujeto además a autorización. No se inició la campaña.
 
 ## Auditoría

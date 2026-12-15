@@ -2,6 +2,8 @@
 
 ## 0.19.0 · Almacenamiento y confiabilidad de la captura L2
 
+[Commit de la versión verificado en main](https://github.com/Muriciod/quant-backtest/commit/14b9159b3535118db8f98c44e4246a6e78caf8f9) · `14b9159b3535118db8f98c44e4246a6e78caf8f9`
+
 - [Informe de la versión](docs/informe-0.19.0.md). Sobre los mismos 90 segundos, 8.055.316 bytes originales, 5.125.967 FULL y 1.963.936 RESEARCH. Solo RESEARCH reduce bookTicker. L2, relojes, flujo y controles conservan su granularidad.
 - Incorporó Zstandard, encadenamiento de segmentos, exportación por segundo, reserva de disco, controles horarios y comprobación obligatoria para capturas prolongadas. Añadió consulta separada de financiación efectiva.
 - Corrigió los empates de recepción con secuencia nativa y el cierre tras una escritura parcial. Adelantó la renovación ante pérdida de alcance sin modificar la banda de 10 pb.
