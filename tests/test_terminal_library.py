@@ -1,0 +1,48 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from quant_terminal.library import archive, document, index, render
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_library_covers_all_versions_and_original_decisions():
+    raw = archive(ROOT)
+    records = index(raw)
+    assert len(records["studies"]) == 37
+    items = {r["id"]: r for r in records["studies"]}
+    assert items["CML-01"]["net"] == "-14.32" and items["CML-01"]["category"] == "desfavorable"
+    assert items["OI-01"]["original_decision"] == "B detenida en preflight"
+    assert items["L2I-01"]["category"] == "pendiente"
+    for code in ("L2I-01", "OI-01", "MON-01", "VEN-01", "DES-01", "session", "strength", "compression"):
+        assert not items[code]["net"] and not items[code]["gross"]
+    assert items["VEN-01"]["original_decision"] == "NO-GO"
+    assert all(r["family"] and r["kind"] and r["lesson"] for r in items.values())
+    assert "content" not in json.dumps(records["documents"])
+    ids = {d["id"] for d in records["documents"]}
+    assert all(f"informe-0.{v}.0.md" in ids for v in range(2, 25))
+    assert {"plan-0.1.0.md", "protocolo-0.4.1.md", "oi-0.22.0.svg", "research-audit.md"} < ids
+    assert document(raw, ROOT, "leadlag-0.21.0.svg")["body"].startswith("data:image/svg+xml;base64,")
+    assert 'data-doc="feasibility-0.24.0.md"' in document(raw, ROOT, "informe-0.24.0.md")["body"]
+    assert "<table" in document(raw, ROOT, "informe-0.24.0.md")["body"]
+    assert document(raw, ROOT, "momentum-0.12.0.html")["kind"] == "panel"
+
+
+def test_no_url_or_active_html_in_reader():
+    body = render('<script>bad()</script>\n\n[web](https://example.com/) ![x](https://example.com/b.png)'
+                  ' [local](file:///C:/some-file) [ok](informe-0.21.0.md#intro)', {"informe-0.21.0.md"})
+    assert "<script" not in body and "href=" not in body and "src=" not in body
+    assert 'data-doc="informe-0.21.0.md"' in body
+
+
+def test_documents_are_whitelisted_and_external_panels_must_match(tmp_path):
+    raw = archive(ROOT)
+    for key in ("../README.md", "2025.csv", "C:/Windows/win.ini", "file:///x"):
+        with pytest.raises(ValueError):
+            document(raw, tmp_path, key)
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/ofa-0.15.0.html").write_text("<script>print()</script>")
+    with pytest.raises(ValueError):
+        document(raw, tmp_path, "ofa-0.15.0.html")

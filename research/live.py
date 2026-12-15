@@ -380,7 +380,8 @@ class Collector:
         return state
 
 
-async def run(root, symbols, seconds, limit, profile=None, reserve=256*MIB, *, authorized=False):
+async def run(root, symbols, seconds, limit, profile=None, reserve=256*MIB, *, authorized=False,
+              stop_event=None, on_state=None):
     root = location(root)
     root.mkdir(parents=True,exist_ok=True)
     check = None
@@ -397,6 +398,16 @@ async def run(root, symbols, seconds, limit, profile=None, reserve=256*MIB, *, a
     prior = json.loads((root/STATE).read_bytes()) if (root/STATE).exists() else {}
     archive = Archive(root, limit, profile, reserve)
     c = Collector(archive,symbols)
+
+    def stopped():
+        return stop.exists() or (stop_event is not None and stop_event.is_set())
+
+    def publish():
+        state = c.publish()
+        if on_state is not None:
+            on_state(state, {s:a.row for s,a in c.assets.items()})
+        return state
+
     tasks = []
     reason = "error"
     try:
@@ -411,12 +422,12 @@ async def run(root, symbols, seconds, limit, profile=None, reserve=256*MIB, *, a
                     tasks.append(asyncio.create_task(c.funding(a)))
             if "market" in ROUTES:
                 tasks.append(asyncio.create_task(c.clock_check()))
-            c.publish()
-            deadline = time.monotonic()+seconds
-            report = time.monotonic()+1
-            metrics = time.monotonic()+10
             try:
-                while not stop.exists() and time.monotonic()<deadline:
+                publish()
+                deadline = time.monotonic()+seconds
+                report = time.monotonic()+1
+                metrics = time.monotonic()+10
+                while not stopped() and time.monotonic()<deadline:
                     await asyncio.sleep(.1)
                     for task in tasks:
                         if task.done():
@@ -425,7 +436,7 @@ async def run(root, symbols, seconds, limit, profile=None, reserve=256*MIB, *, a
                     if time.monotonic() >= report:
                         for s in symbols:
                             archive.flush(s)
-                        current = c.publish()
+                        current = publish()
                         if time.monotonic() >= metrics:
                             for s in symbols:
                                 archive.add(s,c.last,"metrics",dict(asset=current["assets"][s],
@@ -433,7 +444,7 @@ async def run(root, symbols, seconds, limit, profile=None, reserve=256*MIB, *, a
                             c.window_ram = c.window_cpu = 0
                             metrics = time.monotonic()+10
                         report += max(1,int(time.monotonic()-report)+1)
-                reason = "stop" if stop.exists() else "duration"
+                reason = "stop" if stopped() else "duration"
             finally:
                 for task in tasks:
                     task.cancel()
