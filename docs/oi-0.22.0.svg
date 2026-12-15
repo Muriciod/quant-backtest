@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="830" viewBox="0 0 1100 830">
+<title>OI-01 · Frecuencia, controles y potencia de diseño en 2024</title>
+<rect width="1100" height="830" fill="#f0f4f5"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#153447">
+<text x="28" y="43" font-size="28" font-weight="700" text-anchor="start" fill="#153447">OI-01   /   ¿Cuántas caídas con contracción de OI tienen control?</text>
+<text x="28" y="76" font-size="18" font-weight="400" text-anchor="start" fill="#153447">Binance USDⓈ-M   ·   2024   ·   330 pares   ·   233 grupos temporales de 8 horas   ·   Sin retornos posteriores</text>
+<rect x="24" y="103" width="1052.00" height="322" fill="white" rx="4"/>
+<text x="47" y="139" font-size="21" font-weight="650" text-anchor="start" fill="#153447">Pares disponibles por mes UTC</text>
+<text x="182" y="174" font-size="15" font-weight="600" text-anchor="middle" fill="#153447">Ene</text>
+<text x="256" y="174" font-size="15" font-weight="600" text-anchor="middle" fill="#153447">Feb</text>
+<text x="330" y="174" font-size="15" font-weight="600" text-anchor="middle" fill="#153447">Mar</text>
+<text x="404" y="174" font-size="15" font-weight="600" text-anchor="middle" fill="#153447">Abr</text>
+<text x="478" y="174" font-size="15" font-weight="600" text-anchor="middle" fill="#153447">May</text>
+<text x="552" y="174" font-size="15" font-weight="600" text-anchor="middle" fill="#153447">Jun</text>
+<text x="626" y="174" font-size="15" font-weight="600" text-anchor="middle" fill="#153447">Jul</text>
+<text x="700" y="174" font-size="15" font-weight="600" text-anchor="middle" fill="#153447">Ago</text>
+<text x="774" y="174" font-size="15" font-weight="600" text-anchor="middle" fill="#153447">Sep</text>
+<text x="848" y="174" font-size="15" font-weight="600" text-anchor="middle" fill="#153447">Oct</text>
+<text x="922" y="174" font-size="15" font-weight="600" text-anchor="middle" fill="#153447">Nov</text>
+<text x="996" y="174" font-size="15" font-weight="600" text-anchor="middle" fill="#153447">Dic</text>
+<text x="47" y="212" font-size="17" font-weight="650" text-anchor="start" fill="#153447">BTC</text>
+<rect x="148" y="187" width="68.00" height="39" fill="#edf3f4" rx="4"/>
+<text x="182" y="212" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">1</text>
+<rect x="222" y="187" width="68.00" height="39" fill="#c4e1e3" rx="4"/>
+<text x="256" y="212" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">2</text>
+<rect x="296" y="187" width="68.00" height="39" fill="#c4e1e3" rx="4"/>
+<text x="330" y="212" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">4</text>
+<rect x="370" y="187" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="404" y="212" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">6</text>
+<rect x="444" y="187" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="478" y="212" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">5</text>
+<rect x="518" y="187" width="68.00" height="39" fill="#2e838c" rx="4"/>
+<text x="552" y="212" font-size="17" font-weight="600" text-anchor="middle" fill="white">8</text>
+<rect x="592" y="187" width="68.00" height="39" fill="#c4e1e3" rx="4"/>
+<text x="626" y="212" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">2</text>
+<rect x="666" y="187" width="68.00" height="39" fill="#c4e1e3" rx="4"/>
+<text x="700" y="212" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">2</text>
+<rect x="740" y="187" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="774" y="212" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">5</text>
+<rect x="814" y="187" width="68.00" height="39" fill="#125661" rx="4"/>
+<text x="848" y="212" font-size="17" font-weight="600" text-anchor="middle" fill="white">12</text>
+<rect x="888" y="187" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="922" y="212" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">5</text>
+<rect x="962" y="187" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="996" y="212" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">7</text>
+<text x="47" y="257" font-size="17" font-weight="650" text-anchor="start" fill="#153447">ETH</text>
+<rect x="148" y="232" width="68.00" height="39" fill="#c4e1e3" rx="4"/>
+<text x="182" y="257" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">2</text>
+<rect x="222" y="232" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="256" y="257" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">5</text>
+<rect x="296" y="232" width="68.00" height="39" fill="#c4e1e3" rx="4"/>
+<text x="330" y="257" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">3</text>
+<rect x="370" y="232" width="68.00" height="39" fill="#2e838c" rx="4"/>
+<text x="404" y="257" font-size="17" font-weight="600" text-anchor="middle" fill="white">10</text>
+<rect x="444" y="232" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="478" y="257" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">6</text>
+<rect x="518" y="232" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="552" y="257" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">7</text>
+<rect x="592" y="232" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="626" y="257" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">5</text>
+<rect x="666" y="232" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="700" y="257" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">5</text>
+<rect x="740" y="232" width="68.00" height="39" fill="#c4e1e3" rx="4"/>
+<text x="774" y="257" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">3</text>
+<rect x="814" y="232" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="848" y="257" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">6</text>
+<rect x="888" y="232" width="68.00" height="39" fill="#2e838c" rx="4"/>
+<text x="922" y="257" font-size="17" font-weight="600" text-anchor="middle" fill="white">9</text>
+<rect x="962" y="232" width="68.00" height="39" fill="#2e838c" rx="4"/>
+<text x="996" y="257" font-size="17" font-weight="600" text-anchor="middle" fill="white">8</text>
+<text x="47" y="302" font-size="17" font-weight="650" text-anchor="start" fill="#153447">NEAR</text>
+<rect x="148" y="277" width="68.00" height="39" fill="#c4e1e3" rx="4"/>
+<text x="182" y="302" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">2</text>
+<rect x="222" y="277" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="256" y="302" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">5</text>
+<rect x="296" y="277" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="330" y="302" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">5</text>
+<rect x="370" y="277" width="68.00" height="39" fill="#c4e1e3" rx="4"/>
+<text x="404" y="302" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">2</text>
+<rect x="444" y="277" width="68.00" height="39" fill="#2e838c" rx="4"/>
+<text x="478" y="302" font-size="17" font-weight="600" text-anchor="middle" fill="white">8</text>
+<rect x="518" y="277" width="68.00" height="39" fill="#c4e1e3" rx="4"/>
+<text x="552" y="302" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">4</text>
+<rect x="592" y="277" width="68.00" height="39" fill="#c4e1e3" rx="4"/>
+<text x="626" y="302" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">3</text>
+<rect x="666" y="277" width="68.00" height="39" fill="#2e838c" rx="4"/>
+<text x="700" y="302" font-size="17" font-weight="600" text-anchor="middle" fill="white">9</text>
+<rect x="740" y="277" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="774" y="302" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">7</text>
+<rect x="814" y="277" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="848" y="302" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">7</text>
+<rect x="888" y="277" width="68.00" height="39" fill="#2e838c" rx="4"/>
+<text x="922" y="302" font-size="17" font-weight="600" text-anchor="middle" fill="white">9</text>
+<rect x="962" y="277" width="68.00" height="39" fill="#c4e1e3" rx="4"/>
+<text x="996" y="302" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">3</text>
+<text x="47" y="347" font-size="17" font-weight="650" text-anchor="start" fill="#153447">AVAX</text>
+<rect x="148" y="322" width="68.00" height="39" fill="#c4e1e3" rx="4"/>
+<text x="182" y="347" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">2</text>
+<rect x="222" y="322" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="256" y="347" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">6</text>
+<rect x="296" y="322" width="68.00" height="39" fill="#2e838c" rx="4"/>
+<text x="330" y="347" font-size="17" font-weight="600" text-anchor="middle" fill="white">8</text>
+<rect x="370" y="322" width="68.00" height="39" fill="#c4e1e3" rx="4"/>
+<text x="404" y="347" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">4</text>
+<rect x="444" y="322" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="478" y="347" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">6</text>
+<rect x="518" y="322" width="68.00" height="39" fill="#c4e1e3" rx="4"/>
+<text x="552" y="347" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">3</text>
+<rect x="592" y="322" width="68.00" height="39" fill="#c4e1e3" rx="4"/>
+<text x="626" y="347" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">4</text>
+<rect x="666" y="322" width="68.00" height="39" fill="#2e838c" rx="4"/>
+<text x="700" y="347" font-size="17" font-weight="600" text-anchor="middle" fill="white">10</text>
+<rect x="740" y="322" width="68.00" height="39" fill="#125661" rx="4"/>
+<text x="774" y="347" font-size="17" font-weight="600" text-anchor="middle" fill="white">12</text>
+<rect x="814" y="322" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="848" y="347" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">7</text>
+<rect x="888" y="322" width="68.00" height="39" fill="#2e838c" rx="4"/>
+<text x="922" y="347" font-size="17" font-weight="600" text-anchor="middle" fill="white">9</text>
+<rect x="962" y="322" width="68.00" height="39" fill="#edf3f4" rx="4"/>
+<text x="996" y="347" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">1</text>
+<text x="47" y="392" font-size="17" font-weight="650" text-anchor="start" fill="#153447">LINK</text>
+<rect x="148" y="367" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="182" y="392" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">5</text>
+<rect x="222" y="367" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="256" y="392" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">6</text>
+<rect x="296" y="367" width="68.00" height="39" fill="#2e838c" rx="4"/>
+<text x="330" y="392" font-size="17" font-weight="600" text-anchor="middle" fill="white">10</text>
+<rect x="370" y="367" width="68.00" height="39" fill="#edf3f4" rx="4"/>
+<text x="404" y="392" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">0</text>
+<rect x="444" y="367" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="478" y="392" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">7</text>
+<rect x="518" y="367" width="68.00" height="39" fill="#c4e1e3" rx="4"/>
+<text x="552" y="392" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">4</text>
+<rect x="592" y="367" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="626" y="392" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">6</text>
+<rect x="666" y="367" width="68.00" height="39" fill="#c4e1e3" rx="4"/>
+<text x="700" y="392" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">4</text>
+<rect x="740" y="367" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="774" y="392" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">7</text>
+<rect x="814" y="367" width="68.00" height="39" fill="#2e838c" rx="4"/>
+<text x="848" y="392" font-size="17" font-weight="600" text-anchor="middle" fill="white">9</text>
+<rect x="888" y="367" width="68.00" height="39" fill="#86c3c6" rx="4"/>
+<text x="922" y="392" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">7</text>
+<rect x="962" y="367" width="68.00" height="39" fill="#edf3f4" rx="4"/>
+<text x="996" y="392" font-size="17" font-weight="600" text-anchor="middle" fill="#153447">1</text>
+<rect x="24" y="448" width="551.00" height="318" fill="white" rx="4"/>
+<text x="47" y="486" font-size="21" font-weight="650" text-anchor="start" fill="#153447">Selección por contrato</text>
+<rect x="47" y="507" width="13.00" height="13" fill="#126e75" rx="4"/>
+<text x="67" y="519" font-size="15" font-weight="400" text-anchor="start" fill="#153447">Con control</text>
+<rect x="200" y="507" width="13.00" height="13" fill="#6d88a1" rx="4"/>
+<text x="220" y="519" font-size="15" font-weight="400" text-anchor="start" fill="#153447">Sin control</text>
+<rect x="355" y="507" width="13.00" height="13" fill="#c5793a" rx="4"/>
+<text x="375" y="519" font-size="15" font-weight="400" text-anchor="start" fill="#153447">Superpuestos</text>
+<text x="47" y="562" font-size="16" font-weight="650" text-anchor="start" fill="#153447">BTC</text>
+<rect x="116" y="547" width="100.57" height="18" fill="#126e75" rx="4"/>
+<rect x="216.5681818181818" y="547" width="110.80" height="18" fill="#6d88a1" rx="4"/>
+<rect x="327.3636363636364" y="547" width="42.61" height="18" fill="#c5793a" rx="4"/>
+<text x="551" y="562" font-size="16" font-weight="500" text-anchor="end" fill="#153447">59 de 149</text>
+<text x="47" y="603" font-size="16" font-weight="650" text-anchor="start" fill="#153447">ETH</text>
+<rect x="116" y="588" width="117.61" height="18" fill="#126e75" rx="4"/>
+<rect x="233.61363636363637" y="588" width="117.61" height="18" fill="#6d88a1" rx="4"/>
+<rect x="351.22727272727275" y="588" width="64.77" height="18" fill="#c5793a" rx="4"/>
+<text x="551" y="603" font-size="16" font-weight="500" text-anchor="end" fill="#153447">69 de 176</text>
+<text x="47" y="644" font-size="16" font-weight="650" text-anchor="start" fill="#153447">NEAR</text>
+<rect x="116" y="629" width="109.09" height="18" fill="#126e75" rx="4"/>
+<rect x="225.0909090909091" y="629" width="78.41" height="18" fill="#6d88a1" rx="4"/>
+<rect x="303.5" y="629" width="40.91" height="18" fill="#c5793a" rx="4"/>
+<text x="551" y="644" font-size="16" font-weight="500" text-anchor="end" fill="#153447">64 de 134</text>
+<text x="47" y="685" font-size="16" font-weight="650" text-anchor="start" fill="#153447">AVAX</text>
+<rect x="116" y="670" width="122.73" height="18" fill="#126e75" rx="4"/>
+<rect x="238.72727272727275" y="670" width="75.00" height="18" fill="#6d88a1" rx="4"/>
+<rect x="313.72727272727275" y="670" width="51.14" height="18" fill="#c5793a" rx="4"/>
+<text x="551" y="685" font-size="16" font-weight="500" text-anchor="end" fill="#153447">72 de 146</text>
+<text x="47" y="726" font-size="16" font-weight="650" text-anchor="start" fill="#153447">LINK</text>
+<rect x="116" y="711" width="112.50" height="18" fill="#126e75" rx="4"/>
+<rect x="228.5" y="711" width="78.41" height="18" fill="#6d88a1" rx="4"/>
+<rect x="306.9090909090909" y="711" width="51.14" height="18" fill="#c5793a" rx="4"/>
+<text x="551" y="726" font-size="16" font-weight="500" text-anchor="end" fill="#153447">66 de 142</text>
+<rect x="595" y="448" width="481.00" height="318" fill="white" rx="4"/>
+<text x="618" y="486" font-size="21" font-weight="650" text-anchor="start" fill="#153447">Efecto mínimo detectable</text>
+<text x="618" y="519" font-size="16" font-weight="400" text-anchor="start" fill="#153447">Cota conjunta de potencia del 80 %   ·   pb</text>
+<text x="618" y="554" font-size="16" font-weight="600" text-anchor="start" fill="#153447">Objetivo previo</text>
+<text x="1050" y="554" font-size="16" font-weight="600" text-anchor="end" fill="#153447">20,00 pb</text>
+<rect x="618" y="565" width="126.28" height="15" fill="#c5793a" rx="4"/>
+<text x="618" y="623" font-size="16" font-weight="600" text-anchor="start" fill="#153447">Grupos independientes</text>
+<text x="1050" y="623" font-size="16" font-weight="600" text-anchor="end" fill="#153447">65,47 pb</text>
+<rect x="618" y="634" width="413.41" height="15" fill="#126e75" rx="4"/>
+<text x="618" y="692" font-size="16" font-weight="600" text-anchor="start" fill="#153447">Con dependencia</text>
+<text x="1050" y="692" font-size="16" font-weight="600" text-anchor="end" fill="#153447">68,42 pb</text>
+<rect x="618" y="703" width="432.00" height="15" fill="#126e75" rx="4"/>
+<text x="28" y="803" font-size="16" font-weight="400" text-anchor="start" fill="#153447">Cada par enfrenta dos caídas del mismo activo. Los eventos de varios activos pueden pertenecer al mismo grupo.</text>
+</g></svg>

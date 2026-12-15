@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.0 · Open Interest Shock & Recovery
+
+- [Protocolo previo](docs/protocolo-0.22.0.md), [presupuesto](docs/presupuesto-0.22.0.md) e [inventario](results/oi-0.22.0/inventory.csv) de 3.654 ZIP de métricas verificadas. Se controlan unidades, huecos y disponibilidad temporal supuesta.
+- [Preflight de OI-01](docs/factibilidad-0.22.0.md) con controles históricos, bloques conjuntos y [gráficos](docs/oi-0.22.0.svg). Los 330 pares representan 233 grupos. Potencia insuficiente para 20 pb, clasificación B sin medir retornos posteriores.
+- [Informe](docs/informe-0.22.0.md) con limitaciones y próximos pasos. Pasaron 522 pruebas y coincidieron las réplicas. Se conservaron CML-01, L2I-01 y la reserva de 2025.
+
 ## 0.21.0 · Cross-Market Lead-Lag Research
 
 [Commit de implementación verificado en main](https://github.com/Muriciod/quant-backtest/commit/491a361020d6473bc846ddabc3c3d1d343e104fc) · `491a361020d6473bc846ddabc3c3d1d343e104fc` · 496 pruebas aprobadas.

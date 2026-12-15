@@ -1,0 +1,96 @@
+{
+  "active_days": 194,
+  "block_days": 7,
+  "catalog": "4b5221986b193b5e770d36c6e4635d97988f44ce8eaead8f30edfed8644b7df9",
+  "clocks": 286,
+  "counts": {
+    "contraction": 2167,
+    "drop": 4369,
+    "eligible": 42961,
+    "groups": 233,
+    "joint": 747,
+    "overlap": 147,
+    "paired": 330,
+    "unmatched": 270
+  },
+  "decision": "B",
+  "delayed_events": 747,
+  "delayed_pairs": 330,
+  "draws": 10000,
+  "frequency": true,
+  "frequency_intervals": {
+    "contraction": {
+      "high": 0.055930265991118534,
+      "low": 0.045594067023127106,
+      "value": 0.05044109773981052
+    },
+    "drop": {
+      "high": 0.11126862375305266,
+      "low": 0.09348069603309997,
+      "value": 0.10169688787504946
+    },
+    "groups": {
+      "high": 0.006097298456025907,
+      "low": 0.004915115722813137,
+      "value": 0.005423523660994856
+    },
+    "joint": {
+      "high": 0.01945689497250925,
+      "low": 0.01537520158421446,
+      "value": 0.017387863411000674
+    },
+    "overlap": {
+      "high": 0.0042869076734776785,
+      "low": 0.0025284785301571454,
+      "value": 0.0034217080607993294
+    },
+    "paired": {
+      "high": 0.0086539144040176,
+      "low": 0.006950105009735962,
+      "value": 0.00768138544261074
+    },
+    "unmatched": {
+      "high": 0.007220419182456125,
+      "low": 0.005239361715963526,
+      "value": 0.006284769907590605
+    }
+  },
+  "inventory": "2981c08022196248be61d558ff9523c3b1681d9e26d3039395e458f74638c68e",
+  "match_rate": 0.55,
+  "max_assets": 5,
+  "months": 12,
+  "multiactive_groups": 75,
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "panel": "ea15199078c1c017bbf64fceb5e129d26ebcf2293968f861df677b61fa42befc",
+  "power": {
+    "dependent": {
+      "effective_excess": 212.38828419763325,
+      "effective_net": 216.48058058856367,
+      "excess": 0.18644187605348,
+      "excess_sd": 386.6847300309204,
+      "joint_lower": 0.0,
+      "mde_bp": 68.41751483594076,
+      "net": 0.27761980348829884,
+      "net_sd": 278.9441153983523
+    },
+    "independent": {
+      "effective_excess": 233,
+      "effective_net": 233,
+      "excess": 0.19617709993247984,
+      "excess_sd": 386.6847300309204,
+      "joint_lower": 0.0,
+      "mde_bp": 65.47329811914155,
+      "net": 0.2910168107562862,
+      "net_sd": 278.9441153983523
+    }
+  },
+  "powered": false,
+  "protocol": "80b834b2e9828724a57923657b4e9e71903a44155d61ee2ecd287e94e18e51a8",
+  "python": "3.11.8",
+  "quality": true,
+  "retained": 600,
+  "seed": 2200,
+  "simultaneous": 36,
+  "top_five_days_groups": 11
+}

@@ -1,4 +1,4 @@
-# Quant Backtest 0.21.0 · Cross-Market Lead-Lag Research
+# Quant Backtest 0.22.0 · Open Interest Shock & Recovery
 
 Simulador histórico basado en eventos para evaluar estrategias sobre velas OHLCV. Su objetivo es verificar la calidad de la simulación y facilitar experimentos reproducibles. Los resultados históricos por sí solos no permiten inferir rentabilidad futura.
 
@@ -21,6 +21,20 @@ En Linux o macOS usá `.venv/bin/python` y `.venv/bin/quant-backtest`. También 
 La ruta `data.csv` es relativa al TOML, salvo que sea absoluta. `--output` se resuelve desde el directorio de ejecución y por defecto apunta a `results/backtest`. Elegí un directorio nuevo para repetir una corrida. Los archivos se publican juntos y las corridas repetidas con el mismo TOML, los mismos bytes del CSV y el mismo entorno producen reportes idénticos. `experiment.json` guarda los parámetros efectivos, las versiones de software y el SHA-256 del CSV.
 
 La [auditoría de herramientas](docs/tooling-audit.md) reúne los benchmarks locales, los skills de auditoría y la configuración opcional de Context7.
+
+## Open Interest Shock & Recovery · 0.22.0
+
+**OI-01 · B, evidencia insuficiente.** En 2024 hubo 747 caídas horarias con contracción extraordinaria de interés abierto. Los 330 pares comparables formaron 233 grupos temporales. La potencia para detectar 20 pb de exceso a ocho horas fue 18,64 % con dependencia. El protocolo detuvo el estudio antes de calcular retornos. No hay estimación de rentabilidad ni estrategia. L2I-01 sigue pendiente de factibilidad.
+
+[Informe](docs/informe-0.22.0.md) · [Protocolo previo](docs/protocolo-0.22.0.md) · [Factibilidad](docs/factibilidad-0.22.0.md) · [Gráficos](docs/oi-0.22.0.svg) · [Inventario](results/oi-0.22.0/inventory.csv) · [Resultados](results/oi-0.22.0/preflight.json)
+
+El primer comando reconstruye los gráficos con los resúmenes del clon. Los siguientes verifican los originales y repiten el preflight en un directorio nuevo con la [caché histórica](docs/informe-0.22.0.md#reproducción-local). No usan red.
+
+```powershell
+python -m research.figures_0220 results/oi-0.22.0 results/oi-local.svg
+python -m research.oi_data_0220
+python -m research.oi_0220 results/oi-local
+```
 
 ## Cross-Market Lead-Lag Research · 0.21.0
 

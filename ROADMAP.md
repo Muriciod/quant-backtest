@@ -124,6 +124,11 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 - Conservar [registro](docs/protocolo-0.21.0.md) y resultados. No invertir la dirección ni elegir activos u horizontes retrospectivamente. Una investigación distinta requerirá mecanismo independiente, preflight y datos adecuados. Mantener 2025 reservado.
 - L2I-01 sigue pendiente de factibilidad con sus condiciones originales. Permanecen pendientes la estabilidad temporal y la capacidad de almacenamiento del piloto.
 
+## 0.22.0 · Open Interest Shock & Recovery
+
+- [OI-01](docs/informe-0.22.0.md) se detuvo en el preflight con clasificación B. Los 233 grupos superaron el mínimo de frecuencia. El [efecto mínimo detectable](docs/factibilidad-0.22.0.md) fue 68,42 pb con dependencia, por encima de la meta de 20 pb. Sin retornos posteriores.
+- Antes de una réplica, acreditar disponibilidad temporal y proyectar potencia sobre una muestra independiente. Preservar el [registro](docs/protocolo-0.22.0.md), los eventos sin control, la reserva de 2025 y la separación de L2I-01.
+
 ## Criterios para investigaciones posteriores
 
 - Para una hipótesis independiente, registrar primero el mecanismo, el calendario, la incertidumbre, los costos y la regla de decisión. El signo inverso de CSM-01 y los regímenes que rindieron mejor ya se observaron y no son pruebas independientes.
