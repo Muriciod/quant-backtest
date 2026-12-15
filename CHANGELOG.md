@@ -1,5 +1,9 @@
 # Changelog
 
+## Cambios posteriores a 0.19.0
+
+- [Auditoría de herramientas](docs/tooling-audit.md) con benchmarks reproducibles de Parquet y replay, y dos skills locales de auditoría científica e integridad L2.
+
 ## 0.19.0 · Almacenamiento y confiabilidad de la captura L2
 
 [Commit de la versión verificado en main](https://github.com/Muriciod/quant-backtest/commit/14b9159b3535118db8f98c44e4246a6e78caf8f9) · `14b9159b3535118db8f98c44e4246a6e78caf8f9`

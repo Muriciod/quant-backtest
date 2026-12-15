@@ -10,6 +10,7 @@ La línea principal es **Systematic Day Trading**. La línea complementaria es *
 
 - Priorizá la precisión, la reproducibilidad y la simplicidad. Evitá la sobreingeniería, conservá las pruebas existentes y documentá las decisiones técnicas y sus limitaciones.
 - Aplicá Ponytail por defecto. Usá las habilidades relevantes de Superpowers cuando el alcance o el riesgo justifiquen planificación, depuración o verificación estructurada.
+- Para una auditoría específica, consultá [quant-research-audit](.agents/skills/quant-research-audit/SKILL.md) o [l2-data-integrity](.agents/skills/l2-data-integrity/SKILL.md) según el trabajo.
 - Priorizá la precisión contable y temporal. Las estrategias reciben la vela completada al cierre. Las órdenes se intentan primero en una apertura posterior usando únicamente información disponible en ese evento.
 - Conservá las fechas en UTC, auditá todas las órdenes y rechazá datos defectuosos explícitamente. Usá `Decimal` para contabilidad y documentá cambios en costos, redondeos o convenciones estadísticas.
 - Mantené el motor independiente de estrategias, activos y proveedores. Usá NumPy, Pandas y la biblioteca estándar cuando alcancen.

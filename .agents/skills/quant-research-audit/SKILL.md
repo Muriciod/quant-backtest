@@ -1,0 +1,13 @@
+---
+name: quant-research-audit
+description: Auditá causalidad, sesgos, inferencia estadística y reproducibilidad de investigaciones cuantitativas de Quant Backtest cuando se revisen protocolos, señales, controles o resultados ya registrados.
+---
+
+# Auditoría de investigación cuantitativa
+
+1. Identificá la hipótesis, el estado de la investigación y su protocolo versionado. Contrastá universo elegible, calendario, partición temporal, ventanas, controles, costos, familia de contrastes y regla de decisión con lo que ejecuta el código. Registrá las discrepancias y el efecto que podrían tener. Aplicá [AGENTS.md](../../../AGENTS.md) antes de acceder a datos o iniciar una réplica.
+2. Trazá cada entrada hasta el instante en que estuvo disponible y la versión que se conocía entonces. Separá tiempo del evento, disponibilidad, formación de señal y ejecución. Verificá revisiones tardías, cobertura por activo, ventanas de entrenamiento y calentamiento, y que el universo pueda justificarse con información de la época. En una prueba sintética, cambiá solo los registros posteriores al corte y comprobá que las señales y órdenes del prefijo sean idénticas. Incluí un empate de timestamps si el orden de eventos afecta la disponibilidad.
+3. Conciliá recuentos y exclusiones con una comprobación independiente. Verificá el calendario, la potencia previa y las condiciones de parada antes de crear etiquetas. Contrastá cada estimando con su control causal sobre cortes comunes. Conservá la dependencia del remuestreo con bloques contiguos e índices conjuntos solo en series alineadas. Incluí los ensayos fallidos en la familia que define el protocolo y mantené los escenarios de sensibilidad fuera de la regla de decisión.
+4. Registrá commit, versión de datos y hashes, comando, versiones de las bibliotecas, semilla, recuentos de entrada y salida y artefactos generados. Una réplica usa una salida nueva. Compará resultados fila por fila o con un hash canónico y localizá la primera divergencia antes de explicar diferencias agregadas. Informá por separado las discrepancias de medición, inferencia y costos que cambien la conclusión registrada.
+
+Consultá el [registro de robustez](../../../docs/protocolo-0.4.0.md) para familia completa, Reality Check, Holm y walk-forward, y el [registro FPR-01](../../../docs/protocolo-0.16.0.md) para controles y remuestreo conjunto. Para L2I-01, usá [la condición de parada](../../../docs/protocolo-0.17.0.md) y [el calendario prospectivo](../../../docs/protocolo-0.18.0.md). Reutilizá `src/quant_backtest/walk_forward.py`, `src/quant_backtest/bootstrap.py` y las comprobaciones de `tests/test_validation.py`, `tests/test_calibration.py` y `tests/test_flow_inference.py` según corresponda.

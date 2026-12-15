@@ -20,6 +20,8 @@ En Linux o macOS usá `.venv/bin/python` y `.venv/bin/quant-backtest`. También 
 
 La ruta `data.csv` es relativa al TOML, salvo que sea absoluta. `--output` se resuelve desde el directorio de ejecución y por defecto apunta a `results/backtest`. Elegí un directorio nuevo para repetir una corrida. Los archivos se publican juntos y las corridas repetidas con el mismo TOML, los mismos bytes del CSV y el mismo entorno producen reportes idénticos. `experiment.json` guarda los parámetros efectivos, las versiones de software y el SHA-256 del CSV.
 
+La [auditoría de herramientas](docs/tooling-audit.md) reúne los benchmarks locales, los skills de auditoría y la configuración opcional de Context7.
+
 ## Captura en vivo · 0.19.0
 
 Solo BTCUSDT y ETHUSDT perpetuos de Binance USDⓈ-M, en primer plano y sin credenciales. **L2I-01 continúa en piloto técnico**. El reloj del equipo falló la comprobación. Ninguna captura se inicia automáticamente. [Mediciones, límites y pruebas](docs/informe-0.19.0.md) · [Protocolo](docs/protocolo-0.17.0.md) · [Calendario](docs/protocolo-0.18.0.md).

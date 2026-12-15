@@ -110,6 +110,8 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 
 ## 0.20.0 · Factibilidad antes de inferencia
 
+- Usar la [auditoría de herramientas](docs/tooling-audit.md) como referencia de replay y consultas. Evaluar derivados columnares ante una consulta recurrente y medirlos con la cobertura disponible de un piloto autorizado.
+
 - Sincronizar Windows con autorización y repetir la comprobación. Tras aprobar reloj, capacidad y permiso, ejecutar el [piloto de 24 horas](README.md#reloj-de-windows-y-piloto-de-24-horas-pendiente) solo con BTC y ETH. Medir la renovación por alcance, errores de red, financiación efectiva y tasas de almacenamiento durante actividad variable. Dimensionar un volumen externo y copias antes de la campaña.
 
 - Comprobar el reloj UTC, la continuidad durante varios días y el espacio externo antes de una campaña manual. Auditar los 181 días del primer semestre de 2027, incluidos días ausentes. Exigir al menos 90 días comunes completos, cobertura y potencia registradas antes de autorizar otra fase. No mezclar pilotos ni proveedores con la muestra prospectiva.
