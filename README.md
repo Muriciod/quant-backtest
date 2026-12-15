@@ -1,8 +1,10 @@
-# Quant Backtest 0.23.0 · Research Program Audit & Statistical Calibration
+# Quant Backtest 0.24.0 · Research Feasibility & Strategic Decision
 
-**Estado de investigación.** Se recomienda pausar nuevas evaluaciones económicas hasta disponer de una pregunta independiente, datos suficientes y una reserva confirmatoria viable. OI-01 permanece sin retornos posteriores y L2I-01 pendiente de factibilidad. Todo 2025 sigue cerrado.
+**Investigación en pausa.** La revisión de tres mecanismos independientes concluyó sin candidatos GO. La reapertura requiere insumos verificables, presupuesto suficiente y una reserva confirmatoria viable. OI-01 permanece sin retornos posteriores y L2I-01 pendiente de factibilidad. Todo 2025 sigue cerrado.
 
-[Resumen ejecutivo](docs/informe-0.23.0.md) · [Auditoría y costos](docs/research-audit.md) · [Registro](results/research-audit-0.23.0/hypotheses.csv) · [Reutilización](docs/reutilizacion-0.23.0.svg) · [Factibilidad](results/research-audit-0.23.0/feasibility.csv) · [Calibración sintética y reproducción](docs/statistical-calibration.md) · [Política propuesta](docs/research-policy.md)
+[Decisión ejecutiva](docs/informe-0.24.0.md) · [Fuentes y factibilidad](docs/feasibility-0.24.0.md) · [Matriz de decisión](results/feasibility-0.24.0/decision_matrix.csv) · [Política vigente](docs/research-policy.md)
+
+[Auditoría de 0.23.0](docs/informe-0.23.0.md) · [Economía histórica](docs/research-audit.md) · [Registro](results/research-audit-0.23.0/hypotheses.csv) · [Reutilización](docs/reutilizacion-0.23.0.svg) · [Factibilidad por modalidad](results/research-audit-0.23.0/feasibility.csv) · [Calibración sintética y reproducción](docs/statistical-calibration.md)
 
 Simulador histórico basado en eventos para evaluar estrategias sobre velas OHLCV. Su objetivo es verificar la calidad de la simulación y facilitar experimentos reproducibles. Los resultados históricos por sí solos no permiten inferir rentabilidad futura.
 

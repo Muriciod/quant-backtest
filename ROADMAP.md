@@ -133,11 +133,11 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 
 - [Registro y auditoría del programa](docs/research-audit.md), [calibración externa sintética](docs/statistical-calibration.md) y [política propuesta](docs/research-policy.md). Mantener la pausa de nuevas evaluaciones económicas hasta que una propuesta supere las condiciones científicas y de recursos.
 
-## Prioridades condicionadas desde 0.24.0
+## 0.24.0 · Factibilidad y decisión estratégica
 
-1. Revisar novedad, literatura, costos, presupuesto, potencia de la decisión y posibilidad de una reserva independiente. Si ninguna pregunta resulta factible, terminar la revisión sin nuevos backtests.
-2. Comparar documentalmente swing cuantitativo de baja rotación y mecanismos no direccionales nuevos. En Systematic Day Trading exigir margen bruto y controles incrementales antes de destinar recursos a ejecución realista.
-3. Mantener L2I-01 pendiente con su calendario y límites originales. Aplazar scalping y una eventual simulación de cuentas de fondeo según las [dependencias y condiciones de parada](docs/informe-0.23.0.md).
+- [Revisión documental](docs/feasibility-0.24.0.md) completada sin candidatos GO. [Pausar la búsqueda](docs/informe-0.24.0.md) y conservar el trabajo. Sin protocolo nuevo, calendario de backtests, adquisiciones ni campaña L2.
+- DES-01 requiere restricciones de transferencia históricas versionadas. VEN-01 requiere contratos individuales, garantías y suficientes vencimientos. MON-01 requiere medición contemporánea de sorpresas y ejecución en noticias. Ver [matriz y condiciones de reapertura](results/feasibility-0.24.0/decision_matrix.csv).
+- Reconsiderar solo ante evidencia nueva que permita cumplir la [política adoptada](docs/research-policy.md), incluida una reserva independiente. Mantener L2I-01 pendiente con su calendario original y OI-01 sin etiquetas. Aplazar simulación de fondeo hasta contar con evidencia independiente y supuestos de ejecución verificados.
 
 ## Criterios para investigaciones posteriores
 

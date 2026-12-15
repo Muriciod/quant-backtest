@@ -30,6 +30,17 @@ La línea principal es **Systematic Day Trading**. La línea complementaria es *
 - OI-01 se detuvo en el preflight de 0.22.0 por potencia insuficiente (B). Preservá su registro y su muestra sin etiquetas posteriores. Mantené la distinción entre cantidad abierta y valor monetario, sin inferir liquidaciones, rellenar huecos ni anticipar la publicación.
 - Conservá cada original de mercado y su procedencia fuera de los resultados procesados. Mantené fuera del proyecto el trading real, las credenciales, la optimización automatizada y el aprendizaje automático. No operes con dinero real ni conectes cuentas financieras reales.
 
+## Política científica desde 0.24.0
+
+Aplicá en orden la [política de investigación](docs/research-policy.md) a preguntas nuevas. Las restricciones anteriores y cualquier condición más estricta siguen vigentes. No reabras protocolos, reservas ni decisiones históricas.
+
+1. Antes de estudiar eventos, registrá ID, familia, responsable, fecha UTC, mecanismo, contraparte, predicción, rival y refutación. Contrastá literatura original y contraria, [antecedentes](results/research-audit-0.23.0/hypotheses.csv), [reutilización](results/research-audit-0.23.0/reuse.csv) y [decisiones posteriores](results/feasibility-0.24.0/decision_matrix.csv). Conservá cada intento, variante dependiente y parada, aun sin etiquetas. Una nueva frecuencia, salida, dirección, moneda o parámetro por sí solos no acreditan novedad.
+2. Documentá cobertura contemporánea, alta y baja, reloj de publicación y recepción, ejecución, costos completos base y adversos, efecto mínimo neto y diferencial y reserva confirmatoria independiente viable. Una muestra vista sigue consumida. Mantené todo 2025 fuera incluso de selección y factibilidad.
+3. Para revisión documental y preflight local por idea en conjunto, límite inicial de 8 horas humanas, 2 horas de CPU, 1 GiB adicional, cero adquisiciones y cero descargas de mercado. Registrá límites de tiempo, red, disco, copia y dinero antes de empezar. Pausá al agotarlos. Un cambio de presupuesto requiere registro previo y las autorizaciones correspondientes.
+4. En revisión documental, GO solo justifica preparar un protocolo y preflight posteriores. INDETERMINADA exige identificar una comprobación limitada. NO-GO detiene el gasto actual. No promedies requisitos obligatorios. Sin propuesta apta, pausá la búsqueda hasta que cambie un impedimento verificable.
+5. Antes de contar eventos publicá y verificá en Git el protocolo con particiones, purga, comparadores, familia, escenarios, incertidumbre de simulación y paradas. Sin etiquetas, comprobá balance, dependencia, nulas completas y parciales y potencia de la decisión conjunta según la política. Publicá el veredicto del preflight antes de evaluar. Un requisito irresuelto obliga a parar. Preservá también resultados adversos y controles ausentes.
+6. Separá evaluación exploratoria de confirmación. Antes de la única apertura autorizada de una reserva, congelá código, supuestos y decisión. Registrá cada acceso y el consumo de la muestra aun si falla. No rescates una especificación con sensibilidades posteriores.
+
 ## Gestión automática de Git y GitHub
 
 Antes de comenzar cada tarea:
