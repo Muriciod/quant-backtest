@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" width="1120" height="840">
+<title>CML-01 · Correlación, precisión y economía a una hora</title>
+<rect width="1120" height="840" fill="#eff4f6"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#173345">
+<text x="24" y="42" font-size="28" font-weight="700" text-anchor="start" fill="#173345">CML-01   /   ¿Anticipó BTC el movimiento de la hora siguiente?</text>
+<text x="24" y="75" font-size="18" font-weight="400" text-anchor="start" fill="#173345">Perpetuos USDT   ·   Evaluación de 2024   ·   2.243 eventos comunes   ·   S1 y S2 indican semestres</text>
+<g transform="translate(24 102)"><rect width="528" height="330" rx="12" fill="white"/>
+<text x="20" y="34" font-size="21" font-weight="650" text-anchor="start" fill="#173345">Correlación con BTC</text>
+<text x="20" y="58" font-size="15" font-weight="400" text-anchor="start" fill="#536977">Pearson en los eventos seleccionados</text>
+<path d="M103.30 100v218" stroke="#92a8b3"/>
+<text x="20" y="128" font-size="16" font-weight="400" text-anchor="start" fill="#173345">ETH</text>
+<text x="20" y="171" font-size="16" font-weight="400" text-anchor="start" fill="#173345">NEAR</text>
+<text x="20" y="214" font-size="16" font-weight="400" text-anchor="start" fill="#173345">AVAX</text>
+<text x="20" y="257" font-size="16" font-weight="400" text-anchor="start" fill="#173345">LINK</text>
+<text x="20" y="300" font-size="16" font-weight="650" text-anchor="start" fill="#173345">Panel</text>
+<text x="98" y="86" font-size="15" font-weight="650" text-anchor="start" fill="#146381">Misma hora</text>
+<rect x="103.30" y="109" width="304.70" height="10" rx="2" fill="#146381"/>
+<text x="504" y="119" font-size="15" font-weight="600" text-anchor="end" fill="#146381">0,8821</text>
+<rect x="103.30" y="152" width="267.57" height="10" rx="2" fill="#146381"/>
+<text x="504" y="162" font-size="15" font-weight="600" text-anchor="end" fill="#146381">0,7746</text>
+<rect x="103.30" y="195" width="285.29" height="10" rx="2" fill="#146381"/>
+<text x="504" y="205" font-size="15" font-weight="600" text-anchor="end" fill="#146381">0,8259</text>
+<rect x="103.30" y="238" width="270.85" height="10" rx="2" fill="#146381"/>
+<text x="504" y="248" font-size="15" font-weight="600" text-anchor="end" fill="#146381">0,7841</text>
+<rect x="103.30" y="281" width="276.67" height="10" rx="2" fill="#146381"/>
+<text x="504" y="291" font-size="15" font-weight="600" text-anchor="end" fill="#146381">0,8009</text>
+<text x="293" y="86" font-size="15" font-weight="650" text-anchor="start" fill="#ad4426">Hora siguiente</text>
+<rect x="103.21" y="127" width="0.09" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="137" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">−0,0003</text>
+<rect x="98.00" y="170" width="5.30" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="180" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">−0,0153</text>
+<rect x="103.30" y="213" width="2.64" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="223" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">0,0076</text>
+<rect x="103.30" y="256" width="2.90" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="266" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">0,0084</text>
+<rect x="103.12" y="299" width="0.18" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="309" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">−0,0005</text>
+</g>
+<g transform="translate(568 102)"><rect width="528" height="330" rx="12" fill="white"/>
+<text x="20" y="34" font-size="21" font-weight="650" text-anchor="start" fill="#173345">Mejora de precisión al incluir BTC</text>
+<text x="20" y="58" font-size="15" font-weight="400" text-anchor="start" fill="#536977">MSE del control menos MSE ampliado, en pb²</text>
+<path d="M355.41 100v218" stroke="#92a8b3"/>
+<text x="20" y="128" font-size="16" font-weight="400" text-anchor="start" fill="#173345">ETH</text>
+<text x="20" y="171" font-size="16" font-weight="400" text-anchor="start" fill="#173345">NEAR</text>
+<text x="20" y="214" font-size="16" font-weight="400" text-anchor="start" fill="#173345">AVAX</text>
+<text x="20" y="257" font-size="16" font-weight="400" text-anchor="start" fill="#173345">LINK</text>
+<text x="20" y="300" font-size="16" font-weight="650" text-anchor="start" fill="#173345">Panel</text>
+<text x="98" y="86" font-size="15" font-weight="650" text-anchor="start" fill="#146381">S1</text>
+<rect x="343.45" y="109" width="11.95" height="10" rx="2" fill="#146381"/>
+<text x="504" y="119" font-size="15" font-weight="600" text-anchor="end" fill="#146381">−6,51</text>
+<rect x="215.32" y="152" width="140.08" height="10" rx="2" fill="#146381"/>
+<text x="504" y="162" font-size="15" font-weight="600" text-anchor="end" fill="#146381">−76,28</text>
+<rect x="98.00" y="195" width="257.41" height="10" rx="2" fill="#146381"/>
+<text x="504" y="205" font-size="15" font-weight="600" text-anchor="end" fill="#146381">−140,17</text>
+<rect x="151.51" y="238" width="203.90" height="10" rx="2" fill="#146381"/>
+<text x="504" y="248" font-size="15" font-weight="600" text-anchor="end" fill="#146381">−111,03</text>
+<rect x="202.07" y="281" width="153.33" height="10" rx="2" fill="#146381"/>
+<text x="504" y="291" font-size="15" font-weight="600" text-anchor="end" fill="#146381">−83,50</text>
+<text x="293" y="86" font-size="15" font-weight="650" text-anchor="start" fill="#ad4426">S2</text>
+<rect x="355.41" y="127" width="32.68" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="137" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">17,80</text>
+<rect x="355.41" y="170" width="15.54" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="180" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">8,46</text>
+<rect x="355.41" y="213" width="52.59" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="223" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">28,64</text>
+<rect x="355.41" y="256" width="30.34" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="266" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">16,52</text>
+<rect x="355.41" y="299" width="32.79" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="309" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">17,85</text>
+</g>
+<g transform="translate(24 447)"><rect width="528" height="330" rx="12" fill="white"/>
+<text x="20" y="34" font-size="21" font-weight="650" text-anchor="start" fill="#173345">Retorno neto por semestre</text>
+<text x="20" y="58" font-size="15" font-weight="400" text-anchor="start" fill="#536977">Escenario base, en pb por evento</text>
+<path d="M408.00 100v218" stroke="#92a8b3"/>
+<text x="20" y="128" font-size="16" font-weight="400" text-anchor="start" fill="#173345">ETH</text>
+<text x="20" y="171" font-size="16" font-weight="400" text-anchor="start" fill="#173345">NEAR</text>
+<text x="20" y="214" font-size="16" font-weight="400" text-anchor="start" fill="#173345">AVAX</text>
+<text x="20" y="257" font-size="16" font-weight="400" text-anchor="start" fill="#173345">LINK</text>
+<text x="20" y="300" font-size="16" font-weight="650" text-anchor="start" fill="#173345">Panel</text>
+<text x="98" y="86" font-size="15" font-weight="650" text-anchor="start" fill="#146381">S1</text>
+<rect x="220.90" y="109" width="187.10" height="10" rx="2" fill="#146381"/>
+<text x="504" y="119" font-size="15" font-weight="600" text-anchor="end" fill="#146381">−11,96</text>
+<rect x="185.61" y="152" width="222.39" height="10" rx="2" fill="#146381"/>
+<text x="504" y="162" font-size="15" font-weight="600" text-anchor="end" fill="#146381">−14,22</text>
+<rect x="237.35" y="195" width="170.65" height="10" rx="2" fill="#146381"/>
+<text x="504" y="205" font-size="15" font-weight="600" text-anchor="end" fill="#146381">−10,91</text>
+<rect x="227.45" y="238" width="180.55" height="10" rx="2" fill="#146381"/>
+<text x="504" y="248" font-size="15" font-weight="600" text-anchor="end" fill="#146381">−11,55</text>
+<rect x="217.83" y="281" width="190.17" height="10" rx="2" fill="#146381"/>
+<text x="504" y="291" font-size="15" font-weight="600" text-anchor="end" fill="#146381">−12,16</text>
+<text x="293" y="86" font-size="15" font-weight="650" text-anchor="start" fill="#ad4426">S2</text>
+<rect x="180.87" y="127" width="227.13" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="137" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">−14,52</text>
+<rect x="98.00" y="170" width="310.00" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="180" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">−19,82</text>
+<rect x="168.47" y="213" width="239.53" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="223" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">−15,32</text>
+<rect x="159.56" y="256" width="248.44" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="266" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">−15,89</text>
+<rect x="151.73" y="299" width="256.27" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="309" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">−16,39</text>
+</g>
+<g transform="translate(568 447)"><rect width="528" height="330" rx="12" fill="white"/>
+<text x="20" y="34" font-size="21" font-weight="650" text-anchor="start" fill="#173345">Costo de ejecución y resultado</text>
+<text x="20" y="58" font-size="15" font-weight="400" text-anchor="start" fill="#536977">Retorno neto de 2024, en pb por evento</text>
+<path d="M408.00 100v218" stroke="#92a8b3"/>
+<text x="20" y="128" font-size="16" font-weight="400" text-anchor="start" fill="#173345">ETH</text>
+<text x="20" y="171" font-size="16" font-weight="400" text-anchor="start" fill="#173345">NEAR</text>
+<text x="20" y="214" font-size="16" font-weight="400" text-anchor="start" fill="#173345">AVAX</text>
+<text x="20" y="257" font-size="16" font-weight="400" text-anchor="start" fill="#173345">LINK</text>
+<text x="20" y="300" font-size="16" font-weight="650" text-anchor="start" fill="#173345">Panel</text>
+<text x="98" y="86" font-size="15" font-weight="650" text-anchor="start" fill="#146381">Base</text>
+<rect x="221.69" y="109" width="186.31" height="10" rx="2" fill="#146381"/>
+<text x="504" y="119" font-size="15" font-weight="600" text-anchor="end" fill="#146381">−13,27</text>
+<rect x="168.18" y="152" width="239.82" height="10" rx="2" fill="#146381"/>
+<text x="504" y="162" font-size="15" font-weight="600" text-anchor="end" fill="#146381">−17,09</text>
+<rect x="223.22" y="195" width="184.78" height="10" rx="2" fill="#146381"/>
+<text x="504" y="205" font-size="15" font-weight="600" text-anchor="end" fill="#146381">−13,16</text>
+<rect x="214.79" y="238" width="193.21" height="10" rx="2" fill="#146381"/>
+<text x="504" y="248" font-size="15" font-weight="600" text-anchor="end" fill="#146381">−13,77</text>
+<rect x="206.97" y="281" width="201.03" height="10" rx="2" fill="#146381"/>
+<text x="504" y="291" font-size="15" font-weight="600" text-anchor="end" fill="#146381">−14,32</text>
+<text x="293" y="86" font-size="15" font-weight="650" text-anchor="start" fill="#ad4426">Adverso</text>
+<rect x="151.51" y="127" width="256.49" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="137" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">−18,27</text>
+<rect x="98.00" y="170" width="310.00" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="180" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">−22,09</text>
+<rect x="153.03" y="213" width="254.97" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="223" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">−18,16</text>
+<rect x="144.61" y="256" width="263.39" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="266" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">−18,77</text>
+<rect x="136.79" y="299" width="271.21" height="10" rx="2" fill="#ad4426"/>
+<text x="504" y="309" font-size="15" font-weight="600" text-anchor="end" fill="#ad4426">−19,32</text>
+</g>
+<text x="24" y="819" font-size="16" font-weight="400" text-anchor="start" fill="#173345">Panel equiponderado por evento. El signo positivo de la mejora indica menor error. Resultados exploratorios.</text>
+</g></svg>

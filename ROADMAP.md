@@ -118,6 +118,12 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 
 - La campaña de 181 días queda pendiente de estabilidad, [capacidad y copias](docs/almacenamiento-0.20.0.md). El calendario conserva los días ausentes y el mínimo de 90 días comunes completos con cobertura y potencia registradas. NEAR, AVAX y LINK siguen como prioridades para futuras ampliaciones. [Registro prospectivo](docs/protocolo-0.18.0.md).
 
+## 0.21.0 · Cross-Market Lead-Lag Research
+
+- [CML-01](docs/informe-0.21.0.md) terminó en C tras pasar el preflight. En 2.243 eventos comunes de 2024, la continuación horaria de BTC dio −14,32 pb netos base por evento en los cuatro destinos equiponderados. El control ampliado no acreditó una mejora predictiva.
+- Conservar [registro](docs/protocolo-0.21.0.md) y resultados. No invertir la dirección ni elegir activos u horizontes retrospectivamente. Una investigación distinta requerirá mecanismo independiente, preflight y datos adecuados. Mantener 2025 reservado.
+- L2I-01 sigue pendiente de factibilidad con sus condiciones originales. Permanecen pendientes la estabilidad temporal y la capacidad de almacenamiento del piloto.
+
 ## Criterios para investigaciones posteriores
 
 - Para una hipótesis independiente, registrar primero el mecanismo, el calendario, la incertidumbre, los costos y la regla de decisión. El signo inverso de CSM-01 y los regímenes que rindieron mejor ya se observaron y no son pruebas independientes.

@@ -1,4 +1,4 @@
-# Quant Backtest 0.20.0 · Market Data Reliability
+# Quant Backtest 0.21.0 · Cross-Market Lead-Lag Research
 
 Simulador histórico basado en eventos para evaluar estrategias sobre velas OHLCV. Su objetivo es verificar la calidad de la simulación y facilitar experimentos reproducibles. Los resultados históricos por sí solos no permiten inferir rentabilidad futura.
 
@@ -21,6 +21,23 @@ En Linux o macOS usá `.venv/bin/python` y `.venv/bin/quant-backtest`. También 
 La ruta `data.csv` es relativa al TOML, salvo que sea absoluta. `--output` se resuelve desde el directorio de ejecución y por defecto apunta a `results/backtest`. Elegí un directorio nuevo para repetir una corrida. Los archivos se publican juntos y las corridas repetidas con el mismo TOML, los mismos bytes del CSV y el mismo entorno producen reportes idénticos. `experiment.json` guarda los parámetros efectivos, las versiones de software y el SHA-256 del CSV.
 
 La [auditoría de herramientas](docs/tooling-audit.md) reúne los benchmarks locales, los skills de auditoría y la configuración opcional de Context7.
+
+## Cross-Market Lead-Lag Research · 0.21.0
+
+**CML-01 · C, económicamente desfavorable.** En 2.243 eventos horarios de 2024, seguir el signo de BTC en ETH, NEAR, AVAX y LINK dio −2,28 pb brutos, −14,32 pb netos base y −19,32 pb adversos. Añadir BTC al control no acreditó información predictiva incremental. Es un estudio exploratorio de perpetuos Binance USDⓈ-M, sin estrategia operativa. L2I-01 sigue pendiente de factibilidad.
+
+[Informe](docs/informe-0.21.0.md) · [Registro previo](docs/protocolo-0.21.0.md) · [Gráficos](docs/leadlag-0.21.0.svg) · [Economía](docs/economia-0.21.0.md) · [Resultados reproducibles](results/leadlag-0.21.0/)
+
+Desde la raíz, con el entorno activado y salidas nuevas. El gráfico se reconstruye solo con el resumen versionado. La réplica completa requiere el panel `results/carry-0.13.0/market.csv.gz` de [0.13.0](#carry-de-financiación--0130) y los 15 ZIP de minutos y respuestas REST del [inventario local](results/ofa-preflight-0.15.0/inventory.csv) en la [caché de 0.15.0](docs/informe-0.15.0.md#reproducción). Los originales y la traza completa quedan fuera de Git.
+
+```powershell
+python -m research.figures_0210 results/leadlag-0.21.0 results/leadlag-local.svg
+python -m research.leadlag_0210 results/leadlag-pre
+python -m research.study_0210 results/leadlag-local
+Get-FileHash results/leadlag-local/events.csv
+```
+
+El segundo comando se limita al preflight. El tercero lo repite antes de formar etiquetas. Compará la huella de eventos con `events_sha256` de la [decisión publicada](results/leadlag-0.21.0/decision.json) y los resúmenes con la misma versión de Python, Pandas y NumPy. Los comandos no descargan datos.
 
 ## Captura en vivo · 0.20.0
 

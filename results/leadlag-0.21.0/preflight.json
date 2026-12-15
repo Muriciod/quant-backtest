@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "frequency": true,
+    "power": true,
+    "rank": true,
+    "scale": true
+  },
+  "common_quarter_hours": 8736,
+  "evaluation_events": 2243,
+  "median_scale_bp": 75.50372373477423,
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "pass": true,
+  "power": {
+    "cluster": {
+      "effective": 1119.3441521456668,
+      "excess": 0.8735214838162686,
+      "joint_lower": 0.862741858863088,
+      "mde_bp": 9.225970635974079,
+      "net": 0.9892203750468194
+    },
+    "iid": {
+      "effective": 2243,
+      "excess": 0.9893278955030491,
+      "joint_lower": 0.989286575769633,
+      "mde_bp": 6.5174731183832435,
+      "net": 0.9999586802665839
+    }
+  },
+  "python": "3.11.8",
+  "quarter_hours": {
+    "AVAXUSDT": 8832,
+    "BTCUSDT": 8736,
+    "ETHUSDT": 8832,
+    "LINKUSDT": 8832,
+    "NEARUSDT": 8832
+  },
+  "ranks": {
+    "AVAXUSDT": 8,
+    "ETHUSDT": 8,
+    "LINKUSDT": 8,
+    "NEARUSDT": 8
+  },
+  "sources": {
+    "docs/protocolo-0.21.0.md": "6479eaf5b4febea0782ca27734cf62d5a1a1ae1fd46fc301ffdb077ef9d5a094",
+    "results/carry-0.13.0/market.csv.gz": "ea15199078c1c017bbf64fceb5e129d26ebcf2293968f861df677b61fa42befc",
+    "results/ofa-preflight-0.15.0/inventory.csv": "5617edcbc99fb28913362f971b8367c88eb92b6334887f9aac3496e2d4de390e"
+  }
+}

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.21.0 · Cross-Market Lead-Lag Research
+
+- [Registro previo de CML-01](docs/protocolo-0.21.0.md) y [auditoría](docs/informe-0.21.0.md) de perpetuos USDT en 15 min, 1 h y 4 h. Preflight horario aprobado con cota de potencia conjunta de 86,27 %.
+- Evaluación exploratoria con controles cronológicos y bootstrap conjunto. En 2.243 eventos la mejora del MSE fue −31,67 pb². [Economía](docs/economia-0.21.0.md) de −14,32 pb netos base y −19,32 pb adversos por evento. Clasificación C.
+- [Gráficos reproducibles](docs/leadlag-0.21.0.svg) y [resúmenes](results/leadlag-0.21.0/). Se preservan la reserva de 2025, las líneas archivadas y L2I-01 pendiente de factibilidad.
+- Pasaron 496 pruebas, incluidas las 478 originales. Coincidieron byte por byte los ocho archivos de dos corridas y el gráfico.
+
 ## 0.20.0 · Market Data Reliability
 
 [Commit de la versión verificado en main](https://github.com/Muriciod/quant-backtest/commit/fd2b8f3ea73b29a07b07257ca7d60851b6812854) · `fd2b8f3ea73b29a07b07257ca7d60851b6812854`
