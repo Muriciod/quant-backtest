@@ -1,0 +1,153 @@
+{
+  "hypotheses": [
+    {
+      "assets": 2,
+      "available_symbols": [
+        "BTC/USDT",
+        "ETH/USDT"
+      ],
+      "calibrated": null,
+      "classification": "LIMITADA",
+      "economic": {
+        "base": {
+          "break_even_gross_bp": 32.05347166975558,
+          "flat_net_bp": -31.95105743831381,
+          "gross_excess_for_net_target_bp": 10.032053471669755,
+          "gross_for_net_target_bp": 42.085525141425336,
+          "retention": 0.9968048942561686
+        },
+        "stress": {
+          "break_even_gross_bp": 90.40637666310064,
+          "flat_net_bp": -89.59636836053579,
+          "gross_excess_for_net_target_bp": 10.0904063766631,
+          "gross_for_net_target_bp": 100.49678303976374,
+          "retention": 0.9910403631639464
+        }
+      },
+      "id": "cross-sectional-relative-strength",
+      "mde_bp": null,
+      "notes": [
+        "Falta membresía contemporánea con altas, bajas y precios o tratamiento de salida.",
+        "Series brutas verificadas en caché 2 de 20 requeridas."
+      ],
+      "pairs": null,
+      "quarters": null,
+      "required_assets": 20,
+      "required_pairs": null,
+      "sample_ok": null,
+      "sha256": "f1b5930dd9463e68b5325f53bcf3408b76d52e99eaa7ef5db54bebf37ff3d981",
+      "version": "1.0.0",
+      "worst_power": null,
+      "years": null
+    },
+    {
+      "assets": 2,
+      "available_symbols": [
+        "BTC/USDT",
+        "ETH/USDT"
+      ],
+      "calibrated": false,
+      "censored": 0,
+      "classification": "INVIABLE",
+      "days": 2525,
+      "economic": {
+        "base": {
+          "break_even_gross_bp": 32.05347166975558,
+          "flat_net_bp": -31.95105743831381,
+          "gross_excess_for_net_target_bp": 10.032053471669755,
+          "gross_for_net_target_bp": 42.085525141425336,
+          "retention": 0.9968048942561686
+        },
+        "stress": {
+          "break_even_gross_bp": 90.40637666310064,
+          "flat_net_bp": -89.59636836053579,
+          "gross_excess_for_net_target_bp": 10.0904063766631,
+          "gross_for_net_target_bp": 100.49678303976374,
+          "retention": 0.9910403631639464
+        }
+      },
+      "eff_pairs": 807.8065553148068,
+      "id": "intraday-session-effects",
+      "match_rate": 1.0,
+      "mde_bp": 13.571832650428995,
+      "minimum_asset_pairs": 100,
+      "minimum_match_rate": 0.5,
+      "minimum_quarters": 24,
+      "minimum_years": 7,
+      "notes": [],
+      "observed_pairs_by_asset": {
+        "BTC/USDT": 2525,
+        "ETH/USDT": 2525
+      },
+      "overlaps": 0,
+      "pairs": 5050,
+      "quarters": 28,
+      "required_assets": 2,
+      "required_pairs": null,
+      "required_power": 0.8,
+      "sample_ok": true,
+      "sha256": "f5aebd39f421d958140199e75b21e8994fed59fe930315092196fb0b1b614aa2",
+      "signals": 5050,
+      "unmatchable": 0,
+      "version": "1.0.0",
+      "weeks": 366,
+      "worst_power": 0.4778,
+      "years": 7
+    },
+    {
+      "assets": 2,
+      "available_symbols": [
+        "BTC/USDT",
+        "ETH/USDT"
+      ],
+      "calibrated": false,
+      "censored": 1,
+      "classification": "INVIABLE",
+      "days": 690,
+      "economic": {
+        "base": {
+          "break_even_gross_bp": 32.05347166975558,
+          "flat_net_bp": -31.95105743831381,
+          "gross_excess_for_net_target_bp": 10.032053471669755,
+          "gross_for_net_target_bp": 42.085525141425336,
+          "retention": 0.9968048942561686
+        },
+        "stress": {
+          "break_even_gross_bp": 90.40637666310064,
+          "flat_net_bp": -89.59636836053579,
+          "gross_excess_for_net_target_bp": 10.0904063766631,
+          "gross_for_net_target_bp": 100.49678303976374,
+          "retention": 0.9910403631639464
+        }
+      },
+      "eff_pairs": 387.56789825569666,
+      "id": "volatility-compression-breakout",
+      "match_rate": 0.7550644567219152,
+      "mde_bp": 20.373544795544305,
+      "minimum_asset_pairs": 100,
+      "minimum_match_rate": 0.5,
+      "minimum_quarters": 24,
+      "minimum_years": 7,
+      "notes": [],
+      "observed_pairs_by_asset": {
+        "BTC/USDT": 613,
+        "ETH/USDT": 617
+      },
+      "overlaps": 763,
+      "pairs": 1230,
+      "quarters": 28,
+      "required_assets": 2,
+      "required_pairs": null,
+      "required_power": 0.8,
+      "sample_ok": true,
+      "sha256": "950b8db6bb586433a6395e360d5e76f1f3b2cb114205202731f5f4cabcfe4a9e",
+      "signals": 2393,
+      "unmatchable": 399,
+      "version": "1.0.0",
+      "weeks": 313,
+      "worst_power": 0.1878,
+      "years": 7
+    }
+  ],
+  "recommendation": null
+}

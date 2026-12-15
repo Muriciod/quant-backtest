@@ -1,0 +1,35 @@
+{
+  "account": {
+    "initial_cash": "10000",
+    "order_notional": "5000"
+  },
+  "bars": 48,
+  "costs": {
+    "entry_fee_bps": "10",
+    "exit_fee_bps": "12",
+    "slippage_bps": "5"
+  },
+  "data_csv": "market-data/processed/ETHUSDT/1h/2024-06-01_2024-06-03/ohlcv.csv",
+  "data_sha256": "a91d0ca8361806dfd8d95671da2bef7120fcbc25456dbad2e3a05b4d50d28fc5",
+  "dataset": {
+    "end_utc_exclusive": "2024-06-03",
+    "manifest_sha256": "40930115563daf1343ca37cd40880770244e50318c7a15cdc578d2316c125f52",
+    "provider": "binance-spot-vision",
+    "start_utc": "2024-06-01"
+  },
+  "first_open_utc": "2024-06-01T00:00:00+00:00",
+  "interval": "1h",
+  "last_close_utc": "2024-06-03T00:00:00+00:00",
+  "software": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "python": "3.11.8",
+    "quant_backtest": "0.2.0"
+  },
+  "strategy": {
+    "fast": null,
+    "name": "reconciliation_schedule",
+    "slow": null
+  },
+  "symbol": "ETH/USDT"
+}

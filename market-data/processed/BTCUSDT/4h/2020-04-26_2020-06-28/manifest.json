@@ -1,0 +1,45 @@
+{
+  "bars": 378,
+  "end_utc_exclusive": "2020-06-28",
+  "interval": "4h",
+  "provider": "binance-spot-vision",
+  "schema": 1,
+  "sha256": "b657be276f78289f27184423326d84435421c55ed35974e6228de7535d5593dc",
+  "sources": [
+    {
+      "archive_start_utc": "2020-04-01",
+      "checksum_sha256": "cf50ac6736dc9fc2e3e68b866e66274308f3f9742a11f9d291508e8b22039628",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2020-04.zip.CHECKSUM",
+      "end_utc_exclusive": "2020-05-01",
+      "frequency": "monthly",
+      "start_utc": "2020-04-26",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2020-04.zip",
+      "zip_sha256": "78d5ccf8c51e77ef61e61b39490a6ac1196d577fca26d8e3cb4e9c35030b24ac"
+    },
+    {
+      "archive_start_utc": "2020-05-01",
+      "checksum_sha256": "97e60fab39fb7df279201ef63e376e27b8d16464a3703f6e5b4e8628054bfc97",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2020-05.zip.CHECKSUM",
+      "end_utc_exclusive": "2020-06-01",
+      "frequency": "monthly",
+      "start_utc": "2020-05-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2020-05.zip",
+      "zip_sha256": "091dee096f028d8511231a741b4ccc76ae0d3251bad22ae1c38c96350de7769e"
+    },
+    {
+      "archive_start_utc": "2020-06-01",
+      "checksum_sha256": "71cfa2deb66b002f3190d297a74374c40dd428b2e54e22a9076af351975c2ce0",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2020-06.zip.CHECKSUM",
+      "end_utc_exclusive": "2020-06-28",
+      "frequency": "monthly",
+      "start_utc": "2020-06-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2020-06.zip",
+      "zip_sha256": "26e5e3760f40e93c90042270deb39ec90e416f56154483c882c99bec1244b00e"
+    }
+  ],
+  "start_utc": "2020-04-26",
+  "symbol": "BTC/USDT"
+}

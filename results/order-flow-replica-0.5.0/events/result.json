@@ -1,0 +1,25 @@
+{
+  "annual_inference_available": false,
+  "calibrated": false,
+  "decision": "insufficient",
+  "descriptive_2017": 246,
+  "min_annual": 0,
+  "min_per_asset": 0,
+  "missing_years": [
+    2021
+  ],
+  "pooled_descriptive": {
+    "base_bp": -32.99648017807385,
+    "control_base_bp": -23.379215596793244,
+    "excess_bp": -9.617264581280615,
+    "gross_bp": -1.0487736825772245,
+    "gross_positive": 0.48633879781420764,
+    "mean_lag_hours": 51.0792349726776,
+    "median_net_bp": -32.285652183803826,
+    "net_positive": 0.17486338797814208,
+    "pairs": 183,
+    "stress_bp": -90.6357454117939
+  },
+  "primary_pairs": 183,
+  "sample_ok": false
+}

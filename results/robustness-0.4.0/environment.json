@@ -1,0 +1,14 @@
+{
+  "experiments": 1704,
+  "inputs": {
+    "docs\\protocolo-0.4.0.md": "40f1d72bf5fbc0d145417e8a0d536238e77cded1f45749a2c546e87ff7b09aea",
+    "results\\historical-0.2.0\\backtests.csv": "d7134a9c08c9dc59d644bcb4ef7f5b0ddbd8771f6b4903d75d67b06e31d557a6",
+    "results\\lab-0.3.0\\orders.csv": "9b2060d3b104264900badf821eb0f5369c563bd1adc8bf1ce5257de5ff0ddd9c",
+    "results\\lab-0.3.0\\plan.toml": "2d93acef819da6c2c4bacb7105da1d86259e0caa69c8d43a00a7a5b73aa02da8",
+    "results\\lab-0.3.0\\results.json": "a53fb0aa060aee5e95c7cf618be4b3dd67fbfc8658a70b8b6ef637712f0f038c"
+  },
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "python": "3.11.8",
+  "version": "0.4.0"
+}

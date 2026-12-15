@@ -1,0 +1,34 @@
+{
+  "bars": 1536,
+  "end_utc_exclusive": "2018-01-04",
+  "interval": "15m",
+  "provider": "binance-spot-vision",
+  "schema": 1,
+  "sha256": "b6d266c4f42efdd0552b5ddfff977208cb3f33941b701f4832055a4cb2ec3ef1",
+  "sources": [
+    {
+      "archive_start_utc": "2017-12-01",
+      "checksum_sha256": "03058d4fb61aed5af1cf1aacb2960255eacdf4a8b9c76f85b62a6a8045e762e8",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2017-12.zip.CHECKSUM",
+      "end_utc_exclusive": "2018-01-01",
+      "frequency": "monthly",
+      "start_utc": "2017-12-19",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2017-12.zip",
+      "zip_sha256": "5d7d040105cf556093f51712f9f307fe824e3f82ec79af9d197f71448e13a193"
+    },
+    {
+      "archive_start_utc": "2018-01-01",
+      "checksum_sha256": "a7d08f08cc04d57d4a1401dc652326c478384fccff61a382900a7d3b5eff7303",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2018-01.zip.CHECKSUM",
+      "end_utc_exclusive": "2018-01-04",
+      "frequency": "monthly",
+      "start_utc": "2018-01-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2018-01.zip",
+      "zip_sha256": "dd0e77d9fd0c50a724eb4a1d77810cd8626879f8243f31380bccf7329f0ea42a"
+    }
+  ],
+  "start_utc": "2017-12-19",
+  "symbol": "ETH/USDT"
+}

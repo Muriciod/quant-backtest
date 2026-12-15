@@ -1,0 +1,35 @@
+{
+  "account": {
+    "initial_cash": "10000",
+    "order_notional": "5000"
+  },
+  "bars": 15552,
+  "costs": {
+    "entry_fee_bps": "25",
+    "exit_fee_bps": "25",
+    "slippage_bps": "20"
+  },
+  "data_csv": "../../../market-data/processed/BTCUSDT/1h/2023-03-25_2025-01-01/ohlcv.csv",
+  "data_sha256": "cfccab1de51a67617163f5d23af98bc324a046162a1c0129c529364363661558",
+  "dataset": {
+    "end_utc_exclusive": "2025-01-01",
+    "manifest_sha256": "e30ea8b5a47a521065c2e880e7f4b5a9f336a801f6c6906ddee19d75bfcb1d02",
+    "provider": "binance-spot-vision",
+    "start_utc": "2023-03-25"
+  },
+  "first_open_utc": "2023-03-25T00:00:00+00:00",
+  "interval": "1h",
+  "last_close_utc": "2025-01-01T00:00:00+00:00",
+  "software": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "python": "3.11.8",
+    "quant_backtest": "0.2.0"
+  },
+  "strategy": {
+    "fast": 20,
+    "name": "ema_crossover",
+    "slow": 50
+  },
+  "symbol": "BTC/USDT"
+}

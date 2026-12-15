@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuerza relativa · Quant Backtest 0.12.0</title>
+<style>
+:root{--ink:#182e3b;--muted:#496170;--teal:#006757;--rust:#a14223;--rule:#d8e1e1;--paper:#fafbf8}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:0}
+main{width:min(1080px,92%);margin:24px auto 60px}
+header,footer,.tools,.head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{font-size:12px;letter-spacing:.11em;font-weight:700;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+header span:first-child{color:var(--teal)}h1,h2{letter-spacing:-.038em;line-height:1.1}
+h1{font-size:clamp(29px,4.5vw,51px);margin:28px 0 12px}h2{margin:0;font-size:clamp(21px,3vw,27px)}
+p{max-width:86ch;margin:10px 0;color:var(--muted)}strong{color:var(--ink)}
+.tools{margin:26px 0 20px}
+fieldset{padding:0;margin:0;display:flex;gap:4px;border:0;flex-wrap:wrap}
+legend,.formlabel{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.035em;margin-bottom:6px}
+label.choice{position:relative}label.choice input{position:absolute;opacity:0;width:1px;height:1px}
+label.choice span,select{cursor:pointer;display:block;background:var(--paper);border:1px solid #aabdbd;padding:9px 13px;border-radius:5px;color:var(--ink);font:600 14px system-ui}
+label.choice input:checked+span{color:white;background:var(--ink);border-color:var(--ink)}
+label.choice input:focus-visible+span,select:focus-visible{outline:3px solid #ae650e;outline-offset:2px}
+label.choice span:hover{border-color:var(--teal)}
+.chart{background:#fff;border-block:1px solid #99acb0}
+.row{display:grid;grid-template-columns:144px 65px 1fr 92px 165px;align-items:center;gap:10px;padding:0 12px;min-height:47px}
+.row+.row{border-top:1px solid #e4eae9}.row.total{background:#ecf4f2;font-weight:700}
+.row>span:nth-child(2),.row>span:nth-last-child(-n+2){text-align:right}
+.row>span:nth-child(2),.row>span:last-child{font-size:14px;color:var(--muted)}
+.row.scale{font-size:12px!important;font-weight:600;color:var(--muted)}
+.row.scale>span{font-size:12px}.track{height:100%;margin:0 18px;position:relative;min-height:44px}
+.tick{position:absolute;top:0;bottom:0;width:1px;background:#e1ebeb}
+.tick.zero{background:#607682;width:1.5px}
+.line{position:absolute;top:50%;height:4px;background:currentColor;transform:translateY(-50%);border-radius:2px}
+.dot{position:absolute;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);background:currentColor;border:1.5px solid white;border-radius:50%}
+.pos{color:var(--teal)}.neg{color:var(--rust)}
+.ticklabel{position:absolute;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+.caption{font-size:14px;max-width:96ch}#reading{color:var(--ink);font-weight:550;margin:15px 0 6px}
+section{margin-top:40px;padding-top:26px;border-top:1px solid var(--rule)}
+aside{color:var(--muted);font-size:13px}
+.head label{display:flex;gap:10px;align-items:baseline}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+th,td{text-align:right;padding:12px 8px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}thead th{font-size:12px;color:var(--muted)}
+.scroll{overflow:auto;margin-top:16px}
+a{color:var(--teal);text-underline-offset:3px}footer{margin-top:32px;padding-top:18px;border-top:2px solid var(--ink);font-size:14px}
+@media(max-width:840px){
+.row{grid-template-columns:114px 45px 1fr 70px;gap:6px;padding:3px 5px;font-size:14px}
+.row>span:last-child{display:none}
+.row:not(.scale)>span:last-child{display:block;grid-column:3/5;font-size:12px;margin-top:-11px;padding-bottom:6px}
+.track{margin:0 15px}
+}
+@media(max-width:555px){
+header{font-size:10px}.row{grid-template-columns:1fr 75px 74px;gap:0}
+.row>span:nth-child(3){grid-column:1/4;grid-row:2}
+.row>span:nth-child(2):after{content:" días"}.row.scale>span:nth-child(2):after{content:""}
+.row:not(.scale)>span:last-child{grid-column:1/4;margin-top:-3px;text-align:center}
+.row.scale>span:nth-child(2){visibility:hidden}.track{margin:0 20px;min-height:32px}
+label.choice span,select{padding:8px 10px;font-size:13px}
+.row:not(.scale){padding-top:9px}.row .tick{top:3px;bottom:3px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>QUANT BACKTEST　/　0.12.0</span><span>CSM-01　·　ARCHIVADA</span></header>
+<h1>La ventaja se concentró en 2020</h1>
+<p>El ranking de siete días tuvo una correlación media de <strong>−0,0492</strong> con los retornos a 24 horas. Tras comisiones, deslizamiento y funding, la cartera hipotética aportó <strong>+1,32 pb diarios</strong>. En 2021–2024 promedió <strong>−1,20 pb</strong>.</p>
+<div class="tools">
+<fieldset><legend>Medida diaria</legend>
+<label class="choice"><input type="radio" name="stat" value="net" checked><span>Neto en pb</span></label>
+<label class="choice"><input type="radio" name="stat" value="spread"><span>Q5 − Q1 en pb</span></label>
+<label class="choice"><input type="radio" name="stat" value="ic"><span>IC de rangos</span></label>
+</fieldset>
+<fieldset><legend>Desglose</legend>
+<label class="choice"><input type="radio" name="view" value="year" checked><span>Año</span></label>
+<label class="choice"><input type="radio" name="view" value="trend"><span>Tendencia BTC</span></label>
+<label class="choice"><input type="radio" name="view" value="volatility"><span>Volatilidad BTC</span></label>
+<label class="choice"><input type="radio" name="view" value="coverage"><span>Cobertura</span></label>
+</fieldset></div>
+<div id="plot" aria-live="polite"></div>
+<p class="caption">Cada punto es una media. La barra muestra el intervalo exploratorio del 95 % al remuestrear bloques mensuales de observaciones 10.000 veces. La línea vertical oscura marca el cero. Los cortes de cobertura conservan los pesos originales.</p>
+<section>
+<div class="head"><h2>Los cinco contratos de interés</h2><label class="formlabel">Período<select id="period" aria-label="Período de las fichas">
+<option value="all">Historia completa</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option>
+</select></label></div>
+<p class="caption">Todos compitieron en el mismo universo. La mediana de volumen se expresa en millones de USDT diarios. La última columna de cada grupo muestra el retorno medio del subyacente antes de costos.</p>
+<div class="scroll" tabindex="0" aria-label="Comparación por activo">
+<table><thead><tr><th>Activo</th><th>Mediana</th><th>Excluido¹</th><th>Elegible</th><th>En ranking</th><th>Días Q5</th><th>Q5, pb</th><th>Días Q1</th><th>Q1, pb</th></tr></thead><tbody id="assets"></tbody></table>
+</div>
+<p class="caption">¹ Días que incumplieron los mínimos de volumen después del calentamiento. Un guion indica que no hay observaciones. Q5 agrupa los ganadores recientes y Q1, los rezagados.</p>
+</section>
+<footer><span>Binance USDⓈ-M · Solo USDT · Hasta diciembre de 2024 UTC</span><a href="informe-0.12.0.md">Informe completo</a><a href="activos-0.12.0.md">Cinco fichas</a><a href="../results/momentum-0.12.0/periods.csv">Datos del gráfico</a></footer>
+<noscript>Para explorar los intervalos activá JavaScript o consultá el informe completo.</noscript>
+</main>
+<script type="application/json" id="data">{"series":[{"period":"all","axis":"all","days":1626,"calendar":1631,"ic":-0.0492264087,"ic_low":-0.0606339873,"ic_high":-0.0372369004,"spread":12.6649624707,"spread_low":-2.2875258272,"spread_high":28.905094166,"net":1.3188070044,"net_low":-2.4258612213,"net_high":5.4066448971},{"period":"2020","axis":"year","days":166,"calendar":171,"ic":0.0255268742,"ic_low":0.0037437597,"ic_high":0.0564854407,"spread":101.114188831,"spread_low":39.7277649048,"spread_high":151.374406581,"net":22.8397217987,"net_low":8.7085012437,"net_high":35.693386297},{"period":"2021","axis":"year","days":365,"calendar":365,"ic":-0.0757582406,"ic_low":-0.0927259645,"ic_high":-0.0573929958,"spread":17.7455706708,"spread_low":-15.5411595431,"spread_high":56.0161436687,"net":2.3665088812,"net_low":-6.0657506821,"net_high":12.0440299993},{"period":"2022","axis":"year","days":365,"calendar":365,"ic":-0.0457645585,"ic_low":-0.0689353127,"ic_high":-0.0208662954,"spread":-4.0053897098,"spread_low":-21.836062216,"spread_high":13.7768980845,"net":-3.4679774372,"net_low":-8.1007390847,"net_high":1.1141930282},{"period":"2023","axis":"year","days":365,"calendar":365,"ic":-0.0631218595,"ic_low":-0.079604114,"ic_high":-0.0493736435,"spread":-1.7252731971,"spread_low":-18.1918823833,"spread_high":15.5771719405,"net":-1.483401087,"net_low":-5.8696994581,"net_high":3.0055870755},{"period":"2024","axis":"year","days":365,"calendar":365,"ic":-0.0462583598,"ic_low":-0.0621477129,"ic_high":-0.0288690175,"spread":-1.5812813765,"spread_low":-26.4226530944,"spread_high":22.0944692025,"net":-2.2223035172,"net_low":-8.5120065509,"net_high":3.662605738},{"period":"bear","axis":"trend","days":269,"calendar":269,"ic":-0.0845252705,"ic_low":-0.1072968904,"ic_high":-0.0638745593,"spread":-65.2109513186,"spread_low":-99.9767033378,"spread_high":-31.9474470788,"net":-18.4652064978,"net_low":-27.1516433986,"net_high":-10.1370338501},{"period":"bull","axis":"trend","days":462,"calendar":462,"ic":-0.0456680308,"ic_low":-0.068826061,"ic_high":-0.022838166,"spread":33.930234076,"spread_low":1.9148669795,"spread_high":64.4858655601,"net":6.5885508366,"net_low":-1.4291343731,"net_high":14.2381532516},{"period":"sideways","axis":"trend","days":895,"calendar":900,"ic":-0.0404538688,"ic_low":-0.0548911666,"ic_high":-0.0260035278,"spread":25.0940857417,"spread_low":7.8972202014,"spread_high":43.3032311254,"net":4.5268936506,"net_low":0.2733944313,"net_high":9.0400184402},{"period":"high","axis":"volatility","days":398,"calendar":398,"ic":-0.0623514438,"ic_low":-0.080343171,"ic_high":-0.0463745486,"spread":7.1325033242,"spread_low":-27.6007921834,"spread_high":44.8750690202,"net":-0.393311249,"net_low":-9.2060104067,"net_high":9.1956942031},{"period":"low","axis":"volatility","days":1228,"calendar":1233,"ic":-0.0449725293,"ic_low":-0.0590434727,"ic_high":-0.0302986667,"spread":14.4580559074,"spread_low":-1.8342683733,"spread_high":31.8301021476,"net":1.8714615582,"net_low":-2.2024003574,"net_high":6.2074336896},{"period":"clean","axis":"coverage","days":1596,"calendar":1596,"ic":-0.0482153314,"ic_low":-0.060023805,"ic_high":-0.0356131999,"spread":13.552157279,"spread_low":-1.8891603109,"spread_high":30.2430221483,"net":1.5552071545,"net_low":-2.3156340646,"net_high":5.7495541148},{"period":"observed_marks","axis":"coverage","days":328,"calendar":328,"ic":-0.0463907543,"ic_low":-0.0661173486,"ic_high":-0.0279802418,"spread":-7.2321830188,"spread_low":-35.1598382749,"spread_high":17.7001232999,"net":-3.6077924834,"net_low":-10.6469051364,"net_high":2.6749488222}],"assets":[{"symbol":"BTCUSDT","period":"all","median":11070640619.1,"p10":1488358372.07,"low_median":0,"low_last":0,"eligible":1921,"ranked":1626,"top_days":406,"bottom_days":145,"top_bps":27.6604346471,"bottom_bps":0.1309976914},{"symbol":"BTCUSDT","period":"2019","median":643792056.639,"p10":233260557.46,"low_median":0,"low_last":0,"eligible":95,"ranked":0,"top_days":0,"bottom_days":0,"top_bps":null,"bottom_bps":null},{"symbol":"BTCUSDT","period":"2020","median":2257651624.46,"p10":1133790340.59,"low_median":0,"low_last":0,"eligible":366,"ranked":166,"top_days":50,"bottom_days":3,"top_bps":111.516798934,"bottom_bps":20.4075196498},{"symbol":"BTCUSDT","period":"2021","median":15897490858.7,"p10":10162149200.3,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":68,"bottom_days":44,"top_bps":63.91796695,"bottom_bps":-65.1404481931},{"symbol":"BTCUSDT","period":"2022","median":12150999143.3,"p10":5680581878.03,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":87,"bottom_days":29,"top_bps":-44.8068318522,"bottom_bps":2.3570757807},{"symbol":"BTCUSDT","period":"2023","median":10348549509.5,"p10":4424273438.72,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":92,"bottom_days":26,"top_bps":36.3069548094,"bottom_bps":22.7109317734},{"symbol":"BTCUSDT","period":"2024","median":16235947546.5,"p10":6913425189.29,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":109,"bottom_days":43,"top_bps":17.1176999642,"bottom_bps":50.3514512336},{"symbol":"ETHUSDT","period":"all","median":5497451934.62,"p10":360274935.133,"low_median":0,"low_last":0,"eligible":1841,"ranked":1626,"top_days":344,"bottom_days":111,"top_bps":52.9542193069,"bottom_bps":-3.2439412069},{"symbol":"ETHUSDT","period":"2019","median":57782448.27,"p10":26066295.7439,"low_median":0,"low_last":0,"eligible":15,"ranked":0,"top_days":0,"bottom_days":0,"top_bps":null,"bottom_bps":null},{"symbol":"ETHUSDT","period":"2020","median":439800795.875,"p10":132715846.999,"low_median":0,"low_last":0,"eligible":366,"ranked":166,"top_days":39,"bottom_days":1,"top_bps":133.836319393,"bottom_bps":155.837798145},{"symbol":"ETHUSDT","period":"2021","median":6698042946.9,"p10":3976475120.76,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":70,"bottom_days":26,"top_bps":178.933526716,"bottom_bps":-59.4509030644},{"symbol":"ETHUSDT","period":"2022","median":6370437705.01,"p10":3392239560.01,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":95,"bottom_days":27,"top_bps":59.0601206807,"bottom_bps":-47.5220557472},{"symbol":"ETHUSDT","period":"2023","median":5000254512.62,"p10":2335843437.58,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":61,"bottom_days":20,"top_bps":-18.7026598359,"bottom_bps":68.3162571285},{"symbol":"ETHUSDT","period":"2024","median":7491408672.14,"p10":3844266025.52,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":79,"bottom_days":37,"top_bps":-50.6146974627,"bottom_bps":25.5832045991},{"symbol":"NEARUSDT","period":"all","median":146187961.518,"p10":24386315.0176,"low_median":27,"low_last":3,"eligible":1488,"ranked":1488,"top_days":330,"bottom_days":277,"top_bps":11.8849094934,"bottom_bps":-2.5713956675},{"symbol":"NEARUSDT","period":"2020","median":11290779.1784,"p10":4666993.06024,"low_median":22,"low_last":3,"eligible":33,"ranked":33,"top_days":10,"bottom_days":6,"top_bps":-290.381254643,"bottom_bps":315.93601762},{"symbol":"NEARUSDT","period":"2021","median":49700363.0754,"p10":18049219.5393,"low_median":5,"low_last":0,"eligible":360,"ranked":360,"top_days":94,"bottom_days":68,"top_bps":56.3272119649,"bottom_bps":2.4069538876},{"symbol":"NEARUSDT","period":"2022","median":299335205.717,"p10":107995072.547,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":80,"bottom_days":122,"top_bps":-34.4294192662,"bottom_bps":-37.6842794468},{"symbol":"NEARUSDT","period":"2023","median":92791356.685,"p10":36924113.6748,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":66,"bottom_days":33,"top_bps":73.4303931231,"bottom_bps":18.0877175233},{"symbol":"NEARUSDT","period":"2024","median":199177974.548,"p10":98171543.0565,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":80,"bottom_days":48,"top_bps":-7.0122206286,"bottom_bps":25.6046217554},{"symbol":"AVAXUSDT","period":"all","median":246106917.18,"p10":51241493.007,"low_median":0,"low_last":0,"eligible":1540,"ranked":1540,"top_days":298,"bottom_days":255,"top_bps":84.5672977994,"bottom_bps":1.7490462944},{"symbol":"AVAXUSDT","period":"2020","median":19137815.9238,"p10":14894219.2015,"low_median":0,"low_last":0,"eligible":80,"ranked":80,"top_days":3,"bottom_days":16,"top_bps":-321.747125991,"bottom_bps":107.938448137},{"symbol":"AVAXUSDT","period":"2021","median":239293617.795,"p10":50004449.332,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":102,"bottom_days":76,"top_bps":311.203100691,"bottom_bps":81.6224745075},{"symbol":"AVAXUSDT","period":"2022","median":423508071.52,"p10":113798570.724,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":57,"bottom_days":56,"top_bps":-103.342390645,"bottom_bps":-37.2215906116},{"symbol":"AVAXUSDT","period":"2023","median":157793988.683,"p10":67832410.1112,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":72,"bottom_days":51,"top_bps":112.342131141,"bottom_bps":-53.4938034641},{"symbol":"AVAXUSDT","period":"2024","median":279686582.28,"p10":152020252.287,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":64,"bottom_days":56,"top_bps":-121.477145682,"bottom_bps":-47.709346014},{"symbol":"LINKUSDT","period":"all","median":264295571.479,"p10":96410804.6748,"low_median":0,"low_last":0,"eligible":1790,"ranked":1626,"top_days":305,"bottom_days":181,"top_bps":-25.9985997269,"bottom_bps":57.1331139676},{"symbol":"LINKUSDT","period":"2020","median":157640470.915,"p10":24703959.0202,"low_median":0,"low_last":0,"eligible":330,"ranked":166,"top_days":39,"bottom_days":23,"top_bps":147.479123116,"bottom_bps":115.557458506},{"symbol":"LINKUSDT","period":"2021","median":456468957.827,"p10":273020473.81,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":46,"bottom_days":50,"top_bps":-163.823231849,"bottom_bps":164.596187926},{"symbol":"LINKUSDT","period":"2022","median":235046422.235,"p10":138209943.62,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":75,"bottom_days":32,"top_bps":-36.5269933011,"bottom_bps":-201.088851277},{"symbol":"LINKUSDT","period":"2023","median":230846661.105,"p10":101075783.859,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":82,"bottom_days":38,"top_bps":1.1192497059,"bottom_bps":146.111335191},{"symbol":"LINKUSDT","period":"2024","median":218600379.212,"p10":105967056.472,"low_median":0,"low_last":0,"eligible":365,"ranked":365,"top_days":63,"bottom_days":38,"top_bps":-55.5181592302,"bottom_bps":8.844083942}]}</script>
+<script>
+const $=s=>document.querySelector(s);
+const data=JSON.parse($("#data").textContent);
+const names={all:"Muestra total",bear:"Bajista",bull:"Alcista",sideways:"Lateral",high:"Alta",low:"Baja",clean:"Sin cierres aprox.",observed_marks:"Marcas completas"};
+const ticks={ic:[-.12,-.08,-.04,0,.04,.08],net:[-40,-20,0,20,40],spread:[-120,-60,0,60,120,180]};
+const notes={net:"El neto se mide sobre 10.000 USDT constantes, con 25 % largo y 25 % corto. Incluye los días en efectivo.",spread:"El diferencial compara los retornos de precio de los quintiles fuerte y débil en la misma fecha.",ic:"El IC mide el orden de todos los activos. El signo esperado para la continuación era positivo."};
+const context={year:"El primer año empieza el 14 de julio. El último termina el 30 de diciembre.",trend:"La tendencia se calcula con el cambio de BTC en los 20 días cerrados previos.",volatility:"El umbral es 70 % de volatilidad anualizada, calculada con los últimos 20 retornos de BTC.",coverage:"La muestra con marcas completas también excluye cierres aproximados y empieza en octubre de 2023."};
+function num(n,d=0,sign=false){
+  if(n==null)return "—";
+  return (sign&&n>0?"+":"")+n.toLocaleString("es-PY",{minimumFractionDigits:d,maximumFractionDigits:d}).replace("-","−");
+}
+function chart(){
+  const stat=$("[name=stat]:checked").value, view=$("[name=view]:checked").value;
+  const axis=ticks[stat], precision=stat==="ic"?4:2;
+  const x=n=>100*(n-axis[0])/(axis[axis.length-1]-axis[0]);
+  const labels=axis.map(t=>'<span class="ticklabel" style="left:'+x(t)+'%">'+num(t,stat==="ic"&&t!==0?2:0)+'</span>').join("");
+  const grid=axis.map(t=>'<span class="tick '+(t===0?"zero":"")+'" style="left:'+x(t)+'%"></span>').join("");
+  let html='<div class="chart"><div class="row scale"><span>Período</span><span>Días</span><span class="track">'+labels+'</span><span>Media</span><span>Intervalo 95 %</span></div>';
+  for(const r of data.series.filter(r=>r.axis===view||r.axis==="all")){
+    let mid=r[stat],lo=r[stat+"_low"],hi=r[stat+"_high"],days=stat==="net"?r.calendar:r.days;
+    let mark='<span aria-hidden="true" class="track '+(mid>=0?"pos":"neg")+'">'+grid+'<span class="line" style="left:'+x(lo)+'%;width:'+(x(hi)-x(lo))+'%"></span><span class="dot" style="left:'+x(mid)+'%"></span></span>';
+    html+='<div class="row '+(r.axis==="all"?"total":"")+'"><span>'+(names[r.period]||r.period)+'</span><span>'+num(days)+'</span>'+mark+'<span class="'+(mid>=0?"pos":"neg")+'">'+num(mid,precision,true)+'</span><span>'+num(lo,precision,true)+' a '+num(hi,precision,true)+'</span></div>';
+  }
+  $("#plot").innerHTML=html+'</div><p id="reading">'+notes[stat]+' '+context[view]+'</p>';
+}
+function assets(){
+  const rows=data.assets.filter(r=>r.period===$("#period").value);
+  $("#assets").innerHTML=["BTC","ETH","NEAR","AVAX","LINK"].map(name=>{
+    const row=rows.find(r=>r.symbol===name+"USDT");
+    const values=row?[num(row.median/1e6,1),num(row.low_last+row.low_median),num(row.eligible),num(row.ranked),num(row.top_days),num(row.top_bps,2,true),num(row.bottom_days),num(row.bottom_bps,2,true)]:Array(8).fill("—");
+    return '<tr><th scope="row">'+name+'</th>'+values.map(v=>'<td>'+v+'</td>').join("")+'</tr>';
+  }).join("");
+}
+document.querySelectorAll("input").forEach(input=>input.addEventListener("change",chart));
+$("#period").addEventListener("change",assets);
+chart();assets();
+</script>
+</body>
+</html>

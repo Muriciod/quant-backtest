@@ -1,0 +1,45 @@
+{
+  "bars": 6048,
+  "end_utc_exclusive": "2019-05-15",
+  "interval": "15m",
+  "provider": "binance-spot-vision",
+  "schema": 1,
+  "sha256": "3e3615fe3ecb1133c49066fccf90ab88a458dca51f1447137ad848f3249933b0",
+  "sources": [
+    {
+      "archive_start_utc": "2019-03-01",
+      "checksum_sha256": "5f36a79e8e4b60d9cce11ea1e3368d997ca7111d5b82c217b0d3136295735f39",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2019-03.zip.CHECKSUM",
+      "end_utc_exclusive": "2019-04-01",
+      "frequency": "monthly",
+      "start_utc": "2019-03-13",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2019-03.zip",
+      "zip_sha256": "2019a0beb78123fec7165cb21a23ba87faef86b71003e3d91c9c99f72b616cab"
+    },
+    {
+      "archive_start_utc": "2019-04-01",
+      "checksum_sha256": "1e39f79dd4ccef8bbab479c7858c5c45e5e49b4b5dcf7c57322d82bd48981463",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2019-04.zip.CHECKSUM",
+      "end_utc_exclusive": "2019-05-01",
+      "frequency": "monthly",
+      "start_utc": "2019-04-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2019-04.zip",
+      "zip_sha256": "ae5356b6928f160d821918a91b3dd94595f8f9e9e066f89631a3425218562731"
+    },
+    {
+      "archive_start_utc": "2019-05-01",
+      "checksum_sha256": "1fee3d9b054d8f1661e2f85e087fdb4b3feecb369b804aa0efcfabceaa4a52bd",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2019-05.zip.CHECKSUM",
+      "end_utc_exclusive": "2019-05-15",
+      "frequency": "monthly",
+      "start_utc": "2019-05-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2019-05.zip",
+      "zip_sha256": "789877a8c37499f999f4619e55dff2e6cd508ae8bb97d27e39fb3a4544737e10"
+    }
+  ],
+  "start_utc": "2019-03-13",
+  "symbol": "ETH/USDT"
+}

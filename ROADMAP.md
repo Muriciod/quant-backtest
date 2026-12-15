@@ -1,0 +1,112 @@
+# Hoja de ruta
+
+El objetivo de largo plazo es validar ventajas económicas sostenibles exclusivamente en criptomonedas. BTC, ETH, NEAR, AVAX y LINK reciben prioridad de cobertura bajo criterios objetivos comunes. La dirección se mantiene abierta a varias escalas temporales.
+
+- **Principal · Systematic Day Trading.** Estructura de mercado, VWAP, acción del precio, flujo de órdenes, CVD, footprint, mapas de liquidez, interés abierto, liquidaciones y contexto de varias temporalidades. Evaluar entradas long y short junto con sus riesgos y costos.
+- **Complementaria · Quantitative Crypto Trading.** Carry, futuros con vencimiento, arbitraje estadístico, coberturas de delta, fuerza relativa, ineficiencias y carteras sistemáticas. Las preguntas futuras deben ser independientes de las hipótesis archivadas.
+
+## 0.1.0 · Base de simulación
+
+- Motor de una serie OHLCV, posición long spot, costos y valuación al cierre.
+- Pruebas con resultados analíticos y reportes auditables.
+
+## 0.2.0 · Historical Market Data
+
+- Incorporar históricos públicos de Binance Vision, caché de originales, manifiestos y control de cobertura por rango.
+- Comparar ejecuciones y estados de cuenta con un cálculo independiente sobre datos reales. Ejecutar escenarios fijos de costos con las estrategias de referencia.
+- Reservar 2025 como ventana fuera de muestra. Mantener documentadas las anomalías del histórico de menor granularidad.
+
+## 0.3.0 · Quantitative Strategy Lab
+
+- Seis hipótesis long spot, escenarios fijos de costos y registro completo de experimentos.
+- Desarrollo en dos tramos de 2022 y 2023, validación interna semestral en 2024 y reserva de 2025.
+- Comparación con efectivo y compras pasivas, concentración de ganancias y análisis de sensibilidad.
+
+## 0.4.0 · Statistical Robustness & Validation
+
+- [Auditoría y conciliación](docs/sizing-0.4.0.md) de las entradas repetidas y del bloqueo por saldo. Comparar nominal fijo, porcentaje del equity y presupuesto con costos.
+- [Evaluación de robustez](docs/informe-0.4.0.md) con bloques móviles conjuntos, comparación múltiple, concentración y walk-forward. Mantener los filtros de 0.3.0 e informar las alternativas negativas.
+- [Protocolo futuro](docs/protocolo-futuro-2025.md) con lista vacía. Todo 2025 continúa reservado.
+
+## 0.4.1 · Market Regime Analysis & Statistical Calibration
+
+- Ampliación de 2017 a 2021, estados observables al inicio del día y comparación de las dos candidatas con las ventanas conocidas.
+- Calibración mediante procesos sintéticos. El [informe](docs/informe-0.4.1.md) documenta baja potencia y exceso de falsos positivos con dependencia persistente.
+- Archivar EMA y Donchian con evidencia insuficiente. Mantener 2025 cerrado y conservar los umbrales anteriores.
+
+## 0.5.0 · Order Flow Research
+
+- Cierre formal de las seis estrategias anteriores. Conservación de datos originales y resultados negativos.
+- Estudio de presión vendedora extrema con campos agregados de Binance Spot, controles comparables y simulación de potencia previa. [Conclusión](docs/informe-0.5.0.md) de evidencia insuficiente. Hipótesis archivada sin construir una estrategia.
+- Mantener 2025 fuera de muestra. No relajar el umbral, buscar otros horizontes ni descargar masivamente transacciones para rescatar esta hipótesis.
+
+## 0.6.0 · Research Feasibility Engine
+
+- Registrar hipótesis y ejecutar el preflight de frecuencia, costos y potencia sin consultar sus resultados futuros. Conservar 2025 como reserva.
+- La auditoría de 2017 y la comparación quedaron publicadas. Ninguna de las tres definiciones pasó los criterios registrados. [Informe](docs/informe-0.6.0.md)
+
+## 0.7.0 · Systematic Trading Lab
+
+- Orientar el proyecto al day trading sistemático. Convertir estructura, VWAP, barridos y acción del precio en decisiones causales reproducibles. Mantener volumen y flujo como diagnóstico hasta registrar hipótesis adicionales.
+- Hito A completado con riesgo monetario, stops, objetivos, vencimiento, ambigüedad intravela y contexto de varias temporalidades. Hito B completado con tres reglas exploratorias y escenarios de costos. [Informe](docs/informe-0.7.0.md).
+- Las tres definiciones quedan sin promoción. Conservar los filtros y resultados históricos y mantener todo 2025 reservado.
+
+## 0.8.0 · Economía de las operaciones
+
+- Auditar costos y riesgo monetario, agregar filtros previos opcionales y medir MFE y MAE solo después del cierre.
+- Concluir la exploración de Higher-Timeframe Trend Continuation. La fricción bajó pero la expectativa neta permaneció negativa en los dos activos y los tres escenarios. Archivar D y su control. [Informe](docs/informe-0.8.0.md).
+
+## 0.9.0 · Entry Quality & Exit Management
+
+- Comparar cinco horizontes con controles e investigar gestión de salidas con entradas idénticas y en cuentas completas.
+- Archivar D tras fallar el criterio exploratorio de entrada. La salida por estructura mejoró ETH, con resultados negativos tras costos. Conservar 2025 reservado. [Informe](docs/informe-0.9.0.md).
+
+## 0.10.0 · Perpetuos USDⓈ-M
+
+- [Auditoría y estudio de eventos](docs/informe-0.10.0.md) de BTC y ETH con tasas realizadas, posiciones long y short, valoración por marca, comparación pareada y potencia. La muestra de interés abierto se limita a auditar disponibilidad.
+- Cerrar FRC-01 sin promoción. Mantener las estrategias anteriores archivadas. No reajustar umbrales ni abrir 2025 para aumentar la muestra.
+
+## 0.11.0 · Funding continuo
+
+- [FRC-02](docs/informe-0.11.0.md) midió la magnitud del funding sobre todo el calendario válido de 2023–2024 a 8 h, con diagnósticos causales, pronóstico mensual y comparación económica.
+- Archivar la investigación de funding. La pendiente agregada fue negativa, el pronóstico empeoró frente a la media histórica y el neto fue negativo en ambos activos. Mantener 2025 reservado y cerrar la búsqueda de umbrales de funding.
+
+## 0.12.0 · Fuerza relativa transversal
+
+- [CSM-01](docs/informe-0.12.0.md) archivada. El ranking de siete días tuvo una correlación media negativa con el retorno de las siguientes 24 h. El neto fue positivo en dos de cinco años. El intervalo de la media global abarca cero.
+- Preservar los [395 episodios históricos](results/momentum-0.12.0/episodes.csv), las fuentes de bajas y los filtros diarios para otros estudios registrados. Las [cinco fichas](docs/activos-0.12.0.md) documentan disponibilidad y liquidez bajo las mismas reglas.
+- Mantener cerrado el estudio predictivo del funding. En esta versión solo interviene en los flujos económicos. Conservar la reserva de 2025. No avanzar con un motor multiactivo a partir de CSM-01.
+
+## 0.13.0 · Carry de financiación
+
+- [CAR-01 archivada con evidencia insuficiente](docs/informe-0.13.0.md). Las dos series principales quedaron por debajo de la referencia anual y fallaron las pruebas de sensibilidad y cobertura 1×. Conservar las cuentas segregadas y la auditoría de flujos. Mantener cerradas las líneas predictivas archivadas.
+
+## 0.14.0 · Crypto Market Microstructure
+
+- [Piloto técnico completado](docs/informe-0.14.0.md). Las operaciones individuales reprodujeron el volumen de los 14.400 minutos del piloto. Mantener el [visor de flujo](docs/flujo-0.14.0.html), los controles de interés abierto y la separación del spread posterior al cierre.
+- Preservar la distinción entre ejecuciones, bandas de profundidad, libro L2 y liquidaciones. El [inventario anterior](docs/microestructura-0.14.0.md) resume requisitos y costos. No inferir cancelaciones ni construir mapas históricos de órdenes con transacciones.
+
+## 0.15.0 · Factibilidad de reversión por flujo agresor
+
+- [OFA-01](docs/informe-0.15.0.md) queda con **evidencia insuficiente**. En 92 fechas UTC hubo cuatro candidatas, un long sin control y ningún short confirmado. Se conserva la pérdida descriptiva y el [visor de casos](docs/ofa-0.15.0.html).
+- El archivo público de puntas disponible para los cinco activos deja 228 fechas fuera del tramo. La frecuencia observada no justifica recuperar el resto en bloque. Faltan 100 pares por sentido y la verificación de 60 sesiones comunes.
+
+## Después de 0.15.0
+
+- Sin especificación operativa de OFA-01 para 0.16.0. Solo reconsiderar el estudio si otra cobertura documentada permite comprobar su viabilidad con el registro original. Mantener los criterios congelados.
+- Para otra hipótesis de microestructura, registrar la pregunta y estimar primero la frecuencia de eventos y controles causales. Conservar 2025 reservado y las hipótesis anteriores archivadas.
+
+## Criterios para investigaciones posteriores
+
+- Para una hipótesis independiente, registrar primero el mecanismo, el calendario, la incertidumbre, los costos y la regla de decisión. El signo inverso de CSM-01 y los regímenes que rindieron mejor ya se observaron y no son pruebas independientes.
+- Separar la exploración económica de la confirmación. Exigir preflight favorable, datos independientes y criterios congelados antes de un estudio confirmatorio.
+- Registrar por separado cualquier regla de salida y su fundamento antes de medir retornos. Evitar ajustar vencimientos con el MFE observado.
+- Antes de extender el panel a otras garantías, revisar duplicación de subyacentes, [compatibilidad de mercados](docs/mercados-0.8.0.md), fuentes de deslistados y [datos de microestructura](docs/datos-0.7.0.md). Mantener 2025 cerrado.
+- Definir cómo representar ventanas sin datos para estudios de varios años manteniendo el reloj y la trazabilidad del motor.
+- Incorporar escenarios adversos de liquidez sin tocar los parámetros de las estrategias de referencia.
+
+## Extensiones de simulación
+
+- Verificar supuestos de ejecución con datos de mayor resolución si una hipótesis justifica el costo. Para órdenes limitadas se necesitaría modelar cola y fills parciales.
+- Antes de pasar de posiciones aisladas a una cartera de derivados, obtener escalones históricos de mantenimiento, reglas de garantía y trayectoria de marca de mayor resolución. Conciliar liquidaciones y gaps bajo reglas fechadas. Mantener el límite de nominal mientras falte esa evidencia.
+- Incorporar simulación de límites diarios y totales de cuentas de fondeo, con calendarios y reglas de valoración explícitos. Validar las reglas sobre escenarios de incumplimiento antes de evaluar estrategias.

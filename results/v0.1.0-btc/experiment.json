@@ -1,0 +1,29 @@
+{
+  "account": {
+    "initial_cash": "10000",
+    "order_notional": "5000"
+  },
+  "bars": 8,
+  "costs": {
+    "entry_fee_bps": "10",
+    "exit_fee_bps": "12",
+    "slippage_bps": "5"
+  },
+  "data_csv": "btc_usdt_sintetico.csv",
+  "data_sha256": "64b836b3a1d74acf51a2f643a68c637e131fbf72a40f0754eebf4a28d1ad885a",
+  "first_open_utc": "2024-01-01T00:00:00+00:00",
+  "interval": "1d",
+  "last_close_utc": "2024-01-09T00:00:00+00:00",
+  "software": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "python": "3.11.8",
+    "quant_backtest": "0.1.0"
+  },
+  "strategy": {
+    "fast": null,
+    "name": "buy_and_hold",
+    "slow": null
+  },
+  "symbol": "BTC/USDT"
+}

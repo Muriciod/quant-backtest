@@ -1,0 +1,12 @@
+{
+  "clarifications": "d94e3c174d6a3d8c1f0bbf4b846eaec4a400c38cba8e25fa421ed31d022ec92b",
+  "classification": "evidencia insuficiente",
+  "formal_inference": false,
+  "latency_ms": 0,
+  "paired_excess_bp": null,
+  "preflight": "bf9980ed9329193cc198795aa7404648ee2198b601743c56ae59d0795c0bfa11",
+  "priced": 1,
+  "protocol": "3f18bc7ab2c553c372782626a4542398de72dbcaac51d66e08002672c717b5c6",
+  "quality": "0ed05b26e2a39b1cd927fdf7eed3cff6b28af540f46876f24681182a2305da25",
+  "version": "0.15.0"
+}

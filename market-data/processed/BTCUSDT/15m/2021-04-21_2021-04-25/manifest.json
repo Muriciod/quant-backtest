@@ -1,0 +1,23 @@
+{
+  "bars": 384,
+  "end_utc_exclusive": "2021-04-25",
+  "interval": "15m",
+  "provider": "binance-spot-vision",
+  "schema": 1,
+  "sha256": "f5ea39fdc9db59e92394a8f122e9966cbbee9684a48a3d9b7794502f4627b867",
+  "sources": [
+    {
+      "archive_start_utc": "2021-04-01",
+      "checksum_sha256": "b070e602bae472e56b2fbe4e604353e1a8cc0aa66a2867303256cb0e7c94e2f4",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/15m/BTCUSDT-15m-2021-04.zip.CHECKSUM",
+      "end_utc_exclusive": "2021-04-25",
+      "frequency": "monthly",
+      "start_utc": "2021-04-21",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/15m/BTCUSDT-15m-2021-04.zip",
+      "zip_sha256": "726f7165f3703ec852194e6fbd54157ecf54760d670db399adec8de23026a947"
+    }
+  ],
+  "start_utc": "2021-04-21",
+  "symbol": "BTC/USDT"
+}

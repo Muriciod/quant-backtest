@@ -1,0 +1,34 @@
+{
+  "bars": 816,
+  "end_utc_exclusive": "2018-02-08",
+  "interval": "1h",
+  "provider": "binance-spot-vision",
+  "schema": 1,
+  "sha256": "171a127e0cb814efc371e5143558f1bf11bcea705c2a32dc54cac633b601dc0f",
+  "sources": [
+    {
+      "archive_start_utc": "2018-01-01",
+      "checksum_sha256": "fde96b80f3c365dea3b4999f549e16cdc604afa4f0875e80ea1b6be122b7cde8",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2018-01.zip.CHECKSUM",
+      "end_utc_exclusive": "2018-02-01",
+      "frequency": "monthly",
+      "start_utc": "2018-01-05",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2018-01.zip",
+      "zip_sha256": "b649198039645124717f334443ae550d1060661ee03c5fb605cf067fab26dc85"
+    },
+    {
+      "archive_start_utc": "2018-02-01",
+      "checksum_sha256": "e34b157ff3e8bcda161fe69aa53d530d08e2de735eef1a897507cf866386610b",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2018-02.zip.CHECKSUM",
+      "end_utc_exclusive": "2018-02-08",
+      "frequency": "monthly",
+      "start_utc": "2018-02-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2018-02.zip",
+      "zip_sha256": "4e040b57a38af99b1f86efb12d95aed406b575af67b8038831523ff6362225d1"
+    }
+  ],
+  "start_utc": "2018-01-05",
+  "symbol": "BTC/USDT"
+}

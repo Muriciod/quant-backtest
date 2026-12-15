@@ -1,0 +1,57 @@
+[
+  {
+    "checksum_sha256": "023bfd02939ccabca229a53f893a0f2331352257478a748fb3a7e63dd78284a2",
+    "csv_bytes": 124586387,
+    "day": "2024-02-06",
+    "header": "id,price,qty,quote_qty,time,is_buyer_maker",
+    "kind": "trades",
+    "sha256": "8f62a96bc4327259bccea6007f59405c80d4cd1f7132c220b4ba70c10cc1a31b",
+    "symbol": "BTCUSDT",
+    "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2024-02-06.zip",
+    "zip_bytes": 18585189
+  },
+  {
+    "checksum_sha256": "3b887e0041c2fd95ca4586884ad2f2796c304d14362d3eaa34076c88876612ec",
+    "csv_bytes": 128633464,
+    "day": "2024-02-06",
+    "header": "id,price,qty,quote_qty,time,is_buyer_maker",
+    "kind": "trades",
+    "sha256": "83ddbf7db56195b4e6677199296cdef5f80076b91b9d7d94387ea8b0c4793f7e",
+    "symbol": "ETHUSDT",
+    "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2024-02-06.zip",
+    "zip_bytes": 22003840
+  },
+  {
+    "checksum_sha256": "0cd8a8ced092f48f8dd3699afe59baf9e9d8fd76608ebb6cbbd67cb268f8341f",
+    "csv_bytes": 11758707,
+    "day": "2024-02-06",
+    "header": "id,price,qty,quote_qty,time,is_buyer_maker",
+    "kind": "trades",
+    "sha256": "35bde0acffa466b8029595493b13dbb4da1f358086efe8d4229c31437702b995",
+    "symbol": "NEARUSDT",
+    "url": "https://data.binance.vision/data/futures/um/daily/trades/NEARUSDT/NEARUSDT-trades-2024-02-06.zip",
+    "zip_bytes": 2023215
+  },
+  {
+    "checksum_sha256": "46d7f7ab2fd41d9e1e0ab57708238c8c92b5f44aab2558e4f99fece3f7282541",
+    "csv_bytes": 23207180,
+    "day": "2024-02-06",
+    "header": "id,price,qty,quote_qty,time,is_buyer_maker",
+    "kind": "trades",
+    "sha256": "8829e11299876bc79342687ce00d9f47832c835403a64037dfacea58f6defee9",
+    "symbol": "AVAXUSDT",
+    "url": "https://data.binance.vision/data/futures/um/daily/trades/AVAXUSDT/AVAXUSDT-trades-2024-02-06.zip",
+    "zip_bytes": 3680596
+  },
+  {
+    "checksum_sha256": "a115fb6dddbfaafaf1c3fc691175e3a2b588cb4a8b905c9d3f92f49b2cb2b53b",
+    "csv_bytes": 58206941,
+    "day": "2024-02-06",
+    "header": "id,price,qty,quote_qty,time,is_buyer_maker",
+    "kind": "trades",
+    "sha256": "76ad591b147655248c766a5e2cdef9f14efcb191d61fde1e4fa7a82ed2bce45c",
+    "symbol": "LINKUSDT",
+    "url": "https://data.binance.vision/data/futures/um/daily/trades/LINKUSDT/LINKUSDT-trades-2024-02-06.zip",
+    "zip_bytes": 12820802
+  }
+]

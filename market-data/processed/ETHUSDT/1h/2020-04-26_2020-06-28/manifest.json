@@ -1,0 +1,45 @@
+{
+  "bars": 1512,
+  "end_utc_exclusive": "2020-06-28",
+  "interval": "1h",
+  "provider": "binance-spot-vision",
+  "schema": 1,
+  "sha256": "83a8a42e91fcb9d9c9451444b0043826fc4f7e6069bfab6347a83b4e068e2220",
+  "sources": [
+    {
+      "archive_start_utc": "2020-04-01",
+      "checksum_sha256": "54ffb85cba41aeffcebe1d8a1aeea0ed4138c0a5dafdd6aa07eb3030a21fe91b",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2020-04.zip.CHECKSUM",
+      "end_utc_exclusive": "2020-05-01",
+      "frequency": "monthly",
+      "start_utc": "2020-04-26",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2020-04.zip",
+      "zip_sha256": "0171b734b6131a542d79e35dc2ffbf886c1353574ef0983e95c4a8eb2856e56a"
+    },
+    {
+      "archive_start_utc": "2020-05-01",
+      "checksum_sha256": "ddca7749c694caf7164c69f4cf948cf0e43ea19dbe0407bea63de720669671b8",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2020-05.zip.CHECKSUM",
+      "end_utc_exclusive": "2020-06-01",
+      "frequency": "monthly",
+      "start_utc": "2020-05-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2020-05.zip",
+      "zip_sha256": "4a02d33138486434643a314ea561e274f95c9d93124763d15cbf18bf809ca771"
+    },
+    {
+      "archive_start_utc": "2020-06-01",
+      "checksum_sha256": "1dee1810eb00b64c5328986311642daf46d1af23eb06135cb9773bbf7345b441",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2020-06.zip.CHECKSUM",
+      "end_utc_exclusive": "2020-06-28",
+      "frequency": "monthly",
+      "start_utc": "2020-06-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2020-06.zip",
+      "zip_sha256": "d605f9ad1cc5556cfef7559f2d9e5cda0e55deba7f8ec03ea253bf8ec2f99d81"
+    }
+  ],
+  "start_utc": "2020-04-26",
+  "symbol": "ETH/USDT"
+}

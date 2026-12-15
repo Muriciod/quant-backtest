@@ -1,0 +1,37 @@
+{
+  "https://fapi.binance.com/fapi/v1/indexPriceKlines?pair=BTCUSDT&interval=1h&startTime=1676246400000&endTime=1676332799999&limit=24": {
+    "bytes": 2953,
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1676246400000.json",
+    "sha256": "e187a4251a5b2d9fb415ea6c3e42300b998a8eca7f48f667a49d820aebace3b5"
+  },
+  "https://fapi.binance.com/fapi/v1/indexPriceKlines?pair=BTCUSDT&interval=1h&startTime=1677196800000&endTime=1677283199999&limit=24": {
+    "bytes": 2953,
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1677196800000.json",
+    "sha256": "c36047d3ddc22be230224e6275de14ef4aaeab8064e65c59b99b1994d4be20bc"
+  },
+  "https://fapi.binance.com/fapi/v1/indexPriceKlines?pair=BTCUSDT&interval=1h&startTime=1680825600000&endTime=1680911999999&limit=24": {
+    "bytes": 2953,
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1680825600000.json",
+    "sha256": "a69bbcd4b2702c39d6da234ba514a6b9725c6b0e53c8058d562c77254155d006"
+  },
+  "https://fapi.binance.com/fapi/v1/indexPriceKlines?pair=BTCUSDT&interval=1h&startTime=1680912000000&endTime=1680998399999&limit=24": {
+    "bytes": 2953,
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1680912000000.json",
+    "sha256": "b10a723681436681b09f072b8ca9c2fde3f2fa4e9e827ed92c445f3b2fbc6587"
+  },
+  "https://fapi.binance.com/fapi/v1/indexPriceKlines?pair=ETHUSDT&interval=1h&startTime=1677196800000&endTime=1677283199999&limit=24": {
+    "bytes": 2857,
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1677196800000.json",
+    "sha256": "4688b1996c3c8daa594b5997636b5afd34cc930172cceed90ebf15d7df1dd23c"
+  },
+  "https://fapi.binance.com/fapi/v1/markPriceKlines?symbol=BTCUSDT&interval=1h&startTime=1677196800000&endTime=1677283199999&limit=24": {
+    "bytes": 2899,
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1677196800000.json",
+    "sha256": "0866c1975da38d78fb38c0c2ec9f7751f05013e9a818c19d7797d69fa6ff2265"
+  },
+  "https://fapi.binance.com/fapi/v1/markPriceKlines?symbol=ETHUSDT&interval=1h&startTime=1677196800000&endTime=1677283199999&limit=24": {
+    "bytes": 2848,
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1677196800000.json",
+    "sha256": "a4c855126da7c43eb4141e667363bc01ebee165890aeff8725b76d82aba740da"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "bars": 8544,
+  "end_utc_exclusive": "2019-11-13",
+  "interval": "15m",
+  "provider": "binance-spot-vision",
+  "schema": 1,
+  "sha256": "7e6b35b7a3f807d1832d101aabcbfbf1584a9ce9d9d4c76636605adac78c90d7",
+  "sources": [
+    {
+      "archive_start_utc": "2019-08-01",
+      "checksum_sha256": "3c11e3d56fdec037177c68e729d57e91832006865152c464be0017a29bd57f8c",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2019-08.zip.CHECKSUM",
+      "end_utc_exclusive": "2019-09-01",
+      "frequency": "monthly",
+      "start_utc": "2019-08-16",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2019-08.zip",
+      "zip_sha256": "cf7bdc7a8063603c43d2fdf448affcd44518c2f41f885bdaf9fb0101e2ceb76c"
+    },
+    {
+      "archive_start_utc": "2019-09-01",
+      "checksum_sha256": "39fab8372a64b9bd03df8559be5bf25fc9328890f0b21bfb7b843c37d1ae7351",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2019-09.zip.CHECKSUM",
+      "end_utc_exclusive": "2019-10-01",
+      "frequency": "monthly",
+      "start_utc": "2019-09-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2019-09.zip",
+      "zip_sha256": "db7356e8543484bb347d486d3525d1afcaef93b4667e49194341c333f0baf166"
+    },
+    {
+      "archive_start_utc": "2019-10-01",
+      "checksum_sha256": "5550ecb831545fd5a369006fc1db3e41b5dcbd54b9a4d8c04e68006ab388faf1",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2019-10.zip.CHECKSUM",
+      "end_utc_exclusive": "2019-11-01",
+      "frequency": "monthly",
+      "start_utc": "2019-10-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2019-10.zip",
+      "zip_sha256": "77df0079a9e1dc32e18427374b603a541bb48407798785fc7cec16e6f43002d0"
+    },
+    {
+      "archive_start_utc": "2019-11-01",
+      "checksum_sha256": "759334b6da6b3288f3b9377e41f57cab801e2faa114139a8285b644e2c3d8cac",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2019-11.zip.CHECKSUM",
+      "end_utc_exclusive": "2019-11-13",
+      "frequency": "monthly",
+      "start_utc": "2019-11-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2019-11.zip",
+      "zip_sha256": "0cd2f66b328b6769fce508924732a6c31f24d934eca30d2eaa8a958e52020662"
+    }
+  ],
+  "start_utc": "2019-08-16",
+  "symbol": "ETH/USDT"
+}

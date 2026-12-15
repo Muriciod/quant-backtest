@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0",
+  "period": {
+    "start": "2018-01-01",
+    "end": "2025-01-01"
+  },
+  "horizon_minutes": 10080,
+  "minimum_net_edge_bp": 10,
+  "costs": {
+    "base": [
+      10,
+      12,
+      5
+    ],
+    "stress": [
+      25,
+      25,
+      20
+    ]
+  },
+  "inference": {
+    "method": "quarterly_t",
+    "sigma_bp": 120,
+    "draws": 5000,
+    "seed": 6003,
+    "critical": 2.5
+  },
+  "approval": {
+    "required_power": 0.8,
+    "min_coverage": 0.94,
+    "max_fwer": 0.06,
+    "min_years": 7,
+    "min_quarters": 24,
+    "min_match_rate": 0.5,
+    "min_pairs_per_asset": 100
+  },
+  "id": "cross-sectional-relative-strength",
+  "name": "Cross-Sectional Relative Strength",
+  "economic_hypothesis": "Dentro de un universo líquido contemporáneo, la reacción gradual a información común puede sostener la fuerza relativa durante la semana siguiente.",
+  "signal": {
+    "kind": "cross_section",
+    "ranking_weekday": "Monday",
+    "ranking_utc": "00:00",
+    "lookback_days": 28,
+    "top_fraction": 0.25,
+    "min_daily_quote_volume_usdt": 1000000
+  },
+  "data": {
+    "interval": "1d",
+    "fields": [
+      "timestamp",
+      "close",
+      "open",
+      "quote_asset_volume"
+    ],
+    "minimum_assets": 20,
+    "point_in_time_universe": true
+  },
+  "benchmark": "Cartera equiponderada del universo líquido elegible en la misma fecha, incluidas altas, bajas y resultados de salida."
+}

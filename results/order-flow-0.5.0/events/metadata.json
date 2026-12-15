@@ -1,0 +1,30 @@
+{
+  "costs": {
+    "base": [
+      10,
+      12,
+      5
+    ],
+    "gross": [
+      0,
+      0,
+      0
+    ],
+    "stress": [
+      25,
+      25,
+      20
+    ]
+  },
+  "inputs": {
+    "calibration.json": "621fbc2944c3597eca01d56eb279cdc36e349ba12a395110c9976ddd8a1ca32c",
+    "issues.csv": "d9bc03c39e67bb31d0f5515c1af729cfe9a7925849bad735cc7d94066e090460",
+    "segments.csv": "f77f03bf15f85e409054b989bc8b7ffb12a00cbaaffaf21dd244870ddd0459c3",
+    "sources.csv": "5b7cf66c861c4e19e7dd099b7efe3ead39ab7c10290188b2c2ba79aa89b59430"
+  },
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "protocol": "cb1fe9c68e0f3fd3c49050c5d339eb9181b163ead66ea8af56d3bc28be6beff1",
+  "python": "3.11.8",
+  "version": "0.5.0"
+}

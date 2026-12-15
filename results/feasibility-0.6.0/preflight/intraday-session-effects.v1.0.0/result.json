@@ -1,0 +1,36 @@
+{
+  "assets": 0,
+  "available_symbols": [],
+  "calibrated": null,
+  "classification": "LIMITADA",
+  "economic": {
+    "base": {
+      "break_even_gross_bp": 32.05347166975558,
+      "flat_net_bp": -31.95105743831381,
+      "gross_excess_for_net_target_bp": 10.032053471669755,
+      "gross_for_net_target_bp": 42.085525141425336,
+      "retention": 0.9968048942561686
+    },
+    "stress": {
+      "break_even_gross_bp": 90.40637666310064,
+      "flat_net_bp": -89.59636836053579,
+      "gross_excess_for_net_target_bp": 10.0904063766631,
+      "gross_for_net_target_bp": 100.49678303976374,
+      "retention": 0.9910403631639464
+    }
+  },
+  "id": "intraday-session-effects",
+  "mde_bp": null,
+  "notes": [
+    "Series brutas verificadas en caché 0 de 2 requeridas."
+  ],
+  "pairs": null,
+  "quarters": null,
+  "required_assets": 2,
+  "required_pairs": null,
+  "sample_ok": null,
+  "sha256": "f5aebd39f421d958140199e75b21e8994fed59fe930315092196fb0b1b614aa2",
+  "version": "1.0.0",
+  "worst_power": null,
+  "years": null
+}

@@ -1,0 +1,11 @@
+symbol,side,signals,pairs,priced,positive_share,gross_bp,net_bp,stress_bp
+AVAXUSDT,long,0,0,0,,,,
+AVAXUSDT,short,0,0,0,,,,
+BTCUSDT,long,1,0,1,0,-1.119362236540351643551381457,-11.11880255542208146772960577,-15.11857879491099705143605984
+BTCUSDT,short,0,0,0,,,,
+ETHUSDT,long,0,0,0,,,,
+ETHUSDT,short,0,0,0,,,,
+LINKUSDT,long,0,0,0,,,,
+LINKUSDT,short,0,0,0,,,,
+NEARUSDT,long,0,0,0,,,,
+NEARUSDT,short,0,0,0,,,,

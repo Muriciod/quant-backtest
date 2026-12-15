@@ -1,0 +1,10 @@
+# Plan de implementación 0.1.0
+
+**Objetivo.** Entregar un simulador histórico determinista y verificable para una serie OHLCV por experimento. Python 3.11+, NumPy, Pandas y Pytest.
+
+1. **Datos y configuración.** `data.py` leerá CSV estrictos con timestamps de apertura y zona explícita, normalizará a UTC y verificará la cadencia fija configurada. `config.py` resolverá rutas relativas al TOML y validará valores y claves. Probar filas incompletas, duplicados equivalentes en distintas zonas, desorden, huecos y configuración inválida.
+2. **Motor.** `engine.py` procesará la orden pendiente en la apertura, valuará la cartera al cierre y entregará solo la vela cerrada y una vista de la cuenta a la estrategia. `execution.py` modelará costos, `risk.py` rechazará compras que excedan el efectivo y `portfolio.py` llevará efectivo, posición, órdenes y operaciones. Probar un ciclo de compra y venta con costos asimétricos, un rechazo por comisión, una orden al final de los datos y que cambiar el futuro preserve el prefijo del resultado.
+3. **Estrategias y métricas.** `strategies.py` incluirá Buy and Hold y EMA 20/50 incremental. `metrics.py` calculará rendimiento, costos, estadísticas de operaciones, drawdown y ratios con convenciones explícitas. Probar calentamiento EMA, cruces en ambos sentidos, un drawdown con recuperación y denominadores cero.
+4. **CLI y entrega.** `reporting.py` publicará CSV, gráficos y JSON, incluidos los datos necesarios para identificar la corrida. La CLI cargará TOML y ejecutará el flujo completo. Probar dos corridas byte a byte en directorios distintos, errores sin publicación y el comando instalado. Completar README, AGENTS, CHANGELOG y ROADMAP.
+
+El criterio contable de aceptación es que el equity final menos el capital inicial coincida con la suma del PnL neto realizado y no realizado. Las órdenes se intentan una vez en la apertura siguiente y se auditan incluso cuando se rechazan o vencen. Una posición abierta al terminar se valúa al cierre, sin inventar una venta.

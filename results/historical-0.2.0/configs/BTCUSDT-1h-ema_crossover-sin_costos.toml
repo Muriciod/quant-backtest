@@ -1,0 +1,16 @@
+[data]
+symbol = "BTC/USDT"
+interval = "1h"
+dataset = "../../../market-data/processed/BTCUSDT/1h/2023-03-25_2025-01-01"
+
+[account]
+initial_cash = 10000
+order_notional = 5000
+
+[costs]
+entry_fee_bps = 0
+exit_fee_bps = 0
+slippage_bps = 0
+
+[strategy]
+name = "ema_crossover"

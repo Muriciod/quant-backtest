@@ -1,0 +1,57 @@
+[
+  {
+    "checksum_sha256": "e47128a276802a4048019cbb25541234e79f950c01c14be9e0f1f875089d0a8c",
+    "csv_bytes": 2600717887,
+    "day": "2024-02-06",
+    "header": "update_id,best_bid_price,best_bid_qty,best_ask_price,best_ask_qty,transaction_time,event_time",
+    "kind": "bookTicker",
+    "sha256": "39cdfa716775591ccbcb7e9d0d85589724a3431587905a84ea3120c60b9ef6f5",
+    "symbol": "BTCUSDT",
+    "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2024-02-06.zip",
+    "zip_bytes": 241692258
+  },
+  {
+    "checksum_sha256": "d4926068107199871af92e24fc5839b39081591a27ac56f94ddbde43823b5fb4",
+    "csv_bytes": 2431927560,
+    "day": "2024-02-06",
+    "header": "update_id,best_bid_price,best_bid_qty,best_ask_price,best_ask_qty,transaction_time,event_time",
+    "kind": "bookTicker",
+    "sha256": "bd203effa24b4939d1deb11caf97e85a84d291cdf36c44a1c5d875794af16a47",
+    "symbol": "ETHUSDT",
+    "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/ETHUSDT/ETHUSDT-bookTicker-2024-02-06.zip",
+    "zip_bytes": 232231754
+  },
+  {
+    "checksum_sha256": "aa8b73ba00c3ae3086afa3a5061691c81ee7121b7b876c980dc7532a6d3f0845",
+    "csv_bytes": 161021739,
+    "day": "2024-02-06",
+    "header": "update_id,best_bid_price,best_bid_qty,best_ask_price,best_ask_qty,transaction_time,event_time",
+    "kind": "bookTicker",
+    "sha256": "33683ff9db308d8474add8e46964790eeabe988330cf7e119876955a7ab60565",
+    "symbol": "NEARUSDT",
+    "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/NEARUSDT/NEARUSDT-bookTicker-2024-02-06.zip",
+    "zip_bytes": 22435226
+  },
+  {
+    "checksum_sha256": "d45f45352c5da95695dfee6eb2f1bd46ca9d79b1a6eb260466bf1c1bf1793249",
+    "csv_bytes": 186856827,
+    "day": "2024-02-06",
+    "header": "update_id,best_bid_price,best_bid_qty,best_ask_price,best_ask_qty,transaction_time,event_time",
+    "kind": "bookTicker",
+    "sha256": "6c3fd6a443d12bdec51ba852dffd11c9f446e9f05682a344eb0c4e9dd257b80b",
+    "symbol": "AVAXUSDT",
+    "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/AVAXUSDT/AVAXUSDT-bookTicker-2024-02-06.zip",
+    "zip_bytes": 24665230
+  },
+  {
+    "checksum_sha256": "8218e57243b8c21c3c20ce5ce3486740ba86cb848a782726e1c09e8fe645b230",
+    "csv_bytes": 351530149,
+    "day": "2024-02-06",
+    "header": "update_id,best_bid_price,best_bid_qty,best_ask_price,best_ask_qty,transaction_time,event_time",
+    "kind": "bookTicker",
+    "sha256": "1ecaef9a5020da6e679d4e77c7d3db4b82192055a78b1df67b24df2b2e97dc47",
+    "symbol": "LINKUSDT",
+    "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/LINKUSDT/LINKUSDT-bookTicker-2024-02-06.zip",
+    "zip_bytes": 49655690
+  }
+]

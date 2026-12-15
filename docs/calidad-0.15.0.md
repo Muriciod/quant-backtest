@@ -1,0 +1,3 @@
+# Control de calidad anterior a la selección OFA-01
+
+Al comprobar los relojes, se detectaron 99 minutos vacíos en BTC el 10 de noviembre de 2023 y tres por contrato en ETH, NEAR, AVAX y LINK el 14 de noviembre. El volumen base mensual agregado por hora difiere del panel 0.13.0 en esas seis horas. Antes de seleccionar, contrastar los días completos con REST USDⓈ-M de un minuto y operaciones individuales. Si REST coincide con las operaciones en todos los minutos, usar esa referencia validada para el día afectado, conservar los originales y registrar las discrepancias. De lo contrario excluir la sesión afectada sin interpolar. Aplicar el mismo control a cualquier otra discrepancia del detalle, sin usar retornos para decidir. No cambiar umbrales.

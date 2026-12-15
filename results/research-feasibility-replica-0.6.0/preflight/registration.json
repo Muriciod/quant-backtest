@@ -1,0 +1,31 @@
+{
+  "hypotheses": [
+    {
+      "file": "cross-sectional-relative-strength.v1.0.0.json",
+      "id": "cross-sectional-relative-strength",
+      "sha256": "f1b5930dd9463e68b5325f53bcf3408b76d52e99eaa7ef5db54bebf37ff3d981",
+      "version": "1.0.0"
+    },
+    {
+      "file": "intraday-session-effects.v1.0.0.json",
+      "id": "intraday-session-effects",
+      "sha256": "f5aebd39f421d958140199e75b21e8994fed59fe930315092196fb0b1b614aa2",
+      "version": "1.0.0"
+    },
+    {
+      "file": "volatility-compression-breakout.v1.0.0.json",
+      "id": "volatility-compression-breakout",
+      "sha256": "950b8db6bb586433a6395e360d5e76f1f3b2cb114205202731f5f4cabcfe4a9e",
+      "version": "1.0.0"
+    }
+  ],
+  "inputs": {
+    "docs/protocolo-0.6.0.md": "6ad65e7e49826337039447cbcdb8c321964d346c53c561b76bd08965032321f2",
+    "results/order-flow-0.5.0/inputs/segments.csv": "f77f03bf15f85e409054b989bc8b7ffb12a00cbaaffaf21dd244870ddd0459c3",
+    "results/order-flow-0.5.0/inputs/sources.csv": "5b7cf66c861c4e19e7dd099b7efe3ead39ab7c10290188b2c2ba79aa89b59430"
+  },
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "python": "3.11.8",
+  "version": "0.6.0"
+}

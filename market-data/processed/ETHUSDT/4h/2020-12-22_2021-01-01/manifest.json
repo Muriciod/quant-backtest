@@ -1,0 +1,23 @@
+{
+  "bars": 60,
+  "end_utc_exclusive": "2021-01-01",
+  "interval": "4h",
+  "provider": "binance-spot-vision",
+  "schema": 1,
+  "sha256": "82bedde3e34716e93b9afea4b0f349470d8e9c671dd3cc5356f1c3fb83cb94fe",
+  "sources": [
+    {
+      "archive_start_utc": "2020-12-01",
+      "checksum_sha256": "81bdc1103c34be1c14333b6d84429f9f84ca4f78ed86cfd57cfd8122d9a79f79",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/4h/ETHUSDT-4h-2020-12.zip.CHECKSUM",
+      "end_utc_exclusive": "2021-01-01",
+      "frequency": "monthly",
+      "start_utc": "2020-12-22",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/4h/ETHUSDT-4h-2020-12.zip",
+      "zip_sha256": "919c22c2f8ca0951027be80c2d3e7669c7caf667525a2383cd958114c4e252a2"
+    }
+  ],
+  "start_utc": "2020-12-22",
+  "symbol": "ETH/USDT"
+}

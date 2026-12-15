@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "period": {
+    "start": "2018-01-01",
+    "end": "2025-01-01"
+  },
+  "horizon_minutes": 60,
+  "minimum_net_edge_bp": 10,
+  "costs": {
+    "base": [
+      10,
+      12,
+      5
+    ],
+    "stress": [
+      25,
+      25,
+      20
+    ]
+  },
+  "inference": {
+    "method": "quarterly_t",
+    "sigma_bp": 120,
+    "draws": 5000,
+    "seed": 6003,
+    "critical": 2.5
+  },
+  "approval": {
+    "required_power": 0.8,
+    "min_coverage": 0.94,
+    "max_fwer": 0.06,
+    "min_years": 7,
+    "min_quarters": 24,
+    "min_match_rate": 0.5,
+    "min_pairs_per_asset": 100
+  },
+  "id": "intraday-session-effects",
+  "name": "Intraday Session Effects",
+  "economic_hypothesis": "Un cambio recurrente de actividad cerca de la sesión estadounidense podría concentrar demanda y modificar el retorno de una hora. El reloj UTC es fijo.",
+  "signal": {
+    "kind": "session",
+    "target_utc": "13:00",
+    "control_utc": "01:00"
+  },
+  "data": {
+    "interval": "15m",
+    "fields": [
+      "timestamp"
+    ],
+    "minimum_assets": 2,
+    "point_in_time_universe": false
+  },
+  "benchmark": "Ventana de una hora a las 01:00 UTC del mismo activo y día, con los mismos costos."
+}

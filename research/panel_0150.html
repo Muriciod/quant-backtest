@@ -1,0 +1,99 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OFA-01 · Inspección de presión y precio</title>
+__STYLE__
+<style>
+#note{padding:12px 16px;margin-bottom:12px;border-left:4px solid #00786c;background:#e3efee}
+#note b{display:block;font-size:16px;margin-bottom:4px}#filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+#case{max-width:88vw}summary{cursor:pointer;font-weight:600}details{background:white;padding:14px;margin-top:12px}
+#controls{max-height:240px;overflow:auto;margin-top:10px}th,td{white-space:nowrap}
+</style>
+<main>
+<header><div><div class="eyebrow">QUANT BACKTEST / 0.15.0 / PERPETUOS USDT</div>
+<h1>Presión y reversión · OFA-01</h1>
+<span id="message" role="status">Cargando…</span></div>
+<div><strong>1 señal · 0 pares</strong><small>92 días UTC · Evidencia insuficiente</small></div></header>
+<div id="filters"><label>Activo<select id="asset"><option value="">Todos</option></select></label>
+<label>Clasificación<select id="filter"><option value="">Todos los casos</option></select></label>
+<label>Fecha y contacto · UTC<select id="case"></select></label><label>Volver al inicio<button id="reset">Ver contacto</button></label></div>
+<div id="note"></div>
+__GRID__
+<details><summary id="controlTitle"></summary><div id="controls"></div></details>
+<footer>Los 54 casos incluyen todos los episodios de presión intensa, volumen alto y avance limitado. Solo se valoran señales con confirmación y puntas admisibles. Los controles neutrales se inspeccionan en la tabla. No se sustituyeron controles ausentes por casos posteriores.<br><br>
+P marca la vela de presión. S y +30 señalan los cierres de señal y horizonte cuando existen. Son referencias históricas. El gráfico incluye precios posteriores al cursor. Solo se muestran puntas posteriores a los cierres de ejecución. Un espacio en blanco indica datos no observados o no solicitados.<br><br>
+Cantidades en activo base. El Footprint cubre desde dos velas antes del contacto hasta siete velas después de la confirmación, limitado por el día. Los pivotes se conocen al confirmarse. OI con demora supuesta de cinco minutos. La presión observada no demuestra absorción de órdenes pasivas.</footer>
+</main><script>
+const {cases,controls,sessions}=__DATA__;
+__HELPERS__
+let session,rows=[],prints=[],w=5,pos=0,lo=0,span=64,seq=0,minute=0,current;
+const clock=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const name=r=>r.symbol.slice(0,-4)+' · '+r.day+' '+clock(r.minute)+' · '+r.side;
+for(const s of [...new Set(cases.map(c=>c.symbol))].sort())$('asset').add(new Option(s,s));
+function filterOptions(){
+ const subset=cases.filter(r=>!$('asset').value||r.symbol===$('asset').value);
+ $('filter').length=1;
+ for(const l of ['Favorable','Desfavorable','Ambiguo','Sin valoración','Sin confirmación','Sin desequilibrio','Sin proximidad']){
+   const n=subset.filter(r=>r.label===l).length;
+   const opt=new Option(l+' · '+n,l);opt.disabled=!n;$('filter').add(opt)
+ }
+ update();
+}
+function update(){
+ $('case').length=0;
+ cases.forEach((r,i)=>{
+  if((!$('asset').value||r.symbol===$('asset').value)&&(!$('filter').value||r.label===$('filter').value))
+   $('case').add(new Option(name(r)+' · '+r.label,i));
+ });
+ loadCase();
+}
+function showControls(r){
+ const pool=controls.filter(c=>c.symbol===r.symbol&&c.side===r.side);
+ $('controlTitle').textContent='Contactos neutrales confirmados · '+r.symbol+' '+r.side+' · '+pool.length+' de '+controls.length+' en total';
+ $('controls').innerHTML='<table><thead><tr><th>Fecha</th><th>Cierre UTC</th><th>Delta relativo</th><th>Volumen rel.</th><th>Relación con el caso</th></tr></thead><tbody>'+pool.map(c=>{
+ const dt=(Date.parse(r.day)-Date.parse(c.day))/60000+r.minute-c.minute;
+ const why=c.minute+40>=1440?'Cruza medianoche':!r.signal?'Sin señal comparable':dt<=0?'Posterior':dt>28*1440?'Fuera de 28 días':
+ Math.floor((c.minute+10)/360)!==Math.floor((r.minute+10)/360)?'Otro bloque de 6 h':'Revisar solapamiento';
+ return '<tr><td>'+c.day+'</td><td>'+clock(c.minute+10)+'</td><td>'+pct(c.relative_delta)+'</td><td>'+fmt(c.relative_volume,2)+'×</td><td>'+why+'</td></tr>';
+ }).join('')+'</tbody></table>';
+}
+async function loadCase(){
+ const id=++seq,r=cases[+$('case').value];
+ $('message').textContent='Leyendo datos…';
+ try{
+ const raw=Uint8Array.from(atob(sessions[r.symbol+'/'+r.day]),c=>c.charCodeAt(0));
+ const {bars,levels}=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ if(id!==seq)return;
+ current=r;
+ session=bars.data.map(a=>Object.fromEntries(bars.columns.map((k,i)=>[k,a[i]])));
+ prints=Array.from({length:1440},()=>[]);
+ for(const [m,p,b,s] of levels)prints[m].push([p,b,s]);
+ minute=r.minute;
+ const e=r.result;
+ $('message').textContent='Velas de 5 min · '+name(r)+' UTC';
+ $('note').innerHTML='<b>'+r.label+(r.signal?' · Sin control elegible':' · Sin operación')+'</b>'+
+ 'Nivel previo '+(r.level?fmt(r.level,5):'—')+' · Delta '+pct(r.relative_delta)+' · Volumen '+fmt(r.relative_volume,2)+'× · Cuarto extremo, ventas '+fmt(r.quarter_sell)+' y compras '+fmt(r.quarter_buy)+
+ (e?'<br>Entrada '+clock(r.minute+10)+' a '+fmt(e.entry)+' · Salida '+clock(r.minute+40)+' a '+fmt(e.exit)+' · Bruto '+fmt(e.gross_bp,2)+' pb · Neto '+fmt(e.net_bp,2)+' pb · Estrés '+fmt(e.stress_bp,2)+' pb':'');
+ showControls(r);changeFrame();
+ }catch(e){$('message').textContent='No se pudo cargar la sesión. '+e}
+}
+function markers(x,line,text){
+ for(const [offset,label] of (current.signal?[[0,'P'],[1,'S'],[7,'+30']]:[[0,'P']])){
+ const i=current.minute/5+offset-lo;
+ if(i>=0&&i<span){line(x(i),18,x(i),217,gold,'2 3');text(x(i)-4,14,label,gold)}
+ }
+}
+function dots(x,y,v,appendDot){
+ if(y)v.forEach((r,i)=>{if(r.post_spread_bp!=null){
+ const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+ dot.setAttribute('cx',x(i));dot.setAttribute('cy',y(r.post_spread_bp));dot.setAttribute('r',4);dot.setAttribute('fill',gold);
+ appendDot(dot.outerHTML);
+ }});
+}
+__PLOT__
+__BUTTONS__
+$('asset').onchange=filterOptions;
+$('filter').onchange=update;
+$('case').onchange=loadCase;
+$('reset').onclick=()=>select(current.minute/5);
+filterOptions();
+</script></html>

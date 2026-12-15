@@ -1,0 +1,35 @@
+{
+  "account": {
+    "initial_cash": "10000",
+    "order_notional": "5000"
+  },
+  "bars": 3888,
+  "costs": {
+    "entry_fee_bps": "10",
+    "exit_fee_bps": "12",
+    "slippage_bps": "5"
+  },
+  "data_csv": "../../../market-data/processed/ETHUSDT/4h/2023-03-25_2025-01-01/ohlcv.csv",
+  "data_sha256": "b7afa054e437afccefc936d419b88d8fb9d2f580cebee69b06a44f02fb55ebf7",
+  "dataset": {
+    "end_utc_exclusive": "2025-01-01",
+    "manifest_sha256": "96547d0e43d23463f767320fea3bc29f8eb0923eb3ea0594fc24a445fa7636ff",
+    "provider": "binance-spot-vision",
+    "start_utc": "2023-03-25"
+  },
+  "first_open_utc": "2023-03-25T00:00:00+00:00",
+  "interval": "4h",
+  "last_close_utc": "2025-01-01T00:00:00+00:00",
+  "software": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "python": "3.11.8",
+    "quant_backtest": "0.2.0"
+  },
+  "strategy": {
+    "fast": null,
+    "name": "buy_and_hold",
+    "slow": null
+  },
+  "symbol": "ETH/USDT"
+}

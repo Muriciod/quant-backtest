@@ -1,0 +1,12 @@
+{
+  "cash_final": 10000,
+  "classification": "B",
+  "cycles": 2950,
+  "days": 730,
+  "mean_daily_ci95": [
+    1.5430092913274865e-05,
+    6.474487393800754e-05
+  ],
+  "opportunity_final": 10609,
+  "series": 75
+}

@@ -1,0 +1,45 @@
+{
+  "bars": 1512,
+  "end_utc_exclusive": "2019-05-15",
+  "interval": "1h",
+  "provider": "binance-spot-vision",
+  "schema": 1,
+  "sha256": "e7479310f3261a895aece1ed9d143105dce04b8535c8c3104e53b5794a18593a",
+  "sources": [
+    {
+      "archive_start_utc": "2019-03-01",
+      "checksum_sha256": "8d391b7a7b7d8f4a626dc8d20769b70a8fc7a4d0d6a9286898702e59fb330ef9",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2019-03.zip.CHECKSUM",
+      "end_utc_exclusive": "2019-04-01",
+      "frequency": "monthly",
+      "start_utc": "2019-03-13",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2019-03.zip",
+      "zip_sha256": "2c4a969908c2570299052b4faf27b4a39561b1043babc7a65a846a6a65abaa2e"
+    },
+    {
+      "archive_start_utc": "2019-04-01",
+      "checksum_sha256": "ab82f2f07f4d87ca9c19b3253497869ba891670aea4e0d4126c86ba2fd0f6904",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2019-04.zip.CHECKSUM",
+      "end_utc_exclusive": "2019-05-01",
+      "frequency": "monthly",
+      "start_utc": "2019-04-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2019-04.zip",
+      "zip_sha256": "d37e1150e8f4556a22cb2ed98d9b6eefe7b5df3be9f06587e273baea2bbf960e"
+    },
+    {
+      "archive_start_utc": "2019-05-01",
+      "checksum_sha256": "27fc8556bbb1687e014ebda652ab7be47c6e7256e4dfb4451c21a0b94201fea7",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2019-05.zip.CHECKSUM",
+      "end_utc_exclusive": "2019-05-15",
+      "frequency": "monthly",
+      "start_utc": "2019-05-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2019-05.zip",
+      "zip_sha256": "ddffd71adc100760d31ab5ea0fb8d8ccf5f3c80a06a31808a024324b4a693799"
+    }
+  ],
+  "start_utc": "2019-03-13",
+  "symbol": "BTC/USDT"
+}

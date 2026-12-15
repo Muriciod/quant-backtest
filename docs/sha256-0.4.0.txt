@@ -1,0 +1,17 @@
+20e5f5d7ab660c2c2856f3cdd006b3503cafe886be5809e7dfc026c9f1523c30  results/study-0.4.0/daily.npz
+4e5f7edd390040e4af4873fe55b1c437510833ad59b80a9aa71fdc573f541a10  results/study-0.4.0/environment.json
+84f4ba56200b8d3a93cb3a9643b9628108ab8066cef2cf758b41da114a9262bb  results/study-0.4.0/experiments.jsonl
+8f53a4e63197f341c91d408ea63a7cc720afdd979e0d325a158af91fb5d26783  results/study-0.4.0/orders.csv
+84ab55e2d058fe24d9e8cc6c1f1d122422e87a511bd6b474ab90812c209b24bd  results/study-0.4.0/stats/bootstrap.json
+21bd83a6f40471975b66902b61d0675396ceda132d373460703728b680d47611  results/study-0.4.0/stats/distributions.jsonl
+704fafdc85266c5a20fbcd9c6138f7b7d58d6372759981b0431b5fefd7f81372  results/study-0.4.0/stats/intervals.csv
+f6d79aef7eee7bfda056542e048087f49f367d59e67fc983aff21d8c650b0cfc  results/study-0.4.0/stats/multiple_testing.csv
+4bc0d4dfe17ac26949a7984d8af6469d86e26eda41b7afbfc9ee7a668baade9c  results/study-0.4.0/tables/audit.csv
+a4a2138e653942c0d4e80bd276f09210fae4a09781e790882aad30b5875a24db  results/study-0.4.0/tables/classification.csv
+b7ec8646ea03fc20a9608ca69f3a07e990c66b1d0d94b187a31a6680294a9751  results/study-0.4.0/tables/concentration.csv
+34337f0f562f4697d6b8348663bfa83ae10d91bbfc50ff6eef8e9d32a3a8028c  results/study-0.4.0/tables/excess.svg
+01deeac503a80996e212007b91a46d0dbf7709f5ee09ab0e89c424896af006a5  results/study-0.4.0/tables/parameters.csv
+0f15fc8d6b51f0c4ab2eab7cf05841c7fcfacfbe5b92ab13d659a63e42e0d848  results/study-0.4.0/tables/sizing.csv
+cd6c9672309a4477d20fec0915761f89ea03b5b687ea46fdc02719d4d61e1ef8  results/study-0.4.0/tables/sizing_summary.csv
+9081be144e56efbf1993c3b72b795911ea916d2ae9a78f67ae0f9c3566c700a8  results/study-0.4.0/tables/walk_forward.csv
+b52e8354457d9013b76cd98cf5e2f776c9b6bf6ddd8c872c07f602dc14f3d67c  results/study-0.4.0/trades.csv

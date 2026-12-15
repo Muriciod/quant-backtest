@@ -1,0 +1,12 @@
+{
+  "inputs": {
+    "docs/protocolo-0.4.1.md": "432bed01652a7f797b80173dce6d54ea8d35a4bdd2d7f2cfe25668c4eb39ee30",
+    "results/lab-0.3.0/plan.toml": "2d93acef819da6c2c4bacb7105da1d86259e0caa69c8d43a00a7a5b73aa02da8",
+    "results/regimes-0.4.1/catalog/segments.csv": "ac28e1babf7904cc888015e42c07c131d2bb1b9f8a891d4d084d0e3be25709e7",
+    "results/study-0.4.0/experiments.jsonl": "84f4ba56200b8d3a93cb3a9643b9628108ab8066cef2cf758b41da114a9262bb",
+    "results/study-0.4.0/tables/classification.csv": "a4a2138e653942c0d4e80bd276f09210fae4a09781e790882aad30b5875a24db"
+  },
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "version": "0.4.1"
+}

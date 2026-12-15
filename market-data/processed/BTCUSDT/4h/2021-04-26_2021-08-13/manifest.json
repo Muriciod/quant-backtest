@@ -1,0 +1,67 @@
+{
+  "bars": 654,
+  "end_utc_exclusive": "2021-08-13",
+  "interval": "4h",
+  "provider": "binance-spot-vision",
+  "schema": 1,
+  "sha256": "12d93e2004dbac4a83b38627f1a0b49667350fc24fce9fb7376a0ccd113e6b16",
+  "sources": [
+    {
+      "archive_start_utc": "2021-04-01",
+      "checksum_sha256": "93094bc7886023c2e74325548a056317297eed2f6b77b83ba1bb1762b0c607fb",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2021-04.zip.CHECKSUM",
+      "end_utc_exclusive": "2021-05-01",
+      "frequency": "monthly",
+      "start_utc": "2021-04-26",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2021-04.zip",
+      "zip_sha256": "9716e898ced00e72480b430b2efbf5140a2b8b1cd69273f0da9cae619da10944"
+    },
+    {
+      "archive_start_utc": "2021-05-01",
+      "checksum_sha256": "3d514dff3087345d232ca86ccd0310c1f11a88d793bf6edc549753ed44e16ae3",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2021-05.zip.CHECKSUM",
+      "end_utc_exclusive": "2021-06-01",
+      "frequency": "monthly",
+      "start_utc": "2021-05-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2021-05.zip",
+      "zip_sha256": "6fe459a0c90e57120c2758e2ea310379b65e4093f2cbb74ee50e266dc47ec015"
+    },
+    {
+      "archive_start_utc": "2021-06-01",
+      "checksum_sha256": "9e1ff001f6f606a15526b12a878fec7627b9f8d98b5fe8e8e82eabf7fb3c08ea",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2021-06.zip.CHECKSUM",
+      "end_utc_exclusive": "2021-07-01",
+      "frequency": "monthly",
+      "start_utc": "2021-06-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2021-06.zip",
+      "zip_sha256": "f9302a0df29c40b0ccbf73744b5ead6649a4e19b1073bae6b36c84b9b4dd5554"
+    },
+    {
+      "archive_start_utc": "2021-07-01",
+      "checksum_sha256": "4c2267f22613942a951d967fbbea088c6ce6bcb528bf7a85c5f7789ac7ac21b1",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2021-07.zip.CHECKSUM",
+      "end_utc_exclusive": "2021-08-01",
+      "frequency": "monthly",
+      "start_utc": "2021-07-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2021-07.zip",
+      "zip_sha256": "ccdc581de302a72a353e3f11e35e25ef9f98d3d15b93756c7036648b28156d1b"
+    },
+    {
+      "archive_start_utc": "2021-08-01",
+      "checksum_sha256": "957273370c0172fc252d9fefd58f0f842ca6a40f4d3f1fd4994268951ad98a20",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2021-08.zip.CHECKSUM",
+      "end_utc_exclusive": "2021-08-13",
+      "frequency": "monthly",
+      "start_utc": "2021-08-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2021-08.zip",
+      "zip_sha256": "f59731ac03359cfeb54e5684e551c28e7f0d7879a0991635fde9a80d49c49193"
+    }
+  ],
+  "start_utc": "2021-04-26",
+  "symbol": "BTC/USDT"
+}

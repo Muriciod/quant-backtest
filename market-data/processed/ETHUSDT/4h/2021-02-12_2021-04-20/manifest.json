@@ -1,0 +1,45 @@
+{
+  "bars": 402,
+  "end_utc_exclusive": "2021-04-20",
+  "interval": "4h",
+  "provider": "binance-spot-vision",
+  "schema": 1,
+  "sha256": "3d651181ab28e2571702254c59a2cac94271b587a009a9476e1282a66ba283ae",
+  "sources": [
+    {
+      "archive_start_utc": "2021-02-01",
+      "checksum_sha256": "8e88f02fe13b219168d2ebe8ef939aa5b3f8abd79c79680c687fbfe36279e21c",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/4h/ETHUSDT-4h-2021-02.zip.CHECKSUM",
+      "end_utc_exclusive": "2021-03-01",
+      "frequency": "monthly",
+      "start_utc": "2021-02-12",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/4h/ETHUSDT-4h-2021-02.zip",
+      "zip_sha256": "ea0ace9b5354adc9e2351ab23f43b446582ba174acc6134888512ab0a1c57ad4"
+    },
+    {
+      "archive_start_utc": "2021-03-01",
+      "checksum_sha256": "b603920b0f204be02101a704c04c14cfa9f1b2397a03cda63d2065e0d7433646",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/4h/ETHUSDT-4h-2021-03.zip.CHECKSUM",
+      "end_utc_exclusive": "2021-04-01",
+      "frequency": "monthly",
+      "start_utc": "2021-03-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/4h/ETHUSDT-4h-2021-03.zip",
+      "zip_sha256": "c155c17532645f260e0c16ffb4f41f11cdc43e944e9acab217b14c3e519348cd"
+    },
+    {
+      "archive_start_utc": "2021-04-01",
+      "checksum_sha256": "3ee456e1fe024367f99fb9ba069e6212f7d7eb4274d825355a05831602489519",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/4h/ETHUSDT-4h-2021-04.zip.CHECKSUM",
+      "end_utc_exclusive": "2021-04-20",
+      "frequency": "monthly",
+      "start_utc": "2021-04-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/4h/ETHUSDT-4h-2021-04.zip",
+      "zip_sha256": "3d9d0c1a42ce670fbd3a99ef08d8c77e0c3a7c920b784f7988ab31c7faaccc48"
+    }
+  ],
+  "start_utc": "2021-02-12",
+  "symbol": "ETH/USDT"
+}

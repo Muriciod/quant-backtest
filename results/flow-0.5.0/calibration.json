@@ -1,0 +1,61 @@
+{
+  "passed": false,
+  "protocol": "cb1fe9c68e0f3fd3c49050c5d339eb9181b163ead66ea8af56d3bc28be6beff1",
+  "scenarios": [
+    {
+      "coverage": 0.959,
+      "fwer": 0.022,
+      "joint_false": 0.0014,
+      "pairs": 2940,
+      "passed": true,
+      "power": 0.8634,
+      "repetitions": 5000,
+      "scenario": "iid",
+      "seed": 5003
+    },
+    {
+      "coverage": 0.9612,
+      "fwer": 0.0192,
+      "joint_false": 0.0012,
+      "pairs": 2940,
+      "passed": false,
+      "power": 0.6706,
+      "repetitions": 5000,
+      "scenario": "shared",
+      "seed": 5003
+    },
+    {
+      "coverage": 0.9638,
+      "fwer": 0.0186,
+      "joint_false": 0.0014,
+      "pairs": 2940,
+      "passed": false,
+      "power": 0.2292,
+      "repetitions": 5000,
+      "scenario": "ar",
+      "seed": 5003
+    },
+    {
+      "coverage": 0.976,
+      "fwer": 0.0128,
+      "joint_false": 0.001,
+      "pairs": 2940,
+      "passed": false,
+      "power": 0.5768,
+      "repetitions": 5000,
+      "scenario": "volatility",
+      "seed": 5003
+    },
+    {
+      "coverage": 0.9482,
+      "fwer": 0.0238,
+      "joint_false": 0.0106,
+      "pairs": 2940,
+      "passed": false,
+      "power": 0.1664,
+      "repetitions": 5000,
+      "scenario": "persistent",
+      "seed": 5003
+    }
+  ]
+}

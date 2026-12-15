@@ -1,0 +1,111 @@
+# Changelog
+
+## 0.15.0 · OFA-01, presión agresora y reversión
+
+- Conservó el protocolo de 0.14.0 y documentó criterios de calidad y sincronización antes del estudio. Evaluó cinco perpetuos en 92 fechas UTC con operaciones individuales, caché externa y lectura por bloques.
+- Separó el preflight de la valoración a 30 minutos. Solicitó un ZIP de puntas de 74,35 MB. Incorporó latencia configurable, spread observado, comisiones, financiación y estrés de ejecución.
+- Publicó el [informe](docs/informe-0.15.0.md) y el [visor](docs/ofa-0.15.0.html). Evidencia insuficiente con una señal long de BTC, ninguna short y cero pares. 2025 sigue reservado.
+- Conservó las 364 pruebas y agregó verificaciones de causalidad, controles, costos, fuentes y reproducibilidad. Contrastó los recuentos por un segundo método y replicó 21 archivos.
+
+## 0.14.0 · Piloto de microestructura USDⓈ-M
+
+- Verificó 60 ZIP de los cinco perpetuos USDT para dos fechas de 2024 y reutilizó los pagos de financiación de 0.13.0. Conservó las diferencias de los agregados, los saltos de ID y el diagnóstico de intercalación de puntas en BTC y ETH.
+- Incorporó [Footprint y flujo por nivel](src/quant_backtest/microstructure.py) para 1, 5 y 15 minutos, indicadores causales, pivotes confirmados, OI con demora explícita y cotizaciones posteriores al cierre. Publicó el [panel HTML autónomo](docs/flujo-0.14.0.html) y el [informe técnico](docs/informe-0.14.0.md).
+- Redujo el pico de memoria a 158 MB mediante lectura directa en bloques. Las réplicas coincidieron en diez archivos. Conservó 341 pruebas e incorporó 23 de microestructura, conciliación, sincronización y reproducción.
+- Registró [OFA-01](docs/protocolo-0.14.0.md) para un estudio de eventos long y short pendiente de cobertura. CAR-01 sigue archivada y todo 2025 queda reservado.
+
+## 0.13.0 · Carry spot y perpetuo
+
+- Registró [CAR-01](docs/protocolo-0.13.0.md) y su [excepción de disponibilidad](docs/addenda-carry-0.13.0.md) antes de medir retornos. Sincronizó spot, perpetuo, marca, índice y financiación de cinco activos en 2023–2024. Separó los pagos con marca aproximada y las horas suspendidas.
+- Reutilizó las ejecuciones spot y las posiciones lineales para evaluar cantidades iguales, garantías segregadas, reserva, límites de volumen, cuatro ejecuciones por ciclo y sensibilidad al desfase. Añadió 75 series, [gráficos](results/carry-0.13.0/carry.html), libros contables y [verificación independiente](research/verify_0130.py).
+- [Archivó CAR-01 con clasificación B](docs/informe-0.13.0.md) por rendimiento insuficiente ante el costo de oportunidad, sensibilidad a los costos y al funding, y déficits de garantía. Conservó las 313 pruebas y añadió 28. Las dos corridas coincidieron en los 15 archivos.
+- Definió las dos líneas de investigación cripto y documentó [fuentes, brechas y costos de microestructura](docs/microestructura-0.14.0.md). Se conservan los estudios archivados y la reserva completa de 2025.
+
+## 0.12.0 · Fuerza relativa transversal
+
+- Reconstruyó el universo de perpetuos USDT de Binance con 391 símbolos, 395 tramos de actividad y 57 bajas con fuente. Recuperó series ausentes de REST y conservó las exclusiones, las correcciones de volumen y los pagos sin marca.
+- Registró y evaluó [CSM-01](docs/protocolo-0.12.0.md) con velas diarias cerradas, fuerza a siete días y horizonte de 24 h. Midió quintiles, correlaciones entre activos, dependencia de BTC, estabilidad por año y régimen e incertidumbre por bloques mensuales.
+- Comparó aportes long/short hipotéticos con efectivo, BTC spot, el universo equiponderado y los rangos centrados. Incorporó deriva, rotación, comisiones, deslizamiento, funding y salidas anticipadas. Publicó las [fichas de BTC, ETH, NEAR, AVAX y LINK](docs/activos-0.12.0.md) con criterios comunes.
+- [Archivó CSM-01](docs/informe-0.12.0.md) por falta de continuidad predictiva y de ventaja neta estable. Conservó las 254 pruebas y los experimentos previos. Añadió 59 pruebas y un [gráfico interactivo](docs/momentum-0.12.0.html). Las dos corridas coincidieron en los 22 archivos. El motor sigue sin cambios y 2025 queda reservado.
+
+## 0.11.0 · Funding continuo
+
+- [FRC-02](docs/informe-0.11.0.md) evaluó todas las tasas válidas de BTCUSDT y ETHUSDT a 4, 8 y 24 h, con representación principal preregistrada, controles de temporalidad y diagnósticos por variable, activo y año.
+- Auditó el corte del campo de marca de cargo y su sesgo temporal. Verificó el interés abierto de la muestra fija mensual y las tasas de calentamiento de diciembre de 2022.
+- Archivó la hipótesis tras medir error predictivo y costos. Todo 2025 continúa reservado.
+
+## 0.10.0 · USDⓈ-M Perpetual Futures
+
+- Originales públicos 2023–2024 de BTCUSDT y ETHUSDT, con auditoría de contrato, marca, índice, tasas y disponibilidad de interés abierto. Correcciones trazadas a Binance REST. Reserva de 2025 intacta.
+- Posición lineal long/short independiente con control de nominal, valoración por marca, comisiones, deslizamiento y funding por liquidación. Sin margen prestado, motor de liquidaciones forzosas ni acceso a cuentas.
+- [Funding Rate Crowding](docs/informe-0.10.0.md) con [registro previo](docs/protocolo-0.10.0.md), controles históricos y potencia por bloques mensuales. Ninguna cola satisface los criterios. Se preservan los estudios anteriores y se incorpora conciliación independiente y réplica byte a byte.
+
+## 0.9.0 · Entry Quality & Exit Management
+
+- Auditoría de señales D en cinco horizontes y controles históricos causales. Cohortes por escenario y estado de ejecución.
+- Salida al invalidarse la estructura y protección dinámica al cierre. Comparación de entradas fijas y cuentas completas, excursiones a horizonte común, conciliación y réplica.
+- Se archiva D por falta de evidencia exploratoria de capacidad predictiva. Las salidas alternativas no revirtieron las pérdidas. [Informe](docs/informe-0.9.0.md) y [protocolo](docs/protocolo-0.9.0.md).
+
+## 0.8.0 · Trade Economics
+
+- Conciliación de 13.557 registros históricos. Breakeven, costos en R, beneficio potencial, R/R neto y rechazos económicos opcionales antes del fill.
+- MFE, MAE, tiempos y captura con tratamiento conservador de la vela de salida. Distribuciones locales y verificación independiente.
+- Continuación 4H con soporte 1H y recuperación en 15m, control sin filtro y tres escenarios de costos. Ninguna cuenta rentable. Se corrigió el PnL realizado por semestre durante la validación. Sin cambios en los resultados de 0.7.0.
+- [Informe](docs/informe-0.8.0.md) · [Protocolo](docs/protocolo-0.8.0.md) · [Compatibilidad de mercados](docs/mercados-0.8.0.md).
+
+## 0.7.0 · Systematic Trading Lab
+
+- Hito A. Entrada protegida opcional, stop y objetivo a mercado, vencimiento, control de riesgo con costos, registro en R y resolución conservadora de ambigüedades.
+- Hito B. Contexto temporal cerrado, pivotes confirmados, rupturas, barridos y VWAP diario y semanal. Tres estrategias exploratorias long spot, métricas de límites ilustrativos, gráficos SVG y verificación independiente.
+- Las 18 cuentas perdieron dinero. Se mantienen los estudios previos y la reserva de 2025. [Protocolo](docs/protocolo-0.7.0.md) e [informe](docs/informe-0.7.0.md).
+
+## 0.6.0 · Research Feasibility Engine
+
+- Registro versionado con huella de las tres hipótesis y criterios previos. Preflight de frecuencia, controles, solapamientos, cantidad efectiva, potencia y viabilidad económica.
+- Auditoría de los campos y unidades de 178 ZIP de 15m. Se reproduce la concentración de señales en 2017 con denominadores de cobertura y contraste en volumen base y cotizado.
+- Compresión y sesiones quedan inviables para la ventaja objetivo bajo los escenarios registrados. Fuerza relativa queda limitada por disponibilidad del universo. La recomendación del estudio queda vacía y 2025 sigue reservado.
+- [Protocolo](docs/protocolo-0.6.0.md) e [informe con calibración y revisión anual](docs/informe-0.6.0.md).
+
+## 0.5.0 · Order Flow Research
+
+- Cierre de la investigación de las seis estrategias históricas. Se preservan sus configuraciones y resultados.
+- Campos opcionales de volumen cotizado, recuento de operaciones y compras agresoras en base y cotización. Compatibilidad con CSV OHLCV anteriores. Auditoría local de 712 archivos mensuales.
+- Desequilibrio, delta, CVD, volumen relativo y desplazamiento causales. Estudio de eventos a una hora con controles anteriores no reutilizados, costos y regímenes previos.
+- Calibración por grupos anuales en cinco escenarios y verificación independiente del recuento, solapamientos y retornos. Se registran también señales cuyo control más reciente excedió 28 días.
+- [Protocolo](docs/protocolo-0.5.0.md) e [informe](docs/informe-0.5.0.md). Se archiva la hipótesis por evidencia insuficiente. Se mantiene cerrado 2025.
+
+## 0.4.1 · Market Regime Analysis & Statistical Calibration
+
+- Incorporación de 328 archivos mensuales anteriores a 2021 y revisión de 96 de 2021. Se aíslan aperturas desalineadas fuera del recorte y se publican las incidencias sin corregir los originales.
+- Atribución a dirección, volatilidad y persistencia con datos anteriores a cada día. Comparación de 636 corridas nuevas y 96 referencias históricas de EMA y Donchian sin cambios en sus señales.
+- Calibración sintética de cobertura, falsos positivos, potencia y ajuste por comparaciones múltiples. Se conservan los criterios previos, el historial de pérdidas y la reserva completa de 2025.
+- [Informe cuantitativo](docs/informe-0.4.1.md) y [diseño previo](docs/protocolo-0.4.1.md). Ambas candidatas quedan con evidencia insuficiente.
+
+## 0.4.0 · Statistical Robustness & Validation
+
+- Tamaño fijo compatible con las órdenes anteriores, nominal porcentual y presupuesto con comisión. Se registran señales, episodios de entrada, intentos, vencimientos y rechazos por separado.
+- Auditoría de 25.383 rechazos, reproducción de 312 configuraciones históricas y conciliación paralela de 1.704 trayectorias. Se mantienen los seis algoritmos originales.
+- Walk-forward con 250 velas previas, sensibilidad paramétrica, concentración, rachas, recuperación y remuestreo conjunto de bloques diarios. Intervalos marginales, contraste del máximo centrado y corrección de Holm.
+- [Informe estadístico](docs/informe-0.4.0.md), [sensibilidad al capital](docs/sizing-0.4.0.md) y [protocolo de reserva](docs/protocolo-futuro-2025.md). Ninguna candidata admitida. Se mantienen cerrados los datos de 2025 para la investigación.
+
+## 0.3.0
+
+- Biblioteca configurable de EMA, Donchian, Bollinger, RSI, MACD y Momentum sobre la interfaz por cierre.
+- Laboratorio por lotes con ventanas cronológicas disjuntas y reserva de 2025. Identificadores deterministas, registro de órdenes, métricas y gráficos por ventana.
+- Comparación contra efectivo y dos controles Buy and Hold, con exposición completa y peso medio equivalente. Diagnóstico de muestras pequeñas, concentración, costos y régimen.
+- Matriz inicial de 288 experimentos en BTC/USDT y ETH/USDT. [Informe de investigación](docs/informe-0.3.0.md)
+
+## 0.2.0
+
+- Descarga pública de Binance Vision Spot para BTC/USDT y ETH/USDT en 15m, 1h, 4h y 1d. Caché incremental de ZIP y checksums originales y CSV procesados con manifiesto verificable.
+- Validación de timestamps en milisegundos y microsegundos, alineación, duplicados, huecos y cierres incompletos. Descarga mensual con respaldo diario y reintentos acotados.
+- Comandos `data fetch`, `data update`, `data list` y `data verify`. Los TOML pueden referenciar datasets verificados y los reportes separan el retorno de la estrategia del retorno del subyacente.
+- Histórico enero 2021–diciembre 2025, con tramos continuos documentados para intradía. Cuatro reconciliaciones racionales independientes y 24 corridas reproducibles de referencia.
+
+## 0.1.0
+
+- Carga y validación estricta de velas OHLCV en UTC.
+- Simulación cronológica long spot con órdenes en la apertura siguiente, control de saldo, comisiones y slippage.
+- Buy and Hold y EMA Crossover 20/50 como estrategias de referencia.
+- Curvas de equity y drawdown, métricas, auditoría de órdenes y operaciones y metadatos de reproducibilidad.
+- Configuración TOML, dos ejemplos sintéticos y pruebas de contabilidad, causalidad y ejecución de la CLI.

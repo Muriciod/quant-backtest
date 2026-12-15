@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flujo ejecutado · Quant Backtest 0.14.0</title>
+<style>
+:root{--ink:#142d39;--muted:#536b75;--teal:#00786c;--red:#bc4638;--gold:#a26504;--rule:#dae3e4}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f5;color:var(--ink);font:14px/1.45 system-ui;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1570px;padding:20px 2.5vw}
+header,nav,.line,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+header{margin-bottom:16px}h1{font-size:clamp(25px,3vw,36px);letter-spacing:-1.2px;margin:3px 0;line-height:1.15}
+small,.eyebrow,footer{color:var(--muted)}.eyebrow{font-weight:700;letter-spacing:1.7px;font-size:11px}
+h2{font-size:17px;margin:0}select,button{font:inherit;font-weight:600;background:white;border:1px solid #bfced1;border-radius:6px;color:inherit;padding:8px;cursor:pointer}
+button:hover{background:#edf5f4}label{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+select{font-size:14px;color:var(--ink)}input{accent-color:var(--teal);width:100%;cursor:pointer}
+.grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(355px,1fr);gap:14px}
+article,.summary{background:white;border:1px solid var(--rule);border-radius:10px;padding:14px;min-width:0}
+.summary{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:0 0 14px}
+strong{display:block;font-size:clamp(15px,1.6vw,21px);font-weight:620}
+.green{color:var(--teal)}.red{color:var(--red)}.gold{color:var(--gold)}
+.legend{font-size:12px;margin-top:8px;justify-content:start;gap:15px}
+svg{font:12px system-ui;display:block;width:100%;cursor:crosshair;margin-top:7px;color:var(--muted);touch-action:pan-y}
+#scroll{height:440px;overflow:auto;margin-top:12px;border-top:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font:12px/1.6 ui-monospace,Consolas,monospace;text-align:right}
+th{position:sticky;top:0;background:#e7efef;z-index:1}
+th,td{padding:3px 5px;border-bottom:1px solid #eff3f3}
+tr.poc{font-weight:bold;outline:1px solid #b87c18;outline-offset:-1px;background:#fff4d9}
+.flag{font-weight:bold;text-decoration:underline;text-underline-offset:3px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:7px 15px;font-size:12px;padding:10px 0}
+.info div{display:flex;justify-content:space-between;gap:5px;border-bottom:1px solid var(--rule)}
+footer{margin:14px 0;max-width:110ch;font-size:13px}#message{font-size:13px}
+@media(max-width:980px){.grid{grid-template-columns:1fr}.summary{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:550px){article{padding:8px}.summary{grid-template-columns:repeat(2,1fr)}.plot{overflow:auto}svg{min-width:670px}main{padding:12px}nav{gap:5px}select{padding:5px}}
+</style>
+<main>
+<header><div><div class="eyebrow">QUANT BACKTEST &nbsp; / &nbsp; 0.14.0 &nbsp; / &nbsp; BINANCE USDⓈ-M</div>
+<h1>Flujo ejecutado</h1><span id="message" role="status">Cargando la sesión…</span></div>
+<nav><label>Perpetuo<select id="asset"></select></label><label>Sesión UTC<select id="day"></select></label>
+<label>Intervalo<select id="width"><option value="1">1 min</option><option value="5" selected>5 min</option><option value="15">15 min</option></select></label></nav></header>
+<div class="summary" id="summary"></div>
+<div class="grid"><article>
+<div class="line"><h2 id="candle">Precio</h2><div><button id="prev" aria-label="Vela anterior">←</button>
+<button id="next" aria-label="Vela siguiente">→</button></div></div>
+<div id="ohlc"></div>
+<div class="legend"><b class="green">▲ Alza</b><b class="red">▼ Baja</b><b class="gold">━ VWAP</b><b style="color:#6261aa">┄ Pivotes activos</b><span>◆ Ruptura / cambio</span></div>
+<div class="plot"><svg id="chart" viewBox="0 0 840 573" role="img" aria-label="Precio, VWAP, pivotes, CVD, delta, interés abierto y spread posterior"></svg></div>
+<input type="range" min="0" id="cursor" aria-label="Seleccionar vela de la sesión">
+<div class="line"><small>00:00 UTC</small><small>Elegí una vela en el gráfico o desplazá el control</small><small>24:00</small></div>
+</article><article>
+<div class="line"><h2>Footprint</h2><span id="count"></span></div>
+<div id="details" class="info"></div>
+<div id="scroll"><table><thead><tr><th>Precio</th><th class="red">Venta</th><th class="green">Compra</th><th>Delta</th><th>% vol.</th></tr></thead><tbody id="levels"></tbody></table></div>
+<div class="line"><small>Ámbar · POC &nbsp; / &nbsp; Subrayado · ≥ 3 a 1</small><button id="center">Ir al POC</button></div>
+<small id="flow"></small>
+</article></div>
+<footer><b>Lectura del piloto</b> · Cantidades en activo base. Cada fila del Footprint agrupa ejecuciones al mismo precio. Las barras de color comparan volumen dentro de la vela. Los pivotes aparecen al confirmarse. El CVD y el VWAP reinician a las 00 UTC. La presión y el agotamiento son aproximaciones. No se observan órdenes pasivas.<br><br>
+El interés abierto se muestra con cinco minutos de demora supuesta. El spread usa la primera punta válida posterior al cierre en un máximo de dos segundos. Se excluye de la información de señal. Los huecos indican datos no disponibles. Estas dos sesiones sirven para verificación técnica.</footer>
+</main>
+<script>
+const blobs=__SESSIONS__;
+const $=id=>document.getElementById(id);
+const teal='#00786c',red='#bc4638',ink='#142d39',muted='#536b75',gold='#a26504',purple='#6261aa';
+const fmt=(v,n=3)=>v==null?'—':Number(v).toLocaleString('es-PY',{maximumFractionDigits:n});
+const hm=t=>t==null?'—':new Date(t).toISOString().slice(11,16);
+const sign=n=>n>=0?'green':'red';
+const cls=n=>n>=0?teal:red;
+const pct=n=>n==null?'—':fmt(n*100,2)+' %';
+const list=Object.keys(blobs).map(k=>k.split('/'));
+for(const [id,i] of [['asset',0],['day',1]]) for(const v of new Set(list.map(k=>k[i]))) $(id).add(new Option(v,v));
+let session,rows=[],prints=[],w=5,pos=0,lo=0,span=64,seq=0,minute=720;
+async function loadSession(){
+ const token=++seq;
+ $('message').textContent='Leyendo la sesión local…';
+ try {
+ const data=Uint8Array.from(atob(blobs[$('asset').value+'/'+$('day').value]),c=>c.charCodeAt(0));
+ const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
+ const {bars,levels}=await new Response(stream).json();
+ if(token!==seq)return;
+ session=bars.data.map(a=>Object.fromEntries(bars.columns.map((k,i)=>[k,a[i]])));
+ prints=Array.from({length:1440},()=>[]);
+ for(const [m,p,b,s] of levels) prints[m].push([p,b,s]);
+ $('message').textContent='Operaciones individuales · 1.440 minutos conciliados · '+fmt(levels.length)+' niveles por minuto acumulados';
+ changeFrame();
+ } catch(e){$('message').textContent='No se pudo cargar la sesión. Usá un navegador moderno con DecompressionStream. '+e}
+}
+function changeFrame(){
+ if(!session)return;
+ w=+$('width').value;
+ rows=session.filter(r=>r.width===w);
+ $('cursor').max=rows.length-1;
+ select(Math.floor(minute/w),true);
+}
+function center(){
+ const wrap=$('scroll'),p=wrap.querySelector('.poc');
+ if(p)wrap.scrollTop+=p.getBoundingClientRect().top-wrap.getBoundingClientRect().top-wrap.clientHeight/2;
+}
+function select(i,adjust=true){
+ if(!rows.length)return;
+ pos=Math.max(0,Math.min(rows.length-1,i));minute=pos*w;
+ if(adjust)lo=Math.max(0,Math.min(rows.length-span,pos-40));
+ $('cursor').value=pos;
+ const r=rows[pos],unit=r.symbol.slice(0,-4);
+ $('summary').innerHTML=[['Cierre · USDT',fmt(r.close,5),''],['Compra · '+unit,fmt(r.buy),'green'],['Venta · '+unit,fmt(r.sell),'red'],
+ ['Delta',fmt(r.delta),sign(r.delta)],['CVD',fmt(r.cvd),sign(r.cvd)],['VWAP · UTC',fmt(r.vwap,5),'gold']]
+ .map(([k,v,c])=>'<div><small>'+k+'</small><strong class="'+c+'">'+v+'</strong></div>').join('');
+ $('candle').textContent=hm(r.time-w*60000)+' – '+hm(r.time)+' UTC · '+w+' min';
+ $('ohlc').textContent='A '+fmt(r.open,5)+'   /   Máx '+fmt(r.high,5)+'   /   Mín '+fmt(r.low,5)+'   /   C '+fmt(r.close,5);
+ $('details').innerHTML=[['POC',fmt(r.poc,5)],['Concentración',pct(r.poc_share)],['Delta rel.',pct(r.relative_delta)],['Vol. relativo',fmt(r.relative_volume,2)+'×'],
+ ['Soporte',fmt(r.support,5)],['Resistencia',fmt(r.resistance,5)],['OI · '+hm(r.oi_time),fmt(r.oi)],['Δ OI',pct(r.oi_return)],
+ ['Spread post.',fmt(r.post_spread_bp,3)+' pb'],['Demora',fmt(r.delay_ms)+' ms']]
+ .map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('');
+ const levels=new Map();
+ for(let m=minute;m<minute+w;m++)for(const [p,b,s] of prints[m]){
+   if(!levels.has(p))levels.set(p,[0,0]);
+   const t=levels.get(p);t[0]+=Math.round(b*10000);t[1]+=Math.round(s*10000);
+ }
+ $('count').textContent=levels.size+' precios';
+ const cell=(n,other,c)=>'<td class="'+(n>=3*other?'flag':'')+'" style="background:linear-gradient(to left,'+c+' '+(100*n/(r.volume*r.poc_share*10000))+'%,transparent 0)">'+fmt(n/10000,4)+'</td>';
+ $('levels').innerHTML=Array.from(levels).sort((a,b)=>b[0]-a[0]).map(([p,[b,s]])=>'<tr class="'+(p===r.poc?'poc':'')+'"><td>'+fmt(p,5)+'</td>'+cell(s,b,'#ffd5cd')+cell(b,s,'#b6eee1')+'<td class="'+sign(b-s)+'">'+fmt((b-s)/10000,4)+'</td><td>'+fmt((b+s)/(r.volume*100),1)+'</td></tr>').join('');
+ const flags=[r.structure,r.sweep?'barrido '+r.sweep:'',r.sell_stall?'venta sin avance':'',r.buy_stall?'compra sin avance':'',r.sell_fade?'cede la venta':'',r.buy_fade?'cede la compra':'',r.divergence?'divergencia precio/CVD':''];
+ $('flow').textContent=flags.filter(Boolean).join(' · ')||'Sin marcas de flujo o estructura en este cierre';
+ center();draw();
+}
+function draw(){
+ const v=rows.slice(lo,lo+span),dx=730/span,x=i=>15+dx*(i+.5);
+ let svg='';
+ function line(a,b,c,d,color,dash=''){svg+='<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>'}
+ function text(a,b,msg,c=muted){svg+='<text x="'+a+'" y="'+b+'" fill="'+c+'">'+msg+'</text>'}
+ function axis(label,keys,top,h,zero=false){
+   let vs=v.flatMap(r=>keys.map(k=>r[k])).filter(z=>z!=null);
+   if(zero)vs.push(0);
+   text(15,top-6,label,ink);
+   if(!vs.length){text(300,top+h/2,'Sin observaciones');return null}
+   let a=Math.min(...vs),b=Math.max(...vs);
+   if(a===b){a-=.001;b+=.001}
+   for(const [num,y] of [[a,top+h],[b,top]]){line(15,y,745,y,'#dfe7e9');text(750,y+3,fmt(num,Math.abs(num)<100?5:2))}
+   return z=>top+h*(b-z)/(b-a);
+ }
+ function curve(k,y,color,dash=''){
+   if(!y)return;
+   let d='',cmd='M';
+   v.forEach((r,i)=>{if(r[k]==null){cmd='M';return}d+=cmd+x(i)+' '+y(r[k]);cmd='L'});
+   svg+='<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="1.6" stroke-dasharray="'+dash+'"/>';
+   const r=rows[pos];if(r[k]!=null)svg+='<circle cx="'+x(pos-lo)+'" cy="'+y(r[k])+'" r="3" fill="'+color+'"/>';
+ }
+ const focus=x(pos-lo);
+ svg+='<rect x="'+(focus-dx/2)+'" y="7" width="'+dx+'" height="542" fill="#e3eff1"/>';
+ const p=axis('Precio · USDT',['open','close','low','high','vwap','support','resistance'],18,201);
+ v.forEach((r,i)=>{
+   const c=cls(r.close-r.open);
+   line(x(i),p(r.low),x(i),p(r.high),c);
+   svg+='<rect x="'+(x(i)-dx*.32)+'" y="'+p(Math.max(r.close,r.open))+'" width="'+dx*.64+'" height="'+Math.max(1,Math.abs(p(r.open)-p(r.close)))+'" fill="'+c+'"/>';
+   if(r.structure)text(x(i)-4,p(r.high)-4,'◆',ink);
+ });
+ curve('vwap',p,gold);curve('support',p,purple,'4 4');curve('resistance',p,purple,'4 4');
+ curve('cvd',axis('CVD',['cvd'],247,53),teal);
+ const delta=axis('Delta',['delta'],329,51,true);
+ line(15,delta(0),745,delta(0),'#b7c6c8');
+ v.forEach((r,i)=>svg+='<rect x="'+(x(i)-dx*.34)+'" y="'+delta(Math.max(0,r.delta))+'" width="'+dx*.68+'" height="'+Math.abs(delta(r.delta)-delta(0))+'" fill="'+cls(r.delta)+'"/>');
+ curve('oi',axis('Interés abierto',['oi'],408,51),purple);
+ curve('post_spread_bp',axis('Spread posterior · pb',['post_spread_bp'],488,51),gold);
+ line(focus,12,focus,549,muted,'2 4');
+ for(let j=0;j<span;j+=8)text(x(j)-5,561,hm(v[j].time-w*60000));
+ $('chart').innerHTML=svg;
+}
+$('chart').onclick=e=>{
+ const box=$('chart').getBoundingClientRect(),i=Math.floor(((e.clientX-box.left)/box.width*840-15)*span/730);
+ if(i>=0&&i<span)select(lo+i,false)
+};
+$('asset').onchange=$('day').onchange=loadSession;
+$('width').onchange=changeFrame;
+$('cursor').oninput=e=>select(+e.target.value);
+$('prev').onclick=()=>select(pos-1);
+$('next').onclick=()=>select(pos+1);
+$('center').onclick=center;
+loadSession();
+</script></html>

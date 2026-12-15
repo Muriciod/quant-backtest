@@ -1,0 +1,34 @@
+{
+  "bars": 114,
+  "end_utc_exclusive": "2017-09-06",
+  "interval": "4h",
+  "provider": "binance-spot-vision",
+  "schema": 1,
+  "sha256": "ce01e82e2112a3d100cdbd95620b0b19c05babf60adfb873a7bfd48cf4669d40",
+  "sources": [
+    {
+      "archive_start_utc": "2017-08-01",
+      "checksum_sha256": "73e1e504b681f8f9775df2e8a0eb277f8da9ab58ef2ed288bcac05422caa9934",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2017-08.zip.CHECKSUM",
+      "end_utc_exclusive": "2017-09-01",
+      "frequency": "monthly",
+      "start_utc": "2017-08-18",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2017-08.zip",
+      "zip_sha256": "92c7cb36f39414c017521edc2de268e02aef3d551eab20e66fb727a5b9f0bc2b"
+    },
+    {
+      "archive_start_utc": "2017-09-01",
+      "checksum_sha256": "3af4287ad5d211a4fe226ac574adf55f25673dab7e1d15d1ca52e5a328b4e0ca",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2017-09.zip.CHECKSUM",
+      "end_utc_exclusive": "2017-09-06",
+      "frequency": "monthly",
+      "start_utc": "2017-09-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2017-09.zip",
+      "zip_sha256": "8c67b103846a595324073048da4e0a119a65dc6cc49764bfdf633ac4580fe1f6"
+    }
+  ],
+  "start_utc": "2017-08-18",
+  "symbol": "BTC/USDT"
+}

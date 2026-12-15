@@ -1,0 +1,12 @@
+{
+  "neighbors": false,
+  "pooled_semesters_bp": {
+    "2023-H1": -0.645553902275992,
+    "2023-H2": -2.4675089909065204,
+    "2024-H1": -24.049089028177715,
+    "2024-H2": -9.4619998809785
+  },
+  "primary": false,
+  "promising": false,
+  "stable": false
+}

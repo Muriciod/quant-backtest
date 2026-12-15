@@ -1,0 +1,59 @@
+catalog = "../market-data"
+symbols = ["BTC/USDT", "ETH/USDT"]
+intervals = ["1h", "4h"]
+initial_cash = 10000
+order_notional = 5000
+
+[[periods]]
+phase = "development"
+start = 2022-01-01
+end = 2023-01-01
+
+[[periods]]
+phase = "development"
+start = 2023-03-25
+end = 2024-01-01
+
+[[periods]]
+phase = "validation"
+start = 2024-01-01
+end = 2024-07-01
+
+[[periods]]
+phase = "validation"
+start = 2024-07-01
+end = 2025-01-01
+
+[strategies.ema_crossover]
+fast = 20
+slow = 50
+[strategies.donchian]
+entry = 20
+exit = 10
+[strategies.bollinger]
+period = 20
+deviations = 2
+[strategies.rsi]
+period = 14
+lower = 30
+upper = 50
+[strategies.macd]
+fast = 12
+slow = 26
+signal = 9
+[strategies.momentum]
+period = 24
+threshold = 0
+
+[costs.zero]
+entry_fee_bps = 0
+exit_fee_bps = 0
+slippage_bps = 0
+[costs.base]
+entry_fee_bps = 10
+exit_fee_bps = 12
+slippage_bps = 5
+[costs.stress]
+entry_fee_bps = 25
+exit_fee_bps = 25
+slippage_bps = 20

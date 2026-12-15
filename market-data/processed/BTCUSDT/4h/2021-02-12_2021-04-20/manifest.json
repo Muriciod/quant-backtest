@@ -1,0 +1,45 @@
+{
+  "bars": 402,
+  "end_utc_exclusive": "2021-04-20",
+  "interval": "4h",
+  "provider": "binance-spot-vision",
+  "schema": 1,
+  "sha256": "4e0f5e67f471fb0cf38cc822b22701f426ebb94fbd921b9a905bb0679e4ce861",
+  "sources": [
+    {
+      "archive_start_utc": "2021-02-01",
+      "checksum_sha256": "bf06f2af7ea616466f5d22066e3b179bed2379317ae1a60ea5c630943a6c4712",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2021-02.zip.CHECKSUM",
+      "end_utc_exclusive": "2021-03-01",
+      "frequency": "monthly",
+      "start_utc": "2021-02-12",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2021-02.zip",
+      "zip_sha256": "09151f0b4212d4c45efaaa361c3bf968d2b9113f31c5dcfc20b7480d68356d90"
+    },
+    {
+      "archive_start_utc": "2021-03-01",
+      "checksum_sha256": "e9fab1042a107a1b923d8ea362c30c55a9210b6427e4d795e98fd67f82bd6da3",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2021-03.zip.CHECKSUM",
+      "end_utc_exclusive": "2021-04-01",
+      "frequency": "monthly",
+      "start_utc": "2021-03-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2021-03.zip",
+      "zip_sha256": "a2bbf7c741845eaa41e27d2e81c927c95451788a9a0976a9454fe81eff0ee55a"
+    },
+    {
+      "archive_start_utc": "2021-04-01",
+      "checksum_sha256": "93094bc7886023c2e74325548a056317297eed2f6b77b83ba1bb1762b0c607fb",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2021-04.zip.CHECKSUM",
+      "end_utc_exclusive": "2021-04-20",
+      "frequency": "monthly",
+      "start_utc": "2021-04-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2021-04.zip",
+      "zip_sha256": "9716e898ced00e72480b430b2efbf5140a2b8b1cd69273f0da9cae619da10944"
+    }
+  ],
+  "start_utc": "2021-02-12",
+  "symbol": "BTC/USDT"
+}

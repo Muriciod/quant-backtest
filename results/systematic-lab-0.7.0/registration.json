@@ -1,0 +1,77 @@
+{
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "python": "3.11.8",
+  "rates": {
+    "base": [
+      10,
+      12,
+      5
+    ],
+    "reduced": [
+      2,
+      2,
+      1
+    ],
+    "stress": [
+      25,
+      25,
+      20
+    ]
+  },
+  "sha256": {
+    "docs/protocolo-0.7.0.md": "c70cf950610f398adfdd97841e59403eb5dd60e5bb9dcae377ab84f724d0876b",
+    "research/study_070.py": "0e7df41744e47afdfddc44b63b48d6c886ebd8be4dcde82c01a8ff23aedfa51a",
+    "src/quant_backtest/__init__.py": "42c6d97691ffef0fa9e59209e2336b822255b276aa7411e93e83c958b98468b7",
+    "src/quant_backtest/__main__.py": "0f7d54f3fbb1f79a85eb8110f11793db99da6f3c61ee979de5abe9a1b5f3fdb3",
+    "src/quant_backtest/binance_vision.py": "229a9ee9b1af298e806c3f1c90ffc05be7f9c9e426b78942601ac340ca7a2c4c",
+    "src/quant_backtest/bootstrap.py": "75ec907e77f822848909c16e1d422c60ed848137fdc7a8431d925b3c438ae918",
+    "src/quant_backtest/calibration.py": "c088bc1104b8daf6b07f16907b8b4a6199bc85878ee0cbf3d1a7fcb3477e0255",
+    "src/quant_backtest/cli.py": "507967df9a900e631ba781d48cd77767c885fd084c88efbf15204f71e400a88f",
+    "src/quant_backtest/config.py": "f0199a1ddf9031f5fcbd9661244c473ea52ec15590d7ff4278ea7880c2fca8f5",
+    "src/quant_backtest/context.py": "2b6e14306b9cf601e5e29bb4b35ac099f8bbc7abd3f0b39bfa63b0a30f1f0134",
+    "src/quant_backtest/data.py": "3aa800ceded397d2cdc8efff55dea1ffa5c4ca4f38488ef7f64359f108ae857b",
+    "src/quant_backtest/dataset_cli.py": "2c48c6952738188c114da6b3492b2cfae47e429eecb4913ec45d058b46c11aad",
+    "src/quant_backtest/datasets.py": "9f879e547599034c47ae18a863f393f1a11d2d92af9af52cefbaf311dfef4e17",
+    "src/quant_backtest/diagnostics.py": "91c6a8480350c470c5fccfb012b4211f415cface355544df0e630b8f46c81cb4",
+    "src/quant_backtest/engine.py": "13995cc3e55873a4ea72fbb78f13a7ad5d34fa5da6bbdcd4bcbe63075126d731",
+    "src/quant_backtest/execution.py": "4b8ae7f02977d0adb72765bee30b9a30303e18bcf207c165c32ca359a9793d94",
+    "src/quant_backtest/feasibility.py": "ec6ec17800f7ddf8dfd70b25d3b78ed0a3e2b4cb12aa2838ab3ed2bd8f2abba0",
+    "src/quant_backtest/feasibility_events.py": "b958a34c5ff1df4ad5a2902772baf66e22d03f859b97797386504fcc78373db6",
+    "src/quant_backtest/feasibility_power.py": "8933baa7ca0bb54013d35ce6bca591220056f8a3e8cdb6e8f19afaeb71fdade5",
+    "src/quant_backtest/flow_events.py": "a0b4e3fc97708993c689f4701b3694c022d29003ff2888e46c3c4d096b674758",
+    "src/quant_backtest/flow_inference.py": "d0d2acd111151c90c3bd289d407592a31929e2ca33f98143fe57b4af6fc63f4c",
+    "src/quant_backtest/lab.py": "f6363712c515990d3600969175ca70389d1ba61e2ca0b05f9674ff8ee93bab77",
+    "src/quant_backtest/lab_report.py": "c02dce9554328fbd3a38053529d768590409d2987ed408e2f42d080b229031e5",
+    "src/quant_backtest/metrics.py": "6fb7d1ddeb443b27353a12539a2772fd25f90db331cd675c490d104d12f59db1",
+    "src/quant_backtest/order_flow.py": "8119e53a74d9d9768777cd68013520128517d5edbd1ac91c60ec66bfea7fe85e",
+    "src/quant_backtest/portfolio.py": "aa3f7733905812e4979ef9cc3411ad63327f68c397bce98e58d13df3295a71af",
+    "src/quant_backtest/regimes.py": "6d88c732d44e30e27162860c5b121467f37e2f6b85d3bc97536861d3e3fd292c",
+    "src/quant_backtest/reporting.py": "e1431f5082919008f803090321f890685adb7b528886b0282f931d871860d8b9",
+    "src/quant_backtest/risk.py": "8f952a82e3d46cd82cb73bf09057f24d9715383e1a4a78a36c872d809b69ff4b",
+    "src/quant_backtest/setups.py": "83ea8c11129c0e43a43dca7b965f16d894bc11844256bbd7ccfad8ea02ca6bbc",
+    "src/quant_backtest/sizing.py": "507faf88171cb49e7b676411171e055a3223f95c167a3b11cbbf1a7303e3f842",
+    "src/quant_backtest/strategies.py": "4cafdb3cc1f0dcf470f1fa7fd4bc2e1cfe9aa867526cc58813a9bc89e5a57713",
+    "src/quant_backtest/trade_chart.py": "12fe01fa1617ad646e81cfc9a77b409bf0270a2405ef34a411f75f8b3741c63d",
+    "src/quant_backtest/walk_forward.py": "a88fa3821ad64fb72ac5d07f9c6f9c133cd5f3d0423fab5e2db6227d4bbf2967"
+  },
+  "sources": [
+    {
+      "bars": "62208",
+      "end": "2025-01-01",
+      "file": "BTCUSDT_2023-03-25_2025-01-01.csv",
+      "sha256": "580f64387f2097fbb6c00316900f305156def8a0024b4ac8934d137279b9c35a",
+      "start": "2023-03-25",
+      "symbol": "BTC/USDT"
+    },
+    {
+      "bars": "62208",
+      "end": "2025-01-01",
+      "file": "ETHUSDT_2023-03-25_2025-01-01.csv",
+      "sha256": "c82dd5da39c1b06f5d79b407908061f693a6f95368030030919e410fd76dc35a",
+      "start": "2023-03-25",
+      "symbol": "ETH/USDT"
+    }
+  ],
+  "version": "0.7.0"
+}

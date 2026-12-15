@@ -1,0 +1,56 @@
+{
+  "bars": 582,
+  "end_utc_exclusive": "2020-02-19",
+  "interval": "4h",
+  "provider": "binance-spot-vision",
+  "schema": 1,
+  "sha256": "8b637d5b611d7f75c7086367f2983ddd498f43f41b15be7fef3d89953b403ac1",
+  "sources": [
+    {
+      "archive_start_utc": "2019-11-01",
+      "checksum_sha256": "768ca0dcf44b35c7eb022184ca147f5a6302edd92a6c455f58e822b9f64f1d1a",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2019-11.zip.CHECKSUM",
+      "end_utc_exclusive": "2019-12-01",
+      "frequency": "monthly",
+      "start_utc": "2019-11-14",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2019-11.zip",
+      "zip_sha256": "12c0aac94c70e79c549f92e638cfc39ca6a5fa09cdb767252bc3e8466fe4e6c0"
+    },
+    {
+      "archive_start_utc": "2019-12-01",
+      "checksum_sha256": "302ecaf153b242cfa7ba6dd8e9b86d164e752eceb22c0c9e961824382ec7c687",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2019-12.zip.CHECKSUM",
+      "end_utc_exclusive": "2020-01-01",
+      "frequency": "monthly",
+      "start_utc": "2019-12-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2019-12.zip",
+      "zip_sha256": "750f93fd5ecf792336d9b448bb66f291ed22b7de5d3c134e0cdff9a3f0b53597"
+    },
+    {
+      "archive_start_utc": "2020-01-01",
+      "checksum_sha256": "07df13bbfa52208af6d963a6feb17e8cdd8d61b9864039dab6d4587979ae9631",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2020-01.zip.CHECKSUM",
+      "end_utc_exclusive": "2020-02-01",
+      "frequency": "monthly",
+      "start_utc": "2020-01-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2020-01.zip",
+      "zip_sha256": "a3ec869045afa403f9681b1eb114e3ac4a8474874edae0baa148578b6aaab5f6"
+    },
+    {
+      "archive_start_utc": "2020-02-01",
+      "checksum_sha256": "dc6cddfd5fcee5ef11c96d2f9e15d1aafe5a7c8b40d81de9bfc54190e7d66770",
+      "checksum_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2020-02.zip.CHECKSUM",
+      "end_utc_exclusive": "2020-02-19",
+      "frequency": "monthly",
+      "start_utc": "2020-02-01",
+      "timestamp_unit": "ms",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-2020-02.zip",
+      "zip_sha256": "efd2cb8a08b9238315213ba2ba2ff23ca3a295e07ff29ae75e1115c56f9555b9"
+    }
+  ],
+  "start_utc": "2019-11-14",
+  "symbol": "BTC/USDT"
+}

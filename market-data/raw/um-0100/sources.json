@@ -1,0 +1,1262 @@
+{
+  "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2023-01-01.zip": {
+    "bytes": 14337,
+    "checksum_sha256": "5fd521b87ed1be5309f4af0c1883210ae8b0e4cfc9266d85e84690cb3408181f",
+    "path": "market-data/raw/um-0100/metrics/BTCUSDT-metrics-2023-01-01.zip",
+    "sha256": "9e6e8c092362c63194b99a5da8244cfcdbdb162662c3a356f23197d617f0993e"
+  },
+  "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2023-07-01.zip": {
+    "bytes": 14434,
+    "checksum_sha256": "88ab1cc3f6cff710d654ac77fde815475d35b57d9f0520f827d828e1392d5cef",
+    "path": "market-data/raw/um-0100/metrics/BTCUSDT-metrics-2023-07-01.zip",
+    "sha256": "06b112d5e7529e84e665ce90112698d5ef9988012f6a60027eeb6bfc32c74fab"
+  },
+  "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2024-01-01.zip": {
+    "bytes": 11521,
+    "checksum_sha256": "21f527f6d22a6ddc9c4ad9c47d04ed7873e7f129705ccf7d4f3e7069366e3548",
+    "path": "market-data/raw/um-0100/metrics/BTCUSDT-metrics-2024-01-01.zip",
+    "sha256": "08bd122b32cf7aa8b35e985c069117c17dc2ea4a138a66e5fb9a1064b290d6c1"
+  },
+  "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2024-07-01.zip": {
+    "bytes": 11484,
+    "checksum_sha256": "5a43385d5e1f9f34cfb76998531aa6e19b05f7b49012e31f9931326507548c3e",
+    "path": "market-data/raw/um-0100/metrics/BTCUSDT-metrics-2024-07-01.zip",
+    "sha256": "fac99bbb42d41c91a851d0f2873101b9c15374f2a4129cbba03a7935cdc20629"
+  },
+  "https://data.binance.vision/data/futures/um/daily/metrics/ETHUSDT/ETHUSDT-metrics-2023-01-01.zip": {
+    "bytes": 14677,
+    "checksum_sha256": "3809c442d3a2afc76d5bba5e05fccdcea690f83570b0a28280a1056f012bbe94",
+    "path": "market-data/raw/um-0100/metrics/ETHUSDT-metrics-2023-01-01.zip",
+    "sha256": "a6e0807d73616345cafd8e2f9de2238150058ba0bdf4c2470c5335e8e823f8a5"
+  },
+  "https://data.binance.vision/data/futures/um/daily/metrics/ETHUSDT/ETHUSDT-metrics-2023-07-01.zip": {
+    "bytes": 14711,
+    "checksum_sha256": "5cbddbb1562ffe82ced98441a0e4674b161ec4fffb04cb7a6fad66ed97b299cb",
+    "path": "market-data/raw/um-0100/metrics/ETHUSDT-metrics-2023-07-01.zip",
+    "sha256": "3d7125f22b68e87ee6909b5b5a58fedc035b8b4353fad5bafbdfaf517ae1edb1"
+  },
+  "https://data.binance.vision/data/futures/um/daily/metrics/ETHUSDT/ETHUSDT-metrics-2024-01-01.zip": {
+    "bytes": 11842,
+    "checksum_sha256": "75e75ddd4261531f938a404f25f5bfb4b4d3ac5cd6fad6bb78ce79ea7cb94d5f",
+    "path": "market-data/raw/um-0100/metrics/ETHUSDT-metrics-2024-01-01.zip",
+    "sha256": "fbccf5c54f13967613a127007de488d02bf490c54a3b2d91701ec505e7431df6"
+  },
+  "https://data.binance.vision/data/futures/um/daily/metrics/ETHUSDT/ETHUSDT-metrics-2024-07-01.zip": {
+    "bytes": 11969,
+    "checksum_sha256": "19ed5c3787e69fa798942ec7050f40cd1d2dc496278b00caa479e0995a76530a",
+    "path": "market-data/raw/um-0100/metrics/ETHUSDT-metrics-2024-07-01.zip",
+    "sha256": "cecf9f37125b8e46cd4eec26c69c62943781fc6459b5acaa0ed1740465cd5488"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-01.zip": {
+    "bytes": 863,
+    "checksum_sha256": "5951057db013466a734bf89cba088c9d35fe902bc1393756f4efeef253199230",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2023-01.zip",
+    "sha256": "05e3df32f28d0d50f4c5a280adee9368b4a66fc68c6ddca1b3277087ac0d19f5"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-02.zip": {
+    "bytes": 808,
+    "checksum_sha256": "d4968593ef3b38c3fe8ec3aef698c294065542ddfbac922af2b0f430e38d9d71",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2023-02.zip",
+    "sha256": "5227accd9aaa59f71f5e682abffb58be5f99573ed208ab968b1704c81ac11345"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-03.zip": {
+    "bytes": 956,
+    "checksum_sha256": "7788dd213e416947a4e13d5059e9b830d836ee16e4fd8c61451c4a79bb9e8e8f",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2023-03.zip",
+    "sha256": "ab022adff9b853d2f33cf80154e77c770f57c3392f0bbc36564b2e2cdbd0e872"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-04.zip": {
+    "bytes": 952,
+    "checksum_sha256": "6ea500c3718cc704661b54739c6325af6cf76f566363aa1d044731dcd8e9973e",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2023-04.zip",
+    "sha256": "2931039d26818edc65d4faefba84945fd1ba52989dd58fb127dc3cd7a12c7fbf"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-05.zip": {
+    "bytes": 983,
+    "checksum_sha256": "69ca5320b9b0699ccbd2e295f23e6eccff2cf75c6335250fbab7123a41ee064b",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2023-05.zip",
+    "sha256": "5d026fece46df86293054c8c56c2c8de575d30161b82979b11831831217a246e"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-06.zip": {
+    "bytes": 845,
+    "checksum_sha256": "7939aea6912d1d1ff2a5e617b7ea0034c009cd10ee5e128ff1d1bbe3d0a8335e",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2023-06.zip",
+    "sha256": "3ffdde6f1dc9c3c065d77ae43f3ba64d19d4cb76512d4bc1d541933d4fb2e6f7"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-07.zip": {
+    "bytes": 861,
+    "checksum_sha256": "7ede51684cc4b77af7adc0dc9129ca64f85cff22e2e388135f6037f4a046741b",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2023-07.zip",
+    "sha256": "0304baed9fd407293a8a8040b30a1b68bd344803b630d33530375b421733a930"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-08.zip": {
+    "bytes": 846,
+    "checksum_sha256": "f484acb8f864aecb3742de68eb8b538ab7b99d46e927df8271a535b4b7536b6d",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2023-08.zip",
+    "sha256": "516a8f50631c6ede6a9642f6d1590b6a22c33ba09935501d2ace8dc1396501fd"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-09.zip": {
+    "bytes": 914,
+    "checksum_sha256": "7c9723708be144944c2e32e67fcb9e2aaa00b72197431089101b2e66bff5ec99",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2023-09.zip",
+    "sha256": "3fd9df6fd1eef33cf5fe625c27012359bc6d64a68c109305d7b44a0354f533c2"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-10.zip": {
+    "bytes": 865,
+    "checksum_sha256": "6088dab1cb6d315d494497c9e5c8bd34434cd21b1c20e0973dcc39bf23c40dff",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2023-10.zip",
+    "sha256": "03105cc140150bffca834bcccbddc6cfee245e079d2df1759653243bd6e92448"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-11.zip": {
+    "bytes": 696,
+    "checksum_sha256": "edc2abc2b9ccc294ec321b4375844cb626fab48fd32b684ca146fa0dbfc1ded5",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2023-11.zip",
+    "sha256": "8015d2997f8d5e757ff3707ee87800ca30a74da0129daa747b64117f07bcc186"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-12.zip": {
+    "bytes": 810,
+    "checksum_sha256": "3830f1344f5bc018ac3af964a72877048308e4b4d7803ae67d044f4a1902d706",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2023-12.zip",
+    "sha256": "8f02fdd2a2da261bbf13ab301c74bdb57fae005f19d5088e9ece5f8824c1a2a7"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-01.zip": {
+    "bytes": 696,
+    "checksum_sha256": "82c89e0e825c4a5d839cd7eb5afe60e3ca4e84f0f850cdb8253da6676359acb2",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2024-01.zip",
+    "sha256": "3e0d30870672aa8f0f937881056e3cfd55913ae5c780cd50b33f2763aa0ba58e"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-02.zip": {
+    "bytes": 776,
+    "checksum_sha256": "3c18fb350bebe87ad89962d941dfecaefd156cedb667d8373fa57e064a52f38e",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2024-02.zip",
+    "sha256": "daf1e4901e3d6436d82ad60f90d007eb5300be8047cfef121007203a7212cde6"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-03.zip": {
+    "bytes": 939,
+    "checksum_sha256": "adcbfb6d5e9b7667fe0d6a3b843ea8a12b7a64f3e38880b4e8251856ff826d69",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2024-03.zip",
+    "sha256": "711dcaf2a341aedfd06447b4117b540f60adb0784c5e64a313c718e4cf092bc3"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-04.zip": {
+    "bytes": 842,
+    "checksum_sha256": "b86aada860213ddb2a1fa4c33ae4b2d78d75eb6faee7159ba1826dba3fe59f8c",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2024-04.zip",
+    "sha256": "6d220b8e2815362a11d294d35dbca28568370d8295351937eceec10f2b359b85"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-05.zip": {
+    "bytes": 830,
+    "checksum_sha256": "00cd5fd0253d80e6b0a57583406c237a0554ecfca1ca1ea95c7ee3dded9dd17d",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2024-05.zip",
+    "sha256": "aef8c5fdce1493fd570b5829a72f2f17c7e459483390f25544d16c2a30be592e"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-06.zip": {
+    "bytes": 721,
+    "checksum_sha256": "cbd160cd40060092599fcf3727bcc492c67bf4eb532cc0191209b1bd15af4e57",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2024-06.zip",
+    "sha256": "43fc4473820d1fb4fe340d1b1951a87555f6841aa352e684fa95d6adffce04c6"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-07.zip": {
+    "bytes": 847,
+    "checksum_sha256": "5eee0e27e0f394d2f849d6abc82ecf00c41c30cb1bc46dc6c0fb7535118b65e6",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2024-07.zip",
+    "sha256": "acab0593c1452660ce74a6c239fb215c1192b0a9c6e8c1689e6495de40a0174b"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-08.zip": {
+    "bytes": 904,
+    "checksum_sha256": "355639b55739e305489c7707667f76944feaf6d2aee3d0274727924c093c3f2d",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2024-08.zip",
+    "sha256": "7003d29a43dd5f9357f838da8766834954939e22c1d80af682d9f33984f67b71"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-09.zip": {
+    "bytes": 924,
+    "checksum_sha256": "9dfe18bbcaf29bb6f9dd81eee59d2988ccb1364a40e90690d18ba778ef2cd8b8",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2024-09.zip",
+    "sha256": "6ef23b02392b481ef9c3855434bf3644289fb6e228b4f7d9a0dfc6d3cdff1116"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-10.zip": {
+    "bytes": 801,
+    "checksum_sha256": "2d40d5e767f68eacd3145e0b91e1fc8a64c5d3cee81c56a7eaa04fd423e7f29d",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2024-10.zip",
+    "sha256": "26db65ac8020d80ece35df79c254c5f7e24427529bcceeb2972748c4fe2d2707"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-11.zip": {
+    "bytes": 746,
+    "checksum_sha256": "2620df8b55493a1ec28a73049ee07b1fe999d8aa5c59439f3b5d720b761b2b98",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2024-11.zip",
+    "sha256": "e1b19cccfe2cdcba48b022790789b7b01edd86c075f39bc152e44c267d43bd51"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-12.zip": {
+    "bytes": 808,
+    "checksum_sha256": "3e3db1fc4f3e7060932ca98ee8539cc6d98dd2f09d4ee5e4bc975dc9b87a55b5",
+    "path": "market-data/raw/um-0100/fundingRate/BTCUSDT-fundingRate-2024-12.zip",
+    "sha256": "069409f525ebf6370ee1c7defe475167de4b97284c5ac8e68768652968cd3dc9"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-01.zip": {
+    "bytes": 819,
+    "checksum_sha256": "6b0deef20e42b5e1eab99f0e0f3433a7bb1a333c3699028de6d392fb38ec1a26",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2023-01.zip",
+    "sha256": "5647d5978092d220eb14e11c7854d86815d0eb6204197e37b4808cc599e986f3"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-02.zip": {
+    "bytes": 821,
+    "checksum_sha256": "cce15e497312f90f9a9faa5d26d9cbce61f8feedab11852edcd9d91ceb34fd03",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2023-02.zip",
+    "sha256": "7da37820c15fb08600ae668551d0b724326b8f71d761582990721059280a221b"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-03.zip": {
+    "bytes": 963,
+    "checksum_sha256": "037cb56d84a7e92424a16eca73c151c161b144c13ce80b06bdd7b576bf74637c",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2023-03.zip",
+    "sha256": "5110b60cbbc5f26048ce02575c26444ea2ed497baed9a5609e118359e1ca3b51"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-04.zip": {
+    "bytes": 945,
+    "checksum_sha256": "f4e6932a90cfce09eb9529fa91527e6ec9294ec5e022c66bea80b35af04bb697",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2023-04.zip",
+    "sha256": "fa3a3cf7c3b8285687ae8c8014eed8bc58ad3ceb33ccb62ff4298048213c0e6c"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-05.zip": {
+    "bytes": 990,
+    "checksum_sha256": "3986c7b70e2687bcd349ea791e9809392f608be71247117036b61f3cfbad3508",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2023-05.zip",
+    "sha256": "bf890ea68d979942ed296b058390eb98b0b495547fee2117d3b76d5e7f629b24"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-06.zip": {
+    "bytes": 888,
+    "checksum_sha256": "7b16c7a99ef71b4b6b52e2514da385ed52c2733f0caf6ebc0163de8801574848",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2023-06.zip",
+    "sha256": "b3ddac1309f9a684f4e811776a6c09fb2239bb8d1ae0ff4bd342a1c32a5e171f"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-07.zip": {
+    "bytes": 861,
+    "checksum_sha256": "5e493dd51654d3072314e974bf6b4b15f76f8a21153d8242afbaa8a943e0004e",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2023-07.zip",
+    "sha256": "82577976d8acd886fda84179ee38c9e7ef445732c3b6a062d6ffd2a9e3cc30bf"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-08.zip": {
+    "bytes": 897,
+    "checksum_sha256": "b19429eda48cded2b4214a33053d8b74581ae680b16dcd32a1df7b610eae8086",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2023-08.zip",
+    "sha256": "cf749429c366cef3302a804b3e702937e5f1a77aeddc5b628dca7da547a8935a"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-09.zip": {
+    "bytes": 902,
+    "checksum_sha256": "2db18ef50ca3c9a844ac246281703d1a1fd68c12f88a8f05b1c066c89e3abbc5",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2023-09.zip",
+    "sha256": "41ac7eb67a46d14d97daec4c37e8229df5ac6b165639ad4b2c54bc7374930341"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-10.zip": {
+    "bytes": 849,
+    "checksum_sha256": "0a2e54db5b8233977f5199bf864495b5868edbd90a414405e219f871b309811f",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2023-10.zip",
+    "sha256": "ccaf4474f0dc94adedd4330c14995f338186caa2cc9fd0d2e2c55f74cf263a5c"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-11.zip": {
+    "bytes": 699,
+    "checksum_sha256": "0d7047af9b409ba87eb1004af75c09d03d453a5b444f101b0cd23007bc29f79f",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2023-11.zip",
+    "sha256": "153ec1450eb5d999ce253e2c7ca2e81b79a523ff52dd18b14faefab8212b999b"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-12.zip": {
+    "bytes": 801,
+    "checksum_sha256": "33a2e8e15c1a7da9809ef32da7f989e1fdf2b0ddd11aef3c495b1bcdbd571b54",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2023-12.zip",
+    "sha256": "91bdf41566cebb86c6f0e3646b0037de9c22e14ee2f592c5722c7e4a19c91119"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-01.zip": {
+    "bytes": 685,
+    "checksum_sha256": "7084943d9f6ec1add74b6d0b49c916381067f9fe27d8ed7c6231681d077f304d",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2024-01.zip",
+    "sha256": "5a71469b0b363886df904e784dddefc484dd943334b1fb7454713ce4ed715a4b"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-02.zip": {
+    "bytes": 770,
+    "checksum_sha256": "f1ffc8ff1589639c0b3f46abe5c0dbd36c02376e2d525d9aea50deb35c49f60a",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2024-02.zip",
+    "sha256": "915fad950c48935f3875d88992b8d78290bc8a6fada44408e3ed14aef9a56670"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-03.zip": {
+    "bytes": 941,
+    "checksum_sha256": "696e47a60ab4a89c83833f2b1dc4f6dd4b79cb8e8aa5455148f3b5ca4e87af42",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2024-03.zip",
+    "sha256": "e9c1d0f3e7e3b493277c7f826afb223482d56bdc7611144d398ac10e47307907"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-04.zip": {
+    "bytes": 834,
+    "checksum_sha256": "39d9b08b65b94bfcf3bd8930577c6a224a343cc635c0ea9f4697117a13166ee6",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2024-04.zip",
+    "sha256": "b54c9f05af116ccd921b32b25960ae26954c4983992d44f2390bf1de08b2c724"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-05.zip": {
+    "bytes": 836,
+    "checksum_sha256": "53291b843dff1fb1d2ebe61284b41351bd84085b08b9af7e608f593193efd8b8",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2024-05.zip",
+    "sha256": "8350ab4d61b12ec61539611e30809039f54814213bc4c937609360b1ff28b5e0"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-06.zip": {
+    "bytes": 758,
+    "checksum_sha256": "c4761067769d7f6fea9aba1c2a459d5104d7d45809a139251bc582bf3704641c",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2024-06.zip",
+    "sha256": "def13f4a478c28b0111fb24c57f95fcee80e71982ed74f12e465d20d328e2275"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-07.zip": {
+    "bytes": 831,
+    "checksum_sha256": "66cbc897b9b49fbd98306f3248f4088f7c2b0e9ecfcbac84641e56c33d85f670",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2024-07.zip",
+    "sha256": "9d236281ab6430250ad2b472cbbf03812a40aed42e73c8339fc6be55a2417a82"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-08.zip": {
+    "bytes": 944,
+    "checksum_sha256": "ae8bac0a585edb0847658fa6f5f907e69ea882a4ec9eb8e61837cffcb0edd078",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2024-08.zip",
+    "sha256": "e17684bc761924eb5e1912c52cfa997eddeb99da303e68e28f6f37369f672b9d"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-09.zip": {
+    "bytes": 908,
+    "checksum_sha256": "3e8e33b9b21793d1ff4765bb326bd10d5a45dcadc7e7e4ab140c407000f60cdf",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2024-09.zip",
+    "sha256": "ffb6e7441053137cb7ca81cc83bcdd996612f7dbb15aa2e168a7ee521f8cbbca"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-10.zip": {
+    "bytes": 748,
+    "checksum_sha256": "3cbb38c65b044865adfb2856a0191a7530de67d26c25d34a9b5dd308d9c6213d",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2024-10.zip",
+    "sha256": "2124978c335473a5d9c0f0e9f238193d56c21ac7e250e065a36e9d1201beb049"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-11.zip": {
+    "bytes": 809,
+    "checksum_sha256": "262d2d639fb4c72934e3cee5c64a4f8d41da94235cdb169e4e8933dd0df1716c",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2024-11.zip",
+    "sha256": "636a4c7c86445c2774b4eae8598c480fcbc57de7dde5d40f6937c7fac510797c"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2024-12.zip": {
+    "bytes": 837,
+    "checksum_sha256": "d4dcff625e4d079e984b8ae12ffaaa8e21ce51034c12d29c31cd03a9c9ec32af",
+    "path": "market-data/raw/um-0100/fundingRate/ETHUSDT-fundingRate-2024-12.zip",
+    "sha256": "11a0847e8aacb32eeb725611fda4fe6a8419c03eb0c16e14dfc3b9287e78ecc9"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-01.zip": {
+    "bytes": 27296,
+    "checksum_sha256": "08a94aab8fa97535ad1279f8c2f1a1051a4a55300361a9153a25f1026cf2c86c",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2023-01.zip",
+    "sha256": "7ded39133209cbc17351c24faade7e51f996bf2f1974ff5d6d77c1bfa19c9d35"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-02.zip": {
+    "bytes": 23300,
+    "checksum_sha256": "c190816e2be5a81893f73169104bd2fa84dcf817db14c87bb5771ea9038cec95",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2023-02.zip",
+    "sha256": "f9603cb938d32b611e113288977c245f4aff1e1b53c9e3a765e4e2c4b58165f0"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-03.zip": {
+    "bytes": 26029,
+    "checksum_sha256": "2ec71ef42cd46f6c9c96813b7b7438c0466deeff1fa6dfc4f778569e32a7b333",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2023-03.zip",
+    "sha256": "14d8c5ebf263ba68bd6bd9dab703676871943a6a9a48dae661791958caee48b8"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-04.zip": {
+    "bytes": 19388,
+    "checksum_sha256": "a4693dd13614c536ae3093e30e8de0d6ea4af91542c96abcc659f17c77b1f96d",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2023-04.zip",
+    "sha256": "32b9b99bb71347d6923bb3f76b67b343bc20e61292d12b4a9b9711bab3baf819"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-05.zip": {
+    "bytes": 22001,
+    "checksum_sha256": "7d7e1daea32fefe805450c698885e4e390143c71104c1cf47192930b9665f0cc",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2023-05.zip",
+    "sha256": "7b6d2768ea1a2c84c51adf8785c6735ffd120cedf4791e8add3f3bafe1b360af"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-06.zip": {
+    "bytes": 21287,
+    "checksum_sha256": "26fb27f75a1617b3cbf3b41ee6d6c5a7f341be756bcb0ec74f45295df2db8ab0",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2023-06.zip",
+    "sha256": "9bf470f48f313f977983126f1cd54cc51f996f4672f9845cec5f5cd409f758b2"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-07.zip": {
+    "bytes": 21563,
+    "checksum_sha256": "6e70c6b13f7aba29c20d9e962df8466babf040c5eacce732b33a70574ab3e3d2",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2023-07.zip",
+    "sha256": "dfbee9132885af2225300ba55644827110913c5f9531482658ce634d0f57bc79"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-08.zip": {
+    "bytes": 21772,
+    "checksum_sha256": "2da2b1ce9bc01e48d03f2121d8e556fd8e64ec3ffc90cf2e2cdc72dd1d1aec53",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2023-08.zip",
+    "sha256": "03f602b8db31ca60bb04f21906c96927d215fa0882f67bcbbe4fef8e28d14ec0"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-09.zip": {
+    "bytes": 20805,
+    "checksum_sha256": "d626c773185566372bd1b798ac45a5343fc4d1e996ac1d6eac5ce5c879a49350",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2023-09.zip",
+    "sha256": "e6fa10f2b9b663f1554e0d36bf3b816d9366eda6d58cc22c4dfbe12422e1fa15"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-10.zip": {
+    "bytes": 22333,
+    "checksum_sha256": "11c5c4e4ffd8fae539807ce45471b2062d86e80bd7ed9d19c68acd3bb7384623",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2023-10.zip",
+    "sha256": "fd0f6119773370a3a69292f8b824b4870d3eee525517b500137ba5b9b99965d5"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-11.zip": {
+    "bytes": 22254,
+    "checksum_sha256": "c22b5c2e2b0860dde5af2bb5b816a227eeb04b7a73b1a8e03fab5f455421b8de",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2023-11.zip",
+    "sha256": "ac56c09298548635ff33ed709354fd612b0326d5adb447fe95b2ee1518b94e06"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-12.zip": {
+    "bytes": 21837,
+    "checksum_sha256": "4e7ec7a4e3f00f58d3e16ae77b18f799eb684162199ced6cb76a8c084a9c06b8",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2023-12.zip",
+    "sha256": "93e86813bba91c79b2d1382c398baa8b60b8a2fc7e5cdd9ed7a094a2097453ea"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-01.zip": {
+    "bytes": 22067,
+    "checksum_sha256": "f84484e0e3a993083bf7040792a734226130b98f6b0b6b41ecd8f309365002ed",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2024-01.zip",
+    "sha256": "31288538f992393fbaa31e3a2a55149330de4658fdafca7bebfb51faf6b3023d"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-02.zip": {
+    "bytes": 20777,
+    "checksum_sha256": "e3ed57eaaca90d6a5c8ab33e82be14a707cbd4f03d6450dcd7a26c39b692b356",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2024-02.zip",
+    "sha256": "3e10f2d43baa436bf270ce83e778d9165ac6ab760e09dec48a8a8497f41cb5f1"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-03.zip": {
+    "bytes": 22902,
+    "checksum_sha256": "c7426c17f2cf7b6108408b24e7179297fd44c61379b106df8f0e7364545efc6f",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2024-03.zip",
+    "sha256": "d7a350cd4b3e45f08fa2d67ed34b667044da41a40d779c67ba722a3cecb5ce46"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-04.zip": {
+    "bytes": 21721,
+    "checksum_sha256": "fab2aac4e8c308b47cdc36f76432782e36564d5348166540ef9268ac34644a21",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2024-04.zip",
+    "sha256": "c557e45ac6e24ac8d3691ec6ec083d51967d40e6b084deb19305e8acdf4ffb91"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-05.zip": {
+    "bytes": 22108,
+    "checksum_sha256": "db60682398487e356165ae6f389c921ea5082ebde4401ddf08ee46c4b34d57c9",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2024-05.zip",
+    "sha256": "33ffe50a9a768a5d5c46df09cd25f2105cb2a32cf8e3938c36fa4211c49960ad"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-06.zip": {
+    "bytes": 21088,
+    "checksum_sha256": "aa18003888c642077119c1fa7f2027b448cee7cff6b93457b351dc3ead856322",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2024-06.zip",
+    "sha256": "28923c0bf1f313af7bd2a7e753e82b09864d6b46da79e35ee138f1236106aa76"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-07.zip": {
+    "bytes": 22246,
+    "checksum_sha256": "d91317b6509b47cd61b1e9324151f3f4da7616528ddb0abe49ae148562693a23",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2024-07.zip",
+    "sha256": "84c17763f68bdce2f480130d4f9f00400e57cb8ae95b641a7dea75b8c92b430e"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-08.zip": {
+    "bytes": 22513,
+    "checksum_sha256": "880dbd3073210f42ec90de7beb0e7bc10ecb7fb863fee6e1e5e2b57d6de120e0",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2024-08.zip",
+    "sha256": "633b5b95de5027c47232ff3e7c62d41b107643e900392a4a07a06480e769a745"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-09.zip": {
+    "bytes": 21210,
+    "checksum_sha256": "b006f558f61d0cfb6241ae517fa4d825595f1172fbc41208399fae5781b1080f",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2024-09.zip",
+    "sha256": "f36cb86cb797b8a65d95302953a42e8e33a8d5811a2384ef547b22035a45d714"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-10.zip": {
+    "bytes": 21930,
+    "checksum_sha256": "d6017f2160197bc2d1027e4f26064b1be5fa534619fa3d1d090a7b628db45dca",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2024-10.zip",
+    "sha256": "3563597b1acd0a9fd469891b92ec6ff03461e9e154550b79a8e91cee51623a51"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-11.zip": {
+    "bytes": 22080,
+    "checksum_sha256": "d06035a48c62067a96e3174feba891a07f57e2b54ec204423f307f76fa23fffd",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2024-11.zip",
+    "sha256": "f06f1af79bc7ea8ede3c8636396c89f2d9dc5518a96579bbba4f10d965a2d8b7"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-12.zip": {
+    "bytes": 22555,
+    "checksum_sha256": "5642669ee185e014bdb94a0fedd039280fed2835c215481c711dfb927873846b",
+    "path": "market-data/raw/um-0100/indexPriceKlines/BTCUSDT-1h-2024-12.zip",
+    "sha256": "60b1c7e7c17fd039fe5b7c1ad7b0a9da919a45da0c0a51214e561ba126a70876"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-01.zip": {
+    "bytes": 25297,
+    "checksum_sha256": "1fb36dc54af6cba8a917923bf988f54656219e043e304daa59f82e27f39f909e",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2023-01.zip",
+    "sha256": "5c76553b3121dfae67e7324261d899b61b2dfb637c524eed79ac224aabfe6f0e"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-02.zip": {
+    "bytes": 22395,
+    "checksum_sha256": "71aa1e523d0a76e99bed87b0ab865b8ba475327820f2a58aeae1d27b827f3716",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2023-02.zip",
+    "sha256": "79b89a55307308d21c24d3116eba7a80256a2cf4ec2d91866993479b36a77b48"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-03.zip": {
+    "bytes": 23983,
+    "checksum_sha256": "93fe74dd7da59ffce936d2e13d822928990cb38209c36475286b876263a730d5",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2023-03.zip",
+    "sha256": "8f02b65794ee603860a412cf1c0a90c346289887294e6947396d24ebe8d438e8"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-04.zip": {
+    "bytes": 18593,
+    "checksum_sha256": "d1f662cf613c24447749ea80b30a8536fff2f7008fd834e92bebbe9f7e7f10bd",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2023-04.zip",
+    "sha256": "8123796c52220fbd26041765f9bb398bd39f6953b3104fddad3d79c32b15786f"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-05.zip": {
+    "bytes": 19603,
+    "checksum_sha256": "e54abbeab303cfe90bc125d9cf0f5bcc1b89b82edf90a116d806703c552a4003",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2023-05.zip",
+    "sha256": "0f8ea069298da76900a7e98223c66420c0343818cb41c266d17f4fd09aed9b67"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-06.zip": {
+    "bytes": 18844,
+    "checksum_sha256": "2be71f4ff18b10e60cf28f5205a214f7babe519a90d69985ef532e674aa387d5",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2023-06.zip",
+    "sha256": "3bcc8107e5c720110c464a467328d8cc86bc9166f767d5d926297cc39583b57d"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-07.zip": {
+    "bytes": 19258,
+    "checksum_sha256": "464932e6a8ef1827406811968fdcdc9fcb3e67fb065ed0fd9b6672053584bb36",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2023-07.zip",
+    "sha256": "2bdf98191d914be3cc65479895f963064cc8832164c43bea401cf3b33d98506e"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-08.zip": {
+    "bytes": 19104,
+    "checksum_sha256": "4789627d3a6cafea5b84da7cb27681d3fb09ccc4cdb1bcbf0d32a699f41a092f",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2023-08.zip",
+    "sha256": "80e1439ab631cf0e5385996e5df2801363a0749e5d77448f550b2e32b3d7cdf6"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-09.zip": {
+    "bytes": 18309,
+    "checksum_sha256": "cc7a623cfc68a9e06f2caff44f7266b7be6afbe681fc6633eac88221d0b24ffd",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2023-09.zip",
+    "sha256": "9d9a8f22ef1aaad37b49c412b8254bef07609fe2ef1560bf6f90d25d8b0e3a53"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-10.zip": {
+    "bytes": 19566,
+    "checksum_sha256": "145db45879e6d8d542e0435e898d59c2b02cae6e894ee9a9bda9793be3248e7f",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2023-10.zip",
+    "sha256": "01d39ba5a2f3e0634b3137956bf57c5e5f2b0aef7c0dd8324115f8ae70ecbf0d"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-11.zip": {
+    "bytes": 20053,
+    "checksum_sha256": "5a2cf3c0083b816db62b9b0480348f4ed7b56808c2e8ff88db684291050fdbac",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2023-11.zip",
+    "sha256": "37e4bdf390afd9106568587e838690d377d86d148aba2b3d561276d80d2b376c"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-12.zip": {
+    "bytes": 19468,
+    "checksum_sha256": "716ecddfb479e90413568939053b5fe0c8aa4f81cf41952836b7a44b831ac834",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2023-12.zip",
+    "sha256": "a934b276a4cda584dcd33ef1945527440f22eb4caa5cd6c516d555164c0d4b96"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-01.zip": {
+    "bytes": 19600,
+    "checksum_sha256": "6b33fd557340a750327294807fc500eb5416085773ed0a548824fe6766c3b1f4",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2024-01.zip",
+    "sha256": "651a82d2764765c90dc1303c2594d5f0e5460c43fede0d8588bc6e7845eb88b6"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-02.zip": {
+    "bytes": 18742,
+    "checksum_sha256": "9a30849534bbe721171ae29f576a2c84fc997e6af782a6ca9453f187522d7bdf",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2024-02.zip",
+    "sha256": "89c36f98767e3b1233cf11aa574265796ea4a7bad4454ffac7baa4741cb6bb25"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-03.zip": {
+    "bytes": 20241,
+    "checksum_sha256": "5ad692544aab31578fbf95b3b2d58439b3d35881e8de34caa1e090258ea3b1c6",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2024-03.zip",
+    "sha256": "53f4c4abf85361160032fa8f2cc60c2b02ec5daa9d848b3801aa750e2be2636c"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-04.zip": {
+    "bytes": 19298,
+    "checksum_sha256": "96d57a551581f89f4d5852ed874621d89f90521572da27f5c0b468ddb2f9ac53",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2024-04.zip",
+    "sha256": "56a0b1275ebac7bae528c623feaa25c00e23a36ec13377282dbb42a62cc9c6dd"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-05.zip": {
+    "bytes": 19662,
+    "checksum_sha256": "1c2308af35fedea2af802871817b37e950ccbbe3929ce15e1275264a8aebaa3d",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2024-05.zip",
+    "sha256": "f7b9beff53d569c06964fcd633ecef5e8ec77d6fa17bd62912202ceb1871a914"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-06.zip": {
+    "bytes": 18793,
+    "checksum_sha256": "2637b80b39d1c85e5d12fbab0a0f125ffce82636b2768269d41a713dee22688a",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2024-06.zip",
+    "sha256": "902df6903bf226be63db2a5fddb3c09dc21c1dfcaba2d84c2ff9bb4bf5813326"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-07.zip": {
+    "bytes": 19678,
+    "checksum_sha256": "a8155ef4104077f3801f788640efde0e0336b747ba4c74fadc09e69cb3aa1d2f",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2024-07.zip",
+    "sha256": "b347dc5cca7df142bbae262f9bd67f413e5aa7ee1e806fc079ebeb6642c564fe"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-08.zip": {
+    "bytes": 19602,
+    "checksum_sha256": "bd07fd2976f0ae990a79d0aee092312c6a8144a090dd153c1ac689b30dd5c603",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2024-08.zip",
+    "sha256": "6defd7321b64bb1408b8a40f8bcec11b1ce40dcb4c96db896a817b396225fa2d"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-09.zip": {
+    "bytes": 18650,
+    "checksum_sha256": "6d5c5d3cf2bc999d7d9d97889cac598588c6819698c6729a7de0cedde2979669",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2024-09.zip",
+    "sha256": "9fe261a3f66f62cee1634441039dbc1a27686cb0b1ac474afcbd70312bf15006"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-10.zip": {
+    "bytes": 19208,
+    "checksum_sha256": "c85138425fff8122fd5cebb612141e57a89a68edafa375633108edb8d413fc42",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2024-10.zip",
+    "sha256": "f63684d506b8ccf4f219fee8731396f6f777b9553b09df96c61cd2c6328ce526"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-11.zip": {
+    "bytes": 19599,
+    "checksum_sha256": "df48a057d4b400433790d84d0a0e21ca7e3c041d41aac6fc4c187a0b1a9553d4",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2024-11.zip",
+    "sha256": "496118af5b21af96473de4eb4473ed43fb8a2b88abf6cd0138737c53aa6ca370"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/indexPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-12.zip": {
+    "bytes": 19869,
+    "checksum_sha256": "36440e421f8613dec01aa136b560f578b4b750635ebd56a248e9b51047da3ae1",
+    "path": "market-data/raw/um-0100/indexPriceKlines/ETHUSDT-1h-2024-12.zip",
+    "sha256": "fc0c2ee68ad23c1dbfcf3e620b961c5fd95073198168bcf8527ad07ccda2a411"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-01.zip": {
+    "bytes": 37766,
+    "checksum_sha256": "384767af339efc4ba5fa11ed183cbdae87f9ea4a923e0b6412632c76612820fb",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2023-01.zip",
+    "sha256": "b9ac60cc3ffc1e16db96ca2314120ff7531988108ebef1733ee54234f4fedf7f"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-02.zip": {
+    "bytes": 34682,
+    "checksum_sha256": "a911780386d13edbf14c21e903594166176e23febedc661006f689ff310ae3ad",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2023-02.zip",
+    "sha256": "1ace9802f4da961db025a7b76a6171ef2c516c5307e5dee24267182f059110e0"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-03.zip": {
+    "bytes": 38700,
+    "checksum_sha256": "4bb866ffdce3a230b0072ae90fc58e45d866bc51cc91311ee6fdaabc70a8bd26",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2023-03.zip",
+    "sha256": "35f0068cc41887ea11960c4bb10e251a404fef5ad4cb4c88699cc2419b6bc38b"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-04.zip": {
+    "bytes": 37139,
+    "checksum_sha256": "8d64b18a1218914ed7e7b1d8475a5282e38e5461f34e09059fbe92cc5eb8fcb4",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2023-04.zip",
+    "sha256": "ed6f0a84d1b2ed8f73fbdd4df10703e2ab49864fc4d657b0d8a9464a49dd4a29"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-05.zip": {
+    "bytes": 38198,
+    "checksum_sha256": "a717988d8a8eb6a25dc420b536453355e95075837e4a89ea0de2b49e21b45b87",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2023-05.zip",
+    "sha256": "2f278ad3ea09cc42e577ad7185de74391a1eb09b9d9836d375e2c540aef1667f"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-06.zip": {
+    "bytes": 37120,
+    "checksum_sha256": "0a6e5f310308301943224ff4738058347d2dcea1d3060f3c45e52743e69382ba",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2023-06.zip",
+    "sha256": "19bd435cdf58b426642c24a0df3b5fa755433f52a8c39f05dc5cfdeffa453aa0"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-07.zip": {
+    "bytes": 37558,
+    "checksum_sha256": "95e3d340a6a119294823a3360bca2638dbb9afcf47125ee4f160f69825c13e15",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2023-07.zip",
+    "sha256": "ae9ebc03dff2bdeb805a1401b5cf1256b2b84283f5f9d92b1f454f33b223f499"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-08.zip": {
+    "bytes": 37282,
+    "checksum_sha256": "328a0a6bf9be53f7343b18818174dc517b6947688ff08a6171502c2a0dd9810e",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2023-08.zip",
+    "sha256": "599daa607ff593666036fe742d8272de6e0e9d284cd7d41d6585cf53baa20ca2"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-09.zip": {
+    "bytes": 35974,
+    "checksum_sha256": "2d4ab8ead352eed8a282c5f48c249ccca232afac250bcedc96133ed8681cac10",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2023-09.zip",
+    "sha256": "7849f82af86aabcb9a79f64d0527480f22117656a68f98280fe8b840a6ee1339"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-10.zip": {
+    "bytes": 37679,
+    "checksum_sha256": "7b34a920253ee2e368ff23424393f0d9c84a0a6d6b6926cab6fc4febaf326aba",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2023-10.zip",
+    "sha256": "bbf0ef273c80f696ed9eb129a257812162487486692f124b9631ec38a924f6ae"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-11.zip": {
+    "bytes": 36685,
+    "checksum_sha256": "e26e92a2af7c0939ecf3538ded0be4e922aca33eb49b50d6b34fe256506fbdfd",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2023-11.zip",
+    "sha256": "26f1a2870f57925303edcf75581f0a33ff5e145c2126e15afc5fc1b400522428"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-12.zip": {
+    "bytes": 38475,
+    "checksum_sha256": "dfe78ca3ae976a69671f2a4648ffcac49332a150b6a556abd774b3fc10a0c7ce",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2023-12.zip",
+    "sha256": "5377bec9e6dc04027717836cc1c2a3789da4e4122d57e8395265a0414b766b7c"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-01.zip": {
+    "bytes": 38890,
+    "checksum_sha256": "ee1d42fdcdb8dea97af0f4e33a583691a89b3e1c8dd6085724e84ac7607dce8d",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2024-01.zip",
+    "sha256": "bf673f3d10804a951e8bac56dd2473486f113025971d43ebe5258ec40f9bfeb3"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-02.zip": {
+    "bytes": 36374,
+    "checksum_sha256": "d9201ea4f664efe6ff3999d819589def0b690510d9e6cc1c23c9a2fe4711a16c",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2024-02.zip",
+    "sha256": "655ff5ac0fc570956756944c7afef4895c9bd149342f1e437de97292cbd1fe22"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-03.zip": {
+    "bytes": 39301,
+    "checksum_sha256": "31f1d3b79023c1e0321086346bfd7583fa3c68de8a1890733bc54e289ed3594e",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2024-03.zip",
+    "sha256": "8138642b757ddf5a42207130277be4569afb4c581a0a1817be9f5f35a4415498"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-04.zip": {
+    "bytes": 37804,
+    "checksum_sha256": "994cddf8d5a955d83abcfd9725c0f0aeae9c8264f27479b05d119e671ae36a89",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2024-04.zip",
+    "sha256": "4bf3ca3574e0075c1b79f5b22c4253e26f6260f3621943205e3a8016c4c12318"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-05.zip": {
+    "bytes": 38427,
+    "checksum_sha256": "57c89034243695257b7067c4834c0a71fb4fe417dbb02cfbae2bd20d8bce171a",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2024-05.zip",
+    "sha256": "1d607e3b26e6886ba742477bc97687f0b86c4c26ac564325dc5f1667e0362d35"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-06.zip": {
+    "bytes": 36794,
+    "checksum_sha256": "86a19dd99c2d0f58d9740ee331cfdec6bd3fe18d97486066304c3787365e42ac",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2024-06.zip",
+    "sha256": "7dba8642e56641fca2c7f3f363050ae88bf0d6c87d28e14b747fbd3267d4d3a8"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-07.zip": {
+    "bytes": 38700,
+    "checksum_sha256": "5919760390165ff7377a8afe8200977ac240db194993593be06b117de9921ddd",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2024-07.zip",
+    "sha256": "920aacb84b2745ee8f31806a753cdc5b2d672e6814d9c50c0bf524ad45eb5611"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-08.zip": {
+    "bytes": 38718,
+    "checksum_sha256": "ee5037ad87c69e60b69f21f08646bd34b1653cac345594081b02d906534bbb83",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2024-08.zip",
+    "sha256": "8d8465eb4c8a4fd05ebc0126e4c14a217edb2039441546bf095229e975268de6"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-09.zip": {
+    "bytes": 37266,
+    "checksum_sha256": "c8c6c2586d7849c6628abecd7879b4e9ecd634a541bb42948e1341f24cc9637a",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2024-09.zip",
+    "sha256": "0a8118b3601f18ddad04a8afcf887fdc01661f66824a0ce49e0419be1f97f907"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-10.zip": {
+    "bytes": 38285,
+    "checksum_sha256": "eb6e4115ecf68ee133dfcac721a28e99552a992fc806b15c4ba441ae67be0831",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2024-10.zip",
+    "sha256": "e3dcb9fe9d70fea19dfbdc5294044da69b9061c6f7411e99468825fac1ce8d61"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-11.zip": {
+    "bytes": 37741,
+    "checksum_sha256": "f07f5e96d8c081421bdbcd46cf68457251c1fdbcf809084665187bb1a05327dd",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2024-11.zip",
+    "sha256": "0675e55056748489b8750cf6088a666f65dd4fd932d7ca5bd30491f5996b5f3d"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-12.zip": {
+    "bytes": 38950,
+    "checksum_sha256": "4e49e73e4a69a332ca001b47dc9b3a0a68180d3d75a29e8e683e38f89943ae93",
+    "path": "market-data/raw/um-0100/klines/BTCUSDT-1h-2024-12.zip",
+    "sha256": "b072f3147b3e390c81dcbf35830a12ff7d53a73236aa44a9eea78199502529cb"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-01.zip": {
+    "bytes": 38614,
+    "checksum_sha256": "72f80180d88afb11ab1028f3f2f810d9b5e465e63bbd74f37dc23adb6fe91430",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2023-01.zip",
+    "sha256": "247b85e0a8806e139f263831445e1d7bb91f9f56e6ab32e1f285038cdd1ceff4"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-02.zip": {
+    "bytes": 35138,
+    "checksum_sha256": "540b3cb77678cd50b07ef44db0ebfaf2cf96ef65057c9bbc74778a9045734b9e",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2023-02.zip",
+    "sha256": "f01571f2420b9eb6486e69b884fe1572abfa59bc226c4003c9d78735c559acc5"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-03.zip": {
+    "bytes": 38991,
+    "checksum_sha256": "74ccbf067fc4822a272e41bff88b02c25d4d7cff2f97eed3fb9530826da08fe9",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2023-03.zip",
+    "sha256": "4d5266f12a8a3394ee23516de99fc380e928dbdb79cbf083fd3ddc3242073790"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-04.zip": {
+    "bytes": 37617,
+    "checksum_sha256": "a6c2e525ae8d0b5a9f79f5fe1c824ba8998affda62a48af31db36aa203adab07",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2023-04.zip",
+    "sha256": "4ac96035c3867e0bfeff4f2f526812ee4b73a0b87b3962bb40934e2614917395"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-05.zip": {
+    "bytes": 38504,
+    "checksum_sha256": "13e018d50081dcab0532ee2941d340910c233b6dc3c2346a7d84ee8651407fb1",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2023-05.zip",
+    "sha256": "a47a9fc2936bcadc99aadfe48858e7d3e31093a9321d9bc083b886b72924f568"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-06.zip": {
+    "bytes": 37299,
+    "checksum_sha256": "505a7a07d206e01a8708687342ae5429b6cae1e089afa7b3a1bd94581b972e66",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2023-06.zip",
+    "sha256": "fe108dc555560ded46bb0807d0c2e0bc7722900213a96e4e86bf355f84fbcafa"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-07.zip": {
+    "bytes": 37939,
+    "checksum_sha256": "c7b6f42e25e35e3c997dbbe526680c989263854bf9316542afd707a9d51dceab",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2023-07.zip",
+    "sha256": "911d3674c71a561df5ca5085426e9c61195bf5669bc7da7488ec9548ae476ca1"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-08.zip": {
+    "bytes": 37647,
+    "checksum_sha256": "75dab9df02db8ad799ee5a13e15ef15b63c5c2f4e55f9d2a6065b45c0b928e78",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2023-08.zip",
+    "sha256": "74210a689eb85c8908ae05cff3297b9dc6eda76a0b41a3f9d72fdde0c14e3b2f"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-09.zip": {
+    "bytes": 36218,
+    "checksum_sha256": "554cb9f8c77bbb6ca3f71c8df91a6b573283a7b3bb2f161c6a3dad506a7bf700",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2023-09.zip",
+    "sha256": "38883595a881aadfbfd8c256e5170c8b016e9927119250f5128abfba96aba9c5"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-10.zip": {
+    "bytes": 38084,
+    "checksum_sha256": "959e3478061107e7b40aac4b1e2ee5c6c3e973ce150d5a080f47e1ad0fcb0a9e",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2023-10.zip",
+    "sha256": "61d6692284b406c9f9f655aef68e151a1eeb90509ddcd7f4a97233b1a002ef9e"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-11.zip": {
+    "bytes": 37387,
+    "checksum_sha256": "dd422a60800d526222ae4197699220afd2d8a1d00a86b0fca733a9a21d56fd19",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2023-11.zip",
+    "sha256": "d57c333ac46e779b2399c498cc8fedfbc8804deb688873585ded09aceec1fa16"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-12.zip": {
+    "bytes": 38764,
+    "checksum_sha256": "b522d7f43d861cc8fe904e3ad79703d38f222b332b9506fa0cdb08518ff93389",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2023-12.zip",
+    "sha256": "8f581fcee21156d501435fc88db1d99515e6d7432fa7ae2993de3b5f95bb0069"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2024-01.zip": {
+    "bytes": 38917,
+    "checksum_sha256": "a2418d5aead464940c65e384b7364e7c288753d7b99fe54c0f2814a07475e716",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2024-01.zip",
+    "sha256": "2f3d1a6d9292f13b1d6cf86716cbda5b3f6119a310daed1dde5ee3d0d71e2fab"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2024-02.zip": {
+    "bytes": 36577,
+    "checksum_sha256": "ea04db4f96b37f6dcbaa5f83d3f153096fd75ddfe8f881b20dd2eabaec411ef1",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2024-02.zip",
+    "sha256": "bde9a1b0824b212ef6cea97065543fda0fc57c33479709d34e5db995fc79af01"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2024-03.zip": {
+    "bytes": 39568,
+    "checksum_sha256": "9b0154d853503b46bd7e34379b04b412f2817496396bc6b0eab0cb3c6d0f0537",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2024-03.zip",
+    "sha256": "24af0ecf9db1953e8c83e94823f4aae368ff70ba54106ef121c204cb046f9e41"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2024-04.zip": {
+    "bytes": 38134,
+    "checksum_sha256": "66a292e1760b3b668213fadc3bd82dc34d805c055cf88c71ae37b0a2f45d29df",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2024-04.zip",
+    "sha256": "290b594fa46ef95ab9c1486e2640ce2d1894eecd4d71b79bcd30d6632ca75b9f"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2024-05.zip": {
+    "bytes": 39214,
+    "checksum_sha256": "d8136fac727166a018cef0b951bd6e4a2abd6ae0bcf86f92c45a58313f306924",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2024-05.zip",
+    "sha256": "a9b42949325fd4f236c7c88b63f35d94910109218ce2db80b8e29f7a2b2d623b"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2024-06.zip": {
+    "bytes": 37466,
+    "checksum_sha256": "19d0db7a969aa1887e69a8b87980dbe1ed555b45c9b22e9dc02fffa73fb5d8fc",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2024-06.zip",
+    "sha256": "479dced4a591035987e084dc8a5e5f3f1f2593704c0aeecdebc20c89b35c1d98"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2024-07.zip": {
+    "bytes": 39099,
+    "checksum_sha256": "b2c1e16a980afe3153dfb5e2e37d932aa5751804b4e4757f68358140bf435702",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2024-07.zip",
+    "sha256": "8cc8d8b6ef13fa0393f53690e5d569afb8a50488e4d7852e20ac22d7bcf17cf5"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2024-08.zip": {
+    "bytes": 39125,
+    "checksum_sha256": "b6112725c7a5406997391b4d4b36bcd9730e3ca2e7d040096f632c08e6c30ad2",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2024-08.zip",
+    "sha256": "00eddbb3297515be14426119f07468846cd04dc527dbc19834dd45294740a67c"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2024-09.zip": {
+    "bytes": 37665,
+    "checksum_sha256": "507797820c389395108dc6997da03ec153ae0837622a07960002f3f5bfc56e96",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2024-09.zip",
+    "sha256": "37bea2dbe4281fbcaa45a849b6eed4393713b7236c5cb35cff63876e96df5677"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2024-10.zip": {
+    "bytes": 38803,
+    "checksum_sha256": "3ac4ae0783fd6aa1119d752fbdb5055772786bb1b911e06b6d9366b8ca0e0871",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2024-10.zip",
+    "sha256": "b4cda93568426a315e1de2fc7ca0ffb56586495680b233ffd7ce6bec11d18713"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2024-11.zip": {
+    "bytes": 38440,
+    "checksum_sha256": "d50b615de565fec5975515ba6241864767b6d04ac9b471539fa81c1bc837588a",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2024-11.zip",
+    "sha256": "3e8286eb77062f7c1047ee32aa1ce98dbf42f8e8029acebe38cc1bdd33967c63"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2024-12.zip": {
+    "bytes": 39614,
+    "checksum_sha256": "aac32ec7fc7769968a4e96033edde51fcd3ca0cb74d4e3ec60f876ea834fc27a",
+    "path": "market-data/raw/um-0100/klines/ETHUSDT-1h-2024-12.zip",
+    "sha256": "330397f0cfd0dc62253ce6cf61ec142714fe65592a9f8447e4b88ca428bb4c9c"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-01.zip": {
+    "bytes": 22590,
+    "checksum_sha256": "afb1cca774b291207796c259f5297ff252d0cba982858a4734b41357b8e25af8",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2023-01.zip",
+    "sha256": "74e6f880fbc39d87fd27a248c79f761572f2ecb67560e2346d28460d8aac8228"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-02.zip": {
+    "bytes": 20177,
+    "checksum_sha256": "a9278800de5d496737b8bb96b1a944100489c7010fa90612fab1f3ca95a0c6a1",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2023-02.zip",
+    "sha256": "f15d23370f252082d8741819800b82f62ac8bbc9001b53ab6abb5d65ccb3ed3d"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-03.zip": {
+    "bytes": 22725,
+    "checksum_sha256": "1e33508a3ec8d7b688508a8c4f963ac7ab39569be58e4ea43b42aef209e39f41",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2023-03.zip",
+    "sha256": "6c7ccf6e60ccf5b06905b3c7b82d6d53009105208f93621154de621f2642f251"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-04.zip": {
+    "bytes": 20385,
+    "checksum_sha256": "98c2bb41b03558d23abf3dbe99c60203697787181f4517b05017c53a138e79fe",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2023-04.zip",
+    "sha256": "c12b3fc18d15bb91005493e6afedb49a6c776ff821e7fe607c87f41f7747d70e"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-05.zip": {
+    "bytes": 21365,
+    "checksum_sha256": "adac1054be76bccbbfe4e2e2d121ee0fae7568a500aaf4c60fb98277945c5f7f",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2023-05.zip",
+    "sha256": "ca28c2dfcdadb7b7e4b7e82e12e8adfff0892447594235a04f8df1952124ffcf"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-06.zip": {
+    "bytes": 20722,
+    "checksum_sha256": "0f18aef96daee5c15454b02f81d231bdd12eb8cb3d50a6cff0b127d57eda67cd",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2023-06.zip",
+    "sha256": "a4d224d8558feb10d7d9e08ca7d970cf8879659257e876861dd398d52ae5da46"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-07.zip": {
+    "bytes": 20691,
+    "checksum_sha256": "ef23b652d4e7fd606b1a7bd34041b63add6788b282745e7ff41ee46815932ca3",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2023-07.zip",
+    "sha256": "0ce8be53516729ebfb7fe4b7f4d0c45c118247d41484baa29e5b770f6a7daa96"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-08.zip": {
+    "bytes": 20794,
+    "checksum_sha256": "531d17c1405cdb7fb6ba2b69a32821bdf979a41bb04fc6c20d268595ea1b1aab",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2023-08.zip",
+    "sha256": "fb077979ed1b31ed6532728c9ba2c0eb1f66a9d16c9ccadc69c64461d63fc25a"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-09.zip": {
+    "bytes": 19786,
+    "checksum_sha256": "5ddbb8e2a73b4eff86e11f83a87743d20c6fb675773fc943f84f8c6a70b8e781",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2023-09.zip",
+    "sha256": "273e01ef7c664bdbe750fad4ed92716ab18bb298b26dee86b1fbf4a8bb09a29f"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-10.zip": {
+    "bytes": 21566,
+    "checksum_sha256": "7925159879ac3685fc8f20f913616524ba9e4539c5bb7fbce7cb256d8be1fbf4",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2023-10.zip",
+    "sha256": "507040896ca3cfec2a70aa7206e592f3597447f5e24d3cf0e56bafd586f6249d"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-11.zip": {
+    "bytes": 21542,
+    "checksum_sha256": "7386c514b5ff4f2a81597b270cc224202689359248948fae4b5b0813569781c4",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2023-11.zip",
+    "sha256": "079a2b1817b8a94aa2f8187a2fbcc77cf61e8a92615459fceae667c8f69fccd3"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-12.zip": {
+    "bytes": 21631,
+    "checksum_sha256": "c05014b46ca5b7c8216d7cd0d56331a1c9e2237c7d1c60257418321e61ce32f7",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2023-12.zip",
+    "sha256": "908aeb683f82c557a4f032cdaa9d472b2821282803f62fe7a8603c82660b9bda"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-01.zip": {
+    "bytes": 23278,
+    "checksum_sha256": "3d2abfc58096b7bd7049298454f2cdf326e446c14906b52141c8521fc416f617",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2024-01.zip",
+    "sha256": "759f86a22dadb455c87a3f90f6a9134c73d24a55a7596f0b96e193b5d45cdb49"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-02.zip": {
+    "bytes": 20187,
+    "checksum_sha256": "aa557a2955d3fdfea52677b65180e010b8d9e905d500397e6127f0908e426bee",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2024-02.zip",
+    "sha256": "edb8b7e0174e386accbdf09a022192ddadf3cc0cb874fc079ff38bf808b3be88"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-03.zip": {
+    "bytes": 22090,
+    "checksum_sha256": "ff7337856e6c4ce05f21c96ef1f71552a0038824a10c3839437cb6a004af791f",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2024-03.zip",
+    "sha256": "dd72fa2fa1cafeef6f0b4f937b8388ef7f88b84e95ca13e15ce9d4ea3fcec86c"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-04.zip": {
+    "bytes": 21261,
+    "checksum_sha256": "fa23506264f9a08a046a51819e60e9b94ee35b77415c917144f56c7bdfe5beb9",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2024-04.zip",
+    "sha256": "98d2e92206505233959a467018ff1d094f234ee875a4ef3306c86f3a81bba793"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-05.zip": {
+    "bytes": 21264,
+    "checksum_sha256": "9eae8a05ebd089b2a1ab90074a5002d17a4c2d95ef4fd6936d54a004300c9a09",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2024-05.zip",
+    "sha256": "4cd99fc326ea26513e995e09018a6303ca51581503dd01b7c79188f8fea100fe"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-06.zip": {
+    "bytes": 20704,
+    "checksum_sha256": "0e0af9f48e0856e2e701b0a34896dd3afe33fcfbce2e80a2d6b5a5cd5ebb84b3",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2024-06.zip",
+    "sha256": "f725086a0492f3a8be3234413fc6902d8191a4ed074c5a15d4bf0e53d8f37efb"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-07.zip": {
+    "bytes": 21640,
+    "checksum_sha256": "35fe1283d30873343886d8bc7d2675137bcee0dc972d90edfd07e33cc2c1819d",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2024-07.zip",
+    "sha256": "1841595033d00f777e1fa1229a30d121e8953deee29c1150d9ae7f0c650604f3"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-08.zip": {
+    "bytes": 21529,
+    "checksum_sha256": "fadd4c6a2c8db218f6a2283db34cf665108bf67b887f328485102988d822bf05",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2024-08.zip",
+    "sha256": "445f615d788151be98e4d021ba11ebb29ebc26ae2fe2ae6aeedc3e1ac0c7afab"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-09.zip": {
+    "bytes": 20357,
+    "checksum_sha256": "596d4f19ec1c285883b7a2c8f2b305c1cbc15f7aac788d35db9873bb4e9b5092",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2024-09.zip",
+    "sha256": "cea573092cc212d76601450db3abe4dda8a801ae8cb770df771352ff4779e2af"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-10.zip": {
+    "bytes": 21370,
+    "checksum_sha256": "09b311e8cbfe50ff66ca62e1eb2e6ed0e51773e794c471dca09cf84b8ec7a35c",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2024-10.zip",
+    "sha256": "d9e8037e4548658b9e6827e92d358188c645de1f52c9f74287c9e711a71a201e"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-11.zip": {
+    "bytes": 21554,
+    "checksum_sha256": "16388df9864f3881f70bc7a17b5053975ce1eabf8e19d94588d7b0a9b3ce1a60",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2024-11.zip",
+    "sha256": "528ecd74cc4a5eeaf9cce05a93c80a4c54f988270d0e9ef0b67d6f0e2e005c0d"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2024-12.zip": {
+    "bytes": 21972,
+    "checksum_sha256": "ebeaf3bcd6b1a05bb44ea7a30d6193411597823c26174371352c5be5ef6910a2",
+    "path": "market-data/raw/um-0100/markPriceKlines/BTCUSDT-1h-2024-12.zip",
+    "sha256": "8ad10135afb8ace28b881ac893c1ae2ee2b9ba3c6ca2b613d057b0608909de01"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-01.zip": {
+    "bytes": 21954,
+    "checksum_sha256": "80f579e4bf710aaf364862d3bb7b5274f463d96d551b3c806831aed1a94cda86",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2023-01.zip",
+    "sha256": "6f3b17e6b2e1c7148dbb5bf81cd7f58252da87f7d0831edba38a4f81a8ae0c46"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-02.zip": {
+    "bytes": 19402,
+    "checksum_sha256": "58035b116781dd82bb137c361bc11f5b4345333479af1f150ebb8ad8908cbc7b",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2023-02.zip",
+    "sha256": "47b99057e2ea8bda8a6d266a34066b8c23954c4b1fb2a21d29f3697b2f69358d"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-03.zip": {
+    "bytes": 21447,
+    "checksum_sha256": "f0b9347a84039f511a6bead61c3956b224a27d6710483ca6b8ac0a9f496c39c3",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2023-03.zip",
+    "sha256": "05dc0ee541110207cf24ff95b062fc084bb000708000caca25531898f5795a8f"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-04.zip": {
+    "bytes": 19844,
+    "checksum_sha256": "2f9a3df05a343f5a8e8247796073daa6aef8fd5da25eb805252f291d6aabf152",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2023-04.zip",
+    "sha256": "7627d0f3176e6819455c8ba6a963178bc93f512dbd63cd396d1ecf5699bf76e0"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-05.zip": {
+    "bytes": 19839,
+    "checksum_sha256": "63c671880db06f60e4df96d818c9b1008e1f6759ba1f466c0b1ac79fbae2b5b7",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2023-05.zip",
+    "sha256": "fb2130fb406eb670b51104a8d216b0e43fc83181bb0f0f4c9f4ca99f7037bee9"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-06.zip": {
+    "bytes": 19510,
+    "checksum_sha256": "927b20f2de1435e0bc8a7b5e6542e873c358c95813f9d2b504f0b02f1dde0989",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2023-06.zip",
+    "sha256": "b8576b817b4a585346d64c79d7c0793c9c937bd4b9fc58723d4d0ba6ed1925af"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-07.zip": {
+    "bytes": 19573,
+    "checksum_sha256": "5d9429a508a747546597971fdcdb515fc5d0f975e013e7d24407d8f1b4a4a00e",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2023-07.zip",
+    "sha256": "978c33e4a464eef0cf89152012af0bfdb7486a0eed391596beae33afe7af0e6c"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-08.zip": {
+    "bytes": 19463,
+    "checksum_sha256": "65b17ed5f09e2081993bb41924bab668705834417cafeb8489788d8dc45ae096",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2023-08.zip",
+    "sha256": "4010228173913d4aeca143c34aedb3bec99741e4d0548ff94f0d2fa113aedd1f"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-09.zip": {
+    "bytes": 18520,
+    "checksum_sha256": "03507dea6c484a89c968b9bf95613c32933ea78fadc125a01a27f9519689dbe2",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2023-09.zip",
+    "sha256": "94f99da71e69e202b0c854d827e8665175471779376efe5bb2735e5659da19f4"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-10.zip": {
+    "bytes": 19996,
+    "checksum_sha256": "217e81f6c7672d43e32d68086902715d4f24284abd62a5cdd1449968b0f97e11",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2023-10.zip",
+    "sha256": "77c49c7e7a5aff5b9af8f79fac90d60dc34efb83a03dc5cdf21e6ce935169ba5"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-11.zip": {
+    "bytes": 20826,
+    "checksum_sha256": "7ebb32041e5cfff4e3a8e74b551a5e22cfb8e6181c1f0f9b3f7269b759ec3dba",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2023-11.zip",
+    "sha256": "540e1cfc450555f4b4bf66597d2f53d3ef2aeca259628c2e3679a0328cd8cf62"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-12.zip": {
+    "bytes": 20527,
+    "checksum_sha256": "58edb3806e7d580abe13d7ab78a7d773912474ef1da028212d2745f19b14cd27",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2023-12.zip",
+    "sha256": "15f8b317ce9a72b95c2f7b814cf354a3be7899c716b1da4bea5f9741f1a4bc72"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-01.zip": {
+    "bytes": 21653,
+    "checksum_sha256": "6748bcdea4cff5cce0b4b607b178159dd95d3435f2b720adccd882f6c9fda306",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2024-01.zip",
+    "sha256": "69cbd7f53ebf1ce8f7a10181830a931e08e843d7ce0060e9f173f932f3b7510a"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-02.zip": {
+    "bytes": 19174,
+    "checksum_sha256": "bb87e8959b1cdd3cbbf81a90a363d3419afec2b2b33cd87f7ab359863fb5b39c",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2024-02.zip",
+    "sha256": "365bf9687593496872696454674a4a73183112bddcd1c894b000f6a66943a9db"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-03.zip": {
+    "bytes": 20502,
+    "checksum_sha256": "afdb6353797db70ef3a5510e35e69c967a35e926cd45cafcf419e4a1dfb3633f",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2024-03.zip",
+    "sha256": "2e04fe5bc9bfba00ae5d5bf74cccd2cc74c86a64923600715f309a1f20ff316c"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-04.zip": {
+    "bytes": 19666,
+    "checksum_sha256": "d6f74fc65748841f31ad96528c51e0483aaabeb1f0f18ba1fcec1479adf557ad",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2024-04.zip",
+    "sha256": "ebbab0cd75059cd87171febce99b34bd9cb78d7d1ae0db76f50a8dcba4726eb7"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-05.zip": {
+    "bytes": 20000,
+    "checksum_sha256": "66c21ada76fcbc8005c6866e355e38795f810195ca62b3648bc1f9053361a585",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2024-05.zip",
+    "sha256": "51739079dcec6b65dfc3b108f1f6d009a8e92a3ee60425dd8384e7604974a7be"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-06.zip": {
+    "bytes": 19421,
+    "checksum_sha256": "975bd818c89cd05931c58102046b432d7a9e72fef35a953d8818e989facef1fb",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2024-06.zip",
+    "sha256": "e16d550e6995d44bb5820218e1a817012be1495790c1f5074e31d681f13c2cf0"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-07.zip": {
+    "bytes": 20084,
+    "checksum_sha256": "656c5df218a6847ee5cc2fbfcca58f336f0e3b6cea5ea44df1ab6d60c94470df",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2024-07.zip",
+    "sha256": "7f296e401087e50f3156779ad25a67e29b138cf35aa8afc89971e0862b42011e"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-08.zip": {
+    "bytes": 20089,
+    "checksum_sha256": "4244c63947da99f131fa0618589933dbb27ebf0ed5cb6d25ac0c3ae391163b56",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2024-08.zip",
+    "sha256": "81050d8e794a6c82a728a2ef1aeeea825ded69960aa905742796c5244eb7febe"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-09.zip": {
+    "bytes": 19003,
+    "checksum_sha256": "17e289af843af84ff66e22a6fdc8e97439d3237d4fde32de97e692d1a597db68",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2024-09.zip",
+    "sha256": "5c98619433ccccb9484dbe9e278dac80b40944f63440941ca60142f4efa415b2"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-10.zip": {
+    "bytes": 20003,
+    "checksum_sha256": "e6f4d5b86be232db762c6d12c459d45a24c34dac9b91b2c21633cc192ad17744",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2024-10.zip",
+    "sha256": "b9a714d6dfbf51f58b0fd8d0124929b05c59a57fb607b04ea383b6262650e85d"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-11.zip": {
+    "bytes": 20165,
+    "checksum_sha256": "bc35e9dfc78a16426234681b6412aa819ea0bd80f78486bbb70e96da0424d24d",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2024-11.zip",
+    "sha256": "3c0cf3885dce26b780090fdf7d6b7573648ba3c33fc17ad6bd20df7226e4ebf3"
+  },
+  "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2024-12.zip": {
+    "bytes": 20404,
+    "checksum_sha256": "5b77bfad23c2a686649ce45ff0d5e443cf1bf7afea918550f382e7632078a565",
+    "path": "market-data/raw/um-0100/markPriceKlines/ETHUSDT-1h-2024-12.zip",
+    "sha256": "513d90cb75666a93355d4c6f32928285df9be1c90b34233994e3a66c8c082074"
+  },
+  "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1672531200000&endTime=1688169599999&limit=1000": {
+    "bytes": 60857,
+    "path": "market-data/raw/um-0100/BTCUSDT-1672531200000.json",
+    "sha256": "fc13eddbcc0f10b7a7619e566bf5a82fba9820c14fefa73d2c7f60051c9f7d11"
+  },
+  "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1688169600000&endTime=1704067199999&limit=1000": {
+    "bytes": 64486,
+    "path": "market-data/raw/um-0100/BTCUSDT-1688169600000.json",
+    "sha256": "75b536a4bdf3af9afe4182e7e8fea50aa388330e00784d7bf68a682458caf085"
+  },
+  "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1704067200000&endTime=1719791999999&limit=1000": {
+    "bytes": 68811,
+    "path": "market-data/raw/um-0100/BTCUSDT-1704067200000.json",
+    "sha256": "d551373e620e348faaf8370213d0685ff3c78482c8019ce8b776746e4c56ece9"
+  },
+  "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1719792000000&endTime=1735689599999&limit=1000": {
+    "bytes": 69657,
+    "path": "market-data/raw/um-0100/BTCUSDT-1719792000000.json",
+    "sha256": "126fc1cad5cf22aeef1134b47f151ddd91fbdcd6781cd81078223d0dc73774e7"
+  },
+  "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1672531200000&endTime=1688169599999&limit=1000": {
+    "bytes": 60865,
+    "path": "market-data/raw/um-0100/ETHUSDT-1672531200000.json",
+    "sha256": "35bf5a48874997ddd32227e8d4ddad40f3898473a58f3e0d9ab31ca5496104d3"
+  },
+  "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1688169600000&endTime=1704067199999&limit=1000": {
+    "bytes": 64282,
+    "path": "market-data/raw/um-0100/ETHUSDT-1688169600000.json",
+    "sha256": "eda7253e368b124ecf80aa79c3f70326ca2d57713a053498a089dbe5b02a22f4"
+  },
+  "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1704067200000&endTime=1719791999999&limit=1000": {
+    "bytes": 68254,
+    "path": "market-data/raw/um-0100/ETHUSDT-1704067200000.json",
+    "sha256": "3e3cbf5e7d69e0327819bf7a87823182c89a807397c30672462f77c66470be2b"
+  },
+  "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1719792000000&endTime=1735689599999&limit=1000": {
+    "bytes": 69044,
+    "path": "market-data/raw/um-0100/ETHUSDT-1719792000000.json",
+    "sha256": "d835fb08647fe24feef4f4c110a745bdaf492496552071b90a46abd2e98fbf6f"
+  },
+  "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?prefix=data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2023-": {
+    "bytes": 196648,
+    "path": "market-data/raw/um-0100/BTCUSDT-metrics-2023-list.xml",
+    "sha256": "fee908d11d32e69d49f772c40e7ca2e0acf808925b9a202fa8acb1936276f9eb"
+  },
+  "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?prefix=data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2024-": {
+    "bytes": 249807,
+    "path": "market-data/raw/um-0100/BTCUSDT-metrics-2024-list.xml",
+    "sha256": "7adccc54ff12fe80806f7b4784b6e5f9aae78df11c26035c4e2b022b350cb7f4"
+  },
+  "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?prefix=data/futures/um/daily/metrics/ETHUSDT/ETHUSDT-metrics-2023-": {
+    "bytes": 196648,
+    "path": "market-data/raw/um-0100/ETHUSDT-metrics-2023-list.xml",
+    "sha256": "8cf1ea46501503ac081757029561189a609a4214eadf675ec7732cb1892d7440"
+  },
+  "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?prefix=data/futures/um/daily/metrics/ETHUSDT/ETHUSDT-metrics-2024-": {
+    "bytes": 249807,
+    "path": "market-data/raw/um-0100/ETHUSDT-metrics-2024-list.xml",
+    "sha256": "15a201ceb814fab4d107b7da62c83977cafec6a58e1ba4f788587518ff7f5031"
+  }
+}

@@ -1,0 +1,2 @@
+symbol,date,kind,url,sha256,checksum_sha256,zip_bytes,csv_bytes,header
+BTCUSDT,2023-11-19,bookTicker,https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2023-11-19.zip,1f17e5fc48a12676562a7ed74804365b40d67e7806babc531d0758ec7472ca2d,13c2d3913c0945a2597d9952dc07ee083ae7f8201c1e817b3ec5aef055e89f27,74354637,584266215,"update_id,best_bid_price,best_bid_qty,best_ask_price,best_ask_qty,transaction_time,event_time"

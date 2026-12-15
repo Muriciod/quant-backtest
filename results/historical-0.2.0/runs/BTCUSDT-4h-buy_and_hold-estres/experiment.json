@@ -1,0 +1,35 @@
+{
+  "account": {
+    "initial_cash": "10000",
+    "order_notional": "5000"
+  },
+  "bars": 3888,
+  "costs": {
+    "entry_fee_bps": "25",
+    "exit_fee_bps": "25",
+    "slippage_bps": "20"
+  },
+  "data_csv": "../../../market-data/processed/BTCUSDT/4h/2023-03-25_2025-01-01/ohlcv.csv",
+  "data_sha256": "f97f7d8732520cbc545d76b10c7cc0c3881ec723ffaff36bad7112c69a3b6429",
+  "dataset": {
+    "end_utc_exclusive": "2025-01-01",
+    "manifest_sha256": "b464f7a1a73336cc9b9e183ac097032e4d5b1c7d7a8b723b7a1aaa5c226ca891",
+    "provider": "binance-spot-vision",
+    "start_utc": "2023-03-25"
+  },
+  "first_open_utc": "2023-03-25T00:00:00+00:00",
+  "interval": "4h",
+  "last_close_utc": "2025-01-01T00:00:00+00:00",
+  "software": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "python": "3.11.8",
+    "quant_backtest": "0.2.0"
+  },
+  "strategy": {
+    "fast": null,
+    "name": "buy_and_hold",
+    "slow": null
+  },
+  "symbol": "BTC/USDT"
+}

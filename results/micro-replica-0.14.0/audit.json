@@ -1,0 +1,37 @@
+{
+  "code": {
+    "research/micro_data_0140.py": "90163dfe19d19f7b141131bf311537b6fe71160848c6193e00ca8cb22f0460e8",
+    "research/pilot_0140.py": "e37604b49b6c2f70fc876fd6de870f7aa5f7baa08747dc7a727432bf2488e2bf",
+    "research/report_0120.py": "25d530c235a74a6b0c654d72f80d051584eaf79852f57f0a82ecf4e7cb7d1664",
+    "research/verify_0140.py": "d9df8874b4942e1b86ae48598aefe7c2928b9a4549533933b07b09d6a718c908",
+    "src/quant_backtest/context.py": "2b6e14306b9cf601e5e29bb4b35ac099f8bbc7abd3f0b39bfa63b0a30f1f0134",
+    "src/quant_backtest/microstructure.py": "399dd7647920f7ed9c775801c9357bda9b238be89deacb6e71ceced79942d14a",
+    "src/quant_backtest/order_flow.py": "8119e53a74d9d9768777cd68013520128517d5edbd1ac91c60ec66bfea7fe85e"
+  },
+  "coverage_days": 2,
+  "csv_bytes": 10114654489,
+  "dates": [
+    "2024-02-03",
+    "2024-02-06"
+  ],
+  "decision": "pilot_only",
+  "events_evaluated": false,
+  "features": 18240,
+  "funding": "ea15199078c1c017bbf64fceb5e129d26ebcf2293968f861df677b61fa42befc",
+  "hypothesis": "OFA-01",
+  "levels": 1681043,
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "protocol": "3f18bc7ab2c553c372782626a4542398de72dbcaac51d66e08002672c717b5c6",
+  "quotes": 14382,
+  "required_days": 60,
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "NEARUSDT",
+    "AVAXUSDT",
+    "LINKUSDT"
+  ],
+  "version": "0.14.0",
+  "zip_bytes": 1073151535
+}

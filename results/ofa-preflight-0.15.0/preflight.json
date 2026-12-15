@@ -1,0 +1,32 @@
+{
+  "bytes": 74354637,
+  "clarifications": "d94e3c174d6a3d8c1f0bbf4b846eaec4a400c38cba8e25fa421ed31d022ec92b",
+  "listed_bbo": 460,
+  "needed": [
+    [
+      "BTCUSDT",
+      "2023-11-19",
+      "bookTicker"
+    ]
+  ],
+  "outcomes": false,
+  "potential_common_days": 91,
+  "protocol": "3f18bc7ab2c553c372782626a4542398de72dbcaac51d66e08002672c717b5c6",
+  "quality": "0ed05b26e2a39b1cd927fdf7eed3cff6b28af540f46876f24681182a2305da25",
+  "sample": {
+    "long": {
+      "assets": 0,
+      "dates": 0,
+      "effective_dates": 0.0,
+      "pairs": 0
+    },
+    "short": {
+      "assets": 0,
+      "dates": 0,
+      "effective_dates": 0.0,
+      "pairs": 0
+    }
+  },
+  "signal_hash": "37a9cb5fbd714d904a1be4f4ae2eb1efb85c25fcaac517d197f94de6ecda03f2",
+  "signals": 1
+}

@@ -1,0 +1,12 @@
+{
+  "blocks": [
+    10,
+    5,
+    20
+  ],
+  "draws": 10000,
+  "method": "paired non-circular moving blocks",
+  "numpy": "2.4.6",
+  "seed": 4003,
+  "trials": 1704
+}

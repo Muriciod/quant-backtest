@@ -1,0 +1,42 @@
+{
+  "action": "archive",
+  "active": 1626,
+  "calendar_days": 1631,
+  "checks": {
+    "ic_lower_positive": false,
+    "ic_majority": false,
+    "joint_majority": false,
+    "net_lower_positive": false,
+    "net_majority": false,
+    "robust_to_missing": false,
+    "spread_lower_positive": false,
+    "spread_majority": false
+  },
+  "common_pairs": 40216,
+  "coverage": {
+    "alias_days": 22,
+    "daily_bars": 274455,
+    "episodes": 395,
+    "ever_eligible": 372,
+    "ever_ranked": 372,
+    "funding_added": 8170,
+    "historical_status": {
+      "at_cutoff": 338,
+      "index": 1,
+      "no_trades": 535,
+      "settled": 53
+    },
+    "recorded_payments": 982872,
+    "repairs": 38,
+    "settlements": 57,
+    "traded_contracts": 391,
+    "zero_marks": 8,
+    "zero_volume": 10941
+  },
+  "favorable": false,
+  "first": "2020-07-14",
+  "hypothesis": "CSM-01",
+  "last": "2024-12-30",
+  "median_correlation": 0.5244677872006817,
+  "ranked": 215256
+}
