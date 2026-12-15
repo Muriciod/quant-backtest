@@ -84,7 +84,7 @@ class Sync:
             raise
 
     def apply(self, t, msg, changes, buffered=False):
-        self.book.apply(t, msg["E"]*1000, False, changes, buffered=buffered)
+        self.book.apply(t, msg["E"]*1000, False, changes, buffered=buffered, sequenced=not buffered)
         if not self.book.top():
             self.last = None
             raise ValueError("Libro inválido o pausa >2 s")
@@ -103,6 +103,7 @@ class Asset:
         self.latest = {}
         self.oi = None
         self.row = None
+        self.uncovered = 0
         self.latency_sum = 0
         self.latency_max = None
         self.reset_flow()
@@ -133,6 +134,7 @@ class Asset:
 
     def sample(self, cut):
         book = self.sync.sample(cut, WIDTHS[self.symbol])
+        self.uncovered = self.uncovered+1 if book and None in book["depth"][1] else 0
         self.stats["seconds"] += 1
         if book:
             self.stats["book"] += 1
@@ -142,7 +144,9 @@ class Asset:
             if book["signal"] is not None:
                 self.stats["signal"] += 1
         flow = "market" in self.online and not self.flow_gap
+        buy, sell = (sum((q[i] for q in self.prints.values()), D(0)) for i in (0,1))
         self.row = dict(cut=cut, book=book, oi=self.oi if cut-self.latest.get("openInterest",0) <= 90*SECOND else None,
+                        buy=float(buy) if flow else None, sell=float(sell) if flow else None,
                         cvd=float(self.cvd) if flow else None,
                         prints=[[float(p),float(b),float(a)] for p,(b,a) in
                                 sorted(self.prints.items(), reverse=True)] if flow else [])

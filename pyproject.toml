@@ -4,15 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "quant-backtest"
-version = "0.18.0"
+version = "0.19.0"
 description = "Motor de backtesting histórico de velas OHLCV"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26,<3", "pandas>=2.2,<4"]
 
 [project.optional-dependencies]
-test = ["pytest>=8,<10", "websockets>=14,<17", "psutil>=6,<8"]
-live = ["websockets>=14,<17", "psutil>=6,<8"]
+test = ["pytest>=8,<10", "websockets>=14,<17", "psutil>=6,<8", "zstandard>=0.23,<1"]
+live = ["websockets>=14,<17", "psutil>=6,<8", "zstandard>=0.23,<1"]
+benchmark = ["pyarrow>=18,<30"]
 
 [project.scripts]
 quant-backtest = "quant_backtest.cli:main"

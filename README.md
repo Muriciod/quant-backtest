@@ -1,4 +1,4 @@
-# Quant Backtest 0.18.0 · Captura pública de microestructura
+# Quant Backtest 0.19.0 · Almacenamiento y confiabilidad de la captura L2
 
 Simulador histórico basado en eventos para evaluar estrategias sobre velas OHLCV. Su objetivo es verificar la calidad de la simulación y facilitar experimentos reproducibles. Los resultados históricos por sí solos no permiten inferir rentabilidad futura.
 
@@ -20,49 +20,65 @@ En Linux o macOS usá `.venv/bin/python` y `.venv/bin/quant-backtest`. También 
 
 La ruta `data.csv` es relativa al TOML, salvo que sea absoluta. `--output` se resuelve desde el directorio de ejecución y por defecto apunta a `results/backtest`. Elegí un directorio nuevo para repetir una corrida. Los archivos se publican juntos y las corridas repetidas con el mismo TOML, los mismos bytes del CSV y el mismo entorno producen reportes idénticos. `experiment.json` guarda los parámetros efectivos, las versiones de software y el SHA-256 del CSV.
 
-## Captura en vivo · 0.18.0
+## Captura en vivo · 0.19.0
 
-Programa independiente de Codex, de solo lectura. [Informe, proveedores y límites](docs/informe-0.18.0.md) · [Calendario de L2I-01](docs/protocolo-0.18.0.md). No hay órdenes, cuentas, claves, servicios ni inicio automático. Todo 2025 sigue reservado.
+Solo BTCUSDT y ETHUSDT perpetuos de Binance USDⓈ-M, en primer plano y sin credenciales. **L2I-01 continúa en piloto técnico**. El reloj del equipo falló la comprobación. Ninguna captura se inicia automáticamente. [Mediciones, límites y pruebas](docs/informe-0.19.0.md) · [Protocolo](docs/protocolo-0.17.0.md) · [Calendario](docs/protocolo-0.18.0.md).
 
-Desde la raíz del clon en PowerShell con Python 3.11 o posterior, usá el entorno anterior. Si solo querés el recopilador, basta instalar el extra `live`. El primer comando instala, el segundo hace un piloto de cinco minutos en primer plano.
+| Perfil | Puntas nativas | Resto del archivo |
+|---|---|---|
+| FULL, predeterminado | Todos los bookTicker | Todos los mensajes de los canales suscritos y controles |
+| RESEARCH | Primer bookTicker recibido por contrato y segundo UTC con actividad | Mismos lotes L2, snapshots, U/u/pu, relojes, flujo, marca, OI, financiación consultada y controles |
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install -e '.[live]'
-.\.venv\Scripts\python.exe -m research.live start --seconds 300 --mib 2048
-```
+RESEARCH pierde la trayectoria intrasegundo de las puntas nativas. Conserva íntegro el libro por precio para reproducir los cortes y localizar los primeros lotes disponibles para una eventual ejecución. Ambos perfiles reciben todo el tráfico. La codificación de precios y Zstandard son reversibles. Un derivado nunca sustituye al archivo original.
 
-En otra ventana de PowerShell en la misma carpeta, ejecutá el comando que necesites. El panel permanece en primer plano hasta Ctrl+C. Abrí [127.0.0.1:8765](http://127.0.0.1:8765/) mientras está activo.
+### Piloto breve y control
 
-```powershell
-$py = '.\.venv\Scripts\python.exe'
-& $py -m research.live status
-& $py -m research.live assets
-& $py -m research.live errors
-& $py -m research.live storage
-& $py -m research.live panel
-& $py -m research.live stop
-& $py -m research.live quality
-```
-
-- `status` incluye actividad, canales, cobertura, desfase horario y recursos. `assets` detalla conexiones y últimas recepciones. `errors` lista hasta 20 incidencias de la sesión. `storage` mide el directorio. El panel mantiene hasta diez minutos desde que se abrió, muestra la última lectura con su estado y corta la serie ante saltos. Usá «En vivo» para volver al último corte.
-- `stop` solicita cierre. También sirve Ctrl+C en la consola de captura. Esperá la salida antes de `quality`, que relee todos los segmentos, valida SHA-256, gzip, recuentos y secuencias. Revisá `sequence_errors`, `unfinished`, interrupciones y segundos bilaterales. Un `.part` después de un fallo requiere revisión manual. Nunca se sobrescribe al reanudar.
-- Los datos se guardan por defecto en `$HOME\QuantBacktest\Live-0180\pilot`. Usá una unidad local sin sincronización y fuera de Git. La cuota por serie incluye históricos anteriores. Si se alcanza o quedan menos de 256 MiB libres más el bloque, se detiene con `disk_limit`, aviso y código 2. No se borra histórico. Aumentá la cuota solo tras medir el espacio disponible.
-
-### Captura prolongada manual
-
-Primero sincronizá el reloj del equipo y repetí un piloto. No usar las diferencias negativas como latencias. Asegurá espacio, energía, red, equipo despierto y consola abierta. En el piloto principal, 2 GiB equivalieron a unas 6,7 horas y 181 días a unos 1,4 TB. Son extrapolaciones muy sensibles a la actividad. Para la campaña usá un disco dimensionado y una cuota explícita. El siguiente ejemplo conserva el límite prudente y requiere una unidad D disponible. Repetí las dos asignaciones en la consola de control.
+Usá el entorno de pruebas o instalá el extra `live`. Desde la raíz del clon en PowerShell, elegí un directorio local externo a Git y OneDrive. El predeterminado es `$HOME\QuantBacktest\Live-0190\pilot`. El ejemplo dura 60 segundos.
 
 ```powershell
 $py = '.\.venv\Scripts\python.exe'
-$destino = @('--base', 'D:\QuantBacktest\Live-0180', '--series', 'prospective')
-& $py -m research.live start @destino --seconds 0 --mib 2048
-# En la segunda consola, con las mismas variables
-& $py -m research.live status @destino
-& $py -m research.live stop @destino
-& $py -m research.live quality @destino
+& $py -m pip install -e '.[live]'
+& $py -m research.live start --profile RESEARCH --seconds 60 --mib 128 --reserve-mib 4096
 ```
 
-Usá el mismo destino para todos los comandos, incluido `panel`. `--seconds 0` continúa hasta la parada o el límite. Repetir `start` abre otra sesión con un snapshot nuevo. El calendario se controla manualmente y solo los cortes en la ventana registrada son elegibles. BTCUSDT y ETHUSDT son los predeterminados. `--all` añade NEARUSDT, AVAXUSDT y LINKUSDT tras dimensionar recursos. No se probaron los cinco simultáneamente.
+En otra consola usá el mismo intérprete y destino. `status`, `assets`, `errors`, `storage` y `panel` informan actividad, recursos y cobertura. El [panel local](http://127.0.0.1:8765/) conserva hasta diez minutos desde su apertura. Usá `stop` o Ctrl+C para terminar antes. Tras el cierre, verificá y exportá una sesión concreta.
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+$s = (& $py -m research.live status | ConvertFrom-Json).session
+& $py -m research.live quality --session $s
+& $py -m research.live features --session $s --output "$HOME/QuantBacktest/Features-0190/$s.jsonl.zst"
+```
+
+Revisá `sequence_errors`, `unfinished`, `timing`, interrupciones y cobertura por activo. Sin `--session`, `quality` inspecciona la serie completa. Un `.part` obliga a revisar esa sesión. Un reinicio crea otra con snapshot nuevo. No empalmes los tramos. Los derivados son JSONL Zstandard por símbolo y corte UTC. Verificá `clock_ok` además de sincronización, cobertura y continuidad. [Esquema y reproducción](docs/informe-0.19.0.md#archivos-y-reproducción).
+
+<a id="captura-en-vivo--0180"></a>
+
+Los gzip anteriores siguen disponibles con `--base "$HOME/QuantBacktest/Live-0180"`. [Informe de 0.18.0](docs/informe-0.18.0.md). Los originales de mercado y derivados permanecen fuera del repositorio.
+
+### Reloj de Windows y piloto de 24 horas pendiente
+
+1. Con autorización del responsable del equipo, abrí **Configuración → Hora e idioma → Fecha y hora**, activá la hora automática y elegí **Sincronizar ahora**. En equipos administrados consultá al administrador si está bloqueado. [Guía de Microsoft](https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/troubleshoot-problems-updating-windows).
+2. Comprobá la fuente, la última sincronización y la diferencia externa con [w32tm](https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings). Si el servicio sigue detenido o no hay fuente fiable, resolvelo antes de continuar. Cambiar la zona horaria no corrige el desfase UTC.
+3. Repetí el piloto breve y el siguiente control. El control solo consulta disco y hora. Exigí `clock_ok` y `storage_ok`, equipo despierto, energía y red estables. Un fallo da salida distinta de cero.
+
+```powershell
+w32tm /query /source
+w32tm /query /status
+w32tm /stripchart /computer:time.windows.com /samples:5 /dataonly
+$py = '.\.venv\Scripts\python.exe'
+$destino = @('--base', "$HOME/QuantBacktest/Live-0190-day", '--series', 'pilot')
+$opciones = @('--profile','RESEARCH','--seconds','86400','--mib','8192','--reserve-mib','4096')
+& $py -m research.live preflight @destino @opciones
+```
+
+**Solo tras aprobación explícita y controles favorables**, el comando preparado para el piloto de 24 h es el siguiente. Repite automáticamente las comprobaciones. La sesión queda separada de `prospective`.
+
+```powershell
+& $py -m research.live start @destino @opciones --authorize-long
+```
+
+Usá `@destino` también para los controles, por ejemplo `& $py -m research.live status @destino`. Toda duración desde 3.600 s exige autorización explícita, presupuesto y tres mediciones horarias favorables. Se exige duración positiva. La cuota de la serie incluye archivos anteriores. La reserva libre predeterminada es de 4.096 MiB y se controla por bloque. Un límite en ejecución produce `disk_limit` y código 2, sin limpieza automática. Reservá margen adicional para derivados y otros procesos.
 
 ## Datos históricos y reproducción
 

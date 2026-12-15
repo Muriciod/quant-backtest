@@ -3,11 +3,12 @@ import argparse
 import asyncio
 from collections import deque
 from contextlib import contextmanager
-from decimal import DecimalException
+from decimal import Decimal, DecimalException
 import errno
 import json
 import os
 from pathlib import Path
+import shutil
 import signal
 import sys
 import time
@@ -19,18 +20,46 @@ from websockets.asyncio.client import connect
 from websockets.exceptions import WebSocketException
 
 from quant_backtest.l2 import SECOND
-from research.live_book import Asset, Sync, WIDTHS
-from research.live_store import Archive, encode, location, usage, verify
+from research.live_book import Asset, Sync
+from research.live_store import Archive, MAX_JUMP_US, PROFILES, encode, location, usage, verify
 
 ROUTES = {"public": ("depth@100ms", "bookTicker"), "market": ("aggTrade", "markPrice@1s")}
 KINDS = {"public": ("depthUpdate","bookTicker"), "market": ("aggTrade","markPriceUpdate")}
 STATE = "live-state.json"
-DEFAULT = Path.home()/"QuantBacktest"/"Live-0180"
+DEFAULT = Path.home()/"QuantBacktest"/"Live-0190"
 REFRESH_US = 300*SECOND
+STREAM_ERRORS = (OSError, WebSocketException, KeyError, ValueError, TypeError, DecimalException)
+MIB = 1024**2
+# Límites operativos para pilotos largos, independientes de la hipótesis.
+BUDGET_PER_SECOND = {"FULL": 200_000, "RESEARCH": 80_000}
+
+
+def monotonic_us():
+    return time.perf_counter_ns()//1000
 
 
 def now():
     return time.time_ns()//1000
+
+
+def measurement(sent, received, server, elapsed):
+    offset = (server-(sent+received)/2)/1000
+    jump = received-sent-elapsed
+    ok = abs(jump) <= MAX_JUMP_US and 0 < elapsed <= 500_000 and abs(offset) <= 100
+    return dict(sent_us=sent, received_us=received, server_us=server, offset_ms=offset,
+                rtt_ms=elapsed/1000, jump_us=jump, ok=ok)
+
+
+async def preflight(root, seconds, limit, reserve, profile):
+    current = usage(root)
+    free = shutil.disk_usage(root).free
+    budget = seconds*BUDGET_PER_SECOND[profile]
+    rest = Rest()
+    samples = [await rest.get(None,"time") for _ in range(3)]
+    return dict(profile=profile, seconds=seconds, free=free, used=current, limit=limit,
+                reserve=reserve, budget=budget, samples=samples,
+                storage_ok=free >= reserve+budget and current+budget <= limit,
+                clock_ok=all(s["ok"] for s in samples))
 
 
 class Rest:
@@ -42,17 +71,30 @@ class Rest:
     def fetch(symbol, kind):
         url = f"https://fapi.binance.com/fapi/v1/{kind}"
         if kind == "time":
+            start = monotonic_us()
             sent = now()
             with urlopen(url, timeout=6) as response:
                 server = json.load(response)["serverTime"]*1000
             received = now()
-            return dict(sent_us=sent,received_us=received,server_us=server,
-                        offset_ms=(server-(sent+received)/2)/1000,rtt_ms=(received-sent)/1000)
+            return measurement(sent,received,server,monotonic_us()-start)
         url += f"?symbol={symbol}"
         if kind == "depth":
             url += "&limit=1000"
+        if kind == "fundingRate":
+            end = now()//1000
+            start = max(1767225600000, end-86_400_000)  # Desde 2026 como mínimo.
+            if start > end:
+                raise ValueError("Fecha fuera del período permitido")
+            url += f"&startTime={start}&endTime={end}&limit=100"
         with urlopen(url, timeout=6) as response:
-            return json.load(response)
+            data = json.load(response)
+        if kind == "fundingRate":
+            if not isinstance(data,list) or any(
+                row["symbol"] != symbol or not start <= row["fundingTime"] <= end
+                or not Decimal(row["fundingRate"]).is_finite() for row in data
+            ):
+                raise ValueError("Historial de financiación inválido")
+        return data
 
     async def get(self, symbol, kind):
         # Un GET por segundo para todo el proceso, incluso al resincronizar.
@@ -76,6 +118,7 @@ class Collector:
         self.errors = deque(maxlen=20)
         self.clock = None
         self.started = self.last = now()
+        self.mono = monotonic_us()
         self.cut = self.started//SECOND*SECOND
         self.process = psutil.Process()
         self.process.cpu_percent()
@@ -83,16 +126,27 @@ class Collector:
 
     def advance(self):
         t = now()
-        if t < self.last:
-            raise RuntimeError("Reloj UTC en retroceso")
-        if t-self.last > 2*SECOND:
+        mono = monotonic_us()
+        jump = t-self.last-(mono-self.mono)
+        if t < self.last or mono < self.mono:
+            for a in self.assets.values():
+                self.archive.add(a.symbol,self.last,"clock_fault",
+                                 dict(observed_us=t, jump_us=jump), self.mono)
+            raise RuntimeError("Reloj UTC o monotónico en retroceso")
+        self.mono = mono
+        if abs(jump) > MAX_JUMP_US:
+            self.clock = None
+        if t-self.last > 2*SECOND or abs(jump) > MAX_JUMP_US:
             for a in self.assets.values():
                 a.sync = Sync()
                 a.reset_flow()
+                a.oi = None
+                a.uncovered = 0
                 a.stats["interruptions"] += 1
                 a.stats["seconds"] += (t-1-self.cut)//SECOND
                 self.archive.add(a.symbol,t,"interruption",
-                                 dict(route="public",error="Pausa local",last_us=self.last))
+                                 dict(route="public",error="Pausa local",last_us=self.last,
+                                      jump_us=jump, local=True), mono)
             self.cut = (t-1)//SECOND*SECOND
         self.last = t
         while self.cut+SECOND < t:
@@ -104,7 +158,7 @@ class Collector:
     def log(self, a, kind, data):
         t = self.advance()
         try:
-            self.archive.add(a.symbol, t, kind, data)
+            self.archive.add(a.symbol, t, kind, data, self.mono)
         except OSError as exc:
             if exc.errno == errno.ENOSPC:
                 raise
@@ -121,12 +175,18 @@ class Collector:
     async def clock_check(self):
         while True:
             try:
-                self.clock = await self.rest.get(None, "time")
+                sample = await self.rest.get(None, "time")
             except (KeyError,ValueError,OSError) as exc:
-                self.error(next(iter(self.assets.values())), "time", exc)
-            else:
+                self.clock = None
                 for a in self.assets.values():
-                    self.log(a,"clock",self.clock)
+                    self.error(a, "time", exc)
+            else:
+                self.clock = sample
+                t = self.advance()
+                if self.clock is None:
+                    sample = dict(sample,ok=False)
+                for a in self.assets.values():
+                    self.archive.add(a.symbol,t,"clock",sample,self.mono)
             await asyncio.sleep(300)
 
     async def interest(self, a):
@@ -145,14 +205,38 @@ class Collector:
                 self.error(a, "openInterest", exc)
             await asyncio.sleep(60)
 
+    async def funding(self, a):
+        # Registrar la respuesta completa. Los pagos pueden publicarse con retraso.
+        while True:
+            await asyncio.sleep(300)
+            try:
+                rows = await self.rest.get(a.symbol,"fundingRate")
+            except (KeyError, ValueError, TypeError, DecimalException, OSError) as exc:
+                self.error(a,"fundingRate",exc)
+            else:
+                a.latest["fundingRate"] = self.log(a,"fundingRate",rows)
+
+    def disconnected(self, a, route, exc):
+        if isinstance(exc,OSError) and exc.errno == errno.ENOSPC:
+            raise exc
+        self.error(a,route,exc)
+        if route == "public":
+            a.stats["invalid_periods"] += 1
+        for key in KINDS[route]:
+            a.latest.pop(key,None)
+
     def consume(self, a, route, msg, snapshot=False):
         kind = "snapshot" if snapshot else msg["e"]
         if not snapshot and (kind not in KINDS[route] or msg["s"] != a.symbol):
             raise ValueError("Canal o contrato incorrecto")
-        if kind == "depthUpdate" and a.sync.ready and now()-a.latest["snapshot"] >= REFRESH_US:
-            self.log(a,"refresh",{"u":a.sync.last})
-            a.sync = Sync()
-            a.stats["refresh"] += 1
+        if kind == "depthUpdate" and a.sync.ready:
+            age = now()-a.latest["snapshot"]
+            if age >= REFRESH_US or (age >= 30*SECOND and a.uncovered >= 3):
+                cause = "interval" if age >= REFRESH_US else "coverage"
+                self.log(a,"refresh",{"u":a.sync.last, "cause":cause})
+                a.sync = Sync()
+                a.uncovered = 0
+                a.stats["refresh"] += 1
         t = self.log(a, kind, msg)
         a.stats[kind] += 1
         if not snapshot:
@@ -211,6 +295,9 @@ class Collector:
                     self.consume(a, route, json.loads(raw)["data"])
                     if not snapshot and route == "public" and a.sync.pending:
                         snapshot = asyncio.create_task(self.rest.get(a.symbol, "depth"))
+            except STREAM_ERRORS as exc:
+                # Marcar el hueco antes de esperar al cierre de transporte.
+                self.disconnected(a,route,exc)
             finally:
                 # El cierre de transporte puede tardar. Invalidar antes de esperarlo.
                 a.online.discard(route)
@@ -229,14 +316,8 @@ class Collector:
             start = time.monotonic()
             try:
                 await self.session(a, route)
-            except (OSError, WebSocketException, KeyError, ValueError, TypeError, DecimalException) as exc:
-                if isinstance(exc,OSError) and exc.errno == errno.ENOSPC:
-                    raise
-                self.error(a, route, exc)
-                if route == "public":
-                    a.stats["invalid_periods"] += 1
-                for key in KINDS[route]:
-                    a.latest.pop(key, None)
+            except STREAM_ERRORS as exc:
+                self.disconnected(a,route,exc)
             if time.monotonic()-start > 30:
                 delay = 1
             await asyncio.sleep(delay)
@@ -258,6 +339,7 @@ class Collector:
                 mean_lag_ms=round(a.latency_sum/n/1000,3) if n else None,
                 max_lag_ms=a.latency_max/1000 if n else None)
         state = dict(session=self.archive.session, started_us=self.started, updated_us=self.last,
+                     profile=self.archive.profile, reserve=self.archive.reserve, monotonic_us=self.mono,
                      running=not reason, reason=reason, uptime_s=uptime, assets=assets,clock=self.clock,
                      errors=list(self.errors), bytes=self.archive.used, limit=self.archive.limit,
                      rss=ram, peak_rss=self.peak_ram, cpu_percent=cpu, peak_cpu=self.peak_cpu)
@@ -279,23 +361,34 @@ class Collector:
         return state
 
 
-async def run(root, symbols, seconds, limit):
+async def run(root, symbols, seconds, limit, profile=None, reserve=256*MIB, *, authorized=False):
     root = location(root)
     root.mkdir(parents=True,exist_ok=True)
+    check = None
+    if seconds >= 3600:
+        if not authorized or profile not in PROFILES:
+            raise SystemExit("Captura prolongada sin autorización explícita")
+        check = await preflight(root,seconds,limit,reserve,profile)
+        if not check["clock_ok"] or not check["storage_ok"]:
+            raise SystemExit("Captura bloqueada: "+json.dumps(check))
+    elif shutil.disk_usage(root).free < reserve+MIB:
+        raise SystemExit("Espacio insuficiente para la reserva")
     stop = root/"stop"
     stop.unlink(missing_ok=True)
     prior = json.loads((root/STATE).read_bytes()) if (root/STATE).exists() else {}
-    archive = Archive(root, limit)
+    archive = Archive(root, limit, profile, reserve)
     c = Collector(archive,symbols)
     tasks = []
     reason = "error"
     try:
         with archive:
             for a in c.assets.values():
-                c.log(a,"start",dict(previous_us=prior.get("updated_us"), prior_running=prior.get("running")))
+                c.log(a,"start",dict(previous_us=prior.get("updated_us"), prior_running=prior.get("running"),
+                                      profile=profile, symbols=symbols, preflight=check))
                 tasks.extend(asyncio.create_task(c.stream(a,r)) for r in ROUTES)
                 if "market" in ROUTES:
                     tasks.append(asyncio.create_task(c.interest(a)))
+                    tasks.append(asyncio.create_task(c.funding(a)))
             if "market" in ROUTES:
                 tasks.append(asyncio.create_task(c.clock_check()))
             c.publish()
@@ -316,7 +409,7 @@ async def run(root, symbols, seconds, limit):
                         if time.monotonic() >= metrics:
                             for s in symbols:
                                 archive.add(s,c.last,"metrics",dict(asset=current["assets"][s],
-                                    rss=current["rss"],cpu=current["cpu_percent"],bytes=archive.used))
+                                    rss=current["rss"],cpu=current["cpu_percent"],bytes=archive.used), c.mono)
                             metrics = time.monotonic()+60
                         report += max(1,int(time.monotonic()-report)+1)
                 reason = "stop" if stop.exists() else "duration"
@@ -328,7 +421,7 @@ async def run(root, symbols, seconds, limit):
                         c.advance()
                         for a in c.assets.values():
                             archive.add(a.symbol,c.last,"end",dict(reason=reason,counts=a.stats,
-                                        peak_cpu=c.peak_cpu,peak_rss=c.peak_ram))
+                                        peak_cpu=c.peak_cpu,peak_rss=c.peak_ram), c.mono)
                 finally:
                     await asyncio.gather(*tasks, return_exceptions=True)
     except OSError as exc:
@@ -361,29 +454,44 @@ def exclusive(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action",choices=["start","stop","status","assets","errors","storage","quality","panel"])
+    parser.add_argument("action",choices=["start","stop","status","assets","errors","storage","quality","panel","preflight","features"])
     parser.add_argument("--base",type=Path,default=DEFAULT)
     parser.add_argument("--series",choices=["pilot","prospective"],default="pilot")
-    parser.add_argument("--seconds",type=int,default=300,help="0 = hasta stop o límite")
+    parser.add_argument("--seconds",type=int,default=300)
     parser.add_argument("--mib",type=int,default=2048)
-    parser.add_argument("--all",action="store_true",help="Incluir los tres contratos exploratorios")
+    parser.add_argument("--profile",choices=PROFILES,default="FULL")
+    parser.add_argument("--reserve-mib",type=int,default=4096)
+    parser.add_argument("--authorize-long",action="store_true")
+    parser.add_argument("--session")
+    parser.add_argument("--output",type=Path)
     args = parser.parse_args()
     root = location(args.base/args.series)
     action = args.action
-    if action == "start":
-        if args.seconds < 0 or args.mib < 1:
-            parser.error("Duración o cuota inválida")
+    if args.seconds < 1 or args.mib < 1 or args.reserve_mib < 1:
+        parser.error("Duración, cuota o reserva inválida")
+    limit, reserve = args.mib*MIB, args.reserve_mib*MIB
+    if action == "preflight":
+        root.mkdir(parents=True,exist_ok=True)
+        result = asyncio.run(preflight(root,args.seconds,limit,reserve,args.profile))
+    elif action == "features":
+        if not args.session or not args.output:
+            parser.error("Indicá --session y --output para una exportación nueva")
+        from research.live_features import export
+        result = export(root,args.session,args.output)
+    elif action == "start":
         with exclusive(root):
             signal.signal(signal.SIGINT, lambda *_: (root/"stop").touch())
-            result = asyncio.run(run(root,list(WIDTHS)[:5 if args.all else 2],
-                                     args.seconds or float("inf"),args.mib*1024**2))
+            result = asyncio.run(run(root,["BTCUSDT","ETHUSDT"],args.seconds,
+                                     limit,args.profile,reserve,authorized=args.authorize_long))
     elif action == "stop":
         (root/"stop").touch()
         return
     elif action == "storage":
-        result = dict(root=str(root),bytes=usage(root),open_files=len(list(root.rglob("*.part"))))
+        result = dict(root=str(root),bytes=usage(root),
+                      free=shutil.disk_usage(root if root.exists() else root.anchor).free,
+                      open_files=len(list(root.rglob("*.part"))))
     elif action == "quality":
-        result = verify(root)
+        result = verify(root,args.session)
     elif action == "panel":
         from research.live_panel import serve
         serve(root/STATE)
@@ -399,6 +507,8 @@ def main():
         if action in ("assets","errors"):
             result = result[action]
     print(json.dumps(result,indent=2))
+    if action == "preflight" and not (result["clock_ok"] and result["storage_ok"]):
+        sys.exit(2)
     if action == "start" and result["reason"] == "disk_limit":
         sys.exit(2)
 

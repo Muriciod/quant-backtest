@@ -24,11 +24,13 @@ class Book:
     def top(self):
         return self.bbo
 
-    def apply(self, local: int, exchange: int, snapshot: bool, changes, *, buffered=False):
+    def apply(self, local: int, exchange: int, snapshot: bool, changes, *, buffered=False, sequenced=False):
         """Lote completo en orden de recepción. Nunca exponer estados intermedios."""
         # Un solo lote retenido puede acompañar al snapshot antes del primer corte.
         attached = buffered and self._just_snapshot and not snapshot and local == self.local
-        if local <= self.cut or (local <= self.local and not attached) or exchange < 0 or not changes:
+        # Dos mensajes nativos pueden compartir µs. El adaptador ya comprobó pu/u.
+        tied = local == self.local and (attached or (sequenced and not snapshot))
+        if local <= self.cut or (local <= self.local and not tied) or exchange < 0 or not changes:
             raise ValueError("Lote vacío o fuera de orden")
         for side, price, size in changes:
             if (side not in SIDES or not price.is_finite() or price <= 0

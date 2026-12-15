@@ -23,6 +23,7 @@ La línea principal es **Systematic Day Trading**. La línea complementaria es *
 - OFA-01 quedó archivada como inconclusa y FPR-01 como económicamente desfavorable en 0.16.0. Preservá la distinción entre velas continuas y sesiones de detalle preseleccionadas. No reutilices noviembre de 2023 a enero de 2024 como reserva independiente.
 - L2I-01 quedó en piloto técnico en 0.17.0. Mantené su protocolo previo y la separación entre liquidez pendiente y flujo ejecutado. Conservá los prefijos de Tardis y los visores con datos fuera de Git y de OneDrive. No habilites retornos con una muestra sesgada al primero de mes.
 - En 0.18.0 preservá el calendario prospectivo de L2I-01, separado de pilotos e históricos. Mantené la captura pública fuera de Git y OneDrive, con cuota y sin borrado automático. Registrá huecos y desfases de reloj. No dejes capturas indefinidas ni instales servicios sin autorización.
+- Desde 0.19.0 distinguí FULL de RESEARCH y el muestreo de puntas de la compresión reversible. Conservá todos los lotes L2, los relojes y las interrupciones. Para capturas prolongadas exigí autorización, comprobación horaria y presupuesto con reserva. No uses derivados como sustituto de originales.
 - Conservá cada original de mercado y su procedencia fuera de los resultados procesados. Mantené fuera del proyecto el trading real, las credenciales, la optimización automatizada y el aprendizaje automático. No operes con dinero real ni conectes cuentas financieras reales.
 
 ## Gestión automática de Git y GitHub

@@ -9,7 +9,7 @@ from research.live_book import WIDTHS
 def handler(path):
     script = Path(__file__).with_name("live_panel.js").read_text(encoding="utf8")
     html = panel({s: [] for s in WIDTHS}, widths=WIDTHS, live_script=script)
-    html = html.replace("Liquidez histórica","Liquidez en vivo").replace("0.17.0","0.18.0")
+    html = html.replace("Liquidez histórica","Liquidez en vivo").replace("0.17.0","0.19.0")
     html = html.replace("Tardis.dev","Binance · aggTrade").replace("desde medianoche","desde la sincronización del flujo")
     html = html.replace("1 jun 2024 &nbsp; · &nbsp; 00:00–00:10 UTC","Esperando captura")
     html = html.replace("00:00:01","").replace("00:10:00","").replace("Sesión completa","Ventana local")

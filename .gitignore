@@ -47,6 +47,8 @@ htmlcov/
 liquidez.html
 *.part
 *.jsonl.gz
+*.jsonl.zst
+*.parquet
 *.jsonl.meta
 live-state.json
 

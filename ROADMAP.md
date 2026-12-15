@@ -104,7 +104,13 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 
 - [Recopilador y pilotos](docs/informe-0.18.0.md) con secuencias USDⓈ-M, panel local, almacenamiento externo y [calendario prospectivo](docs/protocolo-0.18.0.md). El desfase horario y la cobertura a 10 pb impiden usar el piloto para inferencia. Todo 2025 permanece cerrado.
 
-## 0.19.0 · Factibilidad antes de inferencia
+## 0.19.0 · Almacenamiento y confiabilidad
+
+- [Perfiles y pilotos limitados](docs/informe-0.19.0.md). RESEARCH redujo 75,62 % el archivo del mismo piloto de referencia. Se conservaron secuencias y métricas y se perdió granularidad de bookTicker. Se corrigieron empates UTC con secuencia nativa. El reloj sigue fuera de tolerancia.
+
+## 0.20.0 · Factibilidad antes de inferencia
+
+- Sincronizar Windows con autorización y repetir la comprobación. Tras aprobar reloj, capacidad y permiso, ejecutar el [piloto de 24 horas](README.md#reloj-de-windows-y-piloto-de-24-horas-pendiente) solo con BTC y ETH. Medir la renovación por alcance, errores de red, financiación efectiva y tasas de almacenamiento durante actividad variable. Dimensionar un volumen externo y copias antes de la campaña.
 
 - Comprobar el reloj UTC, la continuidad durante varios días y el espacio externo antes de una campaña manual. Auditar los 181 días del primer semestre de 2027, incluidos días ausentes. Exigir al menos 90 días comunes completos, cobertura y potencia registradas antes de autorizar otra fase. No mezclar pilotos ni proveedores con la muestra prospectiva.
 
