@@ -1,4 +1,4 @@
-# Quant Backtest 0.15.0 · Presión agresora y reversión
+# Quant Backtest 0.16.0 · Señales continuas de microestructura
 
 Simulador histórico basado en eventos para evaluar estrategias sobre velas OHLCV. Su objetivo es verificar la calidad de la simulación y facilitar experimentos reproducibles. Los resultados históricos por sí solos no permiten inferir rentabilidad futura.
 
@@ -34,6 +34,24 @@ quant-backtest data verify --root market-data-reproducido
 Contrastá el SHA-256 de la descarga procesada y las huellas de los originales con el [manifiesto histórico del mismo tramo](market-data/processed/ETHUSDT/4h/2024-06-01_2024-06-03/manifest.json). Si el proveedor revisó un archivo o ya no lo ofrece, necesitás la copia histórica para una réplica exacta. Usá las versiones de software que figuran en el registro del estudio correspondiente.
 
 Las secciones por versión describen las fuentes y el orden de ejecución para perpetuos, funding y microestructura. Los estudios que dependen de rutas fijas esperan sus originales en `market-data/raw/` y los resultados de etapas previas en `results/`. Conservá los registros versionados y elegí directorios nuevos para cada réplica. OFA-01 también requiere la [caché externa de originales](docs/informe-0.15.0.md#reproducción).
+
+## Flow-Price Response · 0.16.0
+
+**FPR-01 archivada, clasificación C.** En 89.250 ventanas de evaluación de diciembre de 2023 y enero de 2024, el bruto teórico fue +0,67 pb por nominal desplegado y el neto base −11,34 pb. La correlación positiva fue débil y la mejora predictiva incremental incierta. OFA-01 sigue archivada como inconclusa. Todo 2025 continúa reservado.
+
+[Informe](docs/informe-0.16.0.md) · [Ocho gráficos](docs/flow-0.16.0.svg) · [Protocolo previo](docs/protocolo-0.16.0.md) · [Resultados e intervalos](results/flow-0.16.0/decision.json)
+
+### Reproducción de FPR-01
+
+Desde la raíz, con el entorno activado y rutas de salida nuevas. La corrida es local. Requiere el panel horario de 0.13.0, los 15 ZIP de minutos y respuestas REST de reparación del [inventario de 0.15.0](results/ofa-preflight-0.15.0/inventory.csv) y los 45 ZIP de métricas del [detalle](results/ofa-preflight-0.15.0/detail_inventory.csv). Conservá las rutas de la [caché histórica](docs/informe-0.15.0.md#reproducción) y las métricas reutilizadas de 0.10.0 y 0.11.0. No hacen falta ZIP de operaciones o puntas. El verificador compara los hashes con la corrida de referencia y recalcula por separado las ventanas, el funding y el neto base.
+
+```powershell
+python -m research.study_0160 results/flow-replica
+python -m research.verify_0160 results/flow-replica
+python -m research.figures_0160 results/flow-replica results/flow-replica.svg
+```
+
+El gráfico también se puede regenerar solo con los resúmenes versionados, usando `python -m research.figures_0160 results/flow-0.16.0 results/flow-resumen.svg`. El detalle de observaciones y predicciones queda fuera de Git.
 
 ## OFA-01 · 0.15.0
 

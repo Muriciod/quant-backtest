@@ -91,10 +91,14 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 - [OFA-01](docs/informe-0.15.0.md) queda con **evidencia insuficiente**. En 92 fechas UTC hubo cuatro candidatas, un long sin control y ningún short confirmado. Se conserva la pérdida descriptiva y el [visor de casos](docs/ofa-0.15.0.html).
 - El archivo público de puntas disponible para los cinco activos deja 228 fechas fuera del tramo. La frecuencia observada no justifica recuperar el resto en bloque. Faltan 100 pares por sentido y la verificación de 60 sesiones comunes.
 
-## Después de 0.15.0
+## 0.16.0 · Señales continuas de microestructura
 
-- Sin especificación operativa de OFA-01 para 0.16.0. Solo reconsiderar el estudio si otra cobertura documentada permite comprobar su viabilidad con el registro original. Mantener los criterios congelados.
-- Para otra hipótesis de microestructura, registrar la pregunta y estimar primero la frecuencia de eventos y controles causales. Conservar 2025 reservado y las hipótesis anteriores archivadas.
+- OFA-01 se archiva inconclusa. [FPR-01](docs/informe-0.16.0.md) se archiva por economía desfavorable con costos supuestos. La pequeña asociación observada no acreditó valor incremental ni viabilidad operativa.
+- La evaluación usa 62 fechas ya estudiadas fuera del ajuste mensual. El histórico de noviembre de 2023 a enero de 2024 sigue siendo exploratorio.
+
+## Después de 0.16.0
+
+- Sin reglas operativas de FPR-01 para 0.17.0 ni ampliación de Book Ticker. Investigar solo preguntas nuevas con protocolo separado, sin recalibrar estos resultados. Mantener 2025 reservado.
 
 ## Criterios para investigaciones posteriores
 

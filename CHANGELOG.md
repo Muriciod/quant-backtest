@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.0 · Microstructure Signal Research
+
+- Archivó OFA-01 como inconclusa. Registró [FPR-01](docs/protocolo-0.16.0.md) antes de medir retornos. Reconstruyó 132.031 ventanas a partir de 459 sesiones válidas de cinco perpetuos. Conservó la reserva de 2025.
+- Comparó señales continuas, regresiones expansivas y costos con financiación histórica. En evaluación, Pearson 0,0063, bruto +0,67 pb y neto base −11,34 pb. **C, económicamente desfavorable**. Se archiva sin estrategia para 0.17.0.
+- Incorporó [informe y limitaciones](docs/informe-0.16.0.md), [gráficos](docs/flow-0.16.0.svg), remuestreo conjunto semanal y verificación independiente. 404 pruebas aprobadas, incluidas las 388 anteriores.
+
 ## 0.15.0 · OFA-01, presión agresora y reversión
 
 - Conservó el protocolo de 0.14.0 y documentó criterios de calidad y sincronización antes del estudio. Evaluó cinco perpetuos en 92 fechas UTC con operaciones individuales, caché externa y lectura por bloques.
