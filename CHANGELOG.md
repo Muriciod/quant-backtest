@@ -2,6 +2,8 @@
 
 ## 0.16.0 · Microstructure Signal Research
 
+[Commit de la versión verificado en main](https://github.com/Muriciod/quant-backtest/commit/838c1c531c25867b431af86aafa06b52e02fa61e) · `838c1c531c25867b431af86aafa06b52e02fa61e`
+
 - Archivó OFA-01 como inconclusa. Registró [FPR-01](docs/protocolo-0.16.0.md) antes de medir retornos. Reconstruyó 132.031 ventanas a partir de 459 sesiones válidas de cinco perpetuos. Conservó la reserva de 2025.
 - Comparó señales continuas, regresiones expansivas y costos con financiación histórica. En evaluación, Pearson 0,0063, bruto +0,67 pb y neto base −11,34 pb. **C, económicamente desfavorable**. Se archiva sin estrategia para 0.17.0.
 - Incorporó [informe y limitaciones](docs/informe-0.16.0.md), [gráficos](docs/flow-0.16.0.svg), remuestreo conjunto semanal y verificación independiente. 404 pruebas aprobadas, incluidas las 388 anteriores.
