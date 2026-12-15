@@ -24,7 +24,7 @@ La [auditoría de herramientas](docs/tooling-audit.md) reúne los benchmarks loc
 
 ## Captura en vivo · 0.20.0
 
-Solo BTCUSDT y ETHUSDT perpetuos de Binance USDⓈ-M, sin credenciales. **L2I-01 continúa en piloto técnico.** El preflight del piloto de 24 horas aprobó tras corregir el reloj de Windows. La cobertura diaria sigue pendiente. [Informe 0.20.0](docs/informe-0.20.0.md) · [Protocolo](docs/protocolo-0.17.0.md) · [Calendario](docs/protocolo-0.18.0.md).
+Solo BTCUSDT y ETHUSDT perpetuos de Binance USDⓈ-M, sin credenciales. **L2I-01 continúa en piloto técnico.** Windows Time está sincronizado. La comprobación del arranque autorizado de 24 horas falló por una medición de Binance fuera de tolerancia. La cobertura diaria sigue pendiente. [Informe 0.20.0](docs/informe-0.20.0.md) · [Protocolo](docs/protocolo-0.17.0.md) · [Calendario](docs/protocolo-0.18.0.md).
 
 | Perfil | Puntas nativas | Resto del archivo |
 |---|---|---|

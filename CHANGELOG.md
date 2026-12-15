@@ -7,6 +7,7 @@
 - [Auditoría de herramientas](docs/tooling-audit.md) con benchmarks reproducibles de Parquet y replay, y dos skills locales de auditoría científica e integridad L2.
 - [Informe de la versión](docs/informe-0.20.0.md). Preflight Windows con prueba breve, reloj, conexión, almacenamiento y energía. Lanzamiento independiente con autorización expresa para BTCUSDT y ETHUSDT durante 86.400 s.
 - Auditoría de cobertura bilateral, intervalos ausentes, recursos, inventario y doble replay. La primera prueba falló por reloj. Tras corregirlo, el preflight aprobó y la prueba breve registró 32/60 cortes válidos para BTC y 52/60 para ETH.
+- El arranque autorizado del piloto terminó antes de capturar porque una muestra de Binance superó los límites de RTT y desfase.
 - Presupuesto hasta 181 días con margen y copia independiente. La capacidad y la evidencia de cobertura disponibles son insuficientes para aprobar la campaña de 2027.
 - Pasaron 478 pruebas. Los protocolos L2I-01 conservaron sus hashes.
 

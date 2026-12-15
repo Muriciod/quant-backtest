@@ -36,3 +36,15 @@ Con autorización adicional se bajó temporalmente `MaxAllowedPhaseOffset` de 1 
 Los tres GET de Binance de las 16:18 UTC aprobaron. Su máxima discrepancia entre intervalos fue 164 µs.
 
 El preflight integrado de las 16:20 UTC aprobó. Binance devolvió +94,708, +76,598 y +89,065 ms, con RTT de 489,441, 444,759 y 474,502 ms, y máxima discrepancia de 885 µs. Las referencias NTP quedaron entre −1,66 y +5,90 ms. La captura breve posterior a la corrección registró +73,204 ms frente a Binance, 432,942 ms de RTT y 58 de 60 cortes con reloj apto por activo. Los dos cortes iniciales precedieron al primer control aceptado.
+
+## Comprobación del arranque autorizado
+
+A las 16:24 UTC, Windows Time siguió sincronizado y ambas referencias NTP quedaron entre +2,02 y +13,06 ms. Pasaron almacenamiento, suspensión, destino e integridad de la prueba breve. La primera solicitud a Binance superó los dos límites y el proceso terminó antes de crear una sesión.
+
+| Solicitud | Desfase, ms | RTT, ms | Intervalo UTC menos monotónico, µs | Resultado |
+| --- | ---: | ---: | ---: | --- |
+| 1 | +116,625 | 523,830 | −241 | Fuera de tolerancia |
+| 2 | +78,569 | 438,017 | −450 | Apta |
+| 3 | +70,523 | 425,355 | −808 | Apta |
+
+El desfase observado de NTP y la divergencia entre los intervalos UTC y monotónico siguieron dentro de tolerancia. El GET de Binance mide la ruta HTTPS completa y su estimación por punto medio depende de la simetría de esa ruta. La coincidencia del mayor RTT y el mayor desfase es compatible con esa limitación. La regla sigue exigiendo las tres muestras aptas. Se preservó el log de arranque fuera de Git, SHA-256 `d1bc886b2ae7ef689ac711c7a152579dc175cabdfbca7f2b42386894f60378fe`.

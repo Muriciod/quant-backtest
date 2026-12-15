@@ -2,7 +2,7 @@
 
 **Publicación verificada.** GitHub y el clon local coincidieron en `main` en el [commit de implementación](https://github.com/Muriciod/quant-backtest/commit/fd2b8f3ea73b29a07b07257ca7d60851b6812854) antes de registrar esta constancia.
 
-**Decisión del 15/12/2026.** El preflight del piloto de 24 horas aprobó tras la corrección autorizada de Windows Time y una segunda captura breve RESEARCH. El inicio requiere autorización expresa. La campaña L2I-01 no es factible con la evidencia y el almacenamiento disponibles.
+**Decisión del 15/12/2026.** El preflight previo aprobó tras la corrección autorizada de Windows Time y una segunda captura breve RESEARCH. El inicio de 24 horas fue autorizado. Su comprobación de arranque detectó una muestra de Binance con +116,62 ms de desfase y 523,83 ms de RTT, por lo que el proceso terminó antes de capturar. La campaña L2I-01 no es factible con la evidencia y el almacenamiento disponibles.
 
 ## Auditoría inicial
 
@@ -19,7 +19,7 @@ El entorno de prueba usa Python 3.11.8, NumPy 2.4.6, Pandas 3.1.2, pytest 9.2.0,
 
 | Control | Resultado |
 | --- | --- |
-| Reloj | Aprobado tras corregir el atraso y restaurar la configuración de W32Time. Tres GET de Binance con desfases de +76,60 a +94,71 ms y RTT de 444,76 a 489,44 ms. [Calidad temporal](calidad-temporal-0.20.0.md). |
+| Reloj | Windows Time sincronizado con su configuración restaurada. Binance pasó en el preflight previo, pero solo dos de las tres solicitudes pasaron al iniciar. [Calidad temporal](calidad-temporal-0.20.0.md). |
 | Capacidad del piloto | 45.174.468.608 bytes libres en C:, destino nuevo, 6.912.000.000 bytes presupuestados, cuota 8 GiB y reserva 4 GiB. Aprobado. [Presupuesto](almacenamiento-0.20.0.md). |
 | Suspensión | Plan Alto rendimiento, suspensión por inactividad desactivada en CA y CC e hibernación deshabilitada. S3 manual sigue disponible. Aprobado para la configuración observada. |
 | Conexión | Los dos canales WebSocket por contrato conectaron y recibieron datos durante el minuto de prueba. BTC renovó el snapshot por alcance, con enlace L2 nuevo y sin reconexión de transporte. El caso sintético de desconexión valida reconexión y nueva ancla. La estabilidad diaria queda pendiente. |
@@ -38,6 +38,6 @@ Se mantiene el motor y el almacenamiento primario. La consulta analítica del pi
 
 ## Lo que resta verificar
 
-El piloto deberá medir cobertura contra el umbral técnico de 82.080 segundos válidos de 86.400 por contrato, así como desconexiones, resincronizaciones, ráfagas, spread, agotamiento de cuota, comportamiento del reloj y costos reales de CPU, RAM y disco por hora. Un piloto de 24 horas no cuenta como día confirmatorio del calendario registrado.
+El piloto quedó pendiente de una comprobación temporal favorable al iniciar. El destino conserva únicamente el archivo de bloqueo vacío y el proceso de arranque ya terminó. La auditoría diaria deberá medir cobertura contra el umbral técnico de 82.080 segundos válidos de 86.400 por contrato, así como desconexiones, resincronizaciones, ráfagas, spread, agotamiento de cuota, reloj y costos reales de CPU, RAM y disco por hora. El piloto queda fuera de la muestra confirmatoria del calendario registrado.
 
 La campaña conserva la ventana del 01/01/2027 al 01/07/2027 UTC excluido, 90 días comunes completos en los seis meses, cobertura diaria mínima del 95 %, representación de días de semana y partes del mes y potencia previa mínima del 80 %. Su puesta en marcha exige evidencia de estabilidad, capacidad y copias además de autorización. NEAR, AVAX y LINK siguen siendo prioridades futuras. Todo 2025 permanece reservado y el trabajo se limita a infraestructura pública y auditoría técnica. [Protocolo original](protocolo-0.17.0.md) · [Registro prospectivo](protocolo-0.18.0.md).
