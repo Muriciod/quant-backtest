@@ -1,5 +1,7 @@
 # Quant Backtest 0.22.0 · Open Interest Shock & Recovery
 
+[Commit de implementación verificado en main](https://github.com/Muriciod/quant-backtest/commit/1fc5f19b17bcfdc59e8e33212d2f10b522831620) · `1fc5f19b17bcfdc59e8e33212d2f10b522831620`
+
 **OI-01 · B, evidencia insuficiente.** El preflight encontró 747 caídas con contracción extraordinaria de OI y 330 pares comparables en 2024. Los pares corresponden a 233 grupos temporales. La potencia marginal para detectar 20 pb de exceso fue solo 18,64 % bajo dependencia. Ni siquiera esa prueba individual alcanza el 80 % exigido para el éxito conjunto.
 
 **Se detuvo el estudio antes de calcular retornos posteriores.** El efecto mínimo común detectable al 80 % según la cota registrada fue 68,42 pb. Es una limitación del diseño. Quedan sin determinar la recuperación, su valor incremental y la rentabilidad después de costos.
