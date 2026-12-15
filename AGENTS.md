@@ -1,12 +1,62 @@
 # Instrucciones para trabajar en Quant Backtest
 
+## Identidad del proyecto
+
+Quant Backtest desarrolla una plataforma de investigación cuantitativa y trading algorítmico exclusivamente para criptomonedas. Busca ventajas económicas verificables y sostenibles. Los activos prioritarios son BTC, ETH, NEAR, AVAX y LINK.
+
+La línea principal es **Systematic Day Trading**. La línea complementaria es **Quantitative Crypto Trading**, que incluye estrategias no direccionales y otras fuentes de rentabilidad.
+
+## Metodología de desarrollo
+
+- Priorizá la precisión, la reproducibilidad y la simplicidad. Evitá la sobreingeniería, conservá las pruebas existentes y documentá las decisiones técnicas y sus limitaciones.
 - Aplicá Ponytail por defecto. Usá las habilidades relevantes de Superpowers cuando el alcance o el riesgo justifiquen planificación, depuración o verificación estructurada.
 - Priorizá la precisión contable y temporal. Las estrategias reciben la vela completada al cierre. Las órdenes se intentan primero en una apertura posterior usando únicamente información disponible en ese evento.
 - Conservá las fechas en UTC, auditá todas las órdenes y rechazá datos defectuosos explícitamente. Usá `Decimal` para contabilidad y documentá cambios en costos, redondeos o convenciones estadísticas.
 - Mantené el motor independiente de estrategias, activos y proveedores. Usá NumPy, Pandas y la biblioteca estándar cuando alcancen.
 - Probá cambios sensibles con resultados sintéticos calculados de antemano y corré `python -m pytest` antes de dar la tarea por terminada.
-- El alcance 0.6.0 es viabilidad de investigación histórica local. Mantené 2025 reservado en simulaciones, indicadores, controles e inferencia. Versioná las hipótesis antes del preflight y usá solo observables causales y disponibilidad del calendario. Conservá las pérdidas y los rechazos de estudios anteriores.
+- Prevení el sesgo de anticipación (*look-ahead bias*), la fuga de datos (*data leakage*), el sobreajuste (*overfitting*) y el sesgo de supervivencia (*survivorship bias*).
+- Mantené 2025 reservado en simulaciones, indicadores, controles e inferencia hasta recibir autorización explícita. Versioná las hipótesis antes del preflight y usá solo observables causales y disponibilidad del calendario.
+- Registrá los resultados tal como se obtuvieron. No fabriques resultados favorables ni modifiques retrospectivamente un protocolo experimental para obtenerlos. Conservá los resultados de las investigaciones archivadas, incluidas las pérdidas y los rechazos. La versión 0.6.0 se limitó a evaluar la viabilidad de la investigación histórica local.
 - Las seis estrategias de 0.3.0 y la hipótesis de presión vendedora de 0.5.0 están archivadas. Mantené las pruebas de regresión y evitá optimizar sus parámetros. Registrá los eventos sin control y verificá los recuentos independientemente.
 - Mantené las etiquetas de régimen fuera de las señales y usá únicamente cierres anteriores al día clasificado. Conservá la distinción entre tramos ya estudiados y datos nuevos.
 - Preservá los registros y protocolos históricos. Usá salidas nuevas para las réplicas. Compartí índices de remuestreo solo entre series alineadas y evitá empalmar ventanas o huecos. No uses los resultados de sensibilidad para recalibrar la decisión.
-- Conservá cada original de mercado y su procedencia fuera de los resultados procesados. Mantené fuera el trading real, las credenciales, la optimización automatizada y el aprendizaje automático.
+- Conservá cada original de mercado y su procedencia fuera de los resultados procesados. Mantené fuera del proyecto el trading real, las credenciales, la optimización automatizada y el aprendizaje automático. No operes con dinero real ni conectes cuentas financieras reales.
+
+## Gestión automática de Git y GitHub
+
+Antes de comenzar cada tarea:
+
+1. Revisá el estado del repositorio.
+2. Verificá la rama activa y su estado respecto del remoto.
+3. Identificá los cambios preexistentes ajenos a la tarea y preservalos.
+
+Al completar un avance significativo:
+
+1. Ejecutá las pruebas correspondientes.
+2. Revisá el diff y los archivos modificados.
+3. Actualizá la documentación cuando corresponda.
+4. Creá un commit descriptivo con los cambios de la tarea.
+5. Hacé el push al remoto automáticamente.
+6. Verificá que la rama remota apunta al commit que publicaste.
+
+- Agrupá los cambios en avances lógicos y verificables. Los commits y pushes ordinarios del trabajo autorizado no requieren autorización adicional.
+- Si hay errores conocidos o pruebas fallidas, corregilos antes de publicar o pedí autorización explícita para publicar en ese estado.
+- Respetá las políticas de ramas. Si la rama principal está protegida, publicá la rama de trabajo e informá el procedimiento para integrarla.
+- Preservá el historial y el trabajo ajeno. No uses `force push` ni resuelvas de forma destructiva un conflicto remoto.
+- Excluí credenciales, datos sensibles y datasets masivos de toda publicación.
+
+## Versionado
+
+- Mantené actualizados `README.md`, `CHANGELOG.md`, `ROADMAP.md` y `AGENTS.md`.
+- Al completar una versión, registrá la versión, las funcionalidades incorporadas, los resultados, las pruebas ejecutadas, las limitaciones, la decisión científica y los próximos pasos. Una vez verificada la publicación, incluí el hash del commit publicado en el registro de la versión.
+
+## Entrega
+
+Confirmá explícitamente en cada informe final:
+
+- Si las pruebas fueron aprobadas.
+- Si se realizó el commit.
+- Si se realizó el push.
+- La rama publicada.
+- El hash del último commit.
+- Si el repositorio está sincronizado.
