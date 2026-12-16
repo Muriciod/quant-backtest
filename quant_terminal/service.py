@@ -2,6 +2,7 @@
 import json
 import math
 import os
+import sqlite3
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -11,6 +12,7 @@ from threading import BoundedSemaphore, RLock
 from quant_backtest import __version__
 from . import demo, flow, library, market
 from .monitor import Monitor
+from .agent.runtime import AgentRuntime
 
 ASSETS = ["BTC", "ETH", "NEAR", "AVAX", "LINK"]
 LAYERS = ["v", "ema", "vwap", "oi", "funding", "cvd", "delta"]
@@ -19,7 +21,8 @@ OPTIONS = {"theme": ["dark", "light"], "mode": ["simple", "advanced"],
            "interval": ["1m", "5m", "15m", "1h", "4h", "1d"]}
 DEFAULTS = {key: values[0] for key, values in OPTIONS.items()} | dict(
     favorites=ASSETS, layers=["v"], interval="1h", motion=True, contrast=False, large=False, welcomed=False)
-HEAVY = {"market", "latest", "datasets", "verify", "book", "footprint", "simulate", "document", "library"}
+HEAVY = {"market", "latest", "datasets", "verify", "book", "footprint", "simulate", "document", "library",
+         "agent_verify", "agent_export", "agent_archive", "agent_detail"}
 
 
 def discover(base: Path):
@@ -71,6 +74,7 @@ class Terminal:
         self.defaults = dict(project=discover(base), local=local, external=external,
                              storage=external if external.is_dir() else Path.home())
         self.monitor = monitor or Monitor()
+        self.agent = AgentRuntime(config.parent / "agente", self.monitor)
         self._lock = RLock()
         self._workers = BoundedSemaphore(2)
         self._closed = False
@@ -140,6 +144,8 @@ class Terminal:
             return result | {"recent": self.recent}
 
     def _dispatch(self, action, p):
+        if action.startswith("agent_"):
+            return self.agent.request(action[6:], p)
         with self._lock:
             paths = self.defaults | self.directories
             if action == "save":
@@ -214,6 +220,8 @@ class Terminal:
             return {"ok": True, "data": data}
         except ValueError as exc:
             return {"ok": False, "error": str(exc)[:350]}
+        except sqlite3.Error:
+            return {"ok": False, "error": "No se pudo acceder al diario local. Revisá el disco y los permisos."}
         except OSError:
             return {"ok": False, "error": "No se pudo acceder al archivo. Revisá la carpeta y los permisos."}
         except (KeyError, TypeError, ArithmeticError, AttributeError, RuntimeError):
@@ -221,4 +229,5 @@ class Terminal:
 
     def close(self):
         self._closed = True
+        self.agent.close()
         self.monitor.close()

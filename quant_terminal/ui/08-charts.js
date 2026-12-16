@@ -1,4 +1,13 @@
 /* Cada lienzo usa las dimensiones reales de su contenedor y la densidad de Windows. */
+// WebView2 puede cambiar la densidad sin emitir resize ni change de resolución.
+let density=window.devicePixelRatio;
+setInterval(()=>{
+  if(!document.hidden && density!==window.devicePixelRatio) {
+    density=window.devicePixelRatio;
+    repaint?.();
+  }
+},500);
+
 function surface(el) {
   const w = el.clientWidth, h = el.clientHeight, scale = window.devicePixelRatio || 1;
   if (!w || !h) return null;
@@ -85,7 +94,7 @@ function spark(values) {
 }
 function trend(canvas, rows, {get, format, color='teal', axis, onFocus, select, baseline, fixed}={}) {
   let keyIndex;
-  const domain=limits(rows.map(get),.12);
+  let domain=limits(rows.map(get),.12);
   const at=i=>clamp(i,0,rows.length-1);
   const index=x=>at(Math.round((x-13)/(canvas.clientWidth-right-13)*(rows.length-1)));
   let right=80;
@@ -142,5 +151,11 @@ function trend(canvas, rows, {get, format, color='teal', axis, onFocus, select, 
     if(e.key==='Escape') {keyIndex=null;chart.clear();}
   };
   canvas.onblur=()=>{keyIndex=null;chart.clear();};
+  chart.update=next=>{
+    rows=next;
+    if(keyIndex!=null) keyIndex=at(keyIndex);
+    domain=limits(rows.map(get),.12);
+    chart.paint();
+  };
   return chart;
 }

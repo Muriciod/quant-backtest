@@ -1,0 +1,132 @@
+/* Agente IA. El gráfico y la bitácora comparten altura y dejan la cuenta a la vista. */
+#main[data-page=agent] #page { --gap:clamp(12px,1.55vh,24px); gap:var(--gap); }
+.agent-top,.agent-sub,.agent-state,.agent-timer,.risk-state { display:flex; align-items:center; }
+.agent-top { justify-content:space-between; gap:10px 20px; flex-wrap:wrap; background:var(--bg); position:sticky; top:0; z-index:3; }
+.agent-top::after { content:''; position:absolute; inset:-7px 0; background:var(--bg); z-index:-1; }
+#aiBadge { gap:4px; }
+#aiBadgeLink { font-size:.91rem; gap:6px; }
+#aiBadgeLink span { color:var(--body); font-size:.93em; }
+#aiBadge .icon { color:var(--sell); }
+#aiNotice { color:var(--teal); font-size:.9rem; }
+#aiNotice:empty { display:none; }
+@media(max-width:1200px) { #aiBadgeLink span { display:none; } }
+@media(max-width:870px) { #aiBadgeLink b { display:none; } }
+@media(max-height:580px) { .agent-top { position:relative; } }
+.agent-top .stack { gap:6px; }
+.agent-top h1 { font-size:1.78rem; }
+.agent-sub { color:var(--muted); gap:8px; flex-wrap:wrap; font-size:.89rem; }
+.agent-sub i { height:11px; width:1px; background:var(--bold-line); }
+.agent-actions { gap:8px; }
+.agent-actions .btn, .agent-actions select { min-height:38px; }
+.agent-actions select { color:var(--body); font-weight:550; }
+.agent-state { line-height:1.4; background:var(--sub); color:var(--body); font-size:.87rem; font-weight:580; gap:7px; border-radius:7px; padding:4px 10px; }
+.agent-state::before,.ai-dot { content:''; width:7px; height:7px; border-radius:50%; background:currentColor; }
+.agent-state.running { background:var(--teal-deep); color:var(--teal); }
+.agent-state.paused,.risk-state.warning { color:var(--amber); }
+.agent-state.error { color:var(--sell); }
+.agent-timer { color:var(--muted); letter-spacing:.03em; }
+.agent-account { display:grid; grid-template-columns:1.45fr 1.1fr 1.1fr 1.1fr 1fr 1fr .7fr 1fr; padding:1rem .3rem; }
+.agent-account .metric { gap:.21rem; padding-inline:clamp(9px,1.05vw,22px); justify-content:space-between; }
+.agent-account .metric+.metric { border-left:1px solid var(--line); }
+.agent-account .label { font-size:.88rem; }
+.agent-account strong { font-size:1.24rem; }
+.agent-account .metric:first-child strong { color:var(--teal); font-size:1.47rem; line-height:1.23; }
+.agent-menu { gap:7px 18px; border-bottom:1px solid var(--line); }
+.agent-menu .tabs { border:0; flex-wrap:wrap; gap:1.55rem; }
+.agent-menu .tabs button { padding:3px 0 11px; font-size:.97rem; }
+.agent-menu .tabs button span { color:var(--teal); padding-inline:5px; min-width:19px; font-size:.83rem; background:var(--teal-deep); border-radius:5px; }
+.risk-state { gap:6px; color:var(--teal); font-size:.89rem; padding:0 0 9px; }
+.risk-state:hover { color:var(--ink); }
+.agent-alert { border-left:3px solid var(--amber); padding:7px 12px; background:var(--panel); }
+#agentPanel { --plot-h:clamp(338px,calc(100vh - 447px),760px); }
+.agent-split { display:grid; grid-template-columns:minmax(0,1.98fr) minmax(318px,1fr); gap:var(--gap); }
+.agent-plot,.ai-feed { display:flex; flex-direction:column; height:var(--plot-h); min-height:0; }
+.agent-chart-head { padding:.75rem 1rem .65rem; border-bottom:1px solid var(--line); gap:6px; }
+.agent-chart-head .row { gap:9px; }
+.agent-chart-head .tools { gap:3px; }
+.agent-chart-head select { height:32px; min-height:32px; font-size:.89rem; padding:4px 8px; }
+#aiPair h2 span { font-size:.85em; font-weight:500; color:var(--muted); }
+#aiPrice { font-size:1.29rem; font-weight:620; letter-spacing:-.025em; }
+#aiChange { font-weight:560; }
+#aiQuote,.agent-legend { font-size:.85rem; color:var(--muted); padding:.46rem 1rem; }
+#aiQuote { gap:4px 12px; }
+#aiQuote b { color:var(--body); font-weight:500; }
+#aiCanvas { flex:1; overflow:hidden; }
+#aiCanvas .empty { min-height:0; padding:8px 18px; height:100%; gap:8px; }
+#aiCanvas canvas.drag { cursor:grabbing; }
+.agent-legend { border-top:1px solid var(--line); gap:4px; }
+#aiLevels { gap:7px 14px; }
+.ai-key { display:inline-flex; gap:6px; align-items:center; }
+.ai-key::before { content:''; width:11px; height:2px; background:var(--muted); }
+.k-ema::before,.ai-key.exit::before { background:var(--amber); }
+.k-vwap::before,.ai-key.entry::before { background:var(--blue); }
+.ai-key.exit::before { height:7px; width:7px; transform:rotate(45deg); }
+.ai-key.entry::before { width:10px; height:9px; clip-path:polygon(50% 0,100% 100%,0 100%); }
+.ai-feed>.between { padding:1rem 1.15rem; border-bottom:1px solid var(--line); }
+.ai-feed h2,.agent-markets-head h2 { font-size:1.08rem; }
+#agentFeed { min-height:0; overflow:auto; flex:1; overscroll-behavior:contain; scrollbar-gutter:stable; overflow-anchor:none; }
+.ai-first { display:grid; gap:.85rem; padding:1.15rem; }
+.ai-first p { color:var(--body); font-size:.94rem; }
+.ai-first h3 { font-size:1.04rem; }
+.ai-first .field { gap:4px; }
+#aiWhy { border-top:1px solid var(--line); padding:7px 1.1rem; }
+.ai-event { display:flex; width:100%; text-align:left; align-items:stretch; color:var(--muted); padding:0 1.2rem; gap:13px; position:relative; }
+.ai-event+.ai-event::before { content:''; width:1px; height:100%; position:absolute; left:calc(1.2rem + 3px); bottom:calc(100% - 1.48rem); background:var(--line); }
+.ai-dot { color:var(--muted); margin-top:1.24rem; z-index:1; box-shadow:0 0 0 4px var(--panel); }
+.ai-event .fill { display:grid; gap:4px; font-size:.92rem; line-height:1.44; font-weight:400; color:var(--body); padding:.83rem 0; border-bottom:1px solid var(--line); }
+.ai-event b { color:var(--ink); }
+.ai-event:hover,.ai-event:focus-visible { background:var(--sub); outline-offset:-2px; }
+.ai-event small { font-size:.91em; }
+.ai-event:is(.REJECT,.PAUSE) :is(.ai-dot,b) { color:var(--amber); }
+.ai-event:is(.ENTER_LONG,.ENTER_SHORT) :is(.ai-dot,b) { color:var(--teal); }
+.ai-event:is(.WATCH,.EXIT) :is(.ai-dot,b) { color:var(--blue); }
+.ai-event.fresh { animation:appear .19s ease-out; }
+.received { animation:ai-receive .55s ease-out; }
+@keyframes ai-receive { from { color:var(--teal); } }
+.agent-markets-head { margin:var(--gap) 0 .56rem; }
+.agent-markets { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-radius:var(--radius); border:1px solid var(--line); background:var(--panel); overflow:hidden; }
+.agent-markets button { display:grid; grid-template-columns:minmax(0,1fr); text-align:left; gap:8px; padding:1rem 1.18rem; color:var(--body); border-bottom:2px solid transparent; }
+.agent-markets button+button { border-left:1px solid var(--line); }
+.agent-markets button:hover { background:var(--sub); }
+.agent-markets button:focus-visible { outline-offset:-3px; }
+.agent-markets button[aria-pressed=true] { background:color-mix(in srgb,var(--teal-deep) 42%,var(--panel)); border-bottom-color:var(--teal); }
+.agent-markets .row { gap:7px; }
+.agent-markets .between>span:not(.row),.agent-markets small { font-size:.86rem; }
+.agent-markets strong { color:var(--ink); font-size:1.16rem; font-weight:610; }
+.agent-markets .spark { width:clamp(40px,5vw,100px); height:24px; display:block; }
+.agent-markets .between { gap:5px; }
+.agent-markets .between>svg { color:var(--muted); }
+@media(max-height:830px) {
+  .agent-account { padding-block:.73rem; }
+  .agent-markets button { padding:.68rem .98rem; gap:4px; }
+  .agent-markets-head { margin:8px 0 5px; }
+  .ai-first { padding:.86rem 1rem; gap:.57rem; }
+  .ai-first p { line-height:1.4; }
+  .ai-feed>.between { padding:.85rem 1rem; }
+  .agent-chart-head { padding:.6rem .9rem; }
+  #aiWhy,.agent-legend { padding-block:4px; }
+}
+@media(min-height:1000px) {
+  #agentPanel { --plot-h:clamp(460px,calc(100vh - 525px),870px); }
+  .agent-account { padding-block:1.28rem; }
+  .ai-first { gap:1.42rem; padding:1.5rem; }
+}
+@media(max-width:1280px) {
+  .agent-account .metric { padding-inline:9px; }
+  .agent-markets button { padding-inline:10px; }
+  .agent-markets .spark { width:42px; }
+}
+@media(max-width:1030px) {
+  .agent-account { grid-template-columns:repeat(4,1fr); row-gap:12px; }
+  .agent-account .metric:nth-child(5) { border:0; }
+  .agent-split { grid-template-columns:minmax(0,1.68fr) minmax(290px,1fr); }
+  #agentPanel { --plot-h:420px; }
+  .agent-markets .spark { display:none; }
+  .agent-markets button { padding:9px; }
+}
+@media(max-width:850px) {
+  .agent-split { grid-template-columns:1fr; }
+  .ai-feed { height:340px; }
+  .agent-markets { grid-template-columns:repeat(3,1fr); }
+  .agent-menu .tabs { gap:14px; }
+}

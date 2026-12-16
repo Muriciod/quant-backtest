@@ -1,8 +1,8 @@
 // El gráfico recorre únicamente las barras recibidas. En replay la última es el corte causal.
 function candleChart(canvas, cfg) {
   let drag, focused, geometry;
-  const {bars} = cfg.data;
-  const max = bars.length;
+  let {bars} = cfg.data;
+  let max = bars.length;
   let width = clamp(cfg.count || 80,Math.min(8,max),max);
   const placement = Math.round(width*.50);
   let edge = cfg.causal ? max : clamp(cfg.data.index+placement,width,max);
@@ -23,7 +23,8 @@ function candleChart(canvas, cfg) {
     const layers = cfg.layers.filter(k=>bars.some(row=>isNum(row[k])));
     const overlay = layers.filter(k=>k==='ema'||k==='vwap');
     const panes = layers.filter(k=>!overlay.includes(k));
-    const range = limits(rows.flatMap(r=>[r.l,r.h,...overlay.map(k=>r[k])]));
+    const levels = (cfg.levels||[]).filter(v=>v.start<=rows.at(-1).t+cfg.data.step_ms && v.end>=rows[0].t);
+    const range = limits([...rows.flatMap(r=>[r.l,r.h,...overlay.map(k=>r[k])]),...levels.map(v=>v.price)]);
     const rightWidth = Math.max(83,ctx.measureText(price(range[1])).width+17);
     const l = 9, r=w-rightWidth, top=14, b=h-size-16;
     const paneHeight=Math.min(Math.max(59,Math.round(h*.19)),(b-top)*.56/Math.max(1,panes.length));
@@ -74,6 +75,28 @@ function candleChart(canvas, cfg) {
       ctx.fillRect(cx-rectWidth/2,y(Math.max(bar.c,bar.o)),rectWidth,Math.max(1,Math.abs(y(bar.c)-y(bar.o))));
     });
     for(const k of overlay) strokeData(ctx,rows,x,y,row=>row[k],k==='ema'?p.amber:p.blue,1.55);
+    for(const level of levels) {
+      const left=clamp((level.start-rows[0].t)/cfg.data.step_ms,0,width);
+      const right=clamp((level.end-rows[0].t)/cfg.data.step_ms,0,width);
+      line(ctx,x(left-.5),y(level.price),x(right-.5),y(level.price),p[level.color],1.4,[5,4]);
+    }
+    for(const mark of cfg.markers||[]) {
+      const k=Math.floor((mark.time-rows[0].t-(mark.action==='EXIT'?1:0))/cfg.data.step_ms);
+      if(k<0 || k>=width) continue;
+      const cx=x(k), exit=mark.action==='EXIT';
+      const d=mark.action==='ENTER_SHORT'?-1:1;
+      // Una posición puede abrirse y cerrarse en la misma vela. La punta señala la entrada.
+      const cy=exit?y(mark.price):clamp(y(mark.price)+d*13,top+10,bottom-7);
+      ctx.beginPath();
+      if(exit) {
+        ctx.moveTo(cx,cy-7); ctx.lineTo(cx+7,cy); ctx.lineTo(cx,cy+7); ctx.lineTo(cx-7,cy);
+      } else {
+        ctx.moveTo(cx,cy-d*9); ctx.lineTo(cx+7,cy+d*5); ctx.lineTo(cx-7,cy+d*5);
+      }
+      ctx.closePath(); ctx.setLineDash([]);
+      ctx.fillStyle=exit?p.amber:p.blue;ctx.fill();
+      ctx.lineWidth=1.5;ctx.strokeStyle=p.panel;ctx.stroke();
+    }
     const tint=last.c>=last.o?p.buy:p.sell;
     line(ctx,x(rows.length-1),closeY,r,closeY,tint,1,[2,3]);
     if(!pointer || Math.abs(cursor.y-closeY)>24)
@@ -152,6 +175,17 @@ function candleChart(canvas, cfg) {
     else return;
     e.preventDefault();
   };
-  return {...graph,zoom,shift:direction=>position(edge+direction*Math.ceil(width/2)), count:()=>width,
+  function update(next) {
+    const pinned=edge===max, last=bars[edge-1]?.t, selected=bars[focused]?.t;
+    Object.assign(cfg,next);
+    bars=cfg.data.bars;
+    max=bars.length;
+    width=clamp(width,Math.min(8,max),max);
+    edge=pinned?max:clamp(bars.findIndex(row=>row.t===last)+1,width,max);
+    focused=selected==null?null:bars.findIndex(row=>row.t===selected);
+    if(focused<0) focused=null;
+    graph.paint();
+  }
+  return {...graph,update,zoom,shift:direction=>position(edge+direction*Math.ceil(width/2)), count:()=>width,
           fit:()=>{width=max;position(max);cfg.zoomed?.(max);}};
 }

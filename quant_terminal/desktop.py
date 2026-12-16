@@ -57,9 +57,18 @@ def run(terminal=None):
     def request(action, payload):
         return app.call(action, payload)
 
+    def closing():
+        if app.agent.active and not window.create_confirmation_dialog(
+                "Detener el agente y salir",
+                "¿Querés detener la demostración y cerrar Quant Terminal? Se cancelarán las entradas "
+                "pendientes y se intentará cerrar cada posición virtual al último precio válido con "
+                "costos. Las que no tengan liquidez quedarán congeladas en el diario."):
+            return False
+        app.close()
+
     window.expose(request)
     window.events.before_show += _protect
-    window.events.closing += app.close
+    window.events.closing += closing
     try:
         webview.start(gui="edgechromium", debug=False, http_server=False, private_mode=True,
                       icon=str(root / "quant_terminal" / "icon.ico"))

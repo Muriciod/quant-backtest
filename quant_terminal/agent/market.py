@@ -258,8 +258,11 @@ class MarketScanner:
         self.at = at
         return self.contexts
 
-    def bars(self, asset, interval="1m"):
-        return list(self.engines[asset].frames[interval].history)
+    def bars(self, asset, interval="1m", through=None):
+        rows = list(self.engines[asset].frames[interval].history)
+        if through is not None:
+            return [b for b in rows if b["t"]+WIDTHS[interval]*60000 <= through]
+        return rows
 
 
 def _finite(value):

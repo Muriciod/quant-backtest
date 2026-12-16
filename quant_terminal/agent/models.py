@@ -50,6 +50,11 @@ def _design(change, momentum):
     return (1., float(change)/10, float(momentum)/20)
 
 
+def probability(weights, inputs):
+    z = sum(a*b for a, b in zip(weights, _design(**inputs)))
+    return 1/(1+exp(-max(-35, min(z, 35))))
+
+
 def _sample(stream):
     rows, labels = [], []
     for case in SCENARIOS[:4]:
@@ -102,8 +107,7 @@ class Logistic:
         if v["momentum"] is None or v["atr"] is None:
             return Proposal("WAIT", "Faltan cierres para medir el movimiento y el rango.")
         inputs = {key: float(v[key]) for key in ("change", "momentum")}
-        z = sum(a*b for a, b in zip(self.weights, _design(**inputs)))
-        p = 1/(1+exp(-max(-35, min(z, 35))))
+        p = probability(self.weights, inputs)
         pred = dict(model=self.name, version=self.version, event="close[t+1] > close[t]",
                     inputs=inputs, scope="synthetic", probability=p)
         if p >= .65:

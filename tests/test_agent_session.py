@@ -1,3 +1,4 @@
+from contextlib import closing
 import csv
 import json
 import sqlite3
@@ -190,7 +191,7 @@ def test_append_only_crash_recovery_and_isolated_session(tmp_path):
         assert db.read(s.id) == last and db.read(s.id, 0)["config"]["model"] == "rules"
         with pytest.raises(ValueError):
             db.append(s.id, last)
-        with sqlite3.connect(db.path) as conn, pytest.raises(sqlite3.IntegrityError):
+        with closing(sqlite3.connect(db.path)) as conn, pytest.raises(sqlite3.IntegrityError):
             conn.execute("delete from frames where sid=?", (s.id,))
         assert db.verify(s.id)["frames"] == last["seq"]+1
     finally:
@@ -220,6 +221,8 @@ def test_history_paging_detail_exports_and_integrity_are_bound_to_session(journa
     assert page["rows"]
     row = page["rows"][0]
     trade = journal.detail(session.id, row["seq"], row["index"], trade=True)
+    assert trade["model"]["version"] == session.model.version
+    assert trade["model"]["name"] == session.model.name
     assert trade["bars"][-1]["t"] < trade["trade"]["closed"]
     assert trade["context"]["time"] <= trade["trade"]["opened"]
     first = journal.page(session.id)
@@ -279,7 +282,7 @@ def test_full_chain_detects_corruption_and_does_not_publish_broken_export(journa
     for _ in range(5):
         s.step()
     s.stop()
-    with sqlite3.connect(journal.path) as db:
+    with closing(sqlite3.connect(journal.path)) as db, db:
         db.execute("DROP TRIGGER no_update")
         db.execute("UPDATE frames SET data=x'00' WHERE sid=? AND seq=2", (s.id,))
     with pytest.raises(ValueError, match="integridad"):
@@ -287,6 +290,35 @@ def test_full_chain_detects_corruption_and_does_not_publish_broken_export(journa
     with pytest.raises(ValueError, match="integridad"):
         journal.export(s.id, "json")
     assert not list(journal.path.parent.rglob("*.json"))
+    assert not list(journal.path.parent.rglob("*.part"))
+
+
+@pytest.mark.parametrize("column", ["deals", "rejects", "equity", "drawdown", "stamp", "sealed"])
+def test_integrity_covers_the_values_used_for_filters_and_plots(journal, column):
+    s = start(journal)
+    s.step()
+    s.stop()
+    with closing(sqlite3.connect(journal.path)) as db, db:
+        db.execute("DROP TRIGGER no_update")
+        db.execute(f"UPDATE frames SET {column}={column}+1 WHERE sid=? AND seq=1", (s.id,))
+    with pytest.raises(ValueError, match="integridad"):
+        journal.verify(s.id)
+    with pytest.raises(ValueError, match="integridad"):
+        journal.read(s.id, 1)
+
+
+def test_inconsistent_model_response_cannot_masquerade_as_a_calibrated_decision(journal):
+    s = start(journal, model="logistic")
+    decide = s.model.decide
+
+    def forged(ctx):
+        pred = decide(ctx).prediction | {"probability": .99999}
+        return Proposal("ENTER_LONG", "Propuesta adulterada.", pred)
+
+    s.model.decide = forged
+    f = s.step()
+    assert f["state"] == "paused" and not f["pending"]
+    assert len(events([f], "REJECT")) == 5
 
 
 def test_gap_settlement_precedes_decisions_and_closes_at_actual_open(journal):

@@ -12,7 +12,7 @@ from quant_backtest.execution import ACCOUNTING_CONTEXT
 from .analytics import PerformanceAnalytics
 from .execution import PaperExecutionEngine, REASONS, RiskManager, VirtualPortfolio
 from .market import ASSETS, MINUTE, UNITS, MarketDataProvider, MarketScanner, Opening, ms, validate_opening
-from .models import MODELS, Proposal, fit_model
+from .models import MODELS, Proposal, fit_model, probability
 
 WARMUP = 72
 DIRECTIONS = {"ENTER_LONG": 1, "ENTER_SHORT": -1}
@@ -33,30 +33,34 @@ def _valid(proposal, ctx, cfg):
         return False
     v, p = ctx.values, proposal.prediction
     if cfg.model == "rules":
-        if p is not None:
-            return False
-        if proposal.action in DIRECTIONS:
-            return (v["price"] > v["upper"] if proposal.action == "ENTER_LONG"
-                    else v["price"] < v["lower"])
-        return True
+        return p is None and proposal.action == MODELS[cfg.model]().decide(ctx).action
     cls = MODELS[cfg.model]
-    if (type(p) is not dict or p.get("model") != cls.name or p.get("version") != cls.version
+    if (type(p) is not dict or set(p) != {"model", "version", "scope", "event", "inputs", "probability"}
+            or p.get("model") != cls.name or p.get("version") != cls.version
             or p.get("scope") != "synthetic" or p.get("event") != "close[t+1] > close[t]"
             or p.get("inputs") != {k: float(v[k]) for k in ("change", "momentum")}):
         return False
     prob = p.get("probability")
-    if type(prob) is not float or not isfinite(prob) or not 0 <= prob <= 1:
+    if (type(prob) is not float or not isfinite(prob) or not 0 <= prob <= 1
+            or prob != probability(fit_model()["weights"], p["inputs"])):
         return False
     expected = "ENTER_LONG" if prob >= .65 else "ENTER_SHORT" if prob <= .35 else "WAIT"
     return proposal.action == expected
+
+
+def prepare(settings):
+    provider = MarketDataProvider(settings.seed, settings.scenario, settings.spread)
+    scanner = MarketScanner()
+    for _ in range(WARMUP):
+        scanner.update(provider.next(), provider.time)
+    return provider, scanner
 
 
 class Session:
     def __init__(self, journal, settings):
         self.journal, self.cfg = journal, settings
         self.id = uuid4().hex
-        self.provider = MarketDataProvider(settings.seed, settings.scenario, settings.spread)
-        self.scanner = MarketScanner()
+        self.provider, self.scanner = prepare(settings)
         self.model = MODELS[settings.model]()
         self.portfolio = VirtualPortfolio(settings)
         self.broker = PaperExecutionEngine(settings)
@@ -68,8 +72,6 @@ class Session:
         self.errors = self.seq = self.bytes = 0
         self.recent, self.closed, self.markers = deque(maxlen=80), deque(maxlen=40), deque(maxlen=500)
         self.events, self.trades = [], []
-        for _ in range(WARMUP):
-            self.scanner.update(self.provider.next(), self.provider.time)
         self._event("WAIT", "start", f"Sesión iniciada. Se prepararon {WARMUP} minutos sintéticos por activo.")
         self._commit("start", created=ms(datetime.now(UTC)), config=settings.export(), units=UNITS,
                      model=dict(name=self.model.name, version=self.model.version, scope="synthetic",
@@ -249,7 +251,7 @@ class Session:
                 batch = self.provider.next()
                 if any(q.bar.open != opens[a].price or q.spread != opens[a].spread
                        or q.liquidity != opens[a].liquidity for a, q in batch.items()):
-                    return self._invalid_close()
+                    raise ValueError("La apertura no coincide con el cierre recibido.")
                 contexts = self.scanner.update(batch, at+MINUTE)
             except (ValueError, TypeError, AttributeError, KeyError, ArithmeticError):
                 return self._invalid_close()

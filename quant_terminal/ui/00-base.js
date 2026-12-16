@@ -8,7 +8,7 @@ const main = $('#main'), modal = $('#modal');
 const nonce = document.currentScript.nonce;
 const symbols = {BTC:'Bitcoin', ETH:'Ethereum', NEAR:'NEAR Protocol', AVAX:'Avalanche', LINK:'Chainlink'};
 const assets = Object.keys(symbols);
-const names = {home:'Inicio', market:'Mercado', flow:'Order Flow', lab:'Backtesting',
+const names = {home:'Inicio', agent:'Agente IA', market:'Mercado', flow:'Order Flow', lab:'Backtesting',
                research:'Investigaciones', data:'Datos', settings:'Configuración', live:'Monitor en vivo'};
 const intervalNames = {'1m':'1 min', '5m':'5 min', '15m':'15 min', '1h':'1 h', '4h':'4 h', '1d':'1 d'};
 const layerNames = {v:'Volumen', ema:'EMA 20', vwap:'VWAP', oi:'Interés abierto', funding:'Funding', cvd:'CVD', delta:'Delta'};
@@ -22,6 +22,8 @@ const strategies = {
   momentum:['Momentum','Compara el cierre con un precio anterior y un umbral de cambio.'],
 };
 const icons = {
+  agent:'M3 12h4l3-7 4 14 3-7h4M5 5H3v2m16-2h2v2M3 17v2h2m14 0h2v-2',
+  download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
   home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z',
   market:'M5 3v4m0 9v5M3 7h4v9H3zM12 8v3m0 7v2m-2-9h4v7h-4zM19 2v3m0 8v4m-2-12h4v8h-4z',
   flow:'M3 12h2l3-8 4 16 3-12 3 7 2-3h2',
@@ -83,7 +85,7 @@ function num(n, digits=2, compact=false) {
     minimumFractionDigits:short?0:digits, maximumFractionDigits:digits,
     notation:short?'compact':'standard', useGrouping:'always',
   }));
-  return fmts.get(id).format(n);
+  return fmts.get(id).format(n===0?0:n);
 }
 const price = n => num(n, isNum(n) && n<100 ? 4 : 2);
 const pc = (n, digits=2) => isNum(n) ? num(n*100,digits)+' %' : '—';

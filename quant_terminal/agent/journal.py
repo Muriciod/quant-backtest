@@ -15,6 +15,7 @@ from .market import ASSETS
 
 GENESIS = bytes(32)
 INVALID = "El diario no supera la comprobación de integridad."
+READ = "SELECT seq,data,digest,deals,rejects,equity,drawdown,stamp,sealed FROM frames WHERE sid=?"
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS frames (
     sid TEXT NOT NULL, seq INTEGER NOT NULL, data BLOB NOT NULL, digest BLOB NOT NULL,
@@ -45,14 +46,21 @@ def _digest(sid, seq, previous, data):
     return sha256(sid.encode("ascii")+seq.to_bytes(8, "big")+previous+data).digest()
 
 
-def _load(sid, seq, previous, data, digest):
+def _projection(frame):
+    acct = frame["account"]
+    return (len(frame["trades"]), sum(e["action"] == "REJECT" for e in frame["events"]),
+            float(acct["equity"]), float(acct["drawdown"]), frame["time"],
+            frame["state"] in ("stopped", "error"))
+
+
+def _load(sid, seq, previous, data, digest, *projection):
     if digest != _digest(sid, seq, previous, data):
         raise ValueError(INVALID)
     try:
         frame = json.loads(zlib.decompress(data), object_hook=_decode)
     except (zlib.error, ValueError, ArithmeticError) as exc:
         raise ValueError(INVALID) from exc
-    if frame["seq"] != seq:
+    if frame["seq"] != seq or _projection(frame) != projection:
         raise ValueError(INVALID)
     return frame
 
@@ -94,37 +102,31 @@ class TradeJournal:
             if seq != (head[0]+1 if head else 0):
                 raise ValueError("Corte duplicado o intento de saltar registros.")
             digest = _digest(sid, seq, head[1] if head else GENESIS, data)
-            acct = frame["account"]
             self.db.execute("INSERT INTO frames VALUES (?,?,?,?,?,?,?,?,?,?)",
-                            (sid, seq, data, digest, len(frame["trades"]),
-                             sum(e["action"] == "REJECT" for e in frame["events"]),
-                             float(acct["equity"]), float(acct["drawdown"]), frame["time"],
-                             frame["state"] in ("stopped", "error")))
+                            (sid, seq, data, digest, *_projection(frame)))
         return len(data)
 
     def read(self, sid, seq=None):
         _key(sid, 0 if seq is None else seq)
         with self.lock:
-            sql = "SELECT seq,data,digest FROM frames WHERE sid=?"
-            row = (self.db.execute(sql+" ORDER BY seq DESC LIMIT 1", (sid,)) if seq is None else
-                   self.db.execute(sql+" AND seq=?", (sid, seq))).fetchone()
+            row = (self.db.execute(READ+" ORDER BY seq DESC LIMIT 1", (sid,)) if seq is None else
+                   self.db.execute(READ+" AND seq=?", (sid, seq))).fetchone()
             if row is None:
                 raise ValueError("Sesión o corte no disponible.")
-            n, data, digest = row
+            n = row[0]
             previous = self.db.execute("SELECT digest FROM frames WHERE sid=? AND seq=?", (sid, n-1)).fetchone()
             if n and not previous:
                 raise ValueError(INVALID)
-        return _load(sid, n, previous[0] if n else GENESIS, data, digest)
+        return _load(sid, n, previous[0] if n else GENESIS, *row[1:])
 
     def records(self, sid):
         _key(sid)
         with closing(sqlite3.connect(self.path)) as reader:
             previous, expected = GENESIS, 0
-            for seq, data, digest in reader.execute(
-                    "SELECT seq,data,digest FROM frames WHERE sid=? ORDER BY seq", (sid,)):
+            for seq, data, digest, *projection in reader.execute(READ+" ORDER BY seq", (sid,)):
                 if seq != expected:
                     raise ValueError(INVALID)
-                yield _load(sid, seq, previous, data, digest)
+                yield _load(sid, seq, previous, data, digest, *projection)
                 previous, expected = digest, expected+1
             if not expected:
                 raise ValueError("Sesión no disponible.")
@@ -208,9 +210,10 @@ class TradeJournal:
         bars = self.bars(sid, asset, through, length) if asset else []
         if trade:
             bars = [b for b in bars if b["t"] < item["closed"]]
+        header = self.read(sid, 0)
         return dict(event=event or item, trade=item if trade else None, selected=item,
-                    context=ctx, account=decision["account"], config=self.read(sid, 0)["config"],
-                    bars=bars)
+                    context=ctx, account=decision["account"], config=header["config"],
+                    model=header["model"], bars=bars)
 
     def curve(self, sid, seq):
         _key(sid, seq)
@@ -228,15 +231,20 @@ class TradeJournal:
         folder.mkdir(exist_ok=True)
         path = folder / f"demo-{sid}-{uuid4().hex[:10]}.{fmt}"
         tmp = path.with_suffix(".part")
-        with tmp.open("x", encoding="utf-8-sig" if fmt == "csv" else "utf8", newline="") as file:
-            if fmt == "json":
-                file.write('{"session":'+_json(sid)+',"frames":[')
-                for frame in self.records(sid):
-                    file.write(("," if frame["seq"] else "")+_json(frame))
-                file.write("]}")
-            else:
-                _csv(file, sid, self.records(sid))
-        tmp.rename(path)
+        file = tmp.open("x", encoding="utf-8-sig" if fmt == "csv" else "utf8", newline="")
+        try:
+            with file:
+                if fmt == "json":
+                    file.write('{"session":'+_json(sid)+',"frames":[')
+                    for frame in self.records(sid):
+                        file.write(("," if frame["seq"] else "")+_json(frame))
+                    file.write("]}")
+                else:
+                    _csv(file, sid, self.records(sid))
+            tmp.rename(path)
+        except Exception:
+            tmp.unlink(missing_ok=True)
+            raise
         return path
 
 

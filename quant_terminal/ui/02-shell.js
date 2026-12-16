@@ -1,4 +1,12 @@
 const glossary = {
+  'Agente IA':'La simulación admite una regla determinista y un modelo estadístico local. Solo el segundo aprende de ejemplos sintéticos. Ambos respetan los mismos límites.',
+  'Stop':'Límite para intentar salir si el precio se mueve en contra. Un salto o la falta de liquidez pueden aumentar la pérdida.',
+  'Objetivo':'Nivel previsto para intentar salir a favor. El beneficio potencial supone alcanzarlo y poder ejecutar.',
+  'ATR':'Media del rango verdadero de 14 minutos cerrados. Incluye la distancia al cierre anterior.',
+  'Long':'Posición larga. Gana en bruto si el precio sube desde la entrada.',
+  'Short':'Posición corta. Gana en bruto si el precio baja desde la entrada.',
+  'Exposición':'Importe de las posiciones simuladas al precio de marca. Se suman ambos sentidos sin compensarlos.',
+  'Brier':'Error cuadrático medio entre la probabilidad de subida y lo que sucedió. Un valor menor indica menos error para ese evento y esa muestra.',
   'Vela':'Resume un período con cuatro precios. La mecha marca el mínimo y el máximo. El cuerpo une la apertura y el cierre.',
   'Perpetuo':'Contrato que sigue a un activo y no tiene fecha de vencimiento. Su precio puede diferir del de contado.',
   'Contado':'Mercado del activo en sí. Las series de contado se registran por separado de los contratos perpetuos.',
@@ -72,7 +80,7 @@ function chromeUI() {
   const item = key=>`<button class="nav-item" aria-label="${names[key]}" title="${names[key]}" data-go="${key}" ${view===key?'aria-current="page"':''}>${icon(key,20)}<span>${names[key]}</span></button>`;
   $('#sidebar').innerHTML = `<button class="brand" aria-label="Quant Terminal · Inicio" data-go="home">${logo}<span>Quant <b>Terminal</b></span></button>
     <nav aria-label="Principal">
-      ${item('home')}${item('market')}${item('flow')}${item('lab')}${item('research')}${item('data')}
+      ${item('home')}${item('agent')}${item('market')}${item('flow')}${item('lab')}${item('research')}${item('data')}
       <hr>${item('live')}
     </nav>
     <div class="side-foot">
@@ -83,10 +91,12 @@ function chromeUI() {
   const theme = prefs.theme==='dark';
   $('#bar').innerHTML = `<span class="breadcrumb">${names[view]}</span>
     <button type="button" class="find" data-do="find" title="Buscar · Ctrl+K" aria-label="Buscar en Quant Terminal">${icon('search',16)}<span>Buscar</span><kbd>Ctrl K</kbd></button>
-    <span class="spacer"></span>${choices({simple:'Simple',advanced:'Avanzado'},prefs.mode,'mode','Nivel de experiencia')}
+    <span class="spacer"></span><div hidden class="row" id="aiBadge"></div>
+    ${choices({simple:'Simple',advanced:'Avanzado'},prefs.mode,'mode','Nivel de experiencia')}
     <div class="vline"></div>${ibtn(theme?'Tema claro':'Tema oscuro','theme',theme?'sun':'moon')}
     ${btn('<span>Ayuda</span>','glossary','help','ghost help','aria-label="Abrir glosario" title="Glosario · F1"')}`;
   updateService();
+  aiBadge();
 }
 function updateService() {
   const status = activeStatus;
