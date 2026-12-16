@@ -1,5 +1,7 @@
 # Quant Terminal 0.26.0 · Autonomous AI Paper Trader
 
+[Commit de implementación verificado en main](https://github.com/Muriciod/quant-backtest/commit/507e375f05065a7a5bed3547f27041306e4006d9) · `507e375f05065a7a5bed3547f27041306e4006d9` · 838 pruebas aprobadas.
+
 16 de diciembre de 2026 · Windows x64 · [Base 0.25.0](https://github.com/Muriciod/quant-backtest/commit/53c2fb05f86f0cd00be47d2b9d736c566f62bd1a) · Rama de trabajo `quant-0260` · Rama principal `main`
 
 **Para probarlo**, abrí `dist\QuantTerminal\QuantTerminal.exe` con doble clic. Elegí **Agente IA → Demostración → Iniciar**. Podés minimizar la ventana, consultarla desde otra sección y detener la sesión. En **Sesiones** queda el registro local, incluso después de cerrar el programa.
