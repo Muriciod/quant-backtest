@@ -2,7 +2,7 @@
 
 **Decisión — archivar CSM-01.** Comprar el quintil fuerte y vender el débil dio **+1,32 puntos básicos diarios** después de costos y funding en el ejercicio hipotético. Su intervalo exploratorio del 95 % va de **−2,43 a +5,41 pb**. La relación entre el ranking y el rendimiento posterior fue negativa en cuatro de cinco años. El aporte de 2020 supera el de toda la muestra. La evidencia no justifica desarrollar un motor de carteras.
 
-[Gráfico interactivo](momentum-0.12.0.html) · [Protocolo previo](protocolo-0.12.0.md) · [Decisión y cobertura](../results/momentum-0.12.0/audit.json) · [Fichas de BTC, ETH, NEAR, AVAX y LINK](activos-0.12.0.md) · [Reproducción](../README.md#reproducir-y-verificar-sin-red)
+[Gráfico interactivo](momentum-0.12.0.html) · [Protocolo previo](protocolo-0.12.0.md) · [Decisión y cobertura](../results/momentum-0.12.0/audit.json) · [Fichas de BTC, ETH, NEAR, AVAX y LINK](activos-0.12.0.md) · [Reproducción](../TECHNICAL_GUIDE.md#reproducir-y-verificar-sin-red)
 
 ## Qué se estudió
 

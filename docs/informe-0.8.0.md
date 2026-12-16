@@ -133,4 +133,4 @@ La suite pasó de 192 a 206 pruebas. Antes de modificar código se ejecutó el v
 
 En la primera presentación semestral, la columna de PnL realizado arrastraba los períodos previos. Se corrigió tomando la diferencia de saldos realizados y se añadió una regresión con un semestre vacío. Las órdenes, operaciones y comparaciones globales permanecieron idénticas byte por byte. Las carpetas preliminares `economics-*` se conservan fuera de la publicación. Los ocho archivos oficiales coinciden con su réplica.
 
-[Registro y huellas](../results/trade-economics-0.8.0/registration.json) · [Órdenes y rechazos](../results/trade-economics-0.8.0/orders.csv) · [Operaciones](../results/trade-economics-0.8.0/trades.csv) · [Semestres](../results/trade-economics-0.8.0/periods.csv) · [Reproducción](../README.md)
+[Registro y huellas](../results/trade-economics-0.8.0/registration.json) · [Órdenes y rechazos](../results/trade-economics-0.8.0/orders.csv) · [Operaciones](../results/trade-economics-0.8.0/trades.csv) · [Semestres](../results/trade-economics-0.8.0/periods.csv) · [Reproducción](../TECHNICAL_GUIDE.md)

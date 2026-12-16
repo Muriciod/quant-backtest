@@ -86,7 +86,7 @@ No se acredita compatibilidad con ninguna empresa. Faltan programa, fase y regla
 
 ## Verificación y archivos
 
-[Instrucciones de réplica](../README.md) · [Corrida](../results/funding-0.10.0/) · [Réplica](../results/funding-replica-0.10.0/)
+[Instrucciones de réplica](../TECHNICAL_GUIDE.md) · [Corrida](../results/funding-0.10.0/) · [Réplica](../results/funding-replica-0.10.0/)
 
 - `calendar.csv` identifica cada tasa por símbolo y slot. Estados warmup, boundary, overlap, ordinary, matched y unmatched. Un falso en event_ok o control_ok indica falta de marca de cobro en el recorrido común. Un vacío indica que no correspondía calcularlo.
 - `positions.csv` contiene 654 resultados para 109 orígenes (77 eventos y 32 controles), dos lados y tres horizontes. `funding.csv` y `marks.csv` almacenan cada recorrido de 24 h una vez por lado con 654 flujos y 5.232 cierres en total. Unir por symbol, event, role, origin y side. Filtrar por el intervalo de la posición antes de sumar. Importes en USDT. `summary.csv` y `primary.csv` usan pb para resultados y fracciones para frecuencia y potencia.

@@ -114,7 +114,7 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 
 - [Preflight, auditoría y pruebas breves](docs/informe-0.20.0.md) implementados. El preflight aprobó tras la corrección autorizada del reloj. El arranque de 24 horas quedó bloqueado por una muestra de Binance fuera de tolerancia.
 
-- Confirmar la estabilidad de la comprobación temporal de Binance para el [piloto de 24 horas](README.md#reloj-de-windows-y-piloto-de-24-horas-pendiente). Medir renovaciones, errores de red, financiación y recursos bajo actividad variable. Evaluar derivados columnares cuando haya una consulta recurrente con costo integral medible. [Auditoría de herramientas](docs/tooling-audit.md).
+- Confirmar la estabilidad de la comprobación temporal de Binance para el [piloto de 24 horas](TECHNICAL_GUIDE.md#reloj-de-windows-y-piloto-de-24-horas-pendiente). Medir renovaciones, errores de red, financiación y recursos bajo actividad variable. Evaluar derivados columnares cuando haya una consulta recurrente con costo integral medible. [Auditoría de herramientas](docs/tooling-audit.md).
 
 - La campaña de 181 días queda pendiente de estabilidad, [capacidad y copias](docs/almacenamiento-0.20.0.md). El calendario conserva los días ausentes y el mínimo de 90 días comunes completos con cobertura y potencia registradas. NEAR, AVAX y LINK siguen como prioridades para futuras ampliaciones. [Registro prospectivo](docs/protocolo-0.18.0.md).
 

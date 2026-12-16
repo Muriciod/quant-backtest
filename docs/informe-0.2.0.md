@@ -44,7 +44,7 @@ Se compararon los tiempos, precios y cantidades de 12 ejecuciones. También se c
 
 La auditoría inicial ejecutó las 55 pruebas de 0.1.0. La suite de 0.2.0 pasó 69 pruebas en Python 3.11.8, con 90 % de cobertura combinada de sentencias y ramas. Las pruebas de red usan respuestas simuladas. Cubren caché incremental, reintentos, respaldo diario, duplicados, huecos, cambio de unidad, cierre incompleto, corrupción de ZIP y CSV, determinismo del catálogo y backtests desde un manifiesto. Al repetir las 24 corridas con los TOML publicados, los 192 archivos generados coincidieron byte a byte.
 
-Para reproducir el informe, ejecutá `python research/run_020.py --output results/historical-0.2.0-replay` con el entorno del proyecto. Cada TOML en `results/historical-0.2.0/configs/` también se puede correr individualmente con `quant-backtest backtest`. La [guía de instalación y CLI](../README.md) incluye los comandos completos.
+Para reproducir el informe, ejecutá `python research/run_020.py --output results/historical-0.2.0-replay` con el entorno del proyecto. Cada TOML en `results/historical-0.2.0/configs/` también se puede correr individualmente con `quant-backtest backtest`. La [guía de instalación y CLI](../TECHNICAL_GUIDE.md) incluye los comandos completos.
 
 ## Límites y trabajo pendiente
 

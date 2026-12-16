@@ -2,7 +2,7 @@
 
 **Publicación verificada.** Tras el push de la versión, GitHub y el clon local coincidieron en main en [14b9159b3535118db8f98c44e4246a6e78caf8f9](https://github.com/Muriciod/quant-backtest/commit/14b9159b3535118db8f98c44e4246a6e78caf8f9) antes de registrar esta constancia.
 
-**Decisión del 15/12/2026.** Mantener el piloto técnico. RESEARCH conservó todos los eventos L2 y reprodujo los 180 cortes técnicos del piloto de referencia. Redujo el archivo un 75,62 % con pérdida explícita de granularidad de bookTicker. El reloj local falló las comprobaciones. Queda pendiente el [piloto de 24 horas](../README.md#reloj-de-windows-y-piloto-de-24-horas-pendiente), sujeto además a autorización. No se inició la campaña.
+**Decisión del 15/12/2026.** Mantener el piloto técnico. RESEARCH conservó todos los eventos L2 y reprodujo los 180 cortes técnicos del piloto de referencia. Redujo el archivo un 75,62 % con pérdida explícita de granularidad de bookTicker. El reloj local falló las comprobaciones. Queda pendiente el [piloto de 24 horas](../TECHNICAL_GUIDE.md#reloj-de-windows-y-piloto-de-24-horas-pendiente), sujeto además a autorización. No se inició la campaña.
 
 ## Auditoría
 
@@ -75,7 +75,7 @@ El [diagnóstico de Windows](https://learn.microsoft.com/en-us/windows-server/ne
 
 Para Binance se estima servidor menos punto medio UTC del GET y se mide el RTT con perf_counter_ns. La medición de 0.18.0 fue +833,8 ms con RTT 448,5 ms. En el último control fueron +878,955, +880,191 y +873,190 ms con RTT 457,807, 463,282 y 447,847 ms. La asimetría, TLS y las colas pueden sesgar el punto medio. No corregir recepciones ni interpretar recepción menos E como latencia de ejecución.
 
-Como precaución operativa se exigen tres mediciones con desfase absoluto ≤ 100 ms, RTT positivo ≤ 500 ms y diferencia entre intervalos UTC y monotónico ≤ 50 ms. Se comprueba cada cinco minutos durante la captura. La marca temporal del derivado caduca a 310 s y falta ante un error. Un salto mayor a 50 ms o una pausa mayor a dos segundos corta el tramo. Un retroceso detiene la sesión. No se rellenan los huecos. Estos controles no cambian los criterios registrados. [Pasos de sincronización](../README.md#reloj-de-windows-y-piloto-de-24-horas-pendiente).
+Como precaución operativa se exigen tres mediciones con desfase absoluto ≤ 100 ms, RTT positivo ≤ 500 ms y diferencia entre intervalos UTC y monotónico ≤ 50 ms. Se comprueba cada cinco minutos durante la captura. La marca temporal del derivado caduca a 310 s y falta ante un error. Un salto mayor a 50 ms o una pausa mayor a dos segundos corta el tramo. Un retroceso detiene la sesión. No se rellenan los huecos. Estos controles no cambian los criterios registrados. [Pasos de sincronización](../TECHNICAL_GUIDE.md#reloj-de-windows-y-piloto-de-24-horas-pendiente).
 
 En 0.18.0 BTC tenía 86 cortes con libro. En los 16 sin banda bilateral faltó el lado vendedor. Su borde fijo de 45.018,90 quedó a solo 4,21 pb del medio en el peor corte. El comprador siempre alcanzó al menos 30,20 pb. ETH alcanzó como mínimo 57,98 pb del lado vendedor y 82,12 del comprador. El desplazamiento del medio respecto del alcance inicial explica la diferencia observada sin pérdida de secuencia. Los otros cuatro cortes de BTC y cinco de ETH fueron arranque.
 

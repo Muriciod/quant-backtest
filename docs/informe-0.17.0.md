@@ -4,7 +4,7 @@
 
 **Decisión científica · piloto técnico, sin evaluación predictiva.** Se reconstruyeron los primeros diez minutos del 1 de junio de 2024 UTC para BTCUSDT y ETHUSDT. Hubo una sola fecha común parcial, un sábado y primero de mes. No se cumple el mínimo de 90 días comunes completos del [protocolo L2I-01](protocolo-0.17.0.md). No se calcularon retornos, ventajas, significación ni P&L. No hay conclusión a favor o en contra del desequilibrio. OFA-01 y FPR-01 permanecen archivadas. Todo 2025 sigue reservado.
 
-[Reproducir el panel](../README.md#reproducir-l2i-01) · [Inventario con SHA-256](../results/l2-0.17.0/inventory.csv) · [Calidad por contrato](../results/l2-0.17.0/quality.json) · [Motor](../src/quant_backtest/l2.py) · [Lector y visor](../research/pilot_0170.py)
+[Reproducir el panel](../TECHNICAL_GUIDE.md#reproducir-l2i-01) · [Inventario con SHA-256](../results/l2-0.17.0/inventory.csv) · [Calidad por contrato](../results/l2-0.17.0/quality.json) · [Motor](../src/quant_backtest/l2.py) · [Lector y visor](../research/pilot_0170.py)
 
 ## Auditoría y registro
 

@@ -4,7 +4,7 @@
 
 **Decisión científica.** L2I-01 continúa en piloto técnico. Los archivos son útiles para auditar la ingesta y reconstruir secuencias. El reloj local presenta desfase y la cobertura bilateral resulta insuficiente para iniciar una evaluación. El 15 de diciembre de 2026 queda fuera de la ventana prospectiva. No se calcularon retornos, correlaciones futuras, P&L ni eficacia. Todo 2025 sigue reservado. Sin órdenes, credenciales, aprendizaje automático ni suscripciones contratadas.
 
-[Inicio y control](../README.md#captura-en-vivo--0180) · [Código](../research/live.py) · [Sincronización](../research/live_book.py) · [Almacenamiento](../research/live_store.py) · [Pruebas](../tests/test_live.py)
+[Inicio y control](../TECHNICAL_GUIDE.md#piloto-breve-y-control) · [Código](../research/live.py) · [Sincronización](../research/live_book.py) · [Almacenamiento](../research/live_store.py) · [Pruebas](../tests/test_live.py)
 
 ## Auditoría y registro previo
 

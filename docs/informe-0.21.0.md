@@ -95,6 +95,6 @@ El [balance económico](economia-0.21.0.md) determina **C** porque incluso el l�
 
 ## Reproducción
 
-Python 3.11.8, NumPy 2.4.6 y Pandas 3.1.2. Se consultó Context7 sobre las ventanas de Pandas. Las variables excluyen la apertura de entrada y la escala excluye la hora del evento. Para las rutas y comandos véase [README](../README.md#cross-market-lead-lag-research--0210). El [preflight](../results/leadlag-0.21.0/preflight.json) identifica fuentes, versiones y hashes. La traza local de 8.972 filas se genera como `events.csv` y su SHA-256 figura en la decisión.
+Python 3.11.8, NumPy 2.4.6 y Pandas 3.1.2. Se consultó Context7 sobre las ventanas de Pandas. Las variables excluyen la apertura de entrada y la escala excluye la hora del evento. Para las rutas y comandos véase la [guía técnica](../TECHNICAL_GUIDE.md#cross-market-lead-lag-research--0210). El [preflight](../results/leadlag-0.21.0/preflight.json) identifica fuentes, versiones y hashes. La traza local de 8.972 filas se genera como `events.csv` y su SHA-256 figura en la decisión.
 
 La réplica en directorio nuevo coincidió byte por byte en los ocho archivos y el SVG. Un control independiente releyó los importes decimales del CSV horario, localizó pagos por búsqueda binaria y contrastó las 8.972 filas de bruto, comisión, funding y ambos netos a menos de 10⁻⁸ pb, con 1.300 incidencias de pago. En la revisión se corrigió el orden de conversión del exceso para efectuar la resta en Decimal antes del análisis estadístico. Solo cambiaron decimales por debajo de 10⁻¹³ pb, sin cambiar la decisión.
