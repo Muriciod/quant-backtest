@@ -9,7 +9,6 @@ import pytest
 from quant_terminal.agent.analytics import PerformanceAnalytics
 from quant_terminal.agent.execution import Settings
 from quant_terminal.agent.journal import TradeJournal
-from quant_terminal.agent.market import ASSETS, MarketDataProvider, MINUTE, ms
 from quant_terminal.agent.models import Proposal
 from quant_terminal.agent.session import Session
 
@@ -89,7 +88,7 @@ def test_all_attempts_can_be_rejected_and_reasons_preserved(journal, params, cod
     rejected = events(rows, "REJECT")
     assert rejected and all(e["code"] == code and e["estimate"] for e in rejected)
     last = s.stop()
-    assert last["account"]["equity"] == 10000 and not last["positions"]
+    assert last["account"]["equity"] == params.get("capital", 10000) and not last["positions"]
     assert last["stats"]["rejections"][code] == len(rejected)
 
 
@@ -252,3 +251,117 @@ def test_perf_conventions_no_optimistic_denominators():
     assert result["profit_factor"] == 3.5 and result["expectancy"] == pytest.approx(20/7)
     assert (result["win_streak"], result["loss_streak"], result["mean_duration"]) == (2, 3, 4)
     assert result["average_win"] == pytest.approx(28/3) and result["average_loss"] == pytest.approx(-8/3)
+
+
+def test_csv_execution_context_never_uses_the_new_bars_close(journal):
+    s = start(journal)
+    for _ in range(24):
+        s.step()
+    s.stop()
+    with journal.export(s.id, "csv").open(encoding="utf-8-sig", newline="") as file:
+        fills = [row for row in csv.DictReader(file) if row["phase"] == "fill"]
+    assert fills
+    assert all(json.loads(row["context"])["time"] <= int(row["utc_ms"]) for row in fills)
+
+
+def test_prior_snapshot_is_frozen_when_a_foreign_policy_attempts_to_rewrite_it(journal):
+    s = start(journal)
+    def attack(ctx):
+        ctx.frames["1m"]["confirmed"]["h"] = -1
+        return Proposal("WAIT", "Nada.")
+    s.model.decide = attack
+    frame = s.step()
+    assert all(c["frames"]["1m"]["confirmed"]["h"] > 0 for c in frame["contexts"].values())
+
+
+def test_full_chain_detects_corruption_and_does_not_publish_broken_export(journal):
+    s = start(journal)
+    for _ in range(5):
+        s.step()
+    s.stop()
+    with sqlite3.connect(journal.path) as db:
+        db.execute("DROP TRIGGER no_update")
+        db.execute("UPDATE frames SET data=x'00' WHERE sid=? AND seq=2", (s.id,))
+    with pytest.raises(ValueError, match="integridad"):
+        journal.verify(s.id)
+    with pytest.raises(ValueError, match="integridad"):
+        journal.export(s.id, "json")
+    assert not list(journal.path.parent.rglob("*.json"))
+
+
+def test_gap_settlement_precedes_decisions_and_closes_at_actual_open(journal):
+    s = start(journal)
+    for _ in range(50):
+        frame = s.step()
+        if frame["positions"]:
+            break
+    asset = frame["positions"][0]["asset"]
+    op = s.provider.openings()[asset]
+    s.provider._open[asset] = replace(op, price=op.price*D(".95"))
+    s.provider.paths[asset].price = op.price*D(".95")
+    current = s.step()
+    exit_event = next(e for e in current["events"] if e["action"] == "EXIT")
+    assert exit_event["time"] == frame["time"]
+    assert current["trades"][0]["exit_reason"] == "gap"
+    assert current["trades"][0]["duration"] == frame["positions"][0]["duration"]
+
+
+def test_cannot_append_to_a_sealed_session_or_skip_a_frame(journal):
+    session = start(journal)
+    with pytest.raises(ValueError):
+        journal.append(session.id, session.last | {"seq": 2})
+    last = session.stop()
+    with pytest.raises(ValueError):
+        journal.append(session.id, last | {"seq": last["seq"]+1})
+    assert journal.read(session.id) == last
+
+
+def test_invalid_close_preserves_only_the_last_confirmed_account(journal, monkeypatch):
+    s = start(journal)
+    for _ in range(40):
+        prior = s.step()
+        if s.pending:
+            break
+    assert s.pending
+    original = s.provider.next
+    def broken():
+        batch = original()
+        batch.pop("ETH")
+        return batch
+    monkeypatch.setattr(s.provider, "next", broken)
+    failed = s.step()
+    assert failed["state"] == "error" and failed["problem"] == "data"
+    assert failed["account"] == prior["account"] and failed["positions"] == prior["positions"]
+    assert failed["time"] == prior["time"] and failed["contexts"] == prior["contexts"]
+    assert not any(e["phase"] == "fill" for e in failed["events"])
+    assert journal.read(s.id) == failed
+    with pytest.raises(ValueError):
+        s.resume()
+
+
+def test_exit_with_insufficient_liquidity_remains_protected_until_a_fill(journal):
+    s = start(journal, duration=2)
+    for _ in range(30):
+        f = s.step()
+        if f["positions"]:
+            break
+    asset = f["positions"][0]["asset"]
+    op = s.provider.openings()[asset]
+    s.provider._open[asset] = replace(op, liquidity=D(1))
+    failed = s.step()
+    assert any(e.get("code") == "invalidated" for e in failed["events"])
+    assert next(p for p in failed["positions"] if p["asset"] == asset)["stop"] == f["positions"][0]["stop"]
+    recovered = s.step()
+    assert sum(t["asset"] == asset for t in recovered["trades"]) == 1
+    assert all(p["asset"] != asset for p in recovered["positions"])
+
+
+def test_terminal_balance_matches_all_independent_cost_columns(journal):
+    s = start(journal, seed=27, scenario="volatile", fee=5, slippage=2, spread=3)
+    for _ in range(85):
+        f = s.step()
+        acct = f["account"]
+        assert abs(acct["equity"]-acct["initial"]-acct["realized"]-acct["unrealized"]) < D("1e-19")
+        assert abs(acct["gross"]-acct["net"]-acct["fees"]-acct["slippage"]
+                   -acct["spread"]+acct["funding"]) < D("1e-19")
+    assert s.stop()["account"]["closed"] > 0

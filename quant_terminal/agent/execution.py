@@ -149,15 +149,22 @@ class PositionManager:
             return self.leg.fund(at, FUNDING, self.mark)
         return ZERO
 
-    def trigger(self, bar):
+    def at_open(self, price):
         e = self.estimate
         side, stop, target = e["side"], e["stop"], e["target"]
         if self.pending_exit:
-            return bar.open, self.pending_exit
-        if side*(bar.open-stop) <= 0:
-            return bar.open, "gap"
-        if side*(bar.open-target) >= 0:
+            return price, self.pending_exit
+        if side*(price-stop) <= 0:
+            return price, "gap"
+        if side*(price-target) >= 0:
             return target, "target_gap"
+        return None
+
+    def trigger(self, bar):
+        if gap := self.at_open(bar.open):
+            return gap
+        e = self.estimate
+        side, stop, target = e["side"], e["stop"], e["target"]
         hit_stop = bar.low <= stop if side == 1 else bar.high >= stop
         hit_target = bar.high >= target if side == 1 else bar.low <= target
         if hit_stop:
