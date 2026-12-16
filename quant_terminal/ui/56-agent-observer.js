@@ -11,6 +11,8 @@ function aiPublic(s) {
     return;
   }
   const active=running(s);
+  if(!active) activeStatus=null;
+  updateService(s);
   if(!$('#agentObserver')) {
     selectedSeconds=active?s.seconds:prefs.seconds;
     root.innerHTML=`<div id="agentObserver" class="stack">

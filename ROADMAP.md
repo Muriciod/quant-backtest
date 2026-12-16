@@ -145,6 +145,13 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 - Mantener la compatibilidad con los archivos originales y repetir las pruebas de la distribución al actualizar el motor, el puente o los recursos. Próximas comprobaciones de producto entre equipos con distintas escalas físicas de pantalla y tecnologías de asistencia. Considerar firma del ejecutable si se amplía su distribución.
 - Mantener la pausa científica de 0.24.0. El uso cotidiano de la interfaz no habilita evaluaciones sobre históricos, una captura prolongada ni la campaña de L2I-01. OI-01 continúa sin retornos posteriores. Todo 2025 sigue reservado.
 
+## 0.26.0 · Autonomous AI Paper Trader
+
+- [Agente IA](docs/ai-trader-user-guide.md) con sesión local independiente de Codex, cinco mercados ficticios, seis escenarios, reglas de referencia y regresión logística sintética. El filtro de riesgo es obligatorio para los dos motores.
+- [Diario y contabilidad](docs/ai-trader-architecture.md) por sesión, explicación al corte original, resultados brutos y netos, exportación y recuperación sin reanudación. [Pruebas y QA](docs/ai-trader-validation.md) e [informe de distribución](docs/informe-0.26.0.md).
+- Mantener Observador descriptivo. Una evaluación prospectiva sobre mercados reales requiere una hipótesis elegible, protocolo y autorización previos, calidad, presupuesto y potencia suficientes. No hay candidato autorizado. Siguen vigentes la reserva de 2025, la pausa de OI-01 y la separación de L2I-01.
+- Próximas comprobaciones de producto en otros equipos Windows, distintas densidades físicas de pantalla y tecnologías de asistencia. Antes de modelar límites o ejecuciones parciales, exigir evidencia de capacidad y cola. Mantener cualquier ampliación científica separada de la demostración.
+
 ## Criterios para investigaciones posteriores
 
 - Para una hipótesis independiente, registrar primero el mecanismo, el calendario, la incertidumbre, los costos y la regla de decisión. El signo inverso de CSM-01 y los regímenes que rindieron mejor ya se observaron y no son pruebas independientes.

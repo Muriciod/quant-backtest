@@ -123,7 +123,10 @@ function aiExplanation(d) {
       ${aiEstimate(x)}`:''}
     ${r.seq!==e.seq?`<div class="ai-proof ${r.action}"><b>Registro posterior · ${when(r.time)}</b><p>${esc(r.reason)} ${isNum(r.price)?'Precio de ejecución '+price(r.price)+' USDT.':''} ${isNum(r.net)?'PnL neto '+signed(r.net)+' USDT.':''}</p></div>
       ${r.estimate?`<details><summary>Segunda comprobación en la apertura</summary>${aiEstimate(r.estimate)}</details>`:''}`:''}
-    ${c?`<details ${advanced()?'open':''}><summary>Variables al decidir</summary>${aiFeatures(c)}${aiFrames(c)}</details>`:''}
+    ${c?`<details><summary>Gráfico hasta la decisión</summary>
+      <div class="between wrap"><small>Hasta ${when(c.time)} · 1 min</small><small id="signalCursor"></small></div>
+      <div class="canvas-wrap" id="signalPlot"></div>
+      </details><details ${advanced()?'open':''}><summary>Variables al decidir</summary>${aiFeatures(c)}${aiFrames(c)}</details>`:''}
     <small>Registro #${e.seq}.${e.index}${e.trade?' · '+esc(e.trade):''} · Los valores del contexto terminan en el corte de decisión.</small>
     </div>`;
 }
@@ -135,6 +138,23 @@ async function aiDetail(b,trade) {
   ai.detailChart=null;
   if(!trade) {
     dialog('¿Por qué tomó esta decisión?',aiExplanation(d),'ai-dialog',btn('Entendido','close','','primary'));
+    const plot=$('#signalPlot');
+    if(plot&&d.bars.length) {
+      const section=plot.closest('details');
+      section.ontoggle=()=>{
+        if(!plot.isConnected) return;
+        ai.detailChart?.destroy();
+        ai.detailChart=null;
+        plot.replaceChildren();
+        if(!section.open) return;
+        plot.innerHTML='<canvas id="signalChart" tabindex="0" aria-label="Cierres anteriores y vela de la decisión"></canvas>';
+        ai.detailChart=candleChart($('#signalChart'),{
+          data:{bars:d.bars,index:d.bars.length-1,step_ms:60000},causal:true,layers:['ema','v'],
+          inspect:r=>{if($('#signalCursor')) $('#signalCursor').textContent=`Cierre ${time(r.t+60000)} UTC · ${price(r.c)}`;}
+        });
+        section.scrollIntoView({block:'nearest'});
+      };
+    }
     return;
   }
   const t=d.trade;
@@ -155,7 +175,7 @@ async function aiDetail(b,trade) {
   ai.detailChart=candleChart($('#tradeChart'),{
     data:{bars:d.bars,index:d.bars.length-1,step_ms:60000},causal:true,layers:['ema','v'],
     markers,levels:aiLevels(t,t.closed),count:d.bars.length,
-    inspect:r=>{if($('#tradeCursor')) $('#tradeCursor').textContent=`${aiStamp(r.t)} UTC · Cierre ${price(r.c)}`;}
+    inspect:r=>{if($('#tradeCursor')) $('#tradeCursor').textContent=`Cierre ${aiStamp(r.t+60000)} UTC · ${price(r.c)}`;}
   });
 }
 actions.agentWhy=b=>pending(b,()=>aiDetail(b,false));

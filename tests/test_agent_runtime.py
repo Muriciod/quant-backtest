@@ -159,3 +159,16 @@ def test_last_account_always_appears_at_the_end_of_decimated_charts(app):
         stopped["time"], stopped["account"]["equity"], stopped["account"]["drawdown"]]
     archived = call(app, "archive", id=stopped["id"], asset="BTC")
     assert archived["curve"][-1] == stopped["curve"][-1]
+
+
+def test_reopen_checks_even_unsampled_early_frames(app):
+    with app.agent.cv:
+        sid = call(app, "start", mode="demo", config={"scenario": "quiet"})["id"]
+        for _ in range(125):
+            app.agent.session.step()
+        call(app, "stop")
+    with app.agent.journal.db as db:
+        db.execute("DROP TRIGGER no_update")
+        db.execute("UPDATE frames SET equity=14 WHERE sid=? AND seq=2", (sid,))
+    damaged = app.call("agent_archive", {"id": sid, "asset": "ETH"})
+    assert not damaged["ok"] and "integridad" in damaged["error"]

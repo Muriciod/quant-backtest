@@ -9,6 +9,9 @@
 #aiBadge .icon { color:var(--sell); }
 #aiNotice { color:var(--teal); font-size:.9rem; }
 #aiNotice:empty { display:none; }
+#aiLatest { padding:0; font-size:.84rem; gap:5px; min-height:1.25rem; }
+#aiLatest svg { width:14px; height:14px; }
+.ai-feed>.between { flex-wrap:wrap; }
 @media(max-width:1200px) { #aiBadgeLink span { display:none; } }
 @media(max-width:870px) { #aiBadgeLink b { display:none; } }
 @media(max-height:580px) { .agent-top { position:relative; } }

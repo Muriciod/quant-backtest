@@ -7,11 +7,30 @@
 1. Si recibiste un ZIP, hacé clic derecho, elegí **Extraer todo** y abrí la carpeta **QuantTerminal**. Dejá la carpeta `_internal` junto al programa.
 2. Hacé doble clic en **QuantTerminal.exe**. El nombre puede aparecer sin la terminación .exe.
 3. Elegí **Simple**. Marcá las monedas que quieras ver en Inicio. Podés cambiar la selección después.
-4. Elegí **Ver demostración** para practicar, **Ir al inicio** para recorrer la aplicación u **Omitir** para usar los valores iniciales.
+4. Elegí **Agente IA** para observar una simulación autónoma, **Backtesting** para probar una regla paso a paso, **Ir al inicio** para recorrer la aplicación u **Omitir** para usar los valores iniciales.
 
 Si ya tenés la carpeta del proyecto, podés abrir directamente `dist\QuantTerminal\QuantTerminal.exe`. Para crear un acceso directo en Windows, hacé clic derecho sobre ese archivo y elegí **Mostrar más opciones → Enviar a → Escritorio**.
 
-## Un primer ejercicio de dos minutos
+## Iniciar y detener el Agente IA
+
+1. Abrí **Agente IA → Demostración**. El panel muestra 72 velas de un minuto por moneda. Son precios sintéticos, con un reloj ficticio en enero de 2000. Todavía no hay una sesión activa.
+2. Para empezar, dejá **Canal de Donchian · reglas** y el escenario **Mixto**. En **Configurar** podés revisar el capital virtual, la semilla y los límites. Los valores iniciales son un ejemplo de uso.
+3. Pulsá **Iniciar**. El agente evalúa cinco mercados al cierre de cada minuto simulado. **1 min/s** intenta reproducir un minuto por segundo de reloj. Podés elegir un ritmo más rápido antes de empezar. Una propuesta puede rechazarse incluso después de aparecer en pantalla.
+4. Elegí una moneda para fijar el gráfico. En **Análisis** podés consultar la última vela cerrada de cada escala. La columna de avance cuenta minutos de la siguiente vela. El triángulo señala una entrada y el rombo una salida. Hay zoom, arrastre y flechas del teclado.
+5. Pulsá una fila de **Actividad del agente** o **¿Por qué tomó esta decisión?**. Podés abrir el gráfico hasta el momento de la decisión. **Avanzado** despliega las variables, sus unidades y su disponibilidad. **Ver recientes** vuelve a los registros nuevos si estabas leyendo otros.
+6. En **Posiciones** revisá el tiempo, el riesgo restante, los costos y los niveles de salida. **Límites** muestra el riesgo en el momento de abrir la consulta. La configuración queda fija mientras corre la sesión.
+7. **Pausar** congela el reloj, las propuestas y la cartera. **Reanudar** continúa la misma sesión si el riesgo lo permite. Al minimizar la ventana el motor sigue trabajando mientras Windows esté activo. Al cambiar de sección podés regresar al agente o detenerlo desde la barra superior.
+8. **Detener** cancela propuestas e intenta cerrar las posiciones con costos. Si la capacidad disponible no alcanza, el diario conserva la posición sin inventar una salida. Al cerrar la ventana durante una sesión podés cancelar el cierre o confirmar la parada.
+9. **Historial** muestra las operaciones cerradas con su gráfico. **Diario** incluye esperas y rechazos. **Resultados** separa la curva total de las estadísticas de cierres. **Verificar** comprueba los registros encadenados. **CSV** y **JSON** crean copias nuevas e indican dónde quedaron.
+10. **Sesiones** permite volver a consultar una demostración detenida. Ante una interrupción se abre el último registro confirmado en modo de lectura. Para volver a operar con saldo virtual iniciá otra sesión. El diario se guarda en `%LOCALAPPDATA%\QuantTerminal\agente` y se conserva al restablecer preferencias.
+
+### Qué está decidiendo
+
+**Canal de Donchian** aplica una regla. Un cierre fuera del rango de las 20 velas anteriores puede originar una propuesta. **Regresión logística** utiliza aprendizaje automático local solo con ejemplos sintéticos. Estima si el próximo cierre de un minuto subirá respecto del actual. Incluso una subida puede resultar en una pérdida tras los costos. Los dos motores pasan por los mismos controles. El escenario **Sin movimiento** permite practicar con un agente que espera sin operar.
+
+**Observador** comparte el Monitor en vivo de BTC y ETH. Exige confirmar una captura pública de 30 o 60 segundos. Muestra los datos verificables y oculta los que pierden calidad. No crea posiciones ni resultados económicos. **Paper Trading** con precios reales queda bloqueado hasta contar con una hipótesis elegible y un protocolo autorizado. Ninguna modalidad usa dinero real.
+
+## Un primer ejercicio de dos minutos con Backtesting
 
 1. Entrá en **Backtesting** y seleccioná **ETH · 1 h**. El archivo contiene 105 períodos con precios ficticios.
 2. Dejá el capital en 10.000 y la posición en 5.000. La posición es la parte que usaría una entrada simulada.

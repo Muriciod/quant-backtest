@@ -67,7 +67,7 @@ function aiBase(s) {
   const mode=`<select aria-label="Modo de funcionamiento" id="agentMode" ${disabled}>${options(aiModes,ai.mode)}</select>`;
   const controls=archived?configBtn+btn('Volver al agente','agentReturn','left','primary'):
     mode+(demo?configBtn+(s.state==='running'?pause:runButton)+stop:'');
-  const summary=archived?`${when(s.created)} · ${esc(s.id.slice(0,8))} · Solo lectura`:
+  const summary=archived?`${when(s.created)} · ${esc(s.id.slice(0,8))} · Solo lectura · ${num(s.seal.frames,0)} cortes verificados`:
     demo?`${icon('screen',15)} Local · Sin conexión externa <i></i>${aiModel(c)} <i></i>${aiScenarios[c.scenario]} · ${c.speed} min/s`:
     ai.mode==='observer'?'Información pública descriptiva · Solo lectura':'Evaluación prospectiva sobre mercados reales';
   const tabs=archived?{results:'Resultados',...(s.positions.length?{positions:'Posiciones'}:{}),history:'Historial',journal:'Diario',sessions:'Sesiones'}:
@@ -87,7 +87,8 @@ function aiBase(s) {
      <button type="button" data-do="agentConfig" id="riskState" class="risk-state"></button></div>`:''}
     <div id="agentContent"></div>`;
   if($('#agentMode')) $('#agentMode').onchange=e=>{
-    ai.mode=e.target.value; ai.tab='panel'; ai.archive=null; ai.observed={};
+    clearToast();
+    ai.mode=e.target.value; ai.tab='panel'; ai.archive=null;
     aiRefresh(true);
   };
 }
@@ -146,7 +147,11 @@ async function aiRefresh(full=false) {
   const request=++ai.request, current=()=>request===ai.request&&view==='agent';
   try {
     let s;
-    if(ai.mode==='observer') s=await api('agent_observe');
+    if(ai.mode==='observer') {
+      ++liveChanges;
+      clearTimeout(liveTimer);
+      s=await api('agent_observe');
+    }
     else if(ai.mode==='paper') s={state:'locked'};
     else if(ai.archive) s=ai.archive;
     else {
@@ -162,7 +167,7 @@ async function aiRefresh(full=false) {
       } else {
         ai.config=s.config;
         const first=s.positions?.[0]?.asset;
-        if(ai.auto && first && first!==ai.asset && !s.positions.some(p=>p.asset===ai.asset)) {
+        if(ai.tab==='panel' && ai.auto && first && first!==ai.asset && !s.positions.some(p=>p.asset===ai.asset)) {
           ai.asset=first;
           s=await api('agent_state',aiSelection());
           full=true;
@@ -176,7 +181,7 @@ async function aiRefresh(full=false) {
       if(!$('#agentContent')) $('#page').innerHTML=empty('No se pudo leer el agente',esc(e.message),link('Volver al agente','agent'));
     }
   } finally {
-    if(current() && (ai.mode==='observer'||aiActive(ai.data))) {
+    if(current() && (ai.mode==='observer'?running(ai.data):aiActive(ai.data))) {
       ai.timer=setTimeout(()=>aiRefresh(),ai.mode==='observer'?1000:document.hidden?2500:430);
     }
   }
@@ -200,6 +205,7 @@ actions.agentTab=(_,name)=>{
 async function aiCommand(b,cmd) {
   if(ai.busy) return;
   ai.busy=true;
+  if($('#agentMode')) $('#agentMode').disabled=true;
   clearTimeout(ai.timer);
   ++ai.request;
   try {
@@ -207,7 +213,7 @@ async function aiCommand(b,cmd) {
     const result=await pending(b,()=>api('agent_'+cmd,args));
     ai.started=aiActive(result)||result?.state==='error';
     ai.draft=false;
-    if(cmd==='start') {ai.tab='panel';ai.archive=null;ai.auto=true;}
+    if(cmd==='start') {clearToast();ai.tab='panel';ai.archive=null;ai.auto=true;}
     if(cmd==='stop'&&result.state==='stopped') toast('Sesión detenida. Podés volver a abrirla en Sesiones.');
     if(result.state==='error') toast(result.warning,true);
   } finally {
@@ -225,7 +231,10 @@ actions.agentStop=b=>aiCommand(b,'stop');
 actions.agentReturn=()=>{ai.archive=null;ai.tab='panel';aiRefresh(true);};
 pages.agent=async (el,extra,id)=>{
   el.innerHTML=loading('Preparando el agente local…');
-  release=()=>{clearTimeout(ai.timer);++ai.request;aiDestroy();};
+  release=()=>{
+    clearTimeout(ai.timer);++ai.request;aiDestroy();
+    if(ai.mode==='observer') refreshLive().catch(e=>toast(e.message,true));
+  };
   repaint=aiRepaint;
   ai.setup??=await api('agent_setup');
   if(id!==epoch) return;

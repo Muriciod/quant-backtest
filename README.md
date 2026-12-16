@@ -1,14 +1,23 @@
-# Quant Backtest 0.25.0 · Quant Terminal
+# Quant Backtest 0.26.0 · Quant Terminal
 
-**Quant Terminal** es la aplicación de escritorio de Quant Backtest para Windows x64. Permite explorar gráficos históricos, reproducir velas, distinguir operaciones ejecutadas de órdenes visibles, practicar con dos ejemplos ficticios y consultar las investigaciones del proyecto. Se inicia en español, en modo simple y sin conectarse al mercado.
+**Quant Terminal** es la aplicación de escritorio de Quant Backtest para Windows x64. La sección **Agente IA** permite seguir una simulación autónoma en cinco mercados ficticios, entender las decisiones y revisar operaciones, costos y límites. Se inicia en español, en modo simple y sin conectarse al mercado.
 
 ## Abrir la aplicación
 
-En el equipo donde se compiló, hacé doble clic en **`dist\QuantTerminal\QuantTerminal.exe`**. Si recibiste el ZIP, elegí **Extraer todo** y conservá `_internal` junto al ejecutable. Elegí **Ver demostración** para empezar sin históricos ni cuenta. En **Datos → Localizar carpetas** podés señalar los archivos que ya tenés.
+En el equipo donde se compiló, hacé doble clic en **`dist\QuantTerminal\QuantTerminal.exe`**. Si recibiste el ZIP, elegí **Extraer todo** y conservá `_internal` junto al ejecutable. Para la demo no hacen falta Python, ChatGPT, Codex, un navegador externo, claves ni históricos.
 
-[Guía para principiantes](docs/quant-terminal-user-guide.md) · [Informe y capturas reales](docs/informe-0.25.0.md) · [Compilación y requisitos](docs/quant-terminal-build.md)
+1. Abrí **Agente IA → Demostración** y pulsá **Iniciar**. El canal de Donchian aplica reglas. La regresión logística es el único modelo de aprendizaje automático y usa ejemplos sintéticos.
+2. Elegí un mercado o un evento. **¿Por qué tomó esta decisión?** permite reconstruir el corte original. Un agente que espera sin operar también está funcionando.
+3. **Pausar** congela el reloj. Al minimizar la ventana el agente sigue trabajando. **Detener** cancela las entradas e intenta cerrar las posiciones con costos y liquidez limitada.
+4. Consultá **Historial**, **Diario**, **Resultados** o **Sesiones**. Las sesiones interrumpidas son de solo lectura. La aplicación no opera con dinero real.
 
-![Inicio de Quant Terminal con 48 cierres históricos y las cinco monedas favoritas](docs/quant-terminal/inicio.png)
+[Guía del agente](docs/ai-trader-user-guide.md) · [Arquitectura](docs/ai-trader-architecture.md) · [Validación](docs/ai-trader-validation.md) · [Informe y capturas](docs/informe-0.26.0.md)
+
+![Agente IA con una posición virtual y registro de decisiones](docs/quant-terminal/agente/abierta.png)
+
+**Observador** comparte una captura pública breve que solo se inicia con confirmación. Se limita a la descripción de BTC y ETH. **Paper Trading sobre mercados reales sigue pendiente de habilitación científica.** Las simulaciones sintéticas no acreditan una ventaja económica.
+
+[Guía de Quant Terminal](docs/quant-terminal-user-guide.md) · [Compilación y requisitos](docs/quant-terminal-build.md) · [Versión 0.25.0](docs/informe-0.25.0.md)
 
 Los gráficos históricos de Mercado usan perpetuos de Binance USDⓈ-M. Los datos de contado tienen un catálogo independiente. El laboratorio usa únicamente los dos ejemplos sintéticos del motor. El monitor público es opcional, exige confirmación y limita cada demo a 30 o 60 segundos de BTC y ETH. No hay cuentas, dinero real ni capturas automáticas.
 
@@ -24,7 +33,7 @@ El repositorio contiene el código, el icono, los ejemplos pequeños y los mater
 
 Simulador histórico basado en eventos para evaluar estrategias sobre velas OHLCV. Su objetivo es verificar la calidad de la simulación y facilitar experimentos reproducibles. Los resultados históricos por sí solos no permiten inferir rentabilidad futura.
 
-El proyecto investiga ventajas sostenibles exclusivamente en criptomonedas. La línea principal es **day trading sistemático** con estructura, acción del precio, VWAP, flujo de órdenes y gestión del riesgo. La línea complementaria estudia **estrategias cuantitativas cripto** en distintos horizontes. BTC, ETH, NEAR, AVAX y LINK tienen prioridad de cobertura y comparten los mismos criterios. Todo 2025 permanece reservado. El trabajo es local, sin cuentas reales, préstamos, apalancamiento adicional ni aprendizaje automático.
+El proyecto investiga ventajas sostenibles exclusivamente en criptomonedas. La línea principal es **day trading sistemático** con estructura, acción del precio, VWAP, flujo de órdenes y gestión del riesgo. La línea complementaria estudia **estrategias cuantitativas cripto** en distintos horizontes. BTC, ETH, NEAR, AVAX y LINK tienen prioridad de cobertura y comparten los mismos criterios. Todo 2025 permanece reservado. El trabajo es local, sin cuentas reales, préstamos, apalancamiento adicional ni entrenamiento sobre información financiera real.
 
 ## Instalación y ejecución del motor desde Python
 

@@ -1,10 +1,10 @@
-# Compilar Quant Terminal 0.25.0 para Windows
+# Compilar Quant Terminal 0.26.0 para Windows
 
 Si ya tenés el ejecutable, seguí la [guía de uso](quant-terminal-user-guide.md). Esta página está destinada a quien quiera reconstruirlo desde el código.
 
 ## Qué se distribuye
 
-Una carpeta portable para Windows x64. `QuantTerminal.exe` lleva el icono y la versión del producto, solicita permisos de usuario normal y se inicia sin consola. `_internal` contiene el intérprete, las bibliotecas, la interfaz, el material de lectura, los dos CSV sintéticos y `avisos.txt`. `LEEME.txt` resume los primeros pasos. No se incluye el entorno de desarrollo, el código de QA ni la carpeta del proyecto con sus históricos.
+Una carpeta portable para Windows x64. `QuantTerminal.exe` lleva el icono y la versión del producto, solicita permisos de usuario normal y se inicia sin consola. `_internal` contiene el intérprete, SQLite, NumPy, las bibliotecas, la interfaz, el material de lectura, los dos CSV sintéticos y `avisos.txt`. `LEEME.txt` resume los primeros pasos. No se incluye el entorno de desarrollo, el código de QA, las sesiones ni la carpeta del proyecto con sus históricos. Los datos del agente se guardan aparte en `%LOCALAPPDATA%\QuantTerminal\agente`.
 
 Se necesita **Windows x64 con .NET Framework 4.6.2 o posterior y Microsoft Edge WebView2 Runtime**. Se probó en Windows 11. Si el runtime falta, usá el [instalador oficial de Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/). Para un equipo sin conexión se puede llevar el instalador independiente de Evergreen. El programa comprueba los requisitos al iniciarse y no intenta instalarlos.
 
@@ -34,16 +34,16 @@ py -3.11 -m venv build\desktop
 Versiones fijadas en [requirements-build.txt](../quant_terminal/requirements-build.txt). El proceso prepara la biblioteca offline y los avisos en `build\terminal-assets`, valida versiones, aplica [QuantTerminal.spec](../quant_terminal/QuantTerminal.spec), comprueba recursos críticos y archivos prohibidos y crea las siguientes salidas.
 
 - `dist\QuantTerminal\QuantTerminal.exe` y sus dependencias.
-- `dist\QuantTerminal-0.25.0-windows-x64.zip` con la carpeta completa.
-- `dist\QuantTerminal-0.25.0-windows-x64.zip.sha256` para comprobar el ZIP concreto.
+- `dist\QuantTerminal-0.26.0-windows-x64.zip` con la carpeta completa.
+- `dist\QuantTerminal-0.26.0-windows-x64.zip.sha256` para comprobar el ZIP concreto.
 
 Una compilación conserva las salidas anteriores. Si ya existen, usá por ejemplo `.\build\desktop\Scripts\python.exe -m quant_terminal.build --dist build\segunda-entrega`. Extraé el ZIP nuevo antes de probarlo. La detección automática del proyecto busca junto al ejecutable y hasta dos directorios superiores. Fuera de esa ubicación elegí **Datos → Localizar carpetas**. Las marcas de tiempo de Windows y del ZIP pueden cambiar el hash entre compilaciones.
 
 Para contrastar el ZIP local con su archivo de control, compará las dos cadenas hexadecimales.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\dist\QuantTerminal-0.25.0-windows-x64.zip
-Get-Content -LiteralPath .\dist\QuantTerminal-0.25.0-windows-x64.zip.sha256
+Get-FileHash -Algorithm SHA256 -LiteralPath .\dist\QuantTerminal-0.26.0-windows-x64.zip
+Get-Content -LiteralPath .\dist\QuantTerminal-0.26.0-windows-x64.zip.sha256
 ```
 
 La marca original está en [mark.svg](../quant_terminal/ui/mark.svg). El archivo `icon.ico` de varias resoluciones ya está versionado. Para regenerarlo opcionalmente, instalá `Pillow==13.0.0` en el entorno de pruebas y ejecutá `.\.venv\Scripts\python.exe -m quant_terminal.make_icon`. La aplicación distribuida no usa Pillow.
@@ -60,19 +60,34 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m qa.native
 ```
 
+Los recorridos del agente utilizan perfiles efímeros. El observador usa transporte de prueba. El ensayo largo omite las esperas de la interfaz, reconcilia cada minuto y deja un resumen. Repetilo en otro destino y compará el campo `decisions_and_account` por caso. `--legacy` usa la copia preservada de 0.25.0 para comprobar que sobreviven tema e interfaz. Se puede omitir si no está disponible.
+
+```powershell
+$qa = "$HOME\QuantBacktest\QuantTerminal-QA\0.26.0"
+$exe = ".\dist\QuantTerminal\QuantTerminal.exe"
+.\.venv\Scripts\python.exe -m qa.agent --exe $exe --cycle integration --scales --output "$qa\integration"
+.\.venv\Scripts\python.exe -m qa.agent --exe $exe --cycle visual --scales --output "$qa\visual"
+.\.venv\Scripts\python.exe -m qa.agent --exe $exe --cycle visual --scales --accessible --output "$qa\accesible"
+.\.venv\Scripts\python.exe -m qa.agent_window --exe $exe --legacy .\dist\QuantTerminal-0.25.0\QuantTerminal.exe --output "$qa\ventana"
+.\.venv\Scripts\python.exe -m qa.agent_observer --output "$qa\observador"
+.\.venv\Scripts\python.exe -m qa.agent_stress --output "$qa\estabilidad"
+```
+
+`qa.agent_window` interrumpe deliberadamente una instancia creada en un perfil temporal y comprueba la recuperación en otra. Se verifica el ejecutable desde un directorio separado y con solo Windows y System32 en PATH. Consultá la [validación del agente](ai-trader-validation.md) para distinguir las mediciones del motor de las de la ventana.
+
 Los siguientes recorridos completos están preparados para el equipo que tiene las fuentes originales anteriores a 2025. Requieren los datos de minutos, interés abierto y los dos visores locales que se describen en la [guía](quant-terminal-user-guide.md). No descargan mercado. La prueba portable necesita el ZIP y su huella. La revisión interactiva y las capturas esperan el ejecutable en `dist`.
 
 ```powershell
-.\.venv\Scripts\python.exe -m qa.portable dist\QuantTerminal-0.25.0-windows-x64.zip
+.\.venv\Scripts\python.exe -m qa.portable dist\QuantTerminal-0.26.0-windows-x64.zip
 .\.venv\Scripts\python.exe -m qa.exercise
 .\.venv\Scripts\python.exe -m qa.coverage
-.\.venv\Scripts\python.exe -m qa.review --all --extra --output "$HOME\QuantBacktest\QuantTerminal-QA\0.25.0\revision"
-.\.venv\Scripts\python.exe -m qa.review --all --accessible --output "$HOME\QuantBacktest\QuantTerminal-QA\0.25.0\accesibilidad"
+.\.venv\Scripts\python.exe -m qa.review --all --extra --output "$HOME\QuantBacktest\QuantTerminal-QA\0.26.0\revision"
+.\.venv\Scripts\python.exe -m qa.review --all --accessible --output "$HOME\QuantBacktest\QuantTerminal-QA\0.26.0\accesibilidad"
 ```
 
 `qa.native` inicia el EXE sin depuración, comprueba ventana, procesos y puertos TCP en escucha y envía el cierre normal. Los demás recorridos conectan Playwright al control WebView2 del proceso de prueba usando temporalmente un puerto de depuración de bucle local y un perfil separado. No se inicia un navegador adicional. El binario de uso normal no habilita este puerto.
 
-`qa.review` captura el contenido de la **ventana real** a tres resoluciones y tres escalas mediante emulación de métricas del control. Escribe PNG en píxeles CSS y `dimensiones.json` con tamaños lógicos, densidad, lienzos, controles recortados y etiquetas faltantes. No modifica el escalado de Windows. Guardá esta evidencia fuera de Git y de OneDrive por los gráficos del piloto externo y las rutas personales. Las imágenes públicas seleccionadas están en el [informe](informe-0.25.0.md).
+`qa.review` captura el contenido de la **ventana real** a tres resoluciones y tres escalas mediante emulación de métricas del control. Escribe PNG en píxeles CSS y `dimensiones.json` con tamaños lógicos, densidad, lienzos, controles recortados y etiquetas faltantes. No modifica el escalado de Windows. Guardá esta evidencia fuera de Git y de OneDrive por los gráficos del piloto externo y las rutas personales. Las imágenes públicas seleccionadas están en el [informe](informe-0.26.0.md).
 
 ## Diagnóstico
 

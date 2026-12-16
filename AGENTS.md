@@ -30,6 +30,12 @@ La línea principal es **Systematic Day Trading**. La línea complementaria es *
 - OI-01 se detuvo en el preflight de 0.22.0 por potencia insuficiente (B). Preservá su registro y su muestra sin etiquetas posteriores. Mantené la distinción entre cantidad abierta y valor monetario, sin inferir liquidaciones, rellenar huecos ni anticipar la publicación.
 - Conservá cada original de mercado y su procedencia fuera de los resultados procesados. Mantené fuera del proyecto el trading real, las credenciales, la optimización automatizada y el aprendizaje automático. No operes con dinero real ni conectes cuentas financieras reales.
 
+### Alcance específico de Quant Terminal 0.26.0
+
+- La única excepción autorizada para aprendizaje automático es la regresión logística local de la demostración. Ajuste, calibración y evaluación usan exclusivamente muestras sintéticas separadas. Conservá los pesos fijos durante cada sesión. Continúan prohibidos el entrenamiento con mercados reales, el aprendizaje en línea y la búsqueda automática de rentabilidad.
+- Mantené el agente en `quant_terminal/agent` separado de la investigación. Usá capital ficticio, un reloj sintético y controles obligatorios e independientes del modelo. Observador solo describe el monitor público voluntario de BTC y ETH. No habilites Paper Trading real sin hipótesis elegible, protocolo prospectivo aprobado y autorización específica. Conservá la pausa científica y todas las reservas.
+- Protegé las sesiones locales en SQLite. No publiques diarios, exportaciones, preferencias, binarios ni capturas con rutas personales. Probá el cierre, la interrupción y la reapertura sin reanudar posiciones. Usá perfiles de QA aislados. Conservá las compilaciones anteriores.
+
 ## Política científica desde 0.24.0
 
 Aplicá en orden la [política de investigación](docs/research-policy.md) a preguntas nuevas. Las restricciones anteriores y cualquier condición más estricta siguen vigentes. No reabras protocolos, reservas ni decisiones históricas.

@@ -95,14 +95,15 @@ function chromeUI() {
     ${choices({simple:'Simple',advanced:'Avanzado'},prefs.mode,'mode','Nivel de experiencia')}
     <div class="vline"></div>${ibtn(theme?'Tema claro':'Tema oscuro','theme',theme?'sun':'moon')}
     ${btn('<span>Ayuda</span>','glossary','help','ghost help','aria-label="Abrir glosario" title="Glosario · F1"')}`;
-  updateService();
+  updateService(view==='agent'&&ai.mode==='observer'&&ai.data?.rows?ai.data:activeStatus);
   aiBadge();
 }
-function updateService() {
-  const status = activeStatus;
+function updateService(status=activeStatus) {
   if (!status || !$('#service')) return;
   const active = ['running','stopping','starting'].includes(status.state);
-  const ok = status.state==='running' && !status.stale && status.assets.every(a=>a.synced) && status.clock_ok;
+  const ok = status.state==='running' && (status.rows?
+    ['BTC','ETH'].every(a=>status.rows[a].quality==='ok'):
+    !status.stale && status.assets.every(a=>a.synced) && status.clock_ok);
   const text = ok?'En vivo':active?(status.state==='stopping'?'Cerrando…':'Sin sincronía'):status.state==='error'?'Error de captura':'Modo local';
   $('#service').innerHTML = icon(active?'live':'screen')+`<span>${text}</span>`;
   $('#service').title = text+' · '+status.message;
@@ -129,7 +130,7 @@ function welcome() {
       <div class="level-pick">${[['simple','Simple','Guías breves y controles esenciales.'],['advanced','Avanzado','Parámetros, estadísticas y diagnósticos.']].map(([k,t,d])=>`<button type="button" data-do="welcomeMode" data-value="${k}" aria-pressed="${prefs.mode===k}"><span><b>${t}</b><small>${d}</small></span>${icon('check')}</button>`).join('')}</div>
       <div><h3>Tus monedas favoritas</h3>${favorites(prefs.favorites,'welcomeAsset')}</div>
       <div class="between wrap intro-path">${btn('Localizar proyecto','welcomeFolder','folder','text')}<small id="located">${datasetHint()}</small></div>
-     </div></div>`,'welcome',btn('Omitir','finishWelcome','','ghost')+'<span class="spacer"></span>'+btn('Ver demostración','finishWelcome','play','','data-value="lab"')+btn('Ir al inicio','finishWelcome','arrow','primary','data-value="home"'));
+     </div></div>`,'welcome',btn('Omitir','finishWelcome','','ghost')+'<span class="spacer"></span>'+btn('Backtesting','finishWelcome','lab','','data-value="lab"')+btn('Agente IA','finishWelcome','agent','','data-value="agent"')+btn('Ir al inicio','finishWelcome','arrow','primary','data-value="home"'));
 }
 function datasetHint() {
   return !currentData?'Buscando datos locales…':currentData.some(r=>r.id==='um-hourly' && r.available)?'Histórico detectado':'Ejemplos incluidos';

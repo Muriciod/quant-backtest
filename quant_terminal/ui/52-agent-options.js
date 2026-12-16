@@ -20,9 +20,15 @@ actions.agentConfig=()=>{
   }
   const form=`<form id="agentConfig" class="stack">
     ${note(locked?'Estos parámetros se fijaron antes de iniciar la sesión.':'Son parámetros para practicar con dinero ficticio. Cada inicio crea un diario nuevo.','shield')}
+    ${locked?`<div class="ai-stat-grid" id="riskSnapshot">
+      ${metric('Exposición',pc(s.account.exposure/s.account.equity),'Tope al entrar '+num(c.exposure,1)+' %')}
+      ${metric('Pérdida del día',pc(s.account.daily_loss),'Límite '+num(c.daily,2)+' %')}
+      ${metric('Caída actual',pc(s.account.drawdown),'Límite '+num(c.drawdown,2)+' %')}
+      ${metric('Posiciones',s.positions.length+' / '+c.positions,'Corte '+time(s.time)+' UTC')}
+    </div>`:''}
     <div class="ai-form-top">${select('model','Motor',ai.setup.models)}${select('scenario','Escenario',aiScenarios)}${select('speed','Ritmo de simulación',aiSpeeds)}</div>
     ${aiGroups.map(([title,keys])=>`<h3>${title}</h3><div class="ai-form-fields">${keys.map(field).join('')}</div>`).join('')}
-    <p class="small">100 pb equivalen al 1 %. El riesgo incluye costos al stop. Se suman todas las posiciones en la misma dirección para limitar la exposición correlacionada. El día cambia a medianoche UTC.</p>
+    <p class="small">100 pb equivalen al 1 %. El riesgo incluye costos al stop. Los límites de entrada se calculan sobre el capital virtual actualizado. Se suman todas las posiciones en la misma dirección para limitar la exposición correlacionada. El día cambia a medianoche UTC.</p>
     <p class="small">La primera apertura posible es la siguiente al cierre. La latencia agrega minutos completos. En la demo, el funding fijo es 1 pb cada 8 h. Solo se simulan órdenes de mercado, sin cola verificada.</p>
   </form>`;
   dialog('Configuración de la demostración',form,'ai-dialog',locked?btn('Entendido','close','','primary'):
@@ -54,5 +60,5 @@ actions.agentGuide=async()=>{
    <h3>El mismo control para ambos motores</h3>
    <p>Antes de operar se comprueban datos, costos, liquidez y límites. La orden se vuelve a comprobar en la apertura posterior. Si una vela toca el stop y el objetivo se aplica el stop.</p>
    ${note('Todas las muestras son ficticias. Este ensayo no demuestra una ventaja en mercados reales.','shield','warn')}
-  </div>`,'wide',btn('Entendido','close','','primary'));
+  </div>`,'wide',documentLink('quant-terminal-user-guide.md','Guía de uso')+btn('Entendido','close','','primary'));
 };

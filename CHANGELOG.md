@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.26.0 · Autonomous AI Paper Trader
+
+- [Agente IA](docs/ai-trader-user-guide.md) integrado en Quant Terminal. Demostración autónoma sin conexión, con cinco mercados, seis escenarios, velas en seis intervalos, controles de ritmo y explicación de cada decisión.
+- [Dos políticas independientes](docs/ai-trader-architecture.md), una regla de referencia y una regresión logística calibrada exclusivamente con datos sintéticos. Cartera virtual con riesgos, costos, saltos, financiación, latencia y capacidad limitada. El observador describe BTC y ETH. Paper Trading sobre mercados reales sigue pendiente.
+- Diario por sesión con lectura histórica al corte, comprobación SHA-256, CSV y JSON. Historial gráfico, desglose de costos y estadísticas que incluyen las pérdidas, los rechazos y las esperas. Recuperación de sesiones interrumpidas sin duplicar resultados.
+- [Validación](docs/ai-trader-validation.md) con 825 pruebas aprobadas, incluidas las 660 originales. Se repitieron cinco escenarios y se probaron la ventana, el cierre inesperado y el ZIP portable. [Informe y capturas](docs/informe-0.26.0.md).
+- Se mantuvieron la reserva de 2025 y la pausa científica. Sin nuevos estudios históricos, retornos posteriores de OI-01, campaña L2I-01 ni órdenes financieras.
+
 ## 0.25.0 · Quant Terminal
 
 [Commit de implementación verificado en main](https://github.com/Muriciod/quant-backtest/commit/4461eec5e0a277759ed0ab273df69d82f5989121) · `4461eec5e0a277759ed0ab273df69d82f5989121` · 660 pruebas aprobadas.

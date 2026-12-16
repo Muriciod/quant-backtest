@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
+from .agent import close, configure, open_agent, start, state, stop, tab, wait_seq
 from .review import go, ready, wait_chart
 from .window import LOCAL, ROOT, launch
 from .windows import resize, select_folder
@@ -34,6 +35,14 @@ def verify_portable(source):
             p.click("#runDemo")
             wait_chart(p, "curve")
             assert "-362,45" in p.locator("#labOutput").inner_text()
+            open_agent(p)
+            configure(p, speed=30, scenario="volatile", model="logistic")
+            start(p)
+            wait_seq(p, 60)
+            stop(p)
+            session = state(p)
+            assert session["account"]["closed"] > 0
+            print("Agente sin proyecto, cierres", session["account"]["closed"], flush=True)
             go(p, "home")
             p.wait_for_selector("#homeChart .empty")
             assert p.locator(".watch-item").count() == 4
@@ -68,6 +77,15 @@ def verify_portable(source):
             wait_chart(p, "overview")
             assert p.locator(".watch-item").count() == 4
             assert "-362,45" in p.locator("#recent").inner_text()
+            open_agent(p)
+            assert state(p)["state"] == "idle"
+            tab(p, "sessions")
+            p.click("[data-do=agentOpen]")
+            wait_chart(p, "aiCurve0")
+            tab(p, "history")
+            p.click("[data-do=tradeDetail]")
+            wait_chart(p, "tradeChart")
+            close(p)
             go(p, "settings")
             p.click("[data-do=confirmReset]")
             p.click("[data-do=resetPrefs]")

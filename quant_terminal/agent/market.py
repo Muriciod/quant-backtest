@@ -3,7 +3,7 @@ from collections import deque
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal as D, localcontext
-from math import isfinite, sqrt
+from math import isclose, isfinite, sqrt
 from random import Random
 from types import MappingProxyType
 
@@ -267,10 +267,39 @@ class MarketScanner:
 
 def _finite(value):
     try:
+        if isinstance(value, bool):
+            return None
         n = float(value)
         return n if isfinite(n) else None
     except (TypeError, ValueError, OverflowError):
         return None
+
+
+def _covered(item):
+    """No alcanza con la bandera de sincronía para acreditar profundidad a 10 pb."""
+    depth = item.get("depth")
+    if not item.get("bilateral") or not isinstance(depth, (list, tuple)) or len(depth) < 2:
+        return False
+    pair = depth[1]
+    obi, spread = _finite(item.get("obi")), _finite(item.get("spread"))
+    return (isinstance(pair, (list, tuple)) and len(pair) == 2
+            and all((_finite(n) or 0) > 0 for n in pair)
+            and obi is not None and -1 <= obi <= 1 and spread is not None and spread > 0)
+
+
+def _flow(item):
+    buy, sell = _finite(item.get("buy")), _finite(item.get("sell"))
+    prints = item.get("prints") or []
+    try:
+        if (buy is None or sell is None or min(buy, sell) < 0
+                or any(not all(isfinite(x) for x in (p, b, s)) or p <= 0 or min(b, s) < 0 or not b+s
+                       for p, b, s in prints)
+                or not isclose(sum(row[1] for row in prints), buy)
+                or not isclose(sum(row[2] for row in prints), sell)):
+            return None, None, []
+    except (TypeError, ValueError, IndexError, OverflowError):
+        return None, None, []
+    return buy, sell, prints
 
 
 def observe(status):
@@ -294,7 +323,7 @@ def observe(status):
             quality = "desync"
         elif not item.get("synced") or bid is None or ask is None or not 0 < bid < ask:
             quality = "desync"
-        elif not item.get("bilateral"):
+        elif not _covered(item):
             quality = "incomplete"
         else:
             quality = "ok"
@@ -317,12 +346,12 @@ def observe(status):
             peak = (item.get("peaks") or [None, None])[i]
             add(side+"_depth", _finite(depth), "L2 · 10 pb", book_time)
             add(side+"_peak", _finite(peak[0]) if peak else None, "L2 · 10 pb", book_time)
-        buys, sells = _finite(item.get("buy")), _finite(item.get("sell"))
+        buys, sells, prints = _flow(item) if valid else (None, None, [])
         volume = buys+sells if None not in (buys, sells) else None
         delta = buys-sells if volume is not None else None
-        prints = (item.get("prints") or []) if valid and volume is not None else []
         poc = max(prints, key=lambda p: (p[1]+p[2], -p[0]))[0] if prints else None
-        for key, value in dict(buy=buys, sell=sells, volume=volume, delta=delta, cvd=item.get("cvd"),
+        cvd = item.get("cvd") if volume is not None else None
+        for key, value in dict(buy=buys, sell=sells, volume=volume, delta=delta, cvd=cvd,
                                pressure=delta/volume if volume else None, poc=poc).items():
             add(key, _finite(value), "aggTrade · 1 s", cut)
         oi_time = item.get("latest", {}).get("openInterest")
@@ -331,10 +360,12 @@ def observe(status):
             "OI · recepción", oi_time)
         for key, field in (("mark", "mark"), ("funding", "rate")):
             t = item.get("mark_us")
+            stamp = item.get("mark_exchange_us") or t
             value = _finite(item.get(field))
-            if not t or not 0 <= updated-t <= 2_000_000 or (key == "mark" and (value or 0) <= 0):
+            if (not t or not 0 <= updated-t <= 2_000_000 or not 0 <= t-stamp <= 2_000_000
+                    or (key == "mark" and (value or 0) <= 0)):
                 value = None
-            add(key, value, "markPrice · indicativo", item.get("mark_exchange_us") or t)
+            add(key, value, "markPrice · indicativo", stamp)
         rows[s] = dict(quality=quality, features=features, time=cut//1000 if cut else None,
                        prints=prints[:80], levels=len(prints))
     return rows

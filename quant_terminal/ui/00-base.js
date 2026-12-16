@@ -137,6 +137,11 @@ function empty(title, body, buttons='', glyph='data') {
   return `<div class="empty">${icon(glyph,30)}<h3>${title}</h3><p>${body}</p>${buttons?`<div class="row wrap">${buttons}</div>`:''}</div>`;
 }
 let toastTimer;
+function clearToast() {
+  clearTimeout(toastTimer);
+  $('#toast').className='';
+  $('#toast').textContent='';
+}
 function toast(message, error=false) {
   const node = $('#toast');
   node.textContent = message;
@@ -185,8 +190,7 @@ async function save(patch) {
 }
 function navigate(to, extra={}) {
   if (!pages[to]) return;
-  clearTimeout(toastTimer);
-  $('#toast').className='';
+  clearToast();
   if (release) release();
   release = null;
   repaint = null;

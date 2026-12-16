@@ -11,6 +11,8 @@ setInterval(()=>{
 function surface(el) {
   const w = el.clientWidth, h = el.clientHeight, scale = window.devicePixelRatio || 1;
   if (!w || !h) return null;
+  // Si la escala vuelve a la anterior entre dos comprobaciones, también hay que repintar.
+  if (density !== scale) density = null;
   const ctx = el.getContext('2d');
   const width = Math.round(w*scale), height = Math.round(h*scale);
   if (el.width !== width || el.height !== height) { el.width=width; el.height=height; }

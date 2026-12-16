@@ -11,11 +11,11 @@ from .review import SIZES, go, inspect, ready, stability, wait_chart
 from .window import launch, viewport
 
 
-def isolated(profile, accessible=False):
+def isolated(profile, accessible=False, welcome=False):
     folder = profile / "QuantTerminal"
     folder.mkdir(exist_ok=True, parents=True)
     (folder / "preferences.json").write_text(json.dumps({
-        "prefs": {"welcomed": True, "mode": "simple", "motion": True,
+        "prefs": {"welcomed": not welcome, "mode": "simple", "motion": True,
                   "large": accessible, "contrast": accessible},
         "folders": {key: str(profile) for key in ("local", "project", "storage", "external")},
         "recent": [],
@@ -66,6 +66,7 @@ def start(p):
     p.click("#agentStart:enabled")
     p.wait_for_selector("#agentPause:enabled")
     p.wait_for_selector("#agentPanel[data-active=true]")
+    assert not p.locator("#toast.on", has_text="Sesión detenida").count()
 
 
 def stop(p):
@@ -127,6 +128,9 @@ def integration(p, db, shot):
     p.click("[data-do=agentGuide]")
     p.wait_for_selector("dialog tbody")
     assert "Brier" in p.locator("dialog").inner_text()
+    p.click("dialog [data-doc='quant-terminal-user-guide.md']")
+    p.wait_for_selector("dialog article.prose")
+    assert "Iniciar y detener el Agente IA" in p.locator("dialog article.prose").inner_text()
     close(p)
     p.select_option("#agentMode", "observer")
     p.wait_for_selector("#observerStart")
@@ -226,6 +230,12 @@ def integration(p, db, shot):
     p.wait_for_selector(".ai-proof")
     assert "Beneficio esperado" in p.locator("dialog").inner_text()
     assert "Sin estimar" in p.locator("dialog").inner_text()
+    p.click(".ai-data details:first-of-type summary")
+    p.wait_for_selector("#signalChart:visible")
+    p.wait_for_function("document.querySelector('#signalCursor')?.innerText.includes('Cierre')")
+    origin = p.locator("#signalCursor").inner_text().split(" UTC")[0].split()[-1]
+    assert origin in p.locator("dialog .label").first.inner_text()
+    shot("grafico-al-decidir")
     close(p)
     configure(p, speed=30, scenario="volatile", model="logistic", latency=1, capital=8000)
     start(p)
@@ -280,7 +290,11 @@ def failure(p, db, shot):
 
 
 def visual(p, shot):
-    open_agent(p)
+    ready(p)
+    p.wait_for_selector("dialog.welcome")
+    shot("00-bienvenida")
+    p.click("[data-do=finishWelcome][data-value=agent]")
+    wait_chart(p, "agentChart")
     # Misma caja CSS en dos densidades. No alcanza con esperar a ResizeObserver.
     screen = viewport(p, 1708, 960, 1.25)
     p.wait_for_function("""() => {
@@ -290,6 +304,19 @@ def visual(p, shot):
     screen.send("Emulation.clearDeviceMetricsOverride")
     shot("01-detenido")
     p.click(".agent-actions [data-do=agentConfig]")
+    # Cambio rápido de densidad y vuelta a la inicial, sin cambiar el tamaño CSS.
+    screen = viewport(p, 1745, 1000, 1.25)
+    p.wait_for_function("""() => {
+        const c = document.querySelector('#agentChart');
+        return innerWidth===1396 && Math.abs(c.width/1.25-c.clientWidth)<1;
+    }""")
+    screen.send("Emulation.setDeviceMetricsOverride", {
+        "width": 1396, "height": 800, "deviceScaleFactor": 1, "mobile": False})
+    p.wait_for_function("""() => {
+        const c = document.querySelector('#agentChart');
+        return devicePixelRatio===1 && c.width===c.clientWidth && c.height===c.clientHeight;
+    }""", timeout=3000)
+    screen.send("Emulation.clearDeviceMetricsOverride")
     shot("02-limites")
     close(p)
     start(p)
@@ -310,6 +337,7 @@ def visual(p, shot):
     stop(p)
     tab(p, "history")
     p.wait_for_selector("[data-do=tradeDetail]")
+    p.wait_for_selector("#toast.on", state="detached")
     shot("07-historial")
     p.click("[data-do=tradeDetail]")
     wait_chart(p, "tradeChart")
@@ -347,6 +375,7 @@ def visual(p, shot):
     assert s["account"]["closed"] > 0 and s["stats"]["average_loss"] < 0
     tab(p, "journal")
     p.wait_for_selector("tr.WAIT")
+    p.wait_for_selector("#toast.on", state="detached")
     shot("12-diario")
     tab(p, "results")
     wait_chart(p, "aiCurve1")
@@ -373,8 +402,13 @@ def visual(p, shot):
     tab(p, "results")
     wait_chart(p, "aiCurve0")
     shot("18-resultados-claros")
+    tab(p, "history")
+    p.click("tr:has(.negative) [data-do=tradeDetail]")
+    wait_chart(p, "tradeChart")
+    assert p.locator("dialog h3 .negative").count() == 1
+    shot("19-perdida")
+    close(p)
     print("Recorrido visual completado", flush=True)
-
 
 
 def run(args):
@@ -382,7 +416,7 @@ def run(args):
     args.output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="Agente QA ") as tmp:
         profile = Path(tmp)
-        db = isolated(profile, args.accessible)
+        db = isolated(profile, args.accessible, args.cycle == "visual")
         with launch(profile, args.exe) as p:
             p.on("pageerror", lambda e: errors.append(str(e)))
             p.on("console", lambda m: errors.append(m.text[:250]) if m.type == "error" else None)
@@ -397,10 +431,16 @@ def run(args):
                     target = args.output / f"{w}x{h}-{round(scale*100)}"
                     target.mkdir(exist_ok=True)
                     key = target.name+"/"+label
-                    p.wait_for_function("""dpr=>devicePixelRatio === dpr &&
-                        [...document.querySelectorAll('canvas')].every(c=>!c.clientWidth ||
-                        (Math.abs(c.width/dpr-c.clientWidth)<1 && Math.abs(c.height/dpr-c.clientHeight)<1))""",
-                                        arg=scale, timeout=3000)
+                    try:
+                        p.wait_for_function("""dpr=>devicePixelRatio === dpr &&
+                            [...document.querySelectorAll('canvas')].every(c=>!c.clientWidth ||
+                            (Math.abs(c.width/dpr-c.clientWidth)<1 && Math.abs(c.height/dpr-c.clientHeight)<1))""",
+                                            arg=scale, timeout=3000)
+                    except Exception:
+                        print(key, p.evaluate("""() => [innerWidth, innerHeight, devicePixelRatio, document.hidden,
+                            [...document.querySelectorAll('canvas')].map(c=>
+                              [c.id,c.clientWidth,c.clientHeight,c.width,c.height])]"""), flush=True)
+                        raise
                     report[key] = inspect(p, label, target)
                 screen.send("Emulation.setDeviceMetricsOverride", {
                     "width": 1366, "height": 768, "deviceScaleFactor": 1, "mobile": False})

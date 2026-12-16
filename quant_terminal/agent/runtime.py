@@ -166,11 +166,12 @@ class AgentRuntime:
                                  curve=curve)
 
     def _archive(self, sid, asset):
-        first, last = self.journal.read(sid, 0), self.journal.read(sid)
+        seal = self.journal.verify(sid)
+        first, last = self.journal.read(sid, 0), self.journal.read(sid, seal["frames"]-1)
         trades = self.journal.page(sid, "trades")["rows"]
         return last | dict(id=sid, config=first["config"], model=first["model"], created=first["created"],
                            bars=self.journal.bars(sid, asset, last["seq"]), trades=trades,
-                           curve=self.journal.curve(sid, last["seq"]), archive=True)
+                           curve=self.journal.curve(sid, last["seq"]), archive=True, seal=seal)
 
     def request(self, command, p):
         # Conservar Decimal hasta cruzar la frontera de presentación.

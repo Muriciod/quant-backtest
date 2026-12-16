@@ -205,3 +205,27 @@ def test_altering_the_next_bar_does_not_rewrite_the_decision_or_frames():
     engine.update(quote(21, "50", low="49"))
     assert Breakout().decide(ctx) == proposal and proposal.action == "ENTER_LONG"
     assert ctx.frames["1m"]["confirmed"]["c"] == 104
+
+
+@pytest.mark.parametrize("change", [
+    dict(depth=[]), dict(depth=[None]), dict(depth=[[1, 1], [None, 3]]),
+    dict(depth=[[1, 1], [2, -7]]), dict(obi=1.2), dict(spread=-4),
+])
+def test_observer_refuses_malformed_book_even_when_flagged_as_bilateral(change):
+    snapshot = public_snapshot()
+    snapshot["assets"][0].update(change)
+    row = observe(snapshot)["BTC"]
+    assert row["quality"] == "incomplete"
+    assert not row["features"]["price"]["valid"] and not row["prints"]
+
+
+def test_future_mark_and_inconsistent_execution_flow_are_not_presented_as_valid():
+    snapshot = public_snapshot()
+    btc = snapshot["assets"][0]
+    btc["mark_exchange_us"] = btc["mark_us"]+5
+    btc["prints"] = [[100, 3, 1]]
+    data = observe(snapshot)["BTC"]
+    for key in ("mark", "funding", "poc", "delta", "pressure"):
+        assert not data["features"][key]["valid"]
+    assert data["features"]["price"]["valid"]
+    assert not data["prints"]

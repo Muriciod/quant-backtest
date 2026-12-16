@@ -68,6 +68,10 @@ function showLiveState(s) {
 function acceptStatus(s) {
   activeStatus=s;
   clearTimeout(liveTimer);
+  if(view==='agent'&&ai.mode==='observer') {
+    aiRefresh();
+    return;
+  }
   updateService();
   if(view==='live') showLiveState(s);
   if(running(s)) liveTimer=setTimeout(()=>refreshLive().catch(e=>toast(e.message,true)),1000);

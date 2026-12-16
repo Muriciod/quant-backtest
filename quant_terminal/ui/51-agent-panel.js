@@ -20,7 +20,7 @@ function aiPanel(s) {
         </section>
         <section class="panel ai-feed">
           <div class="between"><h2>Actividad del agente</h2>
-             <span id="aiUpdated" class="label"></span></div>
+             <span id="aiUpdated" class="label"></span>${btn('Ver recientes','agentLatest','reset','text','id="aiLatest" hidden')}</div>
           <div id="agentFeed"></div>
           <div id="aiWhy"></div>
         </section>
@@ -30,6 +30,7 @@ function aiPanel(s) {
       <div class="agent-markets">${assets.map(a=>`<button data-do="agentAsset" data-value="${a}" type="button" aria-label="Ver ${a} en el gráfico"></button>`).join('')}</div>
     </div>`;
     root=$('#agentPanel');
+    $('#aiCanvas').addEventListener('pointerdown',()=>{ai.auto=false;});
     $('#agentInterval').onchange=e=>{ai.interval=e.target.value;aiRefresh(true);};
   }
   root.dataset.active=String(s.state==='running');
@@ -51,7 +52,7 @@ function aiPanel(s) {
     zoomed:()=>{ai.auto=false;},
     inspect:r=>{
       const el=$('#aiQuote');
-      if(el) el.innerHTML=`<span>${day(r.t,false)} · ${time(r.t)} UTC</span>${[['A','o'],['Máx','h'],['Mín','l'],['C','c']].map(([n,k])=>`<span>${n} <b>${price(r[k])}</b></span>`).join('')}`;
+      if(el) el.innerHTML=`<span>Vela de ${day(r.t,false)} · ${time(r.t)} UTC</span>${[['A','o'],['Máx','h'],['Mín','l'],['C','c']].map(([n,k])=>`<span>${n} <b>${price(r[k])}</b></span>`).join('')}`;
     }};
   if(!any) {
     aiDestroy();
@@ -113,10 +114,13 @@ function aiFeed(s) {
     return;
   }
   const events=s.events;
-  const stamp=$('#aiUpdated');
+  const stamp=$('#aiUpdated'), latest=$('#aiLatest');
+  const reading=feed.matches(':focus-within')||feed.scrollTop>6;
+  stamp.hidden=reading;
+  latest.hidden=!reading;
+  if(reading) return;
   stamp.textContent=time(s.time)+' UTC';
   if(s.state==='running') aiFlash(stamp);
-  if(feed.matches(':focus-within')||feed.scrollTop>6) return;
   const last=events.find(e=>e.action==='REJECT'||e.action==='EXIT'||e.phase==='fill'||e.action.startsWith('ENTER'));
   const target=last&&events[0].seq-last.seq<=1?last:events[0];
   const rows=events.slice(0,25);
@@ -125,8 +129,15 @@ function aiFeed(s) {
   feed.innerHTML=rows.map(e=>`<button class="ai-event ${e.action} ${e.seq>seen?'fresh':''}" data-do="agentWhy" ${aiRef(e)}>
      <span class="ai-dot"></span><span class="fill"><span class="between"><b>${e.asset?e.asset+' · ':''}${aiReason(e)}</b><small>${time(e.time)}</small></span>
      <span>${esc(e.reason)}${isNum(e.net)?' '+signed(e.net)+' USDT.':''}</span></span></button>`).join('');
-  if(target) why.innerHTML=btn('¿Por qué tomó esta decisión?','agentWhy','info','text',aiRef(target));
+  if(target&&!why.matches(':focus-within')) why.innerHTML=btn('¿Por qué tomó esta decisión?','agentWhy','info','text',
+    aiRef(target)+` title="${target.asset||'Sesión'} · ${aiReason(target)} · ${time(target.time)} UTC"`);
 }
+actions.agentLatest=()=>{
+  $('#agentFeed').scrollTop=0;
+  aiFeed(ai.data);
+  $('#aiUpdated').tabIndex=-1;
+  $('#aiUpdated').focus({preventScroll:true});
+};
 actions.agentAsset=(_,asset)=>{ai.asset=asset;ai.auto=false;aiRefresh(true);};
 actions.agentMinute=()=>{ai.interval='1m';aiRefresh(true);};
 actions.agentLess=()=>ai.chart?.zoom(1.25);

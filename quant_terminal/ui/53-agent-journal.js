@@ -27,7 +27,7 @@ function aiPositions(s) {
   const key=s.positions.map(p=>p.id).join();
   if(content.querySelector('.ai-positions')?.dataset.key!==key) {
     content.innerHTML=`<div class="stack ai-positions" data-key="${key}">
-      <div class="between wrap"><h2>Posiciones virtuales</h2><small>USDT · ${s.state==='running'?'Actualización al cierre de cada minuto':'Último corte guardado'}</small></div>
+      <div class="between wrap"><h2>Posiciones virtuales</h2><small>USDT · ${!s.archive&&s.state==='running'?'Actualización al cierre de cada minuto':'Último corte guardado'}</small></div>
       ${s.positions.map(p=>`<section class="panel ai-block">
        <div class="between wrap">
          <div class="row wrap">${aiAsset(p.asset)}<h2>${aiSide(p.side)}</h2><small>${p.id} · ${when(p.opened)}</small></div>
@@ -154,5 +154,6 @@ actions.agentSessions=(_,value)=>aiSessions(+value);
 actions.agentOpen=(b,id)=>pending(b,async()=>{
   const s=await api('agent_archive',{id,asset:ai.asset});
   if(!b.isConnected||ai.busy||aiActive(ai.data)) return;
+  clearToast();
   ai.archive=s;ai.tab='results';await aiRefresh(true);
 });
