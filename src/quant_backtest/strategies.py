@@ -79,13 +79,20 @@ class Donchian:
         self.highs = deque(maxlen=_window(entry))
         self.lows = deque(maxlen=_window(exit))
 
-    def on_close(self, candle, account):
-        signal = Signal.HOLD
+    def observe(self, candle):
+        """Límites anteriores al cierre actual, sin tomar una decisión de cartera."""
+        bounds = None
         if len(self.highs) == self.highs.maxlen and len(self.lows) == self.lows.maxlen:
-            signal = _decision(account, candle.close > max(self.highs), candle.close < min(self.lows))
+            bounds = max(self.highs), min(self.lows)
         self.highs.append(candle.high)
         self.lows.append(candle.low)
-        return signal
+        return bounds
+
+    def on_close(self, candle, account):
+        bounds = self.observe(candle)
+        if bounds is None:
+            return Signal.HOLD
+        return _decision(account, candle.close > bounds[0], candle.close < bounds[1])
 
 
 class Bollinger:

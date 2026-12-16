@@ -15,8 +15,8 @@ PROFILE = "RESEARCH"
 LIMIT = 64 * live.MIB
 RESERVE = 4096 * live.MIB
 ACTIVE = ("starting", "running", "stopping")
-BOOK_FIELDS = ("bid", "ask", "spread", "depth", "obi")
-LIVE_FIELDS = BOOK_FIELDS + ("oi", "buy", "sell", "cvd")
+BOOK_FIELDS = ("bid", "ask", "spread", "depth", "obi", "peaks")
+LIVE_FIELDS = BOOK_FIELDS + ("oi", "buy", "sell", "cvd", "prints", "mark", "rate")
 
 
 def _destination(directory, seconds):
@@ -52,6 +52,8 @@ def _asset(symbol, info, row, updated):
         book = {}
     depth = book.get("depth")
     flow = row if "market" in routes else {}
+    mark = flow if (flow.get("mark_us") == latest.get("markPriceUpdate")
+                    and 0 <= updated - (flow.get("mark_us") or 0) <= 2 * live.SECOND) else {}
     return dict(symbol=symbol, synced=synced, routes=routes, counts=dict(info.get("counts", {})),
                 latest=dict(latest), messages_s=info.get("messages_s", 0),
                 mean_lag_ms=info.get("mean_lag_ms"), max_lag_ms=info.get("max_lag_ms"),
@@ -59,7 +61,10 @@ def _asset(symbol, info, row, updated):
                 cut=row.get("cut"), local_us=book.get("local"), exchange_us=book.get("exchange"),
                 bid=book.get("bid"), ask=book.get("ask"), spread=book.get("spread"),
                 bilateral=bool(depth and None not in depth[1]), depth=depth, obi=book.get("obi"),
-                oi=row.get("oi"), buy=flow.get("buy"), sell=flow.get("sell"), cvd=flow.get("cvd"))
+                oi=row.get("oi"), buy=flow.get("buy"), sell=flow.get("sell"), cvd=flow.get("cvd"),
+                prints=flow.get("prints"), peaks=book.get("peaks"), mark=mark.get("mark"),
+                rate=mark.get("rate"), mark_us=mark.get("mark_us"),
+                mark_exchange_us=mark.get("mark_exchange_us"))
 
 
 def _summary(state, rows):

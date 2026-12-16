@@ -274,6 +274,10 @@ class Collector:
             a.trade(msg)
             if a.stats["missing_trades"] > before:
                 self.log(a, "trade_gap", {"previous_us":a.latest.get(kind), "next_id":msg["a"]})
+        elif kind == "markPriceUpdate":
+            # Solo para la vista. La tasa publicada no acredita un pago de funding.
+            a.indication = dict(mark=msg.get("p"), rate=msg.get("r"), mark_us=t,
+                                mark_exchange_us=msg["E"] * 1000)
         a.latest[kind] = t
 
     async def session(self, a, route):
@@ -405,7 +409,8 @@ async def run(root, symbols, seconds, limit, profile=None, reserve=256*MIB, *, a
     def publish():
         state = c.publish()
         if on_state is not None:
-            on_state(state, {s:a.row for s,a in c.assets.items()})
+            on_state(state, {s: (a.row or {}) | getattr(a, "indication", {})
+                             for s, a in c.assets.items()})
         return state
 
     tasks = []
