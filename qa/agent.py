@@ -2,11 +2,18 @@
 import argparse
 from contextlib import closing
 import csv
+from decimal import Decimal, localcontext
 import json
 from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
 
+from quant_backtest.execution import ACCOUNTING_CONTEXT
+from quant_terminal.agent.execution import Settings
+from quant_terminal.agent.journal import TradeJournal
+from quant_terminal.agent.session import Session
+
+from .agent_stress import CASES
 from .review import SIZES, go, inspect, ready, stability, wait_chart
 from .window import launch, viewport
 
@@ -84,8 +91,8 @@ def wait_seq(p, n):
     p.wait_for_function("n=>Number(document.querySelector('#agentPanel')?.dataset.seq)>=n", arg=n)
 
 
-def verify_exports(p, db):
-    s = state(p)
+def verify_exports(p, db, s=None):
+    s = s or state(p)
     p.click("[data-do=agentVerify]")
     p.wait_for_selector("dialog .ai-copy")
     digest = p.locator("dialog .ai-copy").inner_text()
@@ -107,10 +114,16 @@ def verify_exports(p, db):
     assert [f["seq"] for f in frames] == list(range(s["seq"]+1))
     with files["csv"].open(encoding="utf-8-sig", newline="") as file:
         rows = list(csv.DictReader(file))
-    assert len(rows) == sum(len(f["events"]) for f in frames)
+    assert [(int(r["seq"]), int(r["index"]), r["action"]) for r in rows] == [
+        (f["seq"], e["index"], e["action"]) for f in frames for e in f["events"]]
     assert all(e["session"] == s["id"] and e["source"] == "synthetic" for e in rows)
-    assert sum(e["action"] == "EXIT" for e in rows) == s["account"]["closed"]
-    assert abs(sum(float(e["net"]) for e in rows if e["net"])-s["account"]["net"]) < 1e-8
+    exits = [e for e in rows if e["action"] == "EXIT"]
+    assert len({e["trade"] for e in exits}) == len(exits) == s["account"]["closed"]
+    assert all(bool(e["net"]) == (e["action"] == "EXIT") for e in rows)
+    with localcontext(ACCOUNTING_CONTEXT):
+        realized = sum((Decimal(e["net"]) for e in exits), Decimal(0))
+        assert realized == Decimal(frames[-1]["account"]["realized"])
+        assert float(realized) == float(s["account"]["realized"])
     print("Exportación, cadena y conciliación", len(frames), "cortes,", len(rows), "eventos", flush=True)
 
 
@@ -411,12 +424,70 @@ def visual(p, shot):
     print("Recorrido visual completado", flush=True)
 
 
+def seed_archive(db):
+    _, minutes, cfg = next(c for c in CASES if c[0] == "estadistico")
+    with closing(TradeJournal(db.parent)) as ledger:
+        session = Session(ledger, Settings(**cfg))
+        for _ in range(minutes):
+            session.step()
+        last = session.stop()
+        assert last["account"]["closed"] == 337 and last["account"]["net"] < 0
+        return last | {"id": session.id, "seal": ledger.verify(session.id)}
+
+
+def archive(p, db, saved, shot):
+    open_agent(p)
+    assert state(p)["state"] == "idle"
+    tab(p, "sessions")
+    p.click(f"[data-do=agentOpen][data-value='{saved['id']}']")
+    wait_chart(p, "aiCurve1")
+    assert saved["id"] in p.locator("#aiResultMeta").inner_text()
+    assert "48,98" in p.locator("#aiPerformance").inner_text()
+    assert "254" in p.locator("#aiRejectCount").inner_text()
+    assert p.locator("#aiByAsset tbody tr").count() == 5
+    shot("sesion-con-perdida")
+    verify_exports(p, db, saved)
+    p.click("[data-do=agentRejects]")
+    p.wait_for_selector("tr.REJECT")
+    for page in (2, 3):
+        p.click("[data-do=agentNext]:enabled")
+        p.wait_for_function("n=>document.querySelector('.ai-pager')?.innerText.includes('Página '+n)", arg=page)
+    p.click("tr.REJECT [data-do=agentWhy]")
+    p.wait_for_selector(".ai-proof")
+    close(p)
+    tab(p, "history")
+    p.wait_for_selector("[data-do=tradeDetail]")
+    p.click("[data-do=agentNext]:enabled")
+    p.wait_for_function("document.querySelector('.ai-pager')?.innerText.includes('Página 2')")
+    p.click("tr:has(.negative) [data-do=tradeDetail]")
+    wait_chart(p, "tradeChart")
+    p.click("dialog [data-do=agentWhy]")
+    p.wait_for_selector(".ai-proof")
+    close(p)
+    p.click("[data-do=agentReturn]")
+    p.wait_for_selector("#agentStart")
+    # Con 10 % por intento y un techo de 10 %, la comisión ya genera exceso al abrir.
+    configure(p, concentration=10, spread=0, slippage=0)
+    start(p)
+    p.wait_for_selector(".ai-event.REJECT")
+    pause(p)
+    s = state(p)
+    assert s["stats"]["rejections"]["concentration"] and not s["positions"]
+    assert s["account"]["equity"] == 10000 and not s["account"]["exposure"]
+    shot("limite-con-costos")
+    stop(p)
+    assert request(p, "verify", id=saved["id"])["data"] == saved["seal"]
+    assert len(request(p, "sessions")["data"]) == 2
+    print("Archivo en lectura, paginación, pérdida, rechazo por concentración e integridad verificados", flush=True)
+
+
 def run(args):
     report, errors = {}, []
     args.output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="Agente QA ") as tmp:
         profile = Path(tmp)
         db = isolated(profile, args.accessible, args.cycle == "visual")
+        saved = seed_archive(db) if args.cycle == "archive" else None
         with launch(profile, args.exe) as p:
             p.on("pageerror", lambda e: errors.append(str(e)))
             p.on("console", lambda m: errors.append(m.text[:250]) if m.type == "error" else None)
@@ -450,6 +521,8 @@ def run(args):
                 if args.cycle == "integration":
                     integration(p, db, shot)
                     failure(p, db, shot)
+                elif saved:
+                    archive(p, db, saved, shot)
                 else:
                     visual(p, shot)
             except Exception:
@@ -471,7 +544,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--exe", type=Path)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--cycle", choices=("integration", "visual"), default="integration")
+    parser.add_argument("--cycle", choices=("integration", "visual", "archive"), default="integration")
     parser.add_argument("--scales", action="store_true")
     parser.add_argument("--accessible", action="store_true")
     run(parser.parse_args())

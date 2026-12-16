@@ -267,6 +267,26 @@ def test_csv_execution_context_never_uses_the_new_bars_close(journal):
     assert all(json.loads(row["context"])["time"] <= int(row["utc_ms"]) for row in fills)
 
 
+def test_csv_same_minute_exit_reports_result_once_and_only_at_the_close(journal):
+    s = start(journal, duration=1)
+    s.step()
+    frame = s.step()
+    end = s.stop()
+    trade, = frame["trades"]
+    with journal.export(s.id, "csv").open(encoding="utf-8-sig", newline="") as file:
+        rows = list(csv.DictReader(file))
+    signal, fill, exit_row = [r for r in rows if r["trade"] == trade["id"]]
+    assert [r["phase"] for r in (signal, fill, exit_row)] == ["signal", "fill", "exit"]
+    assert fill["seq"] == exit_row["seq"] and int(fill["utc_ms"]) < int(exit_row["utc_ms"])
+    for row in rows:
+        if row["action"] != "EXIT":
+            assert not row["net"] and not row["duration"] and not row["costs"]
+            assert not json.loads(row["result"])
+    assert [D(r["net"]) for r in rows if r["net"]] == [end["account"]["realized"]]
+    assert json.loads(exit_row["result"])["id"] == trade["id"]
+    assert D(exit_row["costs"]) == trade["costs"] and exit_row["duration"] == "1"
+
+
 def test_prior_snapshot_is_frozen_when_a_foreign_policy_attempts_to_rewrite_it(journal):
     s = start(journal)
     def attack(ctx):

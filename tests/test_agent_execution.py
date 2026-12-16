@@ -151,6 +151,31 @@ def test_correlation_counts_existing_exposure_in_the_same_direction():
         assert risk.reject(acct, op, broker.estimate(op, side, D(1000))) == outcome
 
 
+def test_short_fill_cannot_borrow_the_spread_from_the_remaining_balance():
+    cfg = settings(size=49.98, exposure=100, correlated=100, concentration=100, slippage=5, spread=10)
+    risk, broker, account = RiskManager(cfg), PaperExecutionEngine(cfg), VirtualPortfolio(cfg)
+    btc, eth = (opening(a, spread=10, depth=8000) for a in ("BTC", "ETH"))
+    first = broker.estimate(btc, -1, D(4998))
+    assert risk.reject(account, btc, first) is None
+    account.positions["BTC"] = broker.enter(btc, first, "BTC-1", "Prueba", 1)
+    before = account.snapshot()
+    second = broker.estimate(eth, -1, before["equity"]*cfg.size/100)
+    assert before["available"] == D("4997.002") > second["amount"]
+    assert before["available"]-second["amount"]*D("1.001") == D("-3.4955015996")
+    assert risk.reject(account, eth, second) == "exposure"
+    assert risk.reject(account, eth, broker.estimate(eth, -1, D(4990))) is None
+    assert before == account.snapshot()
+
+
+@pytest.mark.parametrize("limit", ["concentration", "exposure", "correlated"])
+@pytest.mark.parametrize("side", [1, -1])
+def test_limit_at_entry_uses_equity_after_commission_on_either_side(limit, side):
+    for fee, outcome in [(0, None), (10, limit)]:
+        cfg = settings(fee=fee, **{limit: 10})
+        est = PaperExecutionEngine(cfg).estimate(opening(), side, D(1000))
+        assert RiskManager(cfg).reject(VirtualPortfolio(cfg), opening(), est) == outcome
+
+
 def test_daily_loss_counts_open_losses_and_rolls_without_erasing_drawdown():
     acct = VirtualPortfolio(settings(daily=.5))
     acct.positions["BTC"] = position()

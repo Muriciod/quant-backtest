@@ -307,6 +307,7 @@ def observe(status):
     rows = {}
     assets = {row["symbol"]: row for row in status["assets"]}
     updated = status.get("updated_us") or 0
+    checked = status.get("checked_us", updated)
     for s in ASSETS:
         item = assets.get(s+"USDT", {})
         cut = item.get("cut") or 0
@@ -321,6 +322,8 @@ def observe(status):
             quality = "clock"
         elif not PUBLIC_START_US <= (item.get("exchange_us") or 0) <= (item.get("local_us") or 0) <= cut:
             quality = "desync"
+        elif not 0 <= checked-item["exchange_us"] <= 2_000_000:
+            quality = "stale"
         elif not item.get("synced") or bid is None or ask is None or not 0 < bid < ask:
             quality = "desync"
         elif not _covered(item):
@@ -356,16 +359,17 @@ def observe(status):
             add(key, _finite(value), "aggTrade · 1 s", cut)
         oi_time = item.get("latest", {}).get("openInterest")
         oi = _finite(item.get("oi"))
-        add("oi", oi if oi_time and 0 <= cut-oi_time <= 90_000_000 and oi and oi > 0 else None,
+        add("oi", oi if oi_time and checked-90_000_000 <= oi_time <= cut and oi and oi > 0 else None,
             "OI · recepción", oi_time)
         for key, field in (("mark", "mark"), ("funding", "rate")):
             t = item.get("mark_us")
             stamp = item.get("mark_exchange_us") or t
             value = _finite(item.get(field))
-            if (not t or not 0 <= updated-t <= 2_000_000 or not 0 <= t-stamp <= 2_000_000
+            if (not t or not checked-2_000_000 <= stamp <= t <= updated
                     or (key == "mark" and (value or 0) <= 0)):
                 value = None
-            add(key, value, "markPrice · indicativo", stamp)
+            source = "markPrice · indicativo" if item.get("mark_exchange_us") else "markPrice · recepción"
+            add(key, value, source, stamp)
         rows[s] = dict(quality=quality, features=features, time=cut//1000 if cut else None,
                        prints=prints[:80], levels=len(prints))
     return rows

@@ -75,7 +75,7 @@ Antes de iniciar podés cambiar el escenario, la semilla, el ritmo, el capital, 
 
 Son ejercicios de software. Ningún valor predeterminado es una recomendación. **Valores iniciales** recupera la configuración de ejemplo antes de aplicarla. Cien puntos básicos equivalen al 1 %.
 
-El riesgo por posición estima la pérdida al stop con costos. La exposición se limita por activo, por cartera y por dirección. Agrupar las posiciones del mismo sentido es una aproximación conservadora de concentración. El sistema también limita la pérdida diaria, la caída desde el máximo, el número de posiciones y el tiempo abierto. El día cambia a medianoche UTC. Los límites de entrada no garantizan un precio de salida.
+El riesgo por posición estima la pérdida al stop con costos. La exposición se limita por activo, por cartera y por dirección. Los costos de abrir reducen la equity. Si fijás un tamaño del 10 % con un límite por activo también del 10 %, la comisión puede llevar la exposición por encima del límite y provocar un rechazo. Agrupar las posiciones del mismo sentido es una aproximación conservadora de concentración. El sistema también limita la pérdida diaria, la caída desde el máximo, el número de posiciones y el tiempo abierto. El día cambia a medianoche UTC. Los límites de entrada no garantizan un precio de salida.
 
 **Beneficio potencial** supone llegar al objetivo y poder ejecutar. **Beneficio esperado** queda sin estimar. **Media por cierre** resume los resultados observados en la sesión y no anticipa el resultado de la próxima posición.
 
@@ -88,7 +88,7 @@ El riesgo por posición estima la pérdida al stop con costos. La exposición se
 
 ## Diario, archivos y resultados
 
-**Diario** permite filtrar rechazos y paginar registros. **Verificar** comprueba la secuencia y su cadena SHA-256. **CSV** crea una fila por evento. **JSON** conserva los cortes completos con configuración, cuenta, contextos y operaciones. Cada exportación crea un archivo nuevo y muestra su ruta. Las exportaciones de sesiones extensas pueden ocupar bastante más que el diario comprimido.
+**Diario** permite filtrar rechazos y paginar registros. **Verificar** comprueba la secuencia y su cadena SHA-256. **CSV** crea una fila por evento. Para conciliar el resultado realizado, sumá `net` de las filas `EXIT`. Cada cierre aporta su resultado una sola vez, incluso si la posición duró una vela. **JSON** conserva los cortes completos con configuración, cuenta, contextos y operaciones. Cada exportación crea un archivo nuevo y muestra su ruta. Las exportaciones de sesiones extensas pueden ocupar bastante más que el diario comprimido.
 
 Los datos están en `%LOCALAPPDATA%\QuantTerminal\agente\agent.sqlite3` y las copias en `agente\exportaciones`. No edites la base ni borres sus archivos auxiliares. Para respaldarla, cerrá Quant Terminal antes de copiar la carpeta completa. Restablecer las preferencias de la ventana no borra el diario. Si una sesión no supera la comprobación de integridad, conservá el original y revisá una copia.
 

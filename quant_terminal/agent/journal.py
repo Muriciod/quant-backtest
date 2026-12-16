@@ -260,7 +260,8 @@ def _csv(file, sid, frames):
         closed = {t["id"]: t for t in f["trades"]}
         for e in f["events"]:
             trade = e.get("trade")
-            result = closed.get(trade, {})
+            # La entrada y la salida pueden compartir minuto, pero solo la salida conoce el neto.
+            result = closed[trade] if e["phase"] == "exit" else {}
             est = e.get("estimate", {})
             context = f["contexts"].get(e.get("asset"))
             if trade and e["phase"] == "signal":

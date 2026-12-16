@@ -26,7 +26,7 @@ Se partió de los documentos de gobierno, la política y auditoría de investiga
 
 ## Evidencia visual
 
-Las capturas provienen de perfiles de prueba del ejecutable. Los horarios de enero de 2000 son sintéticos. Las pantallas corresponden a sesiones distintas. Los casos de fallo se provocaron exclusivamente en copias temporales.
+Las 14 capturas de demostración y recuperación provienen del ejecutable con perfiles de prueba. La imagen del Observador se obtuvo desde las fuentes con un transporte local que identifica los datos como sintéticos. Los horarios de enero de 2000 son sintéticos. Las pantallas corresponden a sesiones distintas. Los casos de fallo se provocaron exclusivamente en copias temporales.
 
 | Captura | Qué conviene mirar |
 |---|---|
@@ -37,31 +37,34 @@ Las capturas provienen de perfiles de prueba del ejecutable. Los horarios de ene
 | [Operación cerrada](quant-terminal/agente/cerrada.png) | Entrada, salida manual y costos en el gráfico |
 | [Pérdida por stop](quant-terminal/agente/perdida.png) | Cierre con resultado negativo en el tema claro |
 | [Rechazo](quant-terminal/agente/rechazo.png) | Un objetivo que no cubre los costos y el riesgo |
+| [Límite por activo](quant-terminal/agente/limite-con-costos.png) | La comisión impide abrir al límite del 10 %. El saldo queda en 10.000 USDT virtuales |
 | [Explicación del modelo](quant-terminal/agente/explicacion.png) | Variables, probabilidad de subida, umbrales y motivo de espera |
 | [Diario](quant-terminal/agente/diario.png) | Registros del motor, motivos y exportación |
 | [Estadísticas](quant-terminal/agente/estadisticas.png) | Capital, caída, costos, pérdidas, aciertos y tamaño de la muestra |
+| [Sesión completa con pérdida](quant-terminal/agente/sesion-con-perdida.png) | Un día volátil, 337 cierres, 219 pérdidas y 254 rechazos, con costos y desglose de los cinco activos |
 | [Error de escritura](quant-terminal/agente/error.png) | Último corte guardado y estado de error |
 | [Sesión interrumpida](quant-terminal/agente/interrumpida.png) | Posición congelada sin reanudación ni orden adicional |
+| [Observador con retraso de BTC](quant-terminal/agente/libro-atrasado.png) | Ensayo sin red. La hora de origen invalida BTC mientras ETH mantiene cobertura |
 
 ![Una posición sintética llega al stop y cierra con pérdida después de costos](quant-terminal/agente/perdida.png)
 
 ## Pruebas y alcance
 
-Se aprobaron **825 pruebas** con las 660 previas y 165 nuevas. Los tres ciclos combinaron pruebas del motor, de la ventana y del ejecutable, incluidas interrupciones reales de procesos temporales. Se verificaron la minimización, el control desde otras secciones, el cierre cancelado y aceptado, la restauración de preferencias de la versión anterior y la recuperación en otra ventana. [El informe de validación](ai-trader-validation.md) incluye las condiciones, las huellas de reproducción, los recursos y el alcance de las mediciones de pantalla.
+Se aprobaron **838 pruebas** con las 660 previas y 178 nuevas. Se midieron 504 vistas en tres resoluciones, tres escalas y dos perfiles de accesibilidad. Los tres ciclos combinaron pruebas del motor, de la ventana y del ejecutable, incluidas interrupciones reales de procesos temporales. Se verificaron la minimización, el control desde otras secciones, el cierre cancelado y aceptado, la restauración de preferencias de la versión anterior y la recuperación en otra ventana. [El informe de validación](ai-trader-validation.md) incluye las condiciones, las huellas de reproducción, los recursos y el alcance de las mediciones de pantalla.
 
-En dos pasadas de cinco escenarios se obtuvieron las mismas decisiones y cuentas por corte sintético. Entre otros resultados, una sesión volátil de 1.440 minutos con el modelo local tuvo 337 cierres, de los cuales 219 fueron pérdidas, y un resultado de −48,978459 USDT virtuales. Hubo también 720 minutos sin entradas y un caso con 860 rechazos. Los casos usan configuraciones distintas. Ninguno establece la rentabilidad de un motor.
+En cuatro pasadas de cinco escenarios se obtuvieron las mismas decisiones y cuentas por corte sintético. Entre otros resultados, una sesión volátil de 1.440 minutos con el modelo local tuvo 337 cierres, de los cuales 219 fueron pérdidas, y un resultado de −48,978459 USDT virtuales. Hubo también 720 minutos sin entradas y un caso con 860 rechazos. Los casos usan configuraciones distintas. Ninguno establece la rentabilidad de un motor.
 
 ## Entrega local de Windows
 
 | Archivo o carpeta | Bytes |
 |---|---:|
-| `dist\QuantTerminal\QuantTerminal.exe` | 12.084.302 |
-| `dist\QuantTerminal\` completa, 849 archivos | 79.371.376 |
-| `dist\QuantTerminal-0.26.0-windows-x64.zip` | 36.315.807 |
+| `dist\QuantTerminal\QuantTerminal.exe` | 12.084.817 |
+| `dist\QuantTerminal\` completa, 849 archivos | 79.371.891 |
+| `dist\QuantTerminal-0.26.0-windows-x64.zip` | 36.319.107 |
 
 SHA-256 del ZIP de esta compilación, también en el archivo `.zip.sha256` contiguo.
 
-`7d8e94fa3ef69e33e49074bc0bc69a183211ce927b3d1bb54067dfc1824cc86b`
+`d611642fa3af643942a60844e9121bed82c5bfd89ba4154b5c3e4752a1282137`
 
 Se cotejaron los archivos de la carpeta distribuida con las entradas descomprimidas del ZIP. También se comprobaron los 840 archivos de la copia 0.25.0, guardada en `dist\QuantTerminal-0.25.0\` con su ZIP y su suma de control anteriores. Las compilaciones previas que estén fuera de `dist` se mantienen donde estaban. No se incluyen distribuciones, bases personales ni datasets en Git.
 

@@ -67,13 +67,16 @@ $qa = "$HOME\QuantBacktest\QuantTerminal-QA\0.26.0"
 $exe = ".\dist\QuantTerminal\QuantTerminal.exe"
 .\.venv\Scripts\python.exe -m qa.agent --exe $exe --cycle integration --scales --output "$qa\integration"
 .\.venv\Scripts\python.exe -m qa.agent --exe $exe --cycle visual --scales --output "$qa\visual"
+.\.venv\Scripts\python.exe -m qa.agent --exe $exe --cycle integration --scales --accessible --output "$qa\integracion-accesible"
 .\.venv\Scripts\python.exe -m qa.agent --exe $exe --cycle visual --scales --accessible --output "$qa\accesible"
+.\.venv\Scripts\python.exe -m qa.agent --exe $exe --cycle archive --scales --output "$qa\diario"
+.\.venv\Scripts\python.exe -m qa.agent --exe $exe --cycle archive --scales --accessible --output "$qa\diario-accesible"
 .\.venv\Scripts\python.exe -m qa.agent_window --exe $exe --legacy .\dist\QuantTerminal-0.25.0\QuantTerminal.exe --output "$qa\ventana"
 .\.venv\Scripts\python.exe -m qa.agent_observer --output "$qa\observador"
 .\.venv\Scripts\python.exe -m qa.agent_stress --output "$qa\estabilidad"
 ```
 
-`qa.agent_window` interrumpe deliberadamente una instancia creada en un perfil temporal y comprueba la recuperación en otra. Se verifica el ejecutable desde un directorio separado y con solo Windows y System32 en PATH. Consultá la [validación del agente](ai-trader-validation.md) para distinguir las mediciones del motor de las de la ventana.
+`--cycle archive` prepara un día sintético en el perfil temporal y verifica desde la ventana la lectura, la paginación, las exportaciones y el rechazo de una entrada por su costo al abrir. `qa.agent_window` interrumpe deliberadamente una instancia creada en un perfil temporal y comprueba la recuperación en otra. Se verifica el ejecutable desde un directorio separado y con solo Windows y System32 en PATH. Consultá la [validación del agente](ai-trader-validation.md) para distinguir las mediciones del motor de las de la ventana.
 
 Los siguientes recorridos completos están preparados para el equipo que tiene las fuentes originales anteriores a 2025. Requieren los datos de minutos, interés abierto y los dos visores locales que se describen en la [guía](quant-terminal-user-guide.md). No descargan mercado. La prueba portable necesita el ZIP y su huella. La revisión interactiva y las capturas esperan el ejecutable en `dist`.
 

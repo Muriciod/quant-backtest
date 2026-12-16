@@ -176,10 +176,15 @@ class Monitor:
                 result["elapsed"] = round(time.monotonic() - self._started, 2)
         if result["state"] == "running":
             now = live.now()
+            result["checked_us"] = now
             for asset in result["assets"]:
-                if not 0 <= now - asset["latest"].get("depthUpdate", 0) <= 2 * live.SECOND:
+                exchange = asset["exchange_us"]
+                if (not 0 <= now - asset["latest"].get("depthUpdate", 0) <= 2 * live.SECOND
+                        or (exchange is not None and not 0 <= now - exchange <= 2 * live.SECOND)):
                     asset.update(dict.fromkeys(BOOK_FIELDS), synced=False, bilateral=False)
-            if abs(now - result["updated_us"]) > 5 * live.SECOND:
+            if now < result["updated_us"]:
+                result.update(stale=True, clock_ok=False, message="Reloj anterior al último corte del colector.")
+            elif now - result["updated_us"] > 5 * live.SECOND:
                 result.update(stale=True, clock_ok=None, message="Sin actualización reciente del colector.")
             elif result["clock_ok"] is False:
                 result["message"] = "Reloj fuera de tolerancia."

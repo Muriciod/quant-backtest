@@ -39,8 +39,10 @@ async def stream(collector, asset, route):
                        bids=[["99.99", "1"], ["99", "1"]], asks=[["100.01", "1"], ["101", "1"]]), True)
     for seq in range(12, 340):
         await asyncio.sleep(.2)
-        collector.consume(asset, route, event | dict(E=live.now()//1000, U=seq, u=seq, pu=seq-1))
-        if seq == 42 and asset.symbol == "BTCUSDT":
+        # La secuencia y la recepción continúan. Solo BTC arrastra 8 s de demora en origen.
+        lag_ms = 8000 if asset.symbol == "BTCUSDT" and seq >= 38 else 0
+        collector.consume(asset, route, event | dict(E=live.now()//1000-lag_ms, U=seq, u=seq, pu=seq-1))
+        if seq == 60 and asset.symbol == "BTCUSDT":
             collector.disconnected(asset, route, ValueError("Interrupción de prueba"))
             asset.online.remove(route)
             asset.sync = live.Sync()

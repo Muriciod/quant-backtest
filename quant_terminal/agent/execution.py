@@ -306,13 +306,20 @@ class RiskManager:
             return "positions"
         if risk > equity*cfg.risk/100:
             return "risk"
-        if amount > equity*cfg.concentration/100:
+        # Al marcar al precio de referencia, tanto largos como cortos ya pagaron la entrada.
+        marked = abs(est["quantity"])*op.price
+        after = equity-est["entry_fee"]-est["quantity"]*(est["entry"]-op.price)
+
+        def exceeds(limit, existing=ZERO):
+            return (existing+amount > equity*limit/100
+                    or existing+marked > after*limit/100)
+
+        if exceeds(cfg.concentration):
             return "concentration"
-        if (amount+est["entry_fee"] > s["available"]
-                or s["exposure"]+amount > equity*cfg.exposure/100):
+        if exceeds(cfg.exposure, s["exposure"]):
             return "exposure"
         same = sum(p.exposure for p in positions.values() if p.estimate["side"] == est["side"])
-        if same+amount > equity*cfg.correlated/100:
+        if exceeds(cfg.correlated, same):
             return "correlated"
         reserved = sum(max(ZERO, p.estimate["risk"]+p.net) for p in positions.values())
         floor = equity-risk-reserved

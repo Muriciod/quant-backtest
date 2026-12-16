@@ -38,11 +38,13 @@ def verify(output):
             assert request(p, "observe")["data"]["session"] == sid
             go(p, "agent")
             p.select_option("#agentMode", "observer")
-            p.wait_for_function("""['Desincronizado','Atrasado'].includes(
-                document.querySelector('#qualityBTC')?.innerText)""")
+            p.wait_for_function("document.querySelector('#qualityBTC')?.innerText==='Atrasado'")
             assert "100,00" not in p.locator("#observeBTC").inner_text()
             assert "Sin sincronía" in p.locator("#service").inner_text()
             assert "100,00" in p.locator("#observeETH").inner_text()
+            inspect(p, "libro-atrasado", output)
+            p.wait_for_function("document.querySelector('#qualityBTC')?.innerText==='Desincronizado'")
+            assert "100,00" not in p.locator("#observeBTC").inner_text()
             inspect(p, "corte-de-libro", output)
             p.click("#observerStop")
             p.wait_for_function("document.querySelector('#observerState')?.innerText==='Finalizado'")

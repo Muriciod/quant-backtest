@@ -10,7 +10,7 @@ from quant_terminal.agent.market import (
     ASSETS, MINUTE, START, FeatureEngine, MarketDataProvider, MarketScanner, Quote, observe,
 )
 from quant_terminal.agent.models import Breakout, Logistic, fit_model
-from quant_terminal.monitor import _summary
+from quant_terminal.monitor import Monitor, _summary
 
 
 def quote(index, close="100", *, high="101", low="99", volume="2"):
@@ -194,6 +194,61 @@ def test_future_or_reserved_public_times_do_not_cross_clock_boundary():
     s = public_snapshot()
     s["assets"][0]["mark_exchange_us"] = int(datetime(2025, 7, 1, tzinfo=UTC).timestamp()*1_000_000)
     assert observe(s)["BTC"]["features"]["mark"]["value"] is None
+
+
+@pytest.mark.parametrize("age", [2_000_001, 8_000_000])
+def test_fresh_local_receipt_does_not_rescue_a_delayed_exchange_book(age):
+    snapshot = public_snapshot()
+    btc = snapshot["assets"][0]
+    btc.update(local_us=btc["cut"]-500, exchange_us=btc["cut"]-age)
+    row = observe(snapshot)["BTC"]
+    assert row["quality"] == "stale" and not row["prints"]
+    assert all(not v["valid"] and v["value"] is None for v in row["features"].values())
+
+
+def test_monitor_expires_exchange_time_even_while_local_updates_are_recent(monkeypatch):
+    monitor = Monitor()
+    snapshot = public_snapshot()
+    at = snapshot["updated_us"]
+    btc = snapshot["assets"][0]
+    btc["exchange_us"] = at-2_000_000
+    monitor._status.update(snapshot)
+    monitor._started = 0
+    monkeypatch.setattr("quant_terminal.monitor.live.now", lambda: at)
+    assert observe(monitor.status())["BTC"]["features"]["price"]["valid"]
+    monkeypatch.setattr("quant_terminal.monitor.live.now", lambda: at+1)
+    status = monitor.status()
+    btc = status["assets"][0]
+    assert not btc["synced"] and not btc["bilateral"]
+    assert btc["bid"] is None and btc["ask"] is None and btc["depth"] is None
+    assert observe(status)["BTC"]["quality"] == "stale"
+
+
+def test_observer_ages_indicative_rate_and_oi_at_display_not_at_last_collection():
+    snapshot = public_snapshot()
+    at = snapshot["updated_us"]
+    btc = snapshot["assets"][0]
+    btc.update(mark_us=at-100_000, mark_exchange_us=at-1_900_000)
+    btc["latest"]["openInterest"] = at-89_900_000
+    snapshot["checked_us"] = at+100_000
+    data = observe(snapshot)["BTC"]["features"]
+    assert all(data[key]["valid"] for key in ("price", "mark", "funding", "oi"))
+    snapshot["checked_us"] += 1
+    data = observe(snapshot)["BTC"]["features"]
+    assert data["price"]["valid"]
+    assert all(not data[key]["valid"] for key in ("mark", "funding", "oi"))
+
+
+def test_clock_rollback_between_publication_and_display_invalidates_the_cut(monkeypatch):
+    monitor = Monitor()
+    snapshot = public_snapshot()
+    monitor._status.update(snapshot)
+    monitor._started = 0
+    monkeypatch.setattr("quant_terminal.monitor.live.now", lambda: snapshot["updated_us"]-1)
+    status = monitor.status()
+    row = observe(status)["BTC"]
+    assert status["clock_ok"] is not True and row["quality"] != "ok"
+    assert not row["prints"] and not any(v["valid"] for v in row["features"].values())
 
 
 def test_altering_the_next_bar_does_not_rewrite_the_decision_or_frames():
