@@ -1,0 +1,171 @@
+{
+  "study": "ASD-01",
+  "protocol": "07cac41bd3ff1023f39932e3dcd3ae6e1ff83086",
+  "code": "da2c5ec498eded4bf6e5dcf4c43431d3efbb09cb",
+  "version": "0.27.0",
+  "phase": "A/B",
+  "confirmation": false,
+  "inputs_sha256": "59b292b5a71755687f17208ec3f1eb7252b7fe2fe45c379159270edfa6de5776",
+  "configuration_sha256": "f8a3719a5ac0f9aabcd5c80a965b937ac6bc875a78353e342c427ecd8fc51004",
+  "packages": {
+    "joblib": "1.5.3",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "python": "3.11.8",
+    "scipy": "1.17.1",
+    "sklearn": "1.8.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "original": {
+    "result_sha256": "8668b6f13fe761b4ce78179f6128f0b6a9b64d54fd2de5f01eed266573233a0e",
+    "seconds": 11.297,
+    "workers_cpu_plus_coordinator_seconds": 17.640625,
+    "peak_worker_rss_mib": 353.1953125,
+    "bytes": 9121792
+  },
+  "replication": {
+    "result_sha256": "8668b6f13fe761b4ce78179f6128f0b6a9b64d54fd2de5f01eed266573233a0e",
+    "seconds": 11.172,
+    "workers_cpu_plus_coordinator_seconds": 17.84375,
+    "peak_worker_rss_mib": 352.26953125,
+    "bytes": 9125888
+  },
+  "internal": 48,
+  "external": 3,
+  "trained": 97,
+  "cash": 2,
+  "candidates": 0,
+  "decisions": {
+    "Descartado por datos": 18,
+    "Descartado por inestabilidad": 4,
+    "Descartado por riesgo": 26
+  },
+  "orders_including_benchmarks": 19580,
+  "base_trades_excluding_benchmarks": 5350,
+  "cuts": [
+    {
+      "fold": 1,
+      "eligible": 0,
+      "selected": null,
+      "score": null,
+      "state": "Efectivo",
+      "internal_mean": null,
+      "external": {
+        "account_drawdown": {
+          "BTCUSDT": 0,
+          "ETHUSDT": 0
+        },
+        "adverse": 0,
+        "adverse_excess": 0.04625059140248884,
+        "concentration": null,
+        "costs": 0,
+        "count": 0,
+        "drawdown": 0,
+        "excess": 0.045285516762318755,
+        "exposure": 0,
+        "fees": 0,
+        "gross": 0,
+        "liquidity_skips": 0,
+        "net": 0,
+        "passive": -0.045285516762318755,
+        "risk": false,
+        "sharpe": null,
+        "signals": 0,
+        "slippage": 0,
+        "spread": 0,
+        "turnover": 0
+      },
+      "predictive": null
+    },
+    {
+      "fold": 2,
+      "eligible": 0,
+      "selected": null,
+      "score": null,
+      "state": "Efectivo",
+      "internal_mean": null,
+      "external": {
+        "account_drawdown": {
+          "BTCUSDT": 0,
+          "ETHUSDT": 0
+        },
+        "adverse": 0,
+        "adverse_excess": 0.021291818657664607,
+        "concentration": null,
+        "costs": 0,
+        "count": 0,
+        "drawdown": 0,
+        "excess": 0.02021912968721424,
+        "exposure": 0,
+        "fees": 0,
+        "gross": 0,
+        "liquidity_skips": 0,
+        "net": 0,
+        "passive": -0.02021912968721424,
+        "risk": false,
+        "sharpe": null,
+        "signals": 0,
+        "slippage": 0,
+        "spread": 0,
+        "turnover": 0
+      },
+      "predictive": null
+    },
+    {
+      "fold": 3,
+      "eligible": 4,
+      "selected": 11,
+      "score": -111.06278567396889,
+      "state": "Descartado por inestabilidad",
+      "internal_mean": {
+        "adverse": -0.012235605023237955,
+        "adverse_excess": 0.02153560000683877,
+        "costs": 0.0035141041248268603,
+        "count": 22,
+        "drawdown": 0.008185358220953332,
+        "excess": 0.02686867119722495,
+        "exposure": 0.020370370370370372,
+        "gross": -0.0023695479027146873,
+        "net": -0.005883652027541547,
+        "passive": -0.0327523232247665,
+        "sharpe": -3.367166270634836,
+        "stability": 0,
+        "turnover": 2.196532186596374
+      },
+      "external": {
+        "account_drawdown": {
+          "BTCUSDT": 0.004300676029865972,
+          "ETHUSDT": 0.00552602789806701
+        },
+        "adverse": -0.007125287619054083,
+        "adverse_excess": -0.002415762075233175,
+        "concentration": null,
+        "costs": 0.0012732811083196478,
+        "count": 4,
+        "drawdown": 0.004892756343766561,
+        "excess": -0.0012616855218187239,
+        "exposure": 0.007407407407407408,
+        "fees": 8.752578800627019,
+        "gross": -0.0035537433861581535,
+        "liquidity_skips": 0,
+        "net": -0.004827024494477801,
+        "passive": -0.003565338972659077,
+        "risk": false,
+        "sharpe": -2.7865342325077846,
+        "signals": 5,
+        "slippage": 3.1841858260555673,
+        "spread": 0.7960464565138918,
+        "turnover": 0.796048233385585
+      },
+      "predictive": {
+        "accuracy": 0.5023277467411545,
+        "constant": 0.25,
+        "error": 0.2504168661762536,
+        "metric": "Brier",
+        "observations": 2148,
+        "reference": 0.25231378026070767,
+        "training": 0.2500087617544797
+      }
+    }
+  ]
+}

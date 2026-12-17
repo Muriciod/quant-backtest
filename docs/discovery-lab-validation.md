@@ -71,3 +71,62 @@ Desde la raíz, en el entorno de pruebas, ejecutar `python -m research.discovery
 ### Dictamen técnico anterior al acceso histórico
 
 **Apto para el inventario y, sujeto a integridad del panel, el piloto exploratorio A/B exactamente registrado.** Se completaron las 948 pruebas existentes a este corte y la batería sintética prefijada. Hay evidencia de funcionamiento de los controles y de detección de la señal artificial fuerte. La baja cobertura, la escasa precisión para eventos raros y la falta de calibración de promoción impiden cualquier conclusión confirmatoria. No se ha leído ningún precio para el piloto a la fecha de este dictamen. La reserva de 2025, los protocolos archivados, OI-01 y L2I-01 permanecen aislados.
+
+## Inventario posterior al dictamen
+
+Se verificó en el remoto [da2c5ec](https://github.com/Muriciod/quant-backtest/commit/da2c5ec498eded4bf6e5dcf4c43431d3efbb09cb) antes de abrir el panel. La [matriz de cobertura de 70 filas](../results/discovery-0.27.0/coverage.csv) se genera con `python -m research.coverage_0270 <csv-nuevo>`. Cinco símbolos, dos instrumentos y siete frecuencias. Las fechas son días UTC inclusivos. Hay 13 series de archivos por frecuencia de origen, 8 series de panel horario, 33 agregables en principio y 16 sin serie continua inventariada. Estas categorías no constituyen permiso de uso.
+
+- En contado BTC y ETH existen [manifiestos fijados por SHA](../quant_terminal/spot.py). Se comprobaron las fechas y recuentos de cada manifiesto, el tamaño de los archivos locales y la unión de calendarios, sin duplicar tramos. 255.264 barras de 15 minutos y 63.816 horarias por activo entre 18/08/2017 y 31/12/2024, con 34 días ausentes. Las de 4 horas cubren 16.032 barras y faltan 21 días. Las diarias comienzan un día antes y cubren 2.694 días. Estas son cantidades de catálogo. Solo se validaron los bytes y contenido de los dos CSV de ASD-01.
+- Para los otros tres activos de contado se informa el [panel 0.13](../results/carry-0.13.0/coverage.csv). La [interrupción de dos horas](addenda-carry-0.13.0.md) en 2023 deja 17.542 horas utilizables en 2023–2024. El mismo panel contiene BTC y ETH, que ya tienen filas de catálogo propias. No se rellenan con esa fuente. Las variables son OHLC, volumen de base, de cotización y número de operaciones.
+- En perpetuos, los cinco contratos tienen [17.544 horas](../results/leadlag-0.21.0/coverage.csv) por activo según los registros ya auditados. Las series de marca, índice y pagos tienen relojes particulares y los precios de marca publicados con los pagos son parciales. Las [velas de 1 minuto](../results/ofa-preflight-0.15.0/inventory.csv) solo cubren noviembre de 2023 a enero de 2024, con la [exclusión de un día de BTC y cuatro reparaciones](informe-0.16.0.md). Se comprobaron por nombre y tamaño los 23 archivos de velas y correcciones, sin reabrir los precios. La fecha de alta observada y el sesgo por supervivencia están documentados en [0.12](activos-0.12.0.md) y [0.21](informe-0.21.0.md). Se excluyen OI, L2, sesiones de detalle elegidas por eventos y cualquier emparejamiento retrospectivo.
+- `valid` y `gaps` son barras nominalmente cubiertas y ausentes entre extremos según ese origen. En `derivable` indican la cota de agregados UTC completos, sin generarlos ni atravesar huecos. En `absent` no se conoce el denominador. El costo de procesamiento se aproxima por `input_rows` y `bytes` de entrada para una pasada lineal. Un panel compartido vuelve a aparecer con su tamaño total. No sumar filas ni bytes entre frecuencias. La calidad y el costo real dependen de una futura verificación de cada entrada.
+- Para ampliar cobertura se propone **por separado** una auditoría de metadatos de un activo, una frecuencia y un mes, máximo 2 horas humanas, 600 s de CPU y 64 MiB. Cero compras, descargas de mercado y capturas. Cualquier adquisición o estudio adicional exigiría presupuesto y alcance explícitos. No se ejecutó esa propuesta.
+
+### Entrada efectiva de ASD-01
+
+El único panel de desarrollo es BTCUSDT más ETHUSDT de contado, 1 h de 2022. Se contrastaron objetos Git de los manifiestos y SHA-256 de los mismos bytes leídos por el motor. Cada serie contiene 8.760 barras desde 01/01 00 UTC hasta 31/12 23 UTC, sin duplicados ni huecos. Son 876.607 y 848.346 bytes respectivamente. No existe volumen cotizado en ninguno de los dos CSV. Se utilizó la aproximación preregistrada de volumen base por cierre. El chequeo de panel y la reconstrucción del prefijo tomaron 0,25 s de pared. El reloj común tiene 8.730 etiquetas potenciales por activo antes de cortes y purgas.
+
+| Entrada | SHA-256 |
+|---|---|
+| BTC | `2383a81efa09f88d357e497cdc82f5c2c47b952744414b146cd3d7356f94c8be` |
+| ETH | `107d8f28d0fc6b2d78f25a17a889ba64b4617898c5acbb5b563a617de8bcb836` |
+| Reloj canónico | `bfb15e1da3ab7f721f6e580822986cd867e3e8a83269fc8884b36b67de7b6397` |
+
+## ASD-01 · Resultado exploratorio
+
+**Ningún candidato.** De 48 ensayos interiores, 26 se descartaron principalmente por riesgo, 18 por número insuficiente de operaciones y 4 por inestabilidad. Las categorías son excluyentes por prioridad. Entre las causas superpuestas, 44 incumplieron el margen de 10 pb, 28 no mejoraron el Brier de 0,5 en al menos un período y 15 concentraron más de 60 % de las ganancias en una operación. Los 48 son 16 reglas dependientes evaluadas tres veces. El [resumen público](../results/discovery-0.27.0/summary.json) conserva las pérdidas y los cortes sin modelo.
+
+| Exterior, UTC inclusivo | Aptos para competir | Riesgo / datos / inestabilidad | Procedimiento | Cierres | Bruto | Neto | Adverso | Pasiva base |
+|---|---:|---:|---|---:|---:|---:|---:|---:|
+| 19/08–02/10 | 0 | 12 / 4 / 0 | Efectivo | 0 | 0 % | 0 % | 0 % | −4,529 % |
+| 03/10–16/11 | 0 | 7 / 9 / 0 | Efectivo | 0 | 0 % | 0 % | 0 % | −2,022 % |
+| 17/11–31/12 | 4 | 7 / 5 / 4 | Regla 11 | 4 | −0,355 % | −0,483 % | −0,713 % | −0,357 % |
+| Media con reinicio | | | | | −0,118 % | −0,161 % | −0,238 % | −2,302 % |
+
+La media neta quedó 2,141 puntos porcentuales por encima de la pasiva porque el procedimiento mantuvo efectivo en dos períodos de caída. Perdió respecto del efectivo. No se concatenaron curvas ni se anualizó ese promedio. El peor drawdown de un exterior fue 0,489 %.
+
+Las reglas 9, 11, 13 y 15 pudieron competir en el tercer corte. El puntaje de −111,06 eligió la 11, una logística C = 0,05, siete columnas, umbral 0,60 y RMS mínima de 20 pb. Sus interiores cerraron 13 y 9 operaciones, con netos de −0,777 % y −0,399 %. Se evaluó la elección aun con puntuación negativa tal como estaba previsto. En el exterior hubo cinco señales y cuatro operaciones. El neto fue −48,27 USDT sobre 10.000. El costo fue 12,73 USDT, de los cuales 8,75 fueron comisiones, 0,80 medio spread acumulado y 3,18 deslizamiento. El resultado bruto ya era negativo. El criterio conjunto conservó el rechazo interior por inestabilidad. En el exterior tampoco llegó a seis operaciones.
+
+Sobre 2.148 observaciones exteriores solapadas de la regla elegida, el acierto fue 50,23 % y el Brier 0,250417, frente a 0,250000 constante, 0,250009 de la prevalencia entrenada y 0,252314 del signo reciente. El Sharpe descriptivo fue −2,79. La posición en el rango representó 45,9 % de la suma absoluta de coeficientes reescalados del ajuste final. Eso describe el modelo sin atribuir causalidad al rango.
+
+| Modelo | Ensayos internos | Brier medio | Bruto medio | Neto medio | Adverso medio |
+|---|---:|---:|---:|---:|---:|
+| Logística | 24 | 0,250335 | −0,674 % | −2,931 % | −5,051 % |
+| Boosting | 24 | 0,249470 | +0,097 % | −1,207 % | −2,815 % |
+
+Son promedios descriptivos de validaciones interiores, con ventanas reutilizadas y ajustes compartidos por variantes de umbral. El Brier algo menor del boosting no se tradujo en resultado económico positivo. Ninguna variante de boosting pudo competir tras los controles de riesgo y actividad. No se alteró la grilla.
+
+### Trazabilidad y decisión
+
+Se utilizó el coordinador de la aplicación con `source=asd` y `profile=balanced`, dos procesos, un hilo por proceso, 2.048 MiB de memoria, 1.800 s y 256 MiB de archivos por ejecución. El 17/12/2026 UTC se ejecutó el original a las 03:56 y la réplica ligada bajo otro ID. Ambos quedaron en el historial del usuario. La salida agregada permite verificar versiones y huellas sin publicar el diario ni sus órdenes. Para reproducir dentro de la aplicación elegir **Historial → Repetir** con los mismos archivos de entrada. Para una comprobación independiente se puede pasar el diario cargado con `Journal.load(..., verify=True)` y el panel de `prepare` al [auditor](../research/audit_discovery_0270.py).
+
+Cada ejecución completó 48 evaluaciones internas y tres exteriores, 97 ajustes. Se conciliaron por ejecución **19.580 órdenes** incluidas las repeticiones de comparadores, 10.700 de las reglas en base, 8.088 en adverso y 396 por escenario de la pasiva. Hubo 5.350 operaciones base cerradas entre todas las ventanas y variantes superpuestas. Solo cuatro pertenecen al exterior del procedimiento. Coincidieron las 51 huellas de detalle y los dos informes de conciliación. Huella conjunta `8668b6f13fe761b4ce78179f6128f0b6a9b64d54fd2de5f01eed266573233a0e`.
+
+| Ejecución | Pared activa | CPU de cálculo | Pico RSS trabajadores | Diario |
+|---|---:|---:|---:|---:|
+| Piloto | 11,30 s | 17,64 s | 353,20 MiB | 9.121.792 bytes |
+| Réplica | 11,17 s | 17,84 s | 352,27 MiB | 9.125.888 bytes |
+
+La suma medida de 35,48 s de cálculo más el tiempo completo de ambos padres, comprobación del panel y lectura adicional del diario da menos de 50 s aun duplicando la cuenta del coordinador. Los dos diarios suman 18.247.680 bytes. Hay margen amplio bajo 7.200 s y 1 GiB. No se hicieron nuevas capturas ni adquisiciones.
+
+**Decisión de ASD-01.** Conservar este resultado adverso y la especificación. No promover, recalibrar, conectar al agente ni activar negociación. El universo incluye supervivientes y el período ya fue estudiado. No hay nuevas hipótesis o reservas liberadas. El desarrollo técnico del laboratorio continúa.

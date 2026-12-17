@@ -1,0 +1,71 @@
+symbol,instrument,interval,kind,source,first,last,valid,gaps,quality,variables,input_rows,bytes
+BTCUSDT,spot,1m,absent,,,,0,,Sin serie continua inventariada,,0,0
+BTCUSDT,spot,5m,absent,,,,0,,Sin serie continua inventariada,,0,0
+BTCUSDT,spot,15m,original,Binance Vision spot 15m,2017-08-18,2024-12-31,255264,3264,"33/33 CSV, manifiestos con SHA, conteo de calendario",OHLCV,255936,25018563
+BTCUSDT,spot,30m,derivable,Binance Vision spot 15m,2017-08-18,2024-12-31,127632,1632,"33/33 CSV, manifiestos con SHA, conteo de calendario",OHLCV,255936,25018563
+BTCUSDT,spot,1h,original,Binance Vision spot 1h,2017-08-18,2024-12-31,63816,816,"38/38 CSV, manifiestos con SHA, conteo de calendario",OHLCV,88344,8727066
+BTCUSDT,spot,4h,original,Binance Vision spot 4h,2017-08-18,2024-12-31,16032,126,"29/29 CSV, manifiestos con SHA, conteo de calendario",OHLCV,26568,2644012
+BTCUSDT,spot,1d,original,Binance Vision spot 1d,2017-08-17,2024-12-31,2694,0,"3/3 CSV, manifiestos con SHA, conteo de calendario",OHLCV,3059,305706
+BTCUSDT,perpetual,1m,original,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,131040,1440,10/11/2023 excluido,"OHLCV, quote, operaciones, compra taker",132480,5556732
+BTCUSDT,perpetual,5m,derivable,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,26208,288,10/11/2023 excluido,"OHLCV, quote, operaciones, compra taker",132480,5556732
+BTCUSDT,perpetual,15m,derivable,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,8736,96,10/11/2023 excluido,"OHLCV, quote, operaciones, compra taker",132480,5556732
+BTCUSDT,perpetual,30m,derivable,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,4368,48,10/11/2023 excluido,"OHLCV, quote, operaciones, compra taker",132480,5556732
+BTCUSDT,perpetual,1h,panel,Binance USD-M 0.13 1h,2023-01-01,2024-12-31,17544,0,"Cobertura horaria archivada, marca de pagos parcial","OHLCV, quote, operaciones, marca, índice, pagos",17544,9717319
+BTCUSDT,perpetual,4h,derivable,Binance USD-M 0.13 1h,2023-01-01,2024-12-31,4386,0,"Cobertura horaria archivada, marca de pagos parcial","OHLCV, quote, operaciones, marca, índice, pagos",17544,9717319
+BTCUSDT,perpetual,1d,derivable,Binance USD-M 0.13 1h,2023-01-01,2024-12-31,731,0,"Cobertura horaria archivada, marca de pagos parcial","OHLCV, quote, operaciones, marca, índice, pagos",17544,9717319
+ETHUSDT,spot,1m,absent,,,,0,,Sin serie continua inventariada,,0,0
+ETHUSDT,spot,5m,absent,,,,0,,Sin serie continua inventariada,,0,0
+ETHUSDT,spot,15m,original,Binance Vision spot 15m,2017-08-18,2024-12-31,255264,3264,"33/33 CSV, manifiestos con SHA, conteo de calendario",OHLCV,255936,24100571
+ETHUSDT,spot,30m,derivable,Binance Vision spot 15m,2017-08-18,2024-12-31,127632,1632,"33/33 CSV, manifiestos con SHA, conteo de calendario",OHLCV,255936,24100571
+ETHUSDT,spot,1h,original,Binance Vision spot 1h,2017-08-18,2024-12-31,63816,816,"38/38 CSV, manifiestos con SHA, conteo de calendario",OHLCV,88344,8421627
+ETHUSDT,spot,4h,original,Binance Vision spot 4h,2017-08-18,2024-12-31,16032,126,"29/29 CSV, manifiestos con SHA, conteo de calendario",OHLCV,26568,2554649
+ETHUSDT,spot,1d,original,Binance Vision spot 1d,2017-08-17,2024-12-31,2694,0,"3/3 CSV, manifiestos con SHA, conteo de calendario",OHLCV,3059,295066
+ETHUSDT,perpetual,1m,original,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,132480,0,Corrección REST 14/11/2023,"OHLCV, quote, operaciones, compra taker",132480,5860910
+ETHUSDT,perpetual,5m,derivable,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,26496,0,Corrección REST 14/11/2023,"OHLCV, quote, operaciones, compra taker",132480,5860910
+ETHUSDT,perpetual,15m,derivable,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,8832,0,Corrección REST 14/11/2023,"OHLCV, quote, operaciones, compra taker",132480,5860910
+ETHUSDT,perpetual,30m,derivable,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,4416,0,Corrección REST 14/11/2023,"OHLCV, quote, operaciones, compra taker",132480,5860910
+ETHUSDT,perpetual,1h,panel,Binance USD-M 0.13 1h,2023-01-01,2024-12-31,17544,0,"Cobertura horaria archivada, marca de pagos parcial","OHLCV, quote, operaciones, marca, índice, pagos",17544,9717319
+ETHUSDT,perpetual,4h,derivable,Binance USD-M 0.13 1h,2023-01-01,2024-12-31,4386,0,"Cobertura horaria archivada, marca de pagos parcial","OHLCV, quote, operaciones, marca, índice, pagos",17544,9717319
+ETHUSDT,perpetual,1d,derivable,Binance USD-M 0.13 1h,2023-01-01,2024-12-31,731,0,"Cobertura horaria archivada, marca de pagos parcial","OHLCV, quote, operaciones, marca, índice, pagos",17544,9717319
+NEARUSDT,spot,1m,absent,,,,0,,Sin serie continua inventariada,,0,0
+NEARUSDT,spot,5m,absent,,,,0,,Sin serie continua inventariada,,0,0
+NEARUSDT,spot,15m,absent,,,,0,,Sin serie continua inventariada,,0,0
+NEARUSDT,spot,30m,absent,,,,0,,Sin serie continua inventariada,,0,0
+NEARUSDT,spot,1h,panel,Binance spot 0.13 1h,2023-01-01,2024-12-31,17542,2,Cobertura archivada con dos horas ausentes,"OHLCV, quote, operaciones",17544,9717319
+NEARUSDT,spot,4h,derivable,Binance spot 0.13 1h,2023-01-01,2024-12-31,4385,1,Cobertura archivada con dos horas ausentes,"OHLCV, quote, operaciones",17544,9717319
+NEARUSDT,spot,1d,derivable,Binance spot 0.13 1h,2023-01-01,2024-12-31,730,1,Cobertura archivada con dos horas ausentes,"OHLCV, quote, operaciones",17544,9717319
+NEARUSDT,perpetual,1m,original,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,132480,0,Corrección REST 14/11/2023,"OHLCV, quote, operaciones, compra taker",132480,4501272
+NEARUSDT,perpetual,5m,derivable,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,26496,0,Corrección REST 14/11/2023,"OHLCV, quote, operaciones, compra taker",132480,4501272
+NEARUSDT,perpetual,15m,derivable,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,8832,0,Corrección REST 14/11/2023,"OHLCV, quote, operaciones, compra taker",132480,4501272
+NEARUSDT,perpetual,30m,derivable,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,4416,0,Corrección REST 14/11/2023,"OHLCV, quote, operaciones, compra taker",132480,4501272
+NEARUSDT,perpetual,1h,panel,Binance USD-M 0.13 1h,2023-01-01,2024-12-31,17544,0,"Cobertura horaria archivada, marca de pagos parcial","OHLCV, quote, operaciones, marca, índice, pagos",17544,9717319
+NEARUSDT,perpetual,4h,derivable,Binance USD-M 0.13 1h,2023-01-01,2024-12-31,4386,0,"Cobertura horaria archivada, marca de pagos parcial","OHLCV, quote, operaciones, marca, índice, pagos",17544,9717319
+NEARUSDT,perpetual,1d,derivable,Binance USD-M 0.13 1h,2023-01-01,2024-12-31,731,0,"Cobertura horaria archivada, marca de pagos parcial","OHLCV, quote, operaciones, marca, índice, pagos",17544,9717319
+AVAXUSDT,spot,1m,absent,,,,0,,Sin serie continua inventariada,,0,0
+AVAXUSDT,spot,5m,absent,,,,0,,Sin serie continua inventariada,,0,0
+AVAXUSDT,spot,15m,absent,,,,0,,Sin serie continua inventariada,,0,0
+AVAXUSDT,spot,30m,absent,,,,0,,Sin serie continua inventariada,,0,0
+AVAXUSDT,spot,1h,panel,Binance spot 0.13 1h,2023-01-01,2024-12-31,17542,2,Cobertura archivada con dos horas ausentes,"OHLCV, quote, operaciones",17544,9717319
+AVAXUSDT,spot,4h,derivable,Binance spot 0.13 1h,2023-01-01,2024-12-31,4385,1,Cobertura archivada con dos horas ausentes,"OHLCV, quote, operaciones",17544,9717319
+AVAXUSDT,spot,1d,derivable,Binance spot 0.13 1h,2023-01-01,2024-12-31,730,1,Cobertura archivada con dos horas ausentes,"OHLCV, quote, operaciones",17544,9717319
+AVAXUSDT,perpetual,1m,original,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,132480,0,Corrección REST 14/11/2023,"OHLCV, quote, operaciones, compra taker",132480,4909183
+AVAXUSDT,perpetual,5m,derivable,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,26496,0,Corrección REST 14/11/2023,"OHLCV, quote, operaciones, compra taker",132480,4909183
+AVAXUSDT,perpetual,15m,derivable,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,8832,0,Corrección REST 14/11/2023,"OHLCV, quote, operaciones, compra taker",132480,4909183
+AVAXUSDT,perpetual,30m,derivable,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,4416,0,Corrección REST 14/11/2023,"OHLCV, quote, operaciones, compra taker",132480,4909183
+AVAXUSDT,perpetual,1h,panel,Binance USD-M 0.13 1h,2023-01-01,2024-12-31,17544,0,"Cobertura horaria archivada, marca de pagos parcial","OHLCV, quote, operaciones, marca, índice, pagos",17544,9717319
+AVAXUSDT,perpetual,4h,derivable,Binance USD-M 0.13 1h,2023-01-01,2024-12-31,4386,0,"Cobertura horaria archivada, marca de pagos parcial","OHLCV, quote, operaciones, marca, índice, pagos",17544,9717319
+AVAXUSDT,perpetual,1d,derivable,Binance USD-M 0.13 1h,2023-01-01,2024-12-31,731,0,"Cobertura horaria archivada, marca de pagos parcial","OHLCV, quote, operaciones, marca, índice, pagos",17544,9717319
+LINKUSDT,spot,1m,absent,,,,0,,Sin serie continua inventariada,,0,0
+LINKUSDT,spot,5m,absent,,,,0,,Sin serie continua inventariada,,0,0
+LINKUSDT,spot,15m,absent,,,,0,,Sin serie continua inventariada,,0,0
+LINKUSDT,spot,30m,absent,,,,0,,Sin serie continua inventariada,,0,0
+LINKUSDT,spot,1h,panel,Binance spot 0.13 1h,2023-01-01,2024-12-31,17542,2,Cobertura archivada con dos horas ausentes,"OHLCV, quote, operaciones",17544,9717319
+LINKUSDT,spot,4h,derivable,Binance spot 0.13 1h,2023-01-01,2024-12-31,4385,1,Cobertura archivada con dos horas ausentes,"OHLCV, quote, operaciones",17544,9717319
+LINKUSDT,spot,1d,derivable,Binance spot 0.13 1h,2023-01-01,2024-12-31,730,1,Cobertura archivada con dos horas ausentes,"OHLCV, quote, operaciones",17544,9717319
+LINKUSDT,perpetual,1m,original,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,132480,0,Corrección REST 14/11/2023,"OHLCV, quote, operaciones, compra taker",132480,5391719
+LINKUSDT,perpetual,5m,derivable,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,26496,0,Corrección REST 14/11/2023,"OHLCV, quote, operaciones, compra taker",132480,5391719
+LINKUSDT,perpetual,15m,derivable,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,8832,0,Corrección REST 14/11/2023,"OHLCV, quote, operaciones, compra taker",132480,5391719
+LINKUSDT,perpetual,30m,derivable,Binance USD-M 0.15 1m,2023-11-01,2024-01-31,4416,0,Corrección REST 14/11/2023,"OHLCV, quote, operaciones, compra taker",132480,5391719
+LINKUSDT,perpetual,1h,panel,Binance USD-M 0.13 1h,2023-01-01,2024-12-31,17544,0,"Cobertura horaria archivada, marca de pagos parcial","OHLCV, quote, operaciones, marca, índice, pagos",17544,9717319
+LINKUSDT,perpetual,4h,derivable,Binance USD-M 0.13 1h,2023-01-01,2024-12-31,4386,0,"Cobertura horaria archivada, marca de pagos parcial","OHLCV, quote, operaciones, marca, índice, pagos",17544,9717319
+LINKUSDT,perpetual,1d,derivable,Binance USD-M 0.13 1h,2023-01-01,2024-12-31,731,0,"Cobertura horaria archivada, marca de pagos parcial","OHLCV, quote, operaciones, marca, índice, pagos",17544,9717319
