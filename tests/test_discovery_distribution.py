@@ -1,4 +1,5 @@
 """El ZIP ejecutable necesita el laboratorio completo, sin diarios locales."""
+import hashlib
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -32,3 +33,31 @@ def test_package_requires_discovery_and_native_extensions(tmp_path, monkeypatch)
     build.package(tmp_path)
     with ZipFile(next(tmp_path.glob("*.zip"))) as z:
         assert "Discovery Lab" in z.read("QuantTerminal/LEEME.txt").decode("utf8")
+
+
+@pytest.mark.parametrize("name", ["QuantTerminal/../otro.exe", "otra.exe", "QuantTerminal/./otro.exe",
+                                  "QuantTerminal\\..\\otro.exe", "QuantTerminal/a:b.exe"])
+def test_qa_extraction_rejects_external_or_ambiguous_members(tmp_path, name):
+    from qa.portable import extract
+    path = tmp_path/"test.zip"
+    with ZipFile(path, "x") as z:
+        z.writestr("QuantTerminal/QuantTerminal.exe", b"QA")
+        z.writestr(name, b"QA")
+    path.with_suffix(".zip.sha256").write_text(hashlib.sha256(path.read_bytes()).hexdigest())
+    with pytest.raises(ValueError, match="ruta"):
+        extract(path, tmp_path)
+    assert not (tmp_path/"QuantTerminal").exists()
+
+
+def test_qa_checks_digest_before_unpacking(tmp_path):
+    from qa.portable import extract
+    path = tmp_path/"archivo.zip"
+    with ZipFile(path, "x") as z:
+        z.writestr("QuantTerminal/QuantTerminal.exe", b"QA")
+    checksum = path.with_suffix(".zip.sha256")
+    checksum.write_text("0"*64)
+    with pytest.raises(ValueError, match="SHA-256"):
+        extract(path, tmp_path)
+    assert not (tmp_path/"QuantTerminal").exists()
+    checksum.write_text(hashlib.sha256(path.read_bytes()).hexdigest())
+    assert extract(path, tmp_path).read_bytes() == b"QA"

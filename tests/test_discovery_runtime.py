@@ -243,6 +243,8 @@ os._exit(7)
     try:
         state = r.request("verify", {"id": sid}, None)
         assert state["state"] == "interrupted" and state["done"] >= len(keys) > 0
+        assert state["usage"]["ram"] == 0 < state["usage"]["peak"] and not state["workers"]
+        assert runtime.usage_of(Journal.load(root, sid))["ram"] > 0
         r.request("resume", {"id": sid}, None)
         r.current.thread.join(30)
         final = r.request("verify", {"id": sid}, None)

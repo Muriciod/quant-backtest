@@ -69,7 +69,7 @@ class Campaign:
         self.state, self.error = "running", ""
         self.limits = log.meta["budget"]
         self.pool, self.pids = [], []
-        self.prior = usage_of(log).copy()
+        self.prior = usage_of(log) | {"ram": 0}
         if len(log.events) > 1 and state_of(log) == "interrupted":
             # Recuperación conservadora del tiempo entre el último latido y una interrupción.
             self.prior["seconds"] += 3

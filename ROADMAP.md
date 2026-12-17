@@ -152,6 +152,13 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 - Mantener Observador descriptivo. Una evaluación prospectiva sobre mercados reales requiere una hipótesis elegible, protocolo y autorización previos, calidad, presupuesto y potencia suficientes. No hay candidato autorizado. Siguen vigentes la reserva de 2025, la pausa de OI-01 y la separación de L2I-01.
 - Próximas comprobaciones de producto en otros equipos Windows, distintas densidades físicas de pantalla y tecnologías de asistencia. Antes de modelar límites o ejecuciones parciales, exigir evidencia de capacidad y cola. Mantener cualquier ampliación científica separada de la demostración.
 
+## 0.27.0 · Automated Strategy Discovery
+
+- [Discovery Lab](docs/discovery-lab-user-guide.md) integrado en Quant Terminal. Ajuste local, comparación en dos períodos interiores, una elección por exterior, costos, límites de riesgo y registro reproducible por campaña. Se puede detener o reanudar el cálculo sin abrir una sesión del agente.
+- [ASD-01](docs/protocolo-asd-01.md) completada en el panel horario de contado de BTC y ETH de 2022. Cero candidatos, media exterior neta −0,161 %. Conservar la especificación y su rechazo. La [calibración](docs/discovery-lab-validation.md) detectó la señal artificial fuerte, con cobertura insuficiente y precisión limitada frente a falsos positivos raros.
+- Como trabajo de ingeniería, contrastar arranque, límites y accesibilidad en otros equipos Windows. Antes de otra campaña, registrar un presupuesto separado y comprobar con simulaciones la cobertura bajo dependencia y la potencia de la decisión conjunta. Ampliar datos o gramática requiere una pregunta y un alcance aprobados previamente.
+- Fase C bloqueada. Sin conexión con el agente, OI-01, pilotos L2 ni cuentas financieras. Mantener 2025 fuera de toda selección, visualización e inferencia. No convertir la réplica del piloto en evidencia independiente.
+
 ## Criterios para investigaciones posteriores
 
 - Para una hipótesis independiente, registrar primero el mecanismo, el calendario, la incertidumbre, los costos y la regla de decisión. El signo inverso de CSM-01 y los regímenes que rindieron mejor ya se observaron y no son pruebas independientes.

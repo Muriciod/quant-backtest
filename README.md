@@ -2,7 +2,13 @@
 
 Quant Backtest es mi laboratorio para investigar estrategias de criptomonedas. Su motor de Python prueba reglas de compra y venta con datos históricos de precio y volumen. En cada momento usa la información que ya estaba disponible, simula los costos de operar y genera reportes que permiten repetir y revisar cada prueba.
 
-Quant Terminal es la aplicación de escritorio del proyecto. En **Agente IA → Demostración → Iniciar** podés ver cómo un agente decide cuándo entrar, salir o esperar en cinco mercados ficticios. El diario registra sus decisiones, costos y resultados. También podés probar estrategias con los ejemplos incluidos o explorar gráficos si tenés datos históricos. Todas las operaciones usan capital virtual. [Guía de uso](docs/quant-terminal-user-guide.md)
+## Quant Terminal 0.27.0
+
+En **Discovery Lab → Sintético → Iniciar investigación** podés probar cómo se entrenan y comparan reglas con precios inventados. Elegí un presupuesto, seguí el progreso, pausá y reanudá desde el historial. Abrí un ID en **Explorador** para ver sus operaciones, costos y motivos de descarte. El cálculo funciona localmente, sin Codex ni servicios de IA.
+
+**El piloto ASD-01 terminó sin candidatos.** Estudió BTC y ETH de contado en 2022. Dos períodos exteriores quedaron en efectivo y el tercero perdió 0,483 % después de costos. El promedio fue −0,161 %. La confirmación independiente sigue bloqueada. [Guía de Discovery Lab](docs/discovery-lab-user-guide.md) · [Informe y capturas](docs/informe-0.27.0.md)
+
+En **Agente IA → Demostración → Iniciar** podés seguir una sesión aparte en cinco mercados ficticios. También podés probar estrategias con los ejemplos de **Backtesting** o explorar gráficos si tenés datos históricos. Todas las operaciones usan capital virtual. [Guía de Quant Terminal](docs/quant-terminal-user-guide.md)
 
 ## Cómo instalarlo
 
@@ -18,4 +24,4 @@ python -m venv .venv
 
 ## Qué tengo proyectado
 
-Lo próximo es verificar la aplicación en más equipos Windows, con distintas escalas de pantalla y tecnologías de asistencia. A largo plazo quiero evaluar si hay estrategias sistemáticas de corto plazo que funcionen después de costos en BTC, ETH, NEAR, AVAX y LINK. Esa investigación está en pausa hasta contar con datos verificables, presupuesto suficiente y una muestra independiente para confirmar los resultados. Una futura simulación con precios reales también requiere una hipótesis y un protocolo aprobados. [Hoja de ruta](ROADMAP.md) · [Documentación técnica y reproducción de estudios](TECHNICAL_GUIDE.md)
+Quiero verificar la aplicación en más equipos Windows y mejorar la medición de falsos descubrimientos con experimentos sintéticos. La exploración histórica se limita al [protocolo registrado](docs/protocolo-asd-01.md). Se mantiene la pausa de las demás líneas, la reserva de todo 2025 y el bloqueo de operaciones reales. [Hoja de ruta](ROADMAP.md) · [Documentación técnica y reproducción de estudios](TECHNICAL_GUIDE.md)

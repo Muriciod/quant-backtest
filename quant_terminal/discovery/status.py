@@ -64,6 +64,8 @@ def snapshot(log, live=None):
         pending.clear()
     reasons = Counter(decisions.values())
     usage = live.usage.copy() if live else usage_of(log)
+    if state in INACTIVE:
+        usage = usage | {"ram": 0}
     eta = (0 if state == "completed" else
            round(usage["seconds"]*(total-len(rows))/len(rows)) if rows and state == "running" else None)
     result_hash = digest({r["key"]: log.slots[r["key"]]["sha"] for r in rows})

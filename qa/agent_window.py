@@ -29,7 +29,7 @@ def until(check, timeout=8):
     raise AssertionError(f"No se cumplió {check.__name__} en {timeout} s")
 
 
-def dispose_dialog(pid, main, confirm):
+def dispose_dialog(pid, main, confirm, title="Detener el agente y salir"):
     user.PostMessageW(win.HWND(main), 0x10, 0, 0)  # WM_CLOSE solo en nuestra instancia.
     def prompt():
         for handle, cls, _ in _owned(pid):
@@ -37,7 +37,7 @@ def dispose_dialog(pid, main, confirm):
                 continue
             text = ctypes.create_unicode_buffer(128)
             user.GetWindowTextW(win.HWND(handle), text, len(text))
-            if text.value == "Detener el agente y salir":
+            if text.value == title:
                 return handle
     dialog = until(prompt)
     controls = _owned(pid, dialog)
@@ -54,7 +54,8 @@ def old_preferences(profile, exe):
         p.wait_for_selector("html[data-theme=light]")
         p.click("#bar [data-do=mode][data-value=advanced]")
         p.wait_for_selector("html[data-mode=advanced]")
-        assert "0.25.0" in p.locator(".side-foot").inner_text()
+        version = p.locator(".side-foot").inner_text()
+        assert "0.25.0" in version or "0.26.0" in version
 
 
 def progress(db, sid):

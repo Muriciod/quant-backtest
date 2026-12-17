@@ -52,6 +52,7 @@ def launch(profile, exe=None, fixture=False):
     profile.mkdir(exist_ok=True, parents=True)
     env = os.environ.copy()
     env.pop("PYTHONPATH", None)
+    env.pop("PYTHONHOME", None)
     env.pop("VIRTUAL_ENV", None)
     env["LOCALAPPDATA"] = str(profile)
     env["WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"] = (

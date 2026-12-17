@@ -1,14 +1,22 @@
-# Guía técnica de Quant Backtest 0.26.0
+# Guía técnica de Quant Backtest 0.27.0
 
 [Volver a la presentación del proyecto](README.md)
 
-**Quant Terminal** es la aplicación de escritorio de Quant Backtest para Windows x64. La sección **Agente IA** permite seguir una simulación autónoma en cinco mercados ficticios, entender las decisiones y revisar operaciones, costos y límites. Se inicia en español, en modo simple y sin conectarse al mercado.
+**Quant Terminal** es la aplicación de escritorio de Quant Backtest para Windows x64. En **Discovery Lab** se entrenan y comparan reglas con un presupuesto. **Agente IA** mantiene su propia simulación en cinco mercados ficticios. La aplicación se inicia en español, en modo simple y sin conectarse al mercado.
 
 ## Abrir la aplicación
 
 En el equipo donde se compiló, hacé doble clic en **`dist\QuantTerminal\QuantTerminal.exe`**. Si recibiste el ZIP, elegí **Extraer todo** y conservá `_internal` junto al ejecutable. Para la demo no hacen falta Python, ChatGPT, Codex, un navegador externo, claves ni históricos.
 
-1. Abrí **Agente IA → Demostración** y pulsá **Iniciar**. El canal de Donchian aplica reglas. La regresión logística es el único modelo de aprendizaje automático y usa ejemplos sintéticos.
+### Discovery Lab
+
+Abrí **Discovery Lab → Sintético**. Revisá objetivo, familias, modelos y límites antes de pulsar **Iniciar investigación**. La aplicación conserva los intentos, sus configuraciones y los resultados en SQLite. Permite reanudar, comparar y reproducir campañas. La configuración histórica está limitada a una réplica de ASD-01 con dos CSV de contado, horarios y verificados. El resultado de un exterior nunca altera la grilla.
+
+[Guía de uso](docs/discovery-lab-user-guide.md) · [Arquitectura](docs/discovery-lab-architecture.md) · [Validación](docs/discovery-lab-validation.md) · [Informe y capturas](docs/informe-0.27.0.md)
+
+### Agente IA
+
+1. Abrí **Agente IA → Demostración** y pulsá **Iniciar**. El canal de Donchian aplica reglas. La regresión logística es el único modelo de aprendizaje automático del agente y usa ejemplos sintéticos.
 2. Elegí un mercado o un evento. **¿Por qué tomó esta decisión?** permite reconstruir el corte original. Un agente que espera sin operar también está funcionando.
 3. **Pausar** congela el reloj. Al minimizar la ventana el agente sigue trabajando. **Detener** cancela las entradas e intenta cerrar las posiciones con costos y liquidez limitada.
 4. Consultá **Historial**, **Diario**, **Resultados** o **Sesiones**. Las sesiones interrumpidas son de solo lectura. La aplicación no opera con dinero real.
@@ -21,13 +29,13 @@ En el equipo donde se compiló, hacé doble clic en **`dist\QuantTerminal\QuantT
 
 [Guía de Quant Terminal](docs/quant-terminal-user-guide.md) · [Compilación y requisitos](docs/quant-terminal-build.md) · [Versión 0.25.0](docs/informe-0.25.0.md)
 
-Los gráficos históricos de Mercado usan perpetuos de Binance USDⓈ-M. Los datos de contado tienen un catálogo independiente. El laboratorio usa únicamente los dos ejemplos sintéticos del motor. El monitor público es opcional, exige confirmación y limita cada demo a 30 o 60 segundos de BTC y ETH. No hay cuentas, dinero real ni capturas automáticas.
+Los gráficos históricos de Mercado usan perpetuos de Binance USDⓈ-M. Los datos de contado tienen un catálogo independiente. La sección Backtesting usa únicamente los dos ejemplos sintéticos del motor. El monitor público es opcional, exige confirmación y limita cada demo a 30 o 60 segundos de BTC y ETH. No hay cuentas, dinero real ni capturas automáticas.
 
 El repositorio contiene el código, el icono, los ejemplos pequeños y los materiales de lectura. Los binarios, el ZIP y los históricos se mantienen fuera de Git. Si descargaste solo las fuentes, consultá la [guía de compilación](docs/quant-terminal-build.md).
 
 ## Estado de la investigación
 
-**Investigación en pausa.** La revisión de tres mecanismos independientes concluyó sin candidatos GO. La reapertura requiere insumos verificables, presupuesto suficiente y una reserva confirmatoria viable. OI-01 permanece sin retornos posteriores y L2I-01 pendiente de factibilidad. Todo 2025 sigue cerrado.
+**Exploración controlada A/B.** [ASD-01](docs/protocolo-asd-01.md) concluyó sin candidatos con BTC y ETH de contado en 2022. El neto medio de los tres exteriores fue −0,161 %. La fase C, la confirmación independiente, sigue bloqueada. Continúan en pausa las líneas de 0.24.0. OI-01 permanece sin retornos posteriores y L2I-01 pendiente de factibilidad. Todo 2025 sigue cerrado.
 
 [Decisión ejecutiva](docs/informe-0.24.0.md) · [Fuentes y factibilidad](docs/feasibility-0.24.0.md) · [Matriz de decisión](results/feasibility-0.24.0/decision_matrix.csv) · [Política vigente](docs/research-policy.md)
 

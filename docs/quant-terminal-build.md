@@ -74,11 +74,14 @@ $exe = ".\dist\QuantTerminal\QuantTerminal.exe"
 .\.venv\Scripts\python.exe -m qa.discovery "$qa\claro" --exe $exe --matrix --light
 .\.venv\Scripts\python.exe -m qa.discovery "$qa\claro-avanzado" --exe $exe --matrix --light --advanced
 .\.venv\Scripts\python.exe -m qa.discovery "$qa\accesible" --exe $exe --matrix --accessible --advanced --scale 1.5
+.\.venv\Scripts\python.exe -m qa.discovery_window .\dist\QuantTerminal-0.27.0-windows-x64.zip "$qa\recuperacion"
 ```
+
+`qa.discovery_window` comprueba la huella y los miembros del ZIP antes de extraerlos en una carpeta temporal con espacios y acentos. Usa la [acción de apertura predeterminada de Windows](https://docs.python.org/3.11/library/os.html#os.startfile) para el arranque sin depuración. En otras instancias comprueba la minimización, la confirmación del cierre, la interrupción deliberada de su propia ventana, el fin de sus hijos, la recuperación y la igualdad de cada detalle al repetir. Todo el recorrido usa perfiles temporales y presupuestos finitos.
 
 ### Agente y compatibilidad
 
-Los recorridos del agente utilizan perfiles efímeros. El observador usa transporte de prueba. El ensayo largo omite las esperas de la interfaz, reconcilia cada minuto y deja un resumen. Repetilo en otro destino y compará el campo `decisions_and_account` por caso. `--legacy` usa la copia preservada de 0.25.0 para comprobar que sobreviven tema e interfaz. Se puede omitir si no está disponible.
+Los recorridos del agente utilizan perfiles efímeros. El observador usa transporte de prueba. El ensayo largo omite las esperas de la interfaz, reconcilia cada minuto y deja un resumen. Repetilo en otro destino y compará el campo `decisions_and_account` por caso. `--legacy` admite la copia preservada de 0.25.0 o 0.26.0 para comprobar que sobreviven tema e interfaz. Se puede omitir si no está disponible.
 
 ```powershell
 $qa = "$HOME\QuantBacktest\QuantTerminal-QA\0.27.0"
@@ -89,7 +92,7 @@ $exe = ".\dist\QuantTerminal\QuantTerminal.exe"
 .\.venv\Scripts\python.exe -m qa.agent --exe $exe --cycle visual --scales --accessible --output "$qa\accesible"
 .\.venv\Scripts\python.exe -m qa.agent --exe $exe --cycle archive --scales --output "$qa\diario"
 .\.venv\Scripts\python.exe -m qa.agent --exe $exe --cycle archive --scales --accessible --output "$qa\diario-accesible"
-.\.venv\Scripts\python.exe -m qa.agent_window --exe $exe --legacy .\dist\QuantTerminal-0.25.0\QuantTerminal.exe --output "$qa\ventana"
+.\.venv\Scripts\python.exe -m qa.agent_window --exe $exe --legacy .\dist\QuantTerminal-0.26.0\QuantTerminal.exe --output "$qa\ventana"
 .\.venv\Scripts\python.exe -m qa.agent_observer --output "$qa\observador"
 .\.venv\Scripts\python.exe -m qa.agent_stress --output "$qa\estabilidad"
 ```

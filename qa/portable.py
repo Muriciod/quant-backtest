@@ -6,24 +6,37 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from .agent import close, configure, open_agent, start, state, stop, tab, wait_seq
-from .review import go, ready, wait_chart
-from .window import LOCAL, ROOT, launch
-from .windows import resize, select_folder
+
+def extract(source, root):
+    hash_file = source.with_suffix(".zip.sha256")
+    with source.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != hash_file.read_text().split()[0]:
+            raise ValueError("SHA-256 del ZIP incorrecto.")
+        stream.seek(0)
+        with ZipFile(stream) as z:
+            paths = set()
+            for name in z.namelist():
+                parts = name.split("/")
+                if (parts[0] != "QuantTerminal" or len(parts) < 2 or "\\" in name or ":" in name
+                        or any(not p or p.rstrip(". ") != p for p in parts) or name.casefold() in paths):
+                    raise ValueError("El ZIP contiene una ruta inesperada.")
+                paths.add(name.casefold())
+            if z.testzip() is not None or "quantterminal/quantterminal.exe" not in paths:
+                raise ValueError("Archivo dañado o sin ejecutable.")
+            (root/"QuantTerminal").mkdir()
+            z.extractall(root)
+    return root/"QuantTerminal/QuantTerminal.exe"
 
 
 def verify_portable(source):
-    hash_file = source.with_suffix(".zip.sha256")
-    with source.open("rb") as stream:
-        assert hashlib.file_digest(stream, "sha256").hexdigest() == hash_file.read_text().split()[0]
+    from .agent import close, configure, open_agent, start, state, stop, tab, wait_seq
+    from .review import go, ready, wait_chart
+    from .window import LOCAL, ROOT, launch
+    from .windows import resize, select_folder
+
     with TemporaryDirectory(prefix="Quant Terminal sin desarrollo ") as folder:
         root = Path(folder)
-        with ZipFile(source) as z:
-            assert z.testzip() is None
-            for name in z.namelist():
-                assert (root / name).resolve().is_relative_to(root / "QuantTerminal")
-            z.extractall(root)
-        exe = root / "QuantTerminal/QuantTerminal.exe"
+        exe = extract(source, root)
         profile = root / "Perfil personal"
         config = profile / "QuantTerminal/preferences.json"
         with launch(profile, exe) as p:
