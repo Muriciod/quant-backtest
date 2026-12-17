@@ -2,6 +2,18 @@
 
 Propuesta en 0.23.0 y adoptada prospectivamente en 0.24.0. Este procedimiento es obligatorio para nuevas investigaciones. Mantiene los criterios históricos, las decisiones de archivo, la reserva íntegra de 2025 y el protocolo independiente de L2I-01. No autoriza investigaciones, compras, capturas ni accesos por sí mismo.
 
+## Discovery Lab · excepción prospectiva del 17 de diciembre de 2026
+
+La autorización del titular para 0.27.0 reabre exclusivamente el descubrimiento experimental offline acotado. Se mantienen los NO-GO de 0.24.0, el archivo de hipótesis previas, la parada de OI-01 sin etiquetas, el calendario de L2I-01, la prohibición de negociación real y la reserva completa de 2025. Quedan fuera sus observaciones, transformaciones, estadísticas, visualizaciones y selección indirecta. Ningún piloto ni calendario de eventos protegidos se cruza con etiquetas. No se autorizan capturas, compras ni servicios.
+
+| Fase | Permiso y frontera |
+|---|---|
+| A · Exploración | Ingeniería de variables, modelos, reglas y búsqueda automática finita sobre desarrollo autorizado. Registrar antes protocolo, objetivos, familia, variantes, datos, exclusiones, costos y presupuesto. Someter el procedimiento a verificaciones sintéticas antes del histórico. |
+| B · Validación interna | Cortes UTC comunes, entrenamiento expansivo, purga por extremo de etiqueta, ajustes de selección y transformación dentro del entrenamiento, elección solo en validaciones interiores y una evaluación exterior posterior por corte. Preservar comparadores, sensibilidad y fallos. Ninguna medición exterior decide un reajuste. |
+| C · Confirmación independiente | Bloqueada. Exige una nueva autorización explícita, candidato y código congelados, protocolo anterior al acceso, muestra independiente viable, presupuesto y calibración de la regla de decisión completa según las puertas siguientes. No existe un control de la interfaz que la habilite. |
+
+Para A y B del [piloto ASD-01](protocolo-asd-01.md) y sus réplicas fieles se exceptúan la pausa de línea, la novedad como condición de entrada y la obligación de acreditar reserva, potencia e inferencia confirmatoria antes de calcular métricas **exploratorias**. La excepción permite evaluar técnicamente un buscador y medir su fragilidad aun con poca precisión Monte Carlo. No convierte un preflight fallido en favorable. La falta de integridad, presupuesto o autorización de datos sigue obligando a parar. El histórico conocido se registra como reutilizado. Las variantes dependientes, los abandonos, los errores y las réplicas forman un registro acumulativo. Prohibido rescatar por sensibilidad o elegir ventanas a posteriori. Cada nuevo diseño histórico exige registro y autorización correspondientes.
+
 ## Puertas en orden
 
 1. **Pregunta y novedad.** Registrar ID, familia, autor, fecha UTC, predicción direccional, mecanismo, contraparte económica, rival y resultado que la refutaría. Comparar por escrito con el catálogo de intentos, incluidas variantes descartadas antes de programar. Si solo cambia signo, umbral, activo, régimen, salida o horizonte tras observar resultados, marcarla como variante dependiente. No promoverla como descubrimiento independiente.
