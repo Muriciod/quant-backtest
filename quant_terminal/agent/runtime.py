@@ -84,7 +84,8 @@ class AgentRuntime:
                     due = monotonic()+delay
                     continue
                 if self.closed or self.session is not s or s.state != "running":
-                    break
+                    # La pausa puede tomar el bloqueo mientras vence el plazo del reloj.
+                    continue
                 due = monotonic()+delay
                 try:
                     if s.bytes >= BUDGET or (s.seq % 30 == 0 and shutil.disk_usage(self.root).free < RESERVE):

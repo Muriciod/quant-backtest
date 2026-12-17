@@ -2,7 +2,7 @@
 import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from threading import enumerate as threads
+from threading import Event, enumerate as threads
 import time
 
 import pytest
@@ -102,6 +102,29 @@ def test_concurrent_starts_only_one_worker_and_clean_shutdown(app):
         assert archived["id"] == state["id"] and archived["curve"]
     finally:
         fresh.close()
+
+
+def test_pause_committed_across_clock_timeout_keeps_worker(app, monkeypatch):
+    ticking, expired = Event(), Event()
+    original = app.agent.cv.wait
+
+    def watch(timeout=None):
+        ticking.set()
+        notified = original(timeout)
+        if not notified and app.agent.session.state == "paused":
+            expired.set()
+        return notified
+
+    monkeypatch.setattr(app.agent.cv, "wait", watch)
+    call(app, "start", mode="demo", config={"speed": 12})
+    assert ticking.wait(4)
+    with app.agent.cv:
+        time.sleep(.2)  # La pausa retiene el bloqueo más de un intervalo del reloj.
+        paused = call(app, "pause")
+    assert expired.wait(4)
+    resumed = call(app, "resume")
+    assert resumed["id"] == paused["id"]
+    assert wait(app, lambda s: s["seq"] > resumed["seq"])["state"] == "running"
 
 
 def test_pause_persists_and_export_checks_survive_restoring_preferences(app):
