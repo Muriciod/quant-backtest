@@ -97,12 +97,15 @@ def parse_candle(timestamp: datetime, ohlcv: tuple[str, ...]) -> Candle:
     return candle
 
 
-def load_market(path: str | Path, symbol: str, interval: str) -> MarketData:
+def load_market(path: str | Path, symbol: str, interval: str, *, expected_sha256: str | None = None) -> MarketData:
     path = Path(path)
     delta = parse_interval(interval)
     if not isinstance(symbol, str) or not symbol.strip():
         raise ValueError("symbol debe identificar el activo")
     raw = path.read_bytes()
+    digest = sha256(raw).hexdigest()
+    if expected_sha256 is not None and digest != expected_sha256:
+        raise ValueError("El SHA-256 del histórico no coincide con el registro autorizado.")
     try:
         content = raw.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
@@ -137,4 +140,4 @@ def load_market(path: str | Path, symbol: str, interval: str) -> MarketData:
         _ = candles[-1].timestamp + delta
     except (ValueError, csv.Error, OverflowError) as exc:
         raise ValueError(f"{path}, fila {max(1, reader.line_num)}: {exc}") from exc
-    return MarketData(symbol, delta, tuple(candles), sha256(raw).hexdigest())
+    return MarketData(symbol, delta, tuple(candles), digest)

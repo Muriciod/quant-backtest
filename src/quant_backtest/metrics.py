@@ -20,17 +20,13 @@ def _ratio(numerator: float, denominator: float) -> float | None:
     return value if isfinite(value) else None
 
 
-def calculate_metrics(result: BacktestResult) -> tuple[dict[str, Metric], pd.Series]:
+def equity_risk(equity: pd.Series, interval):
+    """Mismo riesgo para una cuenta o la suma alineada de cuentas segregadas."""
     with localcontext(ACCOUNTING_CONTEXT):
-        equity = pd.Series(
-            [snapshot.equity for snapshot in result.equity],
-            index=pd.Index([snapshot.timestamp for snapshot in result.equity], dtype=object),
-            dtype=object,
-        )
         drawdown = (1 - equity / equity.cummax()).astype(float).rename("drawdown")
         start, end = equity.iloc[0], equity.iloc[-1]
         returns = np.array([float((current - previous) / previous) for previous, current in pairwise(equity)])
-        periods_per_year = SECONDS_PER_YEAR / result.interval.total_seconds()
+        periods_per_year = SECONDS_PER_YEAR / interval.total_seconds()
         max_drawdown = float(drawdown.max())
         sharpe = sortino = calmar = None
         if len(returns) >= 2:
@@ -44,6 +40,18 @@ def calculate_metrics(result: BacktestResult) -> tuple[dict[str, Metric], pd.Ser
                 except OverflowError:
                     annualized_return = float("inf")
                 calmar = _ratio(annualized_return, max_drawdown)
+        return drawdown, max_drawdown, sharpe, sortino, calmar
+
+
+def calculate_metrics(result: BacktestResult) -> tuple[dict[str, Metric], pd.Series]:
+    with localcontext(ACCOUNTING_CONTEXT):
+        equity = pd.Series(
+            [snapshot.equity for snapshot in result.equity],
+            index=pd.Index([snapshot.timestamp for snapshot in result.equity], dtype=object),
+            dtype=object,
+        )
+        drawdown, max_drawdown, sharpe, sortino, calmar = equity_risk(equity, result.interval)
+        start, end = equity.iloc[0], equity.iloc[-1]
 
         fills = [order.fill for order in result.orders if order.fill is not None]
         fees = sum((fill.fee for fill in fills), ZERO)
@@ -82,6 +90,6 @@ def calculate_metrics(result: BacktestResult) -> tuple[dict[str, Metric], pd.Ser
             "total_fees": float(fees),
             "total_slippage": float(slippage),
             "total_costs": float(fees + slippage),
-            "market_exposure": sum(snapshot.quantity > 0 for snapshot in result.equity[1:]) / len(returns),
+            "market_exposure": sum(snapshot.quantity > 0 for snapshot in result.equity[1:]) / (len(equity) - 1),
         }
         return metrics, drawdown
