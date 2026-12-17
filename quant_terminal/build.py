@@ -92,18 +92,24 @@ def check_bundle(bundle):
 def package(destination):
     bundle = destination / "QuantTerminal"
     check_bundle(bundle)
-    for resource in ("_sqlite3.pyd", "sqlite3.dll", "quant_terminal/ui/50-agent.js"):
-        if not (bundle / "_internal" / resource).is_file():
-            raise ValueError(f"El agente requiere {resource}.")
+    resources = ["_sqlite3.pyd", "sqlite3.dll", "quant_terminal/ui/50-agent.js",
+                 "sklearn/tree/_tree*.pyd", "scipy/linalg/_fblas*.pyd"]
+    resources.extend(p.relative_to(ROOT).as_posix() for p in (HERE/"ui").glob("6*-discovery*"))
+    for resource in resources:
+        if not any(p.is_file() and p.stat().st_size for p in (bundle/"_internal").glob(resource)):
+            raise ValueError(f"Quant Terminal requiere {resource}.")
     (bundle / "LEEME.txt").write_text(
         "Quant Terminal " + VERSION + " · Windows x64\n\n"
         "1. Extraé la carpeta completa. Dejá el ejecutable junto a la carpeta _internal.\n"
         "2. Abrí QuantTerminal.exe con doble clic. Requiere WebView2 Runtime y .NET Framework 4.6.2 o posterior.\n"
-        "3. En Agente IA elegí Demostración e Iniciar. El capital es ficticio y los precios son sintéticos.\n"
-        "4. Pausar congela el reloj. Detener cancela entradas e intenta cerrar posiciones con costos.\n"
-        "5. Consultá el Diario, los Resultados y las Sesiones. F1 abre el glosario.\n"
-        "6. Encontrá la guía en Configuración. La demo funciona sin proyecto, Python ni conexión.\n"
-        "7. Para otras vistas, en Datos > Localizar carpetas podés elegir la raíz de Quant Backtest.\n\n"
+        "3. En Discovery Lab elegí Sintético, revisá los recursos y pulsá Iniciar investigación.\n"
+        "4. Pausar conserva el avance. Reanudá desde Historial. Detener cierra la campaña.\n"
+        "5. En Explorador abrí un ID para leer los resultados y por qué se descartó una regla.\n"
+        "6. En Agente IA > Demostración podés iniciar otra simulación separada con capital ficticio.\n"
+        "7. Configuración incluye la guía. F1 abre el glosario. Funciona sin instalar Python ni usar Internet.\n"
+        "8. Solo para replicar ASD-01 se necesitan los CSV originales de contado de BTC y ETH de 2022.\n"
+        "   Si ya los tenés, elegí la raíz de Quant Backtest en Datos > Localizar carpetas.\n\n"
+        "Los experimentos son exploratorios. Pueden terminar sin candidatos. No habilitan el agente.\n"
         "El inicio es local. La conexión pública solo se activa al confirmar una demo breve del monitor.\n"
         "El observador es descriptivo. Paper Trading sobre mercados reales sigue pendiente de habilitación científica.\n"
         "Esta aplicación no opera con dinero real. No hay una ventaja económica confirmada.\n"

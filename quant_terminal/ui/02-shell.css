@@ -87,6 +87,8 @@
   .nav-item span { font-size:.73rem; letter-spacing:-.02em; }
   #sidebar nav { gap:1px; }
   .nav-item[data-go=research] span { font-size:0; }
+  .nav-item[data-go=discovery] span { font-size:0; }
+  .nav-item[data-go=discovery] span::after { content:"Discovery"; font-size:.73rem; }
   .nav-item[data-go=research] span::after { content:"Estudios"; font-size:.73rem; }
   .nav-item[data-go=settings] span { font-size:0; }
   .nav-item[data-go=settings] span::after { content:"Ajustes"; font-size:.73rem; }

@@ -16,7 +16,7 @@ a = Analysis(
     hiddenimports=["webview.platforms.winforms", "webview.platforms.edgechromium", "clr"],
     hookspath=[], hooksconfig={}, runtime_hooks=[],
     excludes=["tkinter", "PIL", "pytest", "IPython", "notebook", "matplotlib",
-              "pyarrow", "markdown_it", "scipy", "playwright", "webview.platforms.cef",
+              "pyarrow", "markdown_it", "playwright", "webview.platforms.cef",
               "webview.platforms.qt", "webview.platforms.cocoa", "webview.platforms.gtk"],
     noarchive=False,
 )
@@ -24,6 +24,9 @@ a = Analysis(
 # pywebview 6.2.1 exige los tres directorios de WebView2 incluso en Windows x64.
 def required(record):
     name = record[0].replace("\\", "/").lower()
+    # El hook recoge incluso ejemplos, archivos de OpenML de prueba y fuentes de Cython.
+    if name.startswith("sklearn/"):
+        return name.endswith((".pyd", ".dll", ".css", ".js", "/license", "/copyright"))
     return not name.endswith((".jar", "webbrowserinterop.x86.dll"))
 
 

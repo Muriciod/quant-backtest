@@ -46,7 +46,7 @@ const highlights=[
 pages.home = async (el,_,id)=>{
   homeAsset = prefs.favorites.includes(homeAsset)?homeAsset:prefs.favorites[0]||'BTC';
   const hist = (title,version,verdict)=>`<button class="study-link" data-doc="informe-${version}.md"><span class="doc-icon">${icon('document',18)}</span><span class="fill"><b>${title}</b><small>${version} · ${verdict}</small></span>${icon('right',15)}</button>`;
-  el.innerHTML=`${heading('Vista general','Todavía no hay una estrategia con ventaja económica confirmada.',link('Probar simulación','lab','play')+link('Agente IA','agent','agent','primary'))}
+  el.innerHTML=`${heading('Vista general','Todavía no hay una estrategia con ventaja económica confirmada.',link('Probar simulación','lab','play')+link('Agente IA','agent','agent')+link('Discovery Lab','discovery','discovery','primary'))}
     <div class="home-grid">
       <div id="homeChart" class="panel home-chart">${loading('Preparando el gráfico…')}</div>
       <section class="panel watch">
@@ -72,7 +72,7 @@ pages.home = async (el,_,id)=>{
     <div class="home-state between wrap"><div class="row wrap">${icon('verified',17)} Motor local listo
       <button data-go="data" id="homeData">Revisando datos…</button>
       <button data-go="live" id="homeService">Captura detenida</button></div>
-      <span>Investigación en pausa · Sin dinero real.</span></div>`;
+      <span>Exploración local · Sin dinero real.</span></div>`;
   updateService();
   release=()=>{homeChart?.destroy();homeChart=null;};
   repaint=()=>homeChart?.paint();

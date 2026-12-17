@@ -158,7 +158,7 @@ pages.research=async (el,extra,id)=>{
   el.innerHTML=loading('Abriendo la biblioteca local…');
   catalogue??=await api('library');
   if (id!==epoch) return;
-  el.innerHTML=`${heading('Investigaciones','La búsqueda está en pausa. Todavía no se confirmó una '+term('Ventaja económica','ventaja económica')+'.',btn('Guía de estados','taxonomy','help'))}
+  el.innerHTML=`${heading('Investigaciones','Archivo científico. La confirmación de una '+term('Ventaja económica','ventaja económica')+' sigue pendiente.',btn('Guía de estados','taxonomy','help'))}
     ${choices({studies:'Hipótesis y pilotos',docs:'Documentos',figures:'Gráficos y paneles'},research.tab,'libraryTab','Biblioteca','tabs')}
     <div id="libraryFilters"></div><div id="libraryResults"></div>`;
   buildLibrary();

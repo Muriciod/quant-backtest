@@ -11,6 +11,18 @@
 
 Si ya tenés la carpeta del proyecto, podés abrir directamente `dist\QuantTerminal\QuantTerminal.exe`. Para crear un acceso directo en Windows, hacé clic derecho sobre ese archivo y elegí **Mostrar más opciones → Enviar a → Escritorio**.
 
+## Investigar en Discovery Lab
+
+1. Entrá en **Discovery Lab**. Para practicar sin históricos, dejá **Sintético** y **Ruido compartido**. Las monedas identifican series inventadas. Usá **Cómo funciona** para consultar conceptos.
+2. Elegí objetivo, duración de la posición, modelos y familias de variables. **Ver reglas y límites** explica el capital ficticio y los costos de contado. El perfil **Ahorro** deja más recursos para otras aplicaciones. Con **Personalizado** podés limitar procesos, hilos, memoria y disco.
+3. Pulsá **Iniciar investigación**. Cada corte compara reglas en dos períodos internos. Solo la elegida pasa al siguiente período exterior. Puede quedar todo en efectivo. Mirá **Avance**, **Recursos** y **Actividad reciente**. Podés minimizar la aplicación.
+4. **Pausar** conserva los resultados terminados y libera los trabajadores. Para continuar, usá **Historial**, abrí el ID y pulsá **Reanudar**. Si se interrumpe Windows, se vuelve a calcular únicamente el trabajo pendiente. **Detener** cierra el experimento sin borrar sus resultados.
+5. En **Explorador**, filtrá por **Descartados** y abrí un ID. Cambiá de período y de costos, recorré los gráficos con las flechas y consultá **¿Por qué fue descartada esta estrategia?**. Una ganancia bruta puede desaparecer tras los costos. Una importancia alta describe el ajuste y no demuestra causalidad.
+6. En **Estadísticas** revisá los tres exteriores. El promedio incluye los cortes en efectivo. Un candidato es exploratorio y necesita una evaluación independiente, que sigue bloqueada. Ningún resultado activa el agente.
+7. **Ficha técnica** comprueba la integridad. **Exportar** guarda un ZIP privado. **Repetir** crea otro registro con la misma configuración y compara las huellas al terminar. Los diarios quedan en `%LOCALAPPDATA%\QuantTerminal\discovery`. La aplicación puede usarse sin Codex ni conexión.
+
+**ASD-01 · Contado** solo permite reproducir una especificación fija con las dos series horarias de BTCUSDT y ETHUSDT de 2022. Requiere los originales en la raíz del proyecto elegida en **Datos**. Se verifican sus huellas. El piloto terminó sin candidatos. Repetirlo reutiliza la misma muestra.
+
 ## Iniciar y detener el Agente IA
 
 1. Abrí **Agente IA → Demostración**. El panel muestra 72 velas de un minuto por moneda. Son precios sintéticos, con un reloj ficticio en enero de 2000. Todavía no hay una sesión activa.

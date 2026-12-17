@@ -46,4 +46,8 @@ def experiment(options):
             or ("ridge" in spec["models"]) != (spec["target"] == "return")
             or "ridge" in spec["models"] and len(spec["models"]) != 1):
         raise ValueError("Revisá los modelos, variables, objetivo y presupuesto de búsqueda.")
+    if spec["scenario"] in ("signal", "partial") and spec["interval"] == "1d":
+        raise ValueError("La señal horaria requiere velas intradiarias.")
+    if spec["scenario"] == "partial" and len(spec["assets"]) < 2:
+        raise ValueError("La señal parcial requiere al menos dos activos.")
     return spec

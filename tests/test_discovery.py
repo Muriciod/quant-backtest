@@ -143,6 +143,15 @@ def test_cross_features_and_structure_preserve_clock(interval):
     assert np.isfinite(p.x[24:]).all()
 
 
+@pytest.mark.parametrize("options", [dict(interval="1d", scenario="signal"),
+                                     dict(interval="1d", scenario="partial"),
+                                     dict(assets=["ETH"], scenario="partial")])
+def test_synthetic_signal_requires_identifiable_clock_and_universe(options):
+    from quant_terminal.discovery.config import experiment
+    with pytest.raises(ValueError, match="señal"):
+        experiment(options)
+
+
 def test_incompatible_targets_and_synthetic_metadata_rejected():
     from quant_terminal.discovery.config import experiment
     for bad in (dict(models=["logit", "ridge"]), dict(target="return"), dict(features=["future"]),
