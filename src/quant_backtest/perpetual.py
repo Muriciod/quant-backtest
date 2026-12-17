@@ -16,6 +16,11 @@ class Settlement:
     net: Decimal
 
 
+def funding_cash(quantity: Decimal, rate: Decimal, mark: Decimal) -> Decimal:
+    with localcontext(ACCOUNTING_CONTEXT):
+        return -decimal_number(quantity, "cantidad") * positive_amount(mark, "marca") * decimal_number(rate, "tasa")
+
+
 class LinearPosition:
     def __init__(self, at: datetime, capital: Decimal, quantity: Decimal, reference: Decimal,
                  costs: ExecutionCosts):
@@ -56,7 +61,7 @@ class LinearPosition:
     def fund(self, at: datetime, rate: Decimal, mark: Decimal) -> Decimal:
         self._check_time(at)
         with localcontext(ACCOUNTING_CONTEXT):
-            cash = -self.quantity * positive_amount(mark, "marca") * decimal_number(rate, "tasa")
+            cash = funding_cash(self.quantity, rate, mark)
             self.check_exposure(mark)
             if self.equity(mark) + cash < abs(self.quantity) * mark:
                 raise ValueError("funding excede el capital disponible")
@@ -64,16 +69,22 @@ class LinearPosition:
             self.last = at
             return cash
 
-    def close(self, at: datetime, reference: Decimal) -> Settlement:
-        self._check_time(at)
+    def settlement(self, reference: Decimal) -> Settlement:
+        """Flujos del cierre. El propietario de la cuenta controla la garantía compartida o aislada."""
         with localcontext(ACCOUNTING_CONTEXT):
             price = positive_amount(reference, "salida") * (1 - self.slip_rate)
-            self.check_exposure(reference)
             fees = self.entry_fee + abs(self.quantity) * price * self.costs.exit_fee_bps / BPS
             gross = self.quantity * (reference - self.reference)
             slippage = abs(self.quantity) * (abs(price - reference) + abs(self.entry - self.reference))
             net = self.quantity * (price - self.entry) + self.funding - fees
-            if self.capital + net < 0:
+            return Settlement(price, gross, self.funding, fees, slippage, net)
+
+    def close(self, at: datetime, reference: Decimal) -> Settlement:
+        self._check_time(at)
+        with localcontext(ACCOUNTING_CONTEXT):
+            self.check_exposure(reference)
+            result = self.settlement(reference)
+            if self.capital + result.net < 0:
                 raise ValueError("saldo negativo al cerrar")
             self.closed = True
-            return Settlement(price, gross, self.funding, fees, slippage, net)
+            return result
