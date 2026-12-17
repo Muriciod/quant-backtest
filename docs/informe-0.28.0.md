@@ -113,6 +113,7 @@ Para [scalping de 5 a 60 minutos](factibilidad-scalping-0.28.0.md), la ida y vue
 | Integridad sintética | [bbdec25](https://github.com/Muriciod/quant-backtest/commit/bbdec25676ccf55f46c043946d93de66fe361a10) | [Dictamen](../results/discovery-0.28.0/calibration.json) antes de adquirir históricos |
 | Cobertura | [af2f87a](https://github.com/Muriciod/quant-backtest/commit/af2f87acc762aa16178669a691a0bf8f15219868) | [Preflight apto](../results/discovery-0.28.0/preflight.json) antes de etiquetas y resultados |
 | Cierre | [c1a9934](https://github.com/Muriciod/quant-backtest/commit/c1a99343821af9c484088b176fda24893a8acbd0) | [Agregados reproducibles](../results/discovery-0.28.0/README.md) y coincidencia íntegra de ambos diarios |
+| Integración | [b9dd3c3](https://github.com/Muriciod/quant-backtest/commit/b9dd3c380501a8e6763db990480ffe16774407e7) | Interfaz de futuros, distribución y pruebas en Windows |
 
 La primaria y la réplica consumieron 66,61 y 66,45 segundos de CPU de cálculo. Los tiempos de pared, incluida la verificación, fueron 49,94 y 50,53 segundos. Se preservaron dentro de presupuesto los dos diarios de 11.689.984 bytes. No se hizo un tercer cálculo histórico. Se verificó el ZIP de exportación privada de la primaria sin publicarlo.
 
@@ -125,14 +126,14 @@ La primaria y la réplica consumieron 66,61 y 66,45 segundos de CPU de cálculo.
 | [Manifiesto](../results/discovery-0.28.0/manifest.json) | `fdcaab24d16363ce8f20de4addc6c29253af55d64653afcb2edc5fd634700d56` |
 | Mapa canónico de resultados, 51/51 | `8ea8c155ecba9e4c832cde91a3c0ff5646e4cda6e3bd6dd724e56353642bc536` |
 | [Resumen incluido](../results/discovery-0.28.0/summary.json) | `9d2fa1d07c236489336ae4492bd9fab949c1ccd0a0503fb915c3e6c3696a3e71` |
-| `dist\QuantTerminal\QuantTerminal.exe` | `0e963226ebec239280b6e469db06eff180dd1107f9e2352aa359968de2df5121` |
-| `dist\QuantTerminal-0.28.0-windows-x64.zip` | `fe03994b21440bdf6fc15e53dbd7350b7bf9515e899c0d0c0639cd61cbb24f77` |
+| `dist\QuantTerminal\QuantTerminal.exe` | `fe8ca30becefbb054df5f8a2f8388ee4fbf052794d985c50907233f0fd14b9c4` |
+| `dist\QuantTerminal-0.28.0-windows-x64.zip` | `dd2f121319d7bfb7a60b0b790c17603afd4a21343a50b11db1667c7fa430abaf` |
 
-El ZIP ocupa 72.651.308 bytes. El archivo `.zip.sha256` acompaña al ZIP. La [guía de compilación](quant-terminal-build.md) describe el entorno, los comandos de verificación y cómo reproducir las pruebas de la ventana. Se conservaron las distribuciones anteriores. La carpeta de 0.27.0 se encuentra en `dist\QuantTerminal-0.27.0`. El paquete no tiene firma Authenticode.
+El ZIP ocupa 72.650.829 bytes. El archivo `.zip.sha256` acompaña al ZIP. La [guía de compilación](quant-terminal-build.md) describe el entorno, los comandos de verificación y cómo reproducir las pruebas de la ventana. Se conservaron las distribuciones anteriores. La carpeta de 0.27.0 se encuentra en `dist\QuantTerminal-0.27.0`. El paquete no tiene firma Authenticode.
 
-Los [tres ciclos de revisión](validacion-asd-02.md) probaron el motor y el reloj, la selección y la recuperación, y la aplicación compilada. Se aprobaron las 974 pruebas originales y 126 nuevas, **1.100 en total**. Se conservan los registros de errores de desarrollo y las correcciones. El EXE de `dist` y el del ZIP extraído en otra ruta se abrieron sin Python en PATH. La prueba física se hizo en un solo Windows 11 x64 a 2560×1440. Se emularon las dos resoluciones solicitadas al 100, 125 y 150 %. Los 292 controles visuales de futuros y los 27 de contado pasaron. La revisión incluyó minimización, pausa, cancelación, cierre sin hijos, recuperación después de una interrupción, exportación y rechazo de un informe manipulado en una copia descartable.
+Los [tres ciclos de revisión](validacion-asd-02.md) probaron el motor y el reloj, la selección y la recuperación, y la aplicación compilada. Se aprobaron las 974 pruebas originales y 129 nuevas, **1.103 en total**. Se conservan los registros de errores de desarrollo y las correcciones. El EXE de `dist` y el del ZIP extraído en otra ruta se abrieron sin Python en PATH. La prueba física se hizo en un solo Windows 11 x64 a 2560×1440. Se emularon las dos resoluciones solicitadas al 100, 125 y 150 %. Los 292 controles visuales de futuros y los 27 de contado pasaron. La revisión incluyó minimización, pausa, cancelación, cierre sin hijos, recuperación después de una interrupción, exportación y rechazo de un informe y una receta manipulados en una copia descartable.
 
-Conservamos las capturas reales fuera de Git y OneDrive en `%USERPROFILE%\QuantBacktest\QuantTerminal-QA\0.28.0`. Las carpetas `dist-simple`, `dist-claro`, `dist-avanzado` y `dist-accesible` contienen las vistas de futuros. `zip-02` contiene las del ciclo nativo y el registro de recursos. Los perfiles de QA fueron aislados. No se publican el binario, las rutas personales, los diarios SQLite, las capturas, las preferencias ni la exportación privada.
+Conservamos las capturas reales fuera de Git y OneDrive en `%USERPROFILE%\QuantBacktest\QuantTerminal-QA\0.28.0`. Las carpetas `final-simple`, `final-claro`, `final-avanzado` y `final-accesible` contienen las vistas de futuros. `zip-03-recovery` contiene las del ciclo nativo y el registro de recursos. Los perfiles de QA fueron aislados. No se publican el binario, las rutas personales, los diarios SQLite, las capturas, las preferencias ni la exportación privada.
 
 ## 7. Único paso siguiente recomendado
 

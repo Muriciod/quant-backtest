@@ -56,13 +56,21 @@ def test_saved_report_is_offline_and_decisions_remain_hidden_until_reveal(tmp_pa
     monkeypatch.setattr(sources,"data_root",lambda:tmp_path/"absent")
     service = DiscoveryRuntime(tmp_path/"sessions")
     view = service.request("study",{},None)
-    assert set(view["examples"]) == {"win","loss","cash"} and "trade" not in view["examples"]["win"]
+    assert list(view["examples"]) == ["e0-0-0", "i0-1-0-2", "i0-1-0-22"]
     assert not service.root.exists() and service.current is None
-    info = service.request("example",{"name":"loss"},None)
-    assert info["chart"][-1][0] == info["signal"] and "trade" not in info and "outcome" not in info
-    sample = service.request("example",{"name":"loss","reveal":True},None)
-    assert float(sample["trade"]["net"]) < 0 and len(sample["chart"]) > 24
-    for p in ({"name":"order"},{"name":"cash","reveal":"true"},{"name":"win","extra":0}):
+    for name, brief in view["examples"].items():
+        assert set(brief) == {"key","asset","signal","index","period"}
+        info = service.request("example",{"name":name},None)
+        assert len(info["chart"]) == 24 and info["chart"][-1][0] == info["signal"] == brief["signal"]
+        assert "trade" not in info and "outcome" not in info
+        sample = service.request("example",{"name":name,"reveal":True},None)
+        assert len(sample["chart"]) > 24 and "outcome" in sample
+        if name == "e0-0-0":
+            assert sample["trade"] is None
+        else:
+            assert float(sample["trade"]["net"]) * (1 if name == "i0-1-0-2" else -1) > 0
+    for p in ({"name":"order"},{"name":"e0-0-0","reveal":"true"},{"name":"i0-1-0-2","extra":0},
+              {"name":"win"},{"name":"loss"},{"name":"cash"}):
         with pytest.raises(ValueError):
             service.request("example",p,None)
     path = tmp_path/"summary.json"
@@ -70,3 +78,18 @@ def test_saved_report_is_offline_and_decisions_remain_hidden_until_reveal(tmp_pa
     monkeypatch.setattr(publication,"FILE",path)
     with pytest.raises(ValueError):
         service.request("study",{},None)
+
+
+@pytest.mark.parametrize("kind", ["win", "loss"])
+def test_bridge_rejects_filter_by_unrevealed_result(tmp_path,kind):
+    from quant_terminal.discovery.journal import Journal
+    from quant_terminal.discovery.runtime import DiscoveryRuntime
+    log = Journal.create(tmp_path, dict(config={"source":"perpetual"}, budget={"storage":8}))
+    window = dict(inputs={"symbols":["BTCUSDT"]}, decisions=[0], trades=[{"net":"1"}], curve=[[0,10000]])
+    log.append("finished",key="e0",detail={"windows":[window]})
+    log.append("completed")
+    service = DiscoveryRuntime(tmp_path)
+    params = dict(id=log.id,key="e0")
+    assert service.request("decisions",dict(params,kind="trade"),None)["total"] == 1
+    with pytest.raises(ValueError):
+        service.request("decisions",dict(params,kind=kind),None)

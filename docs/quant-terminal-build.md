@@ -77,7 +77,7 @@ $archivo = ".\dist\QuantTerminal-0.28.0-windows-x64.zip"
 .\.venv\Scripts\python.exe -m qa.futures_window "$qa\zip-futuros" --archive $archivo
 ```
 
-`qa.futures_window` compara cada archivo con el ZIP antes de iniciar la copia extraída. La abre con la acción predeterminada de Windows y prueba el ciclo de trabajo con un perfil temporal, sin Python en PATH. Minimiza, restaura, cierra, interrumpe la instancia de prueba, recupera, repite y cancela. Comprueba las vistas también sin originales, incluido el acceso a la guía, y al final daña deliberadamente **solo el resumen de la copia efímera** para confirmar que la vista rechaza una huella alterada. La carpeta distribuida y las versiones anteriores se conservan.
+`qa.futures_window` compara cada archivo con el ZIP antes de iniciar la copia extraída. La abre con la acción predeterminada de Windows y prueba el ciclo de trabajo con un perfil temporal, sin Python en PATH. Minimiza, restaura, cierra, interrumpe la instancia de prueba, recupera, repite y cancela. Comprueba las vistas también sin originales, incluido el acceso a la guía, y al final altera el informe y la receta **solo en la extracción temporal**. Comprueba que la ventana rechaza el informe y el arranque se detiene con instrucciones para recuperar la carpeta completa si falla la integridad de la receta. La carpeta distribuida y las versiones anteriores se conservan.
 
 ### Regresión de contado
 

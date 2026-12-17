@@ -36,6 +36,7 @@ function dlUniverse(c) {
     ${note('Se repite la misma especificación. Los dos primeros exteriores del piloto quedaron en efectivo y el tercero tuvo pérdidas. Ningún candidato superó el filtro.','research')}`;
   const intervals=Object.fromEntries(dl.opt.intervals.map(k=>[k,dl.widths[k]]));
   const noise=Object.fromEntries(dl.opt.scenarios.map(k=>[k,dl.scenarios[k]]));
+  const features=Object.fromEntries(Object.keys(dl.opt.features).map(k=>[k,dl.groups[k]]));
   const models=c.target==='return'?{ridge:'Regresión Ridge'}:{logit:'Logística',boost:'Boosting',tree:'Árbol'};
   return `<div class="between wrap"><h2>Datos y objetivo</h2>${source}</div>
     <div class="dl-group"><div class="between wrap"><span class="label">Activos · USDT</span>${synthetic()}</div>
@@ -48,7 +49,7 @@ function dlUniverse(c) {
     <hr>
     <div class="between wrap"><h2>Modelos y variables</h2>${term('Machine Learning','¿Cómo aprenden?')}</div>
     <div class="dl-group"><span class="label">Modelos a comparar</span>${dlPick('models',models,c,c.target==='return')}</div>
-    <div class="dl-group"><span class="label">Familias de variables</span>${dlPick('features',dl.groups,c)}</div>
+    <div class="dl-group"><span class="label">Familias de variables</span>${dlPick('features',features,c)}</div>
     <div id="dlFields" class="dl-guidance"></div>`;
 }
 function dlResources(c,b) {

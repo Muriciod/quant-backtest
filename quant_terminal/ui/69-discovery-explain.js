@@ -8,10 +8,14 @@ const fpTermsX={log1:'Variación logarítmica de 1 h',log6:'Variación logarítm
 async function fpDecisions(){
   const s=fp.report;
   if(!s.id){
+    const examples=Object.fromEntries(Object.entries(s.examples).map(([id,x])=>{
+      const asset=x.asset.replace(/USDT$/,'');
+      return [id,x.key.startsWith('e')?'Exterior · '+asset:'Interior · '+asset+' '+time(x.signal*1000).slice(0,2)+' h'];
+    }));
+    fp.example=Object.keys(examples)[0];
     $('#fpPanel').innerHTML=`<div class="between wrap">
-      ${choices({cash:'Exterior · BTC',win:'Interior · NEAR 01 h',loss:'Interior · NEAR 05 h'},'cash','fpExample','Ejemplos publicados')}
+      ${choices(examples,fp.example,'fpExample','Ejemplos publicados')}
       <small>Corte 1 · Ejemplos en orden de muestreo</small></div><div class="stack" id="fpDecision"></div>`;
-    fp.example='cash';
     return fpRead(false);
   }
   const number=fp.inside;

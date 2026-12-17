@@ -5,8 +5,6 @@ from pathlib import Path
 from secrets import token_urlsafe
 import sys
 
-from quant_terminal.service import Terminal
-
 
 def page(root):
     ui = root / "quant_terminal" / "ui"
@@ -36,6 +34,7 @@ def _protect(window):
 
 
 def run(terminal=None):
+    from quant_terminal.service import Terminal
     import webview
 
     root = Path(__file__).resolve().parents[1]

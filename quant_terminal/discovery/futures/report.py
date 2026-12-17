@@ -96,7 +96,7 @@ def query(log, action, params):
             or type(period) is not int or period not in (0, 1)):
         raise ValueError("Se requiere una ventana de futuros completada.")
     opts = {k: v for k, v in params.items() if k not in ("key", "id", "period")}
-    if opts.keys()-ACTIONS[action]:
+    if opts.keys()-ACTIONS[action] or opts.get("kind", "all") not in ("all", "trade", "cash"):
         raise ValueError("Consulta de futuros no permitida.")
     row = log.detail(key)
     if period >= len(row["windows"]):

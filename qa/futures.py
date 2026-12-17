@@ -13,10 +13,18 @@ from .window import launch, viewport
 
 def enter(p):
     open_lab(p)
+    groups = p.locator("[data-do=dlPick][data-group=features]")
+    offered = groups.evaluate_all("xs=>xs.map(b=>b.dataset.value)")
+    assert set(offered) == set(request(p,"options")["features"]) == {"price","activity","structure","relative"}, offered
     toggle = p.locator("[data-do=dlMarket][data-value=futures]")
     assert toggle.count() == 1, "Falta Futuros perpetuos en Discovery Lab"
     toggle.press("Enter")
     p.wait_for_selector("#fpSetup")
+    p.click("#bar [data-do=glossary]")
+    p.locator("#searchList summary").get_by_text("Candidato",exact=True).click()
+    criterion = p.locator("#searchList details[open]").inner_text()
+    assert "tres exteriores" in criterion and "adverso" in criterion, criterion
+    close(p)
     p.click("[data-do=fpLimits]")
     assert "2.000.000" in p.locator("dialog").inner_text()
     close(p)
@@ -80,16 +88,18 @@ def tour(p, folder, args):
     tab(p,"decisions")
     wait_chart(p,"fpPrice")
     assert not p.locator("#fpOutcome").count()
-    p.click("[data-do=fpExample][data-value=loss]")
-    p.wait_for_selector("#fpDecision[data-sample=loss]")
+    examples = p.locator("[data-do=fpExample]").evaluate_all("xs=>xs.map(b=>b.dataset.value)")
+    assert examples == ["e0-0-0", "i0-1-0-2", "i0-1-0-22"], examples
+    p.click("[data-do=fpExample][data-value=i0-1-0-22]")
+    p.wait_for_selector("#fpDecision[data-sample=i0-1-0-22]")
     assert "NEAR" in p.locator("#fpDecision").inner_text()
     check("04-decision")
     p.locator("#fpReveal").press("Enter")
     p.wait_for_selector("#fpOutcome")
     assert "52,29" in p.locator("#fpOutcome").inner_text()
     check("05-desenlace")
-    p.click("[data-do=fpExample][data-value=win]")
-    p.wait_for_selector("#fpDecision[data-sample=win]")
+    p.click("[data-do=fpExample][data-value=i0-1-0-2]")
+    p.wait_for_selector("#fpDecision[data-sample=i0-1-0-2]")
     assert not p.locator("#fpOutcome").count()
     p.click("#fpReveal")
     assert "110,72" in p.locator("#fpOutcome").inner_text()

@@ -303,7 +303,7 @@ class DiscoveryRuntime:
                         reference = log.result_hash
             if spec["source"] == "asd02":
                 owner.enter_context(closing(acquire(sources.data_root().parent/"replays")))
-                if action == "start" and pilot is None:
+                if action in ("start", "repeat") and pilot is None:
                     published = publication.load()
                     expected = {k:published[k] for k in ("hashes","clock_sha","versions")}
                     reference = published["result_hash"]

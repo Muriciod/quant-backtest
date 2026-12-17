@@ -23,18 +23,24 @@ def load():
         raise ValueError("Falta el resumen ASD-02 en la distribución. Extraé la carpeta completa.") from exc
 
 
+def _samples(data):
+    # El informe completo clasifica por desenlace. El selector solo conoce el instante.
+    rows = sorted(data["examples"].values(), key=lambda x: (x["key"], x["period"], x["index"]))
+    return {f"{x['key']}-{x['period']}-{x['index']}": x for x in rows}
+
+
 def overview():
     data = load()
     data["examples"] = {k:{f:x[f] for f in ("asset","key","period","index","signal")}
-                        for k,x in data["examples"].items()}
+                        for k,x in _samples(data).items()}
     return data
 
 
 def example(name, reveal=False):
-    data = load()
-    if type(name) is not str or name not in data["examples"] or type(reveal) is not bool:
+    samples = _samples(load())
+    if type(name) is not str or name not in samples or type(reveal) is not bool:
         raise ValueError("Ejemplo de ASD-02 no disponible.")
-    entry = data["examples"][name]
+    entry = samples[name]
     if not reveal:
         entry.pop("outcome")
         entry.pop("trade")

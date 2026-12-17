@@ -127,6 +127,16 @@ def force_interruption(profile, exe, sid):
             p.click("#dlResume")
             live = progress(p, previous["done"])
             children = workers(app, exe, live)
+            # Verificar los procesos puede llevar más que el ensayo observado.
+            baseline = request(p, "status")["done"]
+
+            def next_dispatch():
+                state = request(p, "status")
+                assert state["id"] == sid and state["state"] == "running"
+                if state["done"] > baseline and state["pending"]:
+                    return state
+
+            live = until(next_dispatch)
             # Solo el padre verificado de esta instancia temporal. Sus hijos deben salir solos.
             app.terminate()
             assert app.wait(timeout=12) != 0

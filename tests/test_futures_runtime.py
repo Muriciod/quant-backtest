@@ -45,6 +45,28 @@ def test_futures_closed_resource_schema_and_no_launch(tmp_path):
     assert not list(tmp_path.glob("*.sqlite3"))
 
 
+def test_repeat_of_divergent_replay_still_compares_to_publication(tmp_path, monkeypatch):
+    # Sin panel ni procesos. Dos resultados ficticios iguales, distintos del publicado.
+    monkeypatch.setattr(runtime.sources, "data_root", lambda: tmp_path/"data")
+    monkeypatch.setattr(runtime.sources, "available", lambda history: True)
+    monkeypatch.setattr(runtime.Campaign, "_loop", lambda self: "completed")
+    service = runtime.DiscoveryRuntime(tmp_path/"sessions")
+    published = runtime.publication.load()
+    try:
+        request(service, "start", config={"source": "asd02"})
+        first = finish(service)
+        assert first["match"] is False and first["result_hash"] != published["result_hash"]
+        request(service, "repeat", id=first["id"])
+        second = finish(service)
+        assert second["parent"] == first["id"] and second["result_hash"] == first["result_hash"]
+        assert second["match"] is False
+        meta = service.current.log.meta
+        assert meta["reference"] == published["result_hash"]
+        assert meta["expected"] == {k:published[k] for k in ("hashes","clock_sha","versions")}
+    finally:
+        service.close()
+
+
 def test_futures_limits_accumulate_across_launch_and_resume(tmp_path):
     service = runtime.DiscoveryRuntime(tmp_path)
     try:

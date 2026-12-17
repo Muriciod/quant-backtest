@@ -1,6 +1,7 @@
 """QA del ZIP en Windows. Solo ejercicios ficticios en copias y perfiles desechables."""
 import argparse
 from contextlib import contextmanager
+import ctypes
 from ctypes import wintypes as win
 from hashlib import sha256
 import json
@@ -16,7 +17,7 @@ from .agent_window import dispose_dialog, no_children, until
 from .discovery import request, wait_state
 from .discovery_window import (TITLE, desktop, force_interruption, progress, reopen, report,
                                saved, workers)
-from .native import smoke
+from .native import open_default, smoke
 from .portable import extract
 from .review import go, inspect, ready, wait_chart
 from .window import launch
@@ -164,6 +165,25 @@ def damaged_copy(profile, exe):
         assert p.is_enabled("#fpTrial")
 
 
+def damaged_recipe(profile, exe):
+    path = exe.parent/"_internal/quant_terminal/discovery/futures/recipe.json"
+    assert path.resolve().is_relative_to(profile.parent.resolve()) and path.stat().st_nlink == 1
+    path.write_bytes(b"{}")
+    app = open_default(exe, profile, dict(os.environ, LOCALAPPDATA=str(profile)))
+    try:
+        dialog = until(lambda: next((h for h,cls,_ in _owned(app.pid) if cls == "#32770"), None), 15)
+        title = ctypes.create_unicode_buffer(128)
+        user.GetWindowTextW(win.HWND(dialog), title, len(title))
+        user.PostMessageW(win.HWND(dialog), 0x10, 0, 0)
+        assert app.wait(timeout=15) != 0
+        assert title.value == "Quant Terminal", title.value
+        assert "La receta de ASD-02 cambió" in (profile/"QuantTerminal/inicio.log").read_text(encoding="utf8")
+    finally:
+        if app.is_running():
+            app.kill()
+            app.wait(timeout=10)
+
+
 def exercise(archive, output):
     with TemporaryDirectory(prefix="Prueba de futuros á ") as temp:
         root = Path(temp).resolve()
@@ -202,6 +222,8 @@ def exercise(archive, output):
         stats["offline"] = offline(empty, exe, output)
         damaged_copy(profile, exe)
         stats["damaged_report_blocked"] = True
+        damaged_recipe(profile, exe)
+        stats["damaged_recipe_blocked"] = True
         return stats
 
 
