@@ -148,6 +148,11 @@ def test_local_pause_close_resume_replay_and_verified_export(app):
             assert len(json.loads(archive.read("panel.json"))["clock"]) == 1290
             assert str(app.resources) not in json.dumps(manifest)
         history = Journal.load(new.discovery.root, sid)
+        from research.audit_discovery_0270 import audit
+        from quant_terminal.discovery.data import prepare
+        totals = audit(history, prepare(history.meta["config"], None))
+        assert totals["result_hash"] == complete["result_hash"] and totals["orders"] > 0
+        assert totals["decisions"] == complete["reasons"]
         for fold in range(3):
             events = [e for e in history.events if e.get("fold") == fold]
             chosen = next(i for i, e in enumerate(events) if e["kind"] == "selected")

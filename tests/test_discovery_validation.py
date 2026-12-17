@@ -76,3 +76,51 @@ def test_inspection_reconciles_slots_before_counting_a_path(tmp_path):
     file.write_bytes(zlib.compress(canonical(dict(scenario=name,seed=seed,cuts=[])).encode()))
     with pytest.raises(ValueError, match="corte"):
         list(study.inspect(tmp_path))
+
+
+@pytest.fixture(scope="module")
+def audit_sample():
+    from quant_terminal.discovery.data import prepare
+    from quant_terminal.discovery.evaluation import internal
+    from quant_terminal.discovery.models import grid
+    panel = prepare(dict(scenario="signal", seed=26997, models=["logit"], features=["activity"]), None)
+    row = internal(panel, 0, grid(panel.config)[0])
+    assert row["windows"][0]["trades"]
+    return panel, row
+
+
+def test_audit_recomputes_trades_exposure_and_cash_from_open_prices(audit_sample):
+    from research.audit_discovery_0270 import check_row
+    panel, row = audit_sample
+    checked = check_row(panel, row)
+    assert checked["count"] == row["metrics"]["count"]
+    assert checked["orders"] == sum(len(s["orders"]) for w in row["windows"]
+                                     for s in (w,w["stress"],*w["benchmarks"].values()))
+
+
+@pytest.mark.parametrize("change", ["reference","fee","quantity","impact","observed","exit","signal",
+                                     "net","purge","curve","drawdown","score","eligible","passes","risk"])
+def test_audit_exposes_forged_orders_boundaries_or_selection(audit_sample, change):
+    from copy import deepcopy
+    from research.audit_discovery_0270 import check_row
+    panel, original = audit_sample
+    row = deepcopy(original)
+    w = row["windows"][0]
+    if change in ("reference","quantity","fee","impact","observed"):
+        w["orders"][0][change] = 0
+    elif change in ("exit","signal","net"):
+        w["trades"][0][change] += 1
+    elif change == "purge":
+        w["fit"]["last"][-1] = w["curve"][0][0]
+    elif change == "curve":
+        w["stress"]["curve"][15][1] += 1.
+    elif change == "drawdown":
+        w["benchmarks"]["base"]["metrics"]["drawdown"] += .01
+    elif change == "risk":
+        w["metrics"]["risk"] = not w["metrics"]["risk"]
+    elif change == "score":
+        row["score"] += .01
+    else:
+        row[change] = not row[change]
+    with pytest.raises(ValueError):
+        check_row(panel, row)
