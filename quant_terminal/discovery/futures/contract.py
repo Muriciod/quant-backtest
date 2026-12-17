@@ -10,7 +10,8 @@ VERSION = "0.28.0"
 RECIPE_SHA = "9ad7bab41c8035cff05be5862595345da6c501a6fef727e6523bb9333d7ec4e9"
 SOURCES = ("perpetual", "asd02")
 HOUR = timedelta(hours=1)
-HISTORY = None
+HISTORY = dict(design="full", assets=["BTC","ETH","NEAR","AVAX","LINK"],
+               sha256="fdcaab24d16363ce8f20de4addc6c29253af55d64653afcb2edc5fd634700d56")
 
 
 def read_recipe():
@@ -32,8 +33,10 @@ def applies(config):
 
 
 def options():
+    from .sources import available
     return dict(defaults=experiment({"source": "perpetual"}), recipe=RECIPE_SHA, scenarios=SCENARIOS,
-                history=HISTORY, designs=RECIPE["designs"], budget=BUDGET, funded=RECIPE["funded"])
+                history=HISTORY, available=bool(HISTORY and available(HISTORY)),
+                designs=RECIPE["designs"], budget=BUDGET, funded=RECIPE["funded"])
 
 
 def limits(values, hw, historical):

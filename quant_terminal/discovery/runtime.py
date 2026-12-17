@@ -1,5 +1,5 @@
 """Un coordinador por perfil. Solo se despacha el exterior después de guardar la elección."""
-from contextlib import closing
+from contextlib import ExitStack, closing
 from datetime import UTC, datetime
 import os
 import shutil
@@ -13,7 +13,7 @@ from quant_backtest import __version__
 from .config import ASSETS, GROUPS, INTERVALS, MODELS, PROTOCOL, SCENARIOS, digest, experiment
 from .data import SPOT, spot_path
 from .evaluation import classify, select
-from .futures import contract, report, search
+from .futures import contract, report, search, sources
 from .journal import Journal, Limit, SEALED, acquire, ids, location
 from .models import grid
 from .resources import MIB, PROFILES, RESERVE, budget, capacity, hardware, preset
@@ -277,12 +277,18 @@ class DiscoveryRuntime:
         if action == "start":
             spec, _, _, _ = _contract(payload["config"])
             limits = _budget(payload.get("budget", {}), hw, spec)
-        owner = acquire(self.root)
+            if spec["source"] == "asd02" and not sources.available(contract.HISTORY):
+                raise ValueError(sources.MISSING)
+        owner = ExitStack()
         try:
+            owner.enter_context(closing(acquire(self.root)))
             parent = expected = reference = None
             if action in ("repeat", "resume"):
                 log = Journal.load(self.root, payload["id"], verify=True)
                 _check(log, hw)
+                spec = log.meta["config"]
+                if spec["source"] == "asd02" and not sources.available(contract.HISTORY):
+                    raise ValueError(sources.MISSING)
                 state = state_of(log, exclusive=True)
                 if action == "resume" and state not in ("paused", "interrupted"):
                     raise ValueError("Solo se puede reanudar una pausa o interrupción.")
@@ -295,11 +301,13 @@ class DiscoveryRuntime:
                         expected = {k: log.slots["panel"][k] for k in ("hashes", "versions", "clock_sha")}
                     if state == "completed":
                         reference = log.result_hash
+            if spec["source"] == "asd02":
+                owner.enter_context(closing(acquire(sources.data_root().parent/"replays")))
             if action != "resume":
                 spec, make_grid, engine, protocol = _contract(spec)
                 rules = make_grid(spec)
-                search = _search(spec, rules)
-                matches = [r for r in _history(self.root) if r.get("search") == search]
+                search_id = _search(spec, rules)
+                matches = [r for r in _history(self.root) if r.get("search") == search_id]
                 futures = contract.applies(spec)
                 if futures and any(r["state"] not in SEALED for r in matches):
                     raise ValueError("Hay una campaña pendiente. Reanudala para conservar los límites acumulados.")

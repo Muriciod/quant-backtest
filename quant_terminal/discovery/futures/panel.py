@@ -142,4 +142,9 @@ def prepare(config, project):
     spec = experiment(config)
     if spec["source"] == "perpetual":
         return assemble(spec, synthetic(spec))
-    raise ValueError("Histórico pendiente de preflight.")
+    from .contract import HISTORY
+    from .sources import MISSING, data_root, history
+    try:
+        return assemble(spec, history(data_root(), HISTORY))
+    except (OSError, ValueError) as exc:
+        raise ValueError(MISSING) from exc

@@ -1,0 +1,28 @@
+{
+  "assets": [
+    "BTC",
+    "ETH",
+    "NEAR",
+    "AVAX",
+    "LINK"
+  ],
+  "attempted": 360,
+  "cached": 9171195,
+  "copied": 2142,
+  "cpu": 42.890625,
+  "design": "full",
+  "errors": 0,
+  "free_after": 31210790912,
+  "local": 2,
+  "network_charged": 9169053,
+  "protocol": "9fd253dc90b4cbe6c2b545e3304e0b81b6c6e6b9",
+  "recipe": "9ad7bab41c8035cff05be5862595345da6c501a6fef727e6523bb9333d7ec4e9",
+  "requests": 850,
+  "reserved": 8589934592,
+  "sha256": "fdcaab24d16363ce8f20de4addc6c29253af55d64653afcb2edc5fd634700d56",
+  "synthetic": "bbdec25676ccf55f46c043946d93de66fe361a10",
+  "utc": "2026-12-17T15:09:21.952296+00:00",
+  "valid": 360,
+  "verdict": "apto",
+  "wall": 195.8119999999999
+}

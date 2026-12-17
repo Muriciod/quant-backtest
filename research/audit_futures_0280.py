@@ -259,7 +259,7 @@ def recount(rows):
     return min(choices)[-1] if choices else None
 
 
-def audit(log, panel):
+def audit(log, panel, checkpoint=None):
     require(log.events[-1]["kind"] == "completed" and log.slots["panel"]["hashes"] == panel.hashes
             and log.detail("panel")["clock"] == panel.clock and log.meta["config"] == panel.config,
             "el panel registrado")
@@ -269,6 +269,8 @@ def audit(log, panel):
         chosen = log.slots[f"s{fold}"]
         rows = []
         for rule in grid(panel.config):
+            if checkpoint:
+                checkpoint()
             key = f'i{fold}-{rule["number"]}'
             event = log.slots[key]
             data = log.detail(key)
@@ -281,6 +283,8 @@ def audit(log, panel):
                 for i, w in enumerate(data["windows"]):
                     equal(w["metrics"]["reference"], rows[0]["windows"][i]["metrics"]["reference"], "el control")
         winner = recount(rows)
+        if checkpoint:
+            checkpoint()
         key = f"e{fold}"
         event = log.slots[key]
         first = min(e["seq"] for e in log.events if e["kind"] == "training" and e["trial"] == key)
