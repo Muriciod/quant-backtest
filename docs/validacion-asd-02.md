@@ -39,3 +39,16 @@ Se verificaron las 4.896 huellas, compromisos y recuentos. Hubo 4.608 pares conf
 **Integridad técnica aprobada para el preflight sin etiquetas. Calibración inconclusa para promoción.** La grilla es íntegra, pero los dos activos simulados y el calendario de 55 días no calibran un universo de cinco activos, regímenes reales, la dependencia de una historia larga ni todas las nulas parciales. No hay ajuste simultáneo para elegir entre generadores. La fase C sigue cerrada.
 
 El 17/12/2026, antes de adquirir precios o tasas, las 1.054 pruebas pasaron en 118,98 s. Las 80 adicionales comprueban el nuevo alcance. El piloto continúa condicionado al registro remoto de este dictamen y a un preflight posterior, separado de toda medición económica histórica.
+
+### Verificación histórica del ciclo 2
+
+El [preflight](preflight-asd-02.md) se publicó y verificó en [af2f87a](https://github.com/Muriciod/quant-backtest/commit/af2f87acc762aa16178669a691a0bf8f15219868) después de 1.091 pruebas aprobadas y antes de las etiquetas. La reproducción requirió dos diarios nuevos. Ambos pasaron la conciliación y coincidieron en 51 de 51 huellas. Las marcas exactas de financiación no estaban en las respuestas. La sensibilidad a ±10 pb en el precio de cada pago aproximado fue nula en efectivo. Para la referencia principal, el efecto absoluto acumulado por corte con el signo más desfavorable fue de 0,01315, 0,00186 y 0,00659 USDT, respectivamente. No es una cota sobre el error real.
+
+| Ejecución | CPU del cálculo | Tiempo activo | Pared con verificaciones | CPU de conciliación | Máximo de RAM de trabajadores | Diario |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Primaria | 66,61 s | 38,01 s | 49,94 s | 10,13 s | 696,46 MiB | 11.689.984 bytes |
+| Réplica | 66,45 s | 37,89 s | 50,53 s | 10,22 s | 695,36 MiB | 11.689.984 bytes |
+
+La CPU de cálculo suma coordinador y procesos. La CPU de todo el proceso padre, incluido ese mismo coordinador, fue 14,55 y 15,53 s, respectivamente. No se suma como si fueran mediciones independientes. El resumen público se regeneró desde ambos diarios sin recalcular pronósticos. Su SHA-256 es `9d2fa1d07c236489336ae4492bd9fab949c1ccd0a0503fb915c3e6c3696a3e71`. La exportación privada de la primaria pasó la comprobación de todos los miembros ZIP y de las huellas individuales de los 51 JSON. Se recontaron 515.520 decisiones interiores, 7.776 operaciones base interiores y 43.710 pares de hora y activo con efectivo exterior. Generación y verificación de informe y ZIP consumieron 16,02 s de CPU en conjunto. El archivo ocupa 18.695.768 bytes y permanece fuera de Git.
+
+En el [resumen del estudio](../results/discovery-0.28.0/README.md) constan el orden transaccional, el desglose y la decisión. Se cierra ASD-02 en abstención total sin cambios de signos, ventanas, costos, parámetros o umbrales. No se evaluaron los exteriores de reglas descartadas.

@@ -13,7 +13,7 @@ from quant_backtest import __version__
 from .config import ASSETS, GROUPS, INTERVALS, MODELS, PROTOCOL, SCENARIOS, digest, experiment
 from .data import SPOT, spot_path
 from .evaluation import classify, select
-from .futures import contract, report, search, sources
+from .futures import contract, publication, report, search, sources
 from .journal import Journal, Limit, SEALED, acquire, ids, location
 from .models import grid
 from .resources import MIB, PROFILES, RESERVE, budget, capacity, hardware, preset
@@ -303,6 +303,10 @@ class DiscoveryRuntime:
                         reference = log.result_hash
             if spec["source"] == "asd02":
                 owner.enter_context(closing(acquire(sources.data_root().parent/"replays")))
+                if action == "start" and pilot is None:
+                    published = publication.load()
+                    expected = {k:published[k] for k in ("hashes","clock_sha","versions")}
+                    reference = published["result_hash"]
             if action != "resume":
                 spec, make_grid, engine, protocol = _contract(spec)
                 rules = make_grid(spec)
@@ -337,6 +341,10 @@ class DiscoveryRuntime:
                 raise ValueError("Investigación inexistente.")
             if action == "options" and not p:
                 return _options(self.root, project)
+            if action == "study" and not p:
+                return publication.overview()
+            if action == "example" and "name" in p and p.keys() <= {"name", "reveal"}:
+                return publication.example(**p)
             if action == "history" and p.keys() <= {"offset"}:
                 offset = p.get("offset", 0)
                 if type(offset) is not int or offset < 0:

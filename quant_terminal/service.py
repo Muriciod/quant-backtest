@@ -25,7 +25,7 @@ DEFAULTS = {key: values[0] for key, values in OPTIONS.items()} | dict(
 HEAVY = {"market", "latest", "datasets", "verify", "book", "footprint", "simulate", "document", "library",
          "agent_verify", "agent_export", "agent_archive", "agent_detail",
          "discovery_verify", "discovery_export", "discovery_detail", "discovery_history",
-         "discovery_window", "discovery_decisions", "discovery_decision", "discovery_funded"}
+         "discovery_window", "discovery_decisions", "discovery_decision", "discovery_funded", "discovery_study"}
 
 
 def discover(base: Path):
