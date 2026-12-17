@@ -1,0 +1,139 @@
+{
+  "id": "ASD-02",
+  "revision": 1,
+  "phase": ["A", "B"],
+  "registered_utc": "2026-12-17T14:32:00Z",
+  "owner": "Quant Backtest · titular y Codex",
+  "provider": "Binance USD-M",
+  "interval": "1h",
+  "assets": ["BTC", "ETH", "NEAR", "AVAX", "LINK"],
+  "required": ["BTC", "ETH"],
+  "designs": {
+    "full": {
+      "start": "2021-01-01",
+      "outer": ["2022-01-01", "2022-05-01", "2022-09-01", "2023-01-01"],
+      "inner_days": 45
+    },
+    "short": {
+      "start": "2022-01-01",
+      "outer": ["2022-07-05", "2022-09-03", "2022-11-02", "2023-01-01"],
+      "inner_days": 45
+    },
+    "synthetic": {
+      "start": "2000-01-01",
+      "outer": ["2000-02-01", "2000-02-09", "2000-02-17", "2000-02-25"],
+      "inner_days": 8
+    }
+  },
+  "seed": 2802,
+  "warmup": 24,
+  "entry": 2,
+  "exit": 6,
+  "groups": {
+    "price": ["log1", "log6", "abs1", "range", "rms24", "volume24"],
+    "basis": ["log1", "log6", "abs1", "range", "rms24", "volume24", "basis"]
+  },
+  "grid": {
+    "margin_bp": [0, 10],
+    "ridge": [10, 1000],
+    "boost": [8, 18],
+    "depth": 2,
+    "learning_rate": 0.1,
+    "min_leaf": 32,
+    "order": ["margin", "level", "group", "model"],
+    "count": 16
+  },
+  "capital_usdt": 10000,
+  "per_asset": "0.20",
+  "passive": "0.10",
+  "entry_cap": "0.98",
+  "gross_cap": 1,
+  "freeze": "0.08",
+  "quantum": "0.00000001",
+  "quote_min": 2000000,
+  "participation": "0.001",
+  "funding_provision_bp": 2,
+  "cost_per_side_bp": {
+    "base": {
+      "fee": 5,
+      "spread": 1,
+      "slippage": 1
+    },
+    "adverse": {
+      "fee": 8,
+      "spread": 2,
+      "slippage": 4
+    },
+    "free": {
+      "fee": 0,
+      "spread": 0,
+      "slippage": 0
+    }
+  },
+  "delay_extra_hours": 1,
+  "proxy_stress_bp": 10,
+  "payment_hours": [0, 8, 16],
+  "payment_skew_ms": 60000,
+  "volume_tolerance_usdt": "0.01",
+  "audit_tolerance_usdt": "1e-16",
+  "comparator": "log1",
+  "selection": {
+    "min_trades": 6,
+    "min_days": 3,
+    "max_gain_share": 0.6,
+    "net": 0.7,
+    "stress": 0.3,
+    "reference": 0.5,
+    "dd": 0.25,
+    "turnover_bp": 1,
+    "dispersion": 0.5,
+    "complexity_bp": 0.1,
+    "minimum_score": 0
+  },
+  "decision": {
+    "positive_net_each": true,
+    "positive_excess_each": true,
+    "positive_mean_stress": true,
+    "required_folds": 3
+  },
+  "bootstrap": {
+    "days": 2,
+    "draws": 399,
+    "confidence": 0.9,
+    "seed": 280200
+  },
+  "calibration": {
+    "seeds": 12,
+    "first_seed": 2802000,
+    "scenarios": ["iid", "common", "tails", "volatility", "positive", "negative", "partial", "friction"],
+    "assets": ["BTC", "ETH"],
+    "noise_bp": 35,
+    "signal_bp": 55,
+    "weak_bp": 2,
+    "common_variance": 0.6
+  },
+  "funded": {
+    "target_pct": 8,
+    "daily_pct": 4,
+    "floor_pct": 92,
+    "days": 5
+  },
+  "budget": {
+    "human_hours": 8,
+    "preflight_cpu_s": 7200,
+    "preflight_mib": 1024,
+    "calibration_cpu_s": 6000,
+    "calibration_mib": 512,
+    "download_mib": 2048,
+    "cache_mib": 4096,
+    "reserve_mib": 8192,
+    "copies_mib": 512,
+    "history_cpu_s": 14400,
+    "history_mib": 2048,
+    "per_run_cpu_s": 6600,
+    "per_run_mib": 768,
+    "active_s": 3600,
+    "primary_deadline": "2026-12-18T06:00:00Z",
+    "replica_deadline": "2026-12-18T09:00:00Z"
+  }
+}

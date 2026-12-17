@@ -14,6 +14,14 @@ La autorización del titular para 0.27.0 reabre exclusivamente el descubrimiento
 
 Para A y B del [piloto ASD-01](protocolo-asd-01.md) y sus réplicas fieles se exceptúan la pausa de línea, la novedad como condición de entrada y la obligación de acreditar reserva, potencia e inferencia confirmatoria antes de calcular métricas **exploratorias**. La excepción permite evaluar técnicamente un buscador y medir su fragilidad aun con poca precisión Monte Carlo. No convierte un preflight fallido en favorable. La falta de integridad, presupuesto o autorización de datos sigue obligando a parar. El histórico conocido se registra como reutilizado. Las variantes dependientes, los abandonos, los errores y las réplicas forman un registro acumulativo. Prohibido rescatar por sensibilidad o elegir ventanas a posteriori. Cada nuevo diseño histórico exige registro y autorización correspondientes.
 
+### Extensión específica a ASD-02 · 0.28.0
+
+El encargo del titular del 17 de diciembre de 2026 permite una única campaña exploratoria de [ASD-02](protocolo-asd-02.md) y su réplica fiel en Discovery Lab. Para A y B se exceptúan la pausa, la novedad, la reserva confirmatoria, la potencia y la inferencia confirmatoria como requisitos de entrada. La evaluación de la búsqueda sigue siendo exploratoria. Se exigen causalidad, integridad, calendario común, controles previos, presupuesto, auditoría económica y conservación de cada intento. La simulación ilustrativa de fondeo solo lee trayectorias ya congeladas.
+
+Rigen el [registro de máquina](../quant_terminal/discovery/futures/recipe.json) y tres puertas verificadas en Git. Primero el contrato, luego el dictamen técnico sintético y finalmente el manifiesto y la decisión de cobertura antes de generar etiquetas históricas. Solo después del dictamen técnico se permite la adquisición pública oficial acotada por el protocolo. Únicamente contratos autorizados de 2021 y 2022 o el diseño registrado de 2022. Todo 2023 en adelante queda excluido del buscador, aun de catálogos mixtos y vistas. Se mantienen todas las reservas y restricciones previas fuera de este ámbito.
+
+La autorización termina al cerrar el piloto y la réplica. La aplicación admite reproducir exactamente esa receta en otro diario y ejecutar ejercicios ficticios. Un cambio histórico exige nuevo registro y autorización. La fase C sigue bloqueada, sin conectividad financiera ni transferencia de políticas al agente.
+
 ## Puertas en orden
 
 1. **Pregunta y novedad.** Registrar ID, familia, autor, fecha UTC, predicción direccional, mecanismo, contraparte económica, rival y resultado que la refutaría. Comparar por escrito con el catálogo de intentos, incluidas variantes descartadas antes de programar. Si solo cambia signo, umbral, activo, régimen, salida o horizonte tras observar resultados, marcarla como variante dependiente. No promoverla como descubrimiento independiente.
