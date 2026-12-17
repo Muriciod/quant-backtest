@@ -5,6 +5,8 @@ import psutil
 
 from .config import digest
 from .evaluation import CANDIDATE, EVALUATED
+from .futures.contract import applies
+from .futures.search import decision
 from .journal import SEALED
 
 INACTIVE = SEALED + ("paused", "interrupted")
@@ -76,7 +78,7 @@ def snapshot(log, live=None):
     result_hash = digest({r["key"]: log.slots[r["key"]]["sha"] for r in rows})
     match = (meta["reference"] == result_hash
              if state == "completed" and meta.get("reference") else None)
-    return dict(id=log.id, created=events[0]["at"], updated=events[-1]["at"], state=state,
+    report = dict(id=log.id, created=events[0]["at"], updated=events[-1]["at"], state=state,
                 config=meta["config"], budget=meta["budget"], version=meta["version"],
                 protocol=meta["protocol"], parent=meta["parent"], duplicate=meta["duplicate"],
                 grid=meta["grid"], hardware=meta["hardware"], signature=meta["signature"],
@@ -88,3 +90,30 @@ def snapshot(log, live=None):
                 candidates=reasons[CANDIDATE], reasons=dict(reasons), pending=list(pending.values()),
                 rows=rows, activity=activity[-20:], hashes=panel.get("hashes", {}),
                 versions=panel.get("versions", {}), result_hash=result_hash, match=match)
+    if applies(meta["config"]):
+        _futures(report, events)
+    return report
+
+
+def _futures(report, events):
+    rows = report["rows"]
+    inside = [r for r in rows if r["stage"] == "internal"]
+    selected = {e["fold"]: e["number"] for e in events if e["kind"] == "selected"}
+    invalid = Counter(code for r in inside for code in {why[-1] for why in r["reasons"]})
+    beaten = sum(r["eligible"] and r["fold"] in selected and r["rule"]["number"] != selected[r["fold"]]
+                 for r in inside)
+    if beaten:
+        invalid["outscored"] = beaten
+    report.update(combinations=len(inside), unique=len({r["rule"]["number"] for r in inside}),
+                  rejected=sum(not r["eligible"] for r in inside)+beaten, reasons=dict(invalid),
+                  unselected=beaten, candidates=0)
+    if report["state"] == "completed":
+        verdict = decision([r for r in rows if r["stage"] == "external"])
+        report.update(decision=verdict, candidates=int(verdict["candidate"]), selected=selected)
+        return
+    # Un interior posterior puede solaparse con un exterior anterior.
+    report.update(rows=[], result_hash=None, cash=0, match=None, reasons={}, unselected=0)
+    for key in ("activity", "pending"):
+        report[key] = [{k: e[k] for k in ("at", "kind", "fold", "stage", "trial") if k in e}
+                       if e.get("stage") == "external" or e.get("kind") in ("selected", "finished") else e
+                       for e in report[key]]

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 PROTOCOL = "9fd253dc90b4cbe6c2b545e3304e0b81b6c6e6b9"
+VERSION = "0.28.0"
 RECIPE_SHA = "9ad7bab41c8035cff05be5862595345da6c501a6fef727e6523bb9333d7ec4e9"
 SOURCES = ("perpetual", "asd02")
 HOUR = timedelta(hours=1)
@@ -24,6 +25,26 @@ BUDGET = RECIPE["budget"]
 SCENARIOS = RECIPE["calibration"]["scenarios"]
 ASSETS = RECIPE["assets"]
 COLUMNS = RECIPE["groups"]["basis"]
+
+
+def applies(config):
+    return type(config) is dict and config.get("source") in SOURCES
+
+
+def options():
+    return dict(defaults=experiment({"source": "perpetual"}), recipe=RECIPE_SHA, scenarios=SCENARIOS,
+                history=HISTORY, designs=RECIPE["designs"], budget=BUDGET, funded=RECIPE["funded"])
+
+
+def limits(values, hw, historical):
+    from ..resources import budget
+    if historical and type(values) is dict:
+        values = {"seconds": BUDGET["active_s"], "storage": BUDGET["per_run_mib"]} | values
+    b = budget(values, hw)
+    if (b["threads"] != 1 or b["seconds"] > BUDGET["active_s"] or b["storage"] > BUDGET["per_run_mib"]
+            or historical and b["storage"]+BUDGET["reserve_mib"] > hw["free"]):
+        raise ValueError("Límite de futuros excedido. Revisá hilos, tiempo y reserva de disco.")
+    return b
 
 
 def experiment(options):

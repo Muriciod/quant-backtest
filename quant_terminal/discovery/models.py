@@ -31,7 +31,7 @@ def grid(config):
 
 
 def fit(panel, rule, start, stop):
-    from sklearn.ensemble import GradientBoostingClassifier
+    from sklearn.ensemble import GradientBoostingClassifier, GradientBoostingRegressor
     from sklearn.exceptions import ConvergenceWarning
     from sklearn.linear_model import LogisticRegression, Ridge
     from sklearn.preprocessing import StandardScaler
@@ -39,7 +39,13 @@ def fit(panel, rule, start, stop):
 
     span = DELAY + panel.config["horizon"]
     names = rule["columns"]
-    indices = [keys(panel.config).index(k) for k in names]
+    futures = rule["family"] == "ASD-02"
+    if futures:
+        from .futures.contract import COLUMNS
+        columns = COLUMNS
+    else:
+        columns = keys(panel.config)
+    indices = [columns.index(k) for k in names]
     x = panel.x[:, :, indices]
     train = x[WARM:start-span].reshape(-1, len(names))
     test = x[start:stop-span].reshape(-1, len(names))
@@ -47,14 +53,16 @@ def fit(panel, rule, start, stop):
     if len(np.unique(y)) < 2 or not len(test):
         raise ValueError("Datos insuficientes para el ajuste.")
     scaler = StandardScaler()
-    model = {"logit": LogisticRegression, "boost": GradientBoostingClassifier,
+    model = {"logit": LogisticRegression, "boost": GradientBoostingClassifier, "boost_return": GradientBoostingRegressor,
              "tree": DecisionTreeClassifier, "ridge": Ridge}[rule["model"]](**rule["params"])
     with warnings.catch_warnings():
         warnings.simplefilter("error", ConvergenceWarning)
         model.fit(scaler.fit_transform(train), y)
     transformed = scaler.transform(test)
-    pred = (model.predict(transformed) if rule["model"] == "ridge"
+    pred = (model.predict(transformed) if rule["model"] in ("ridge", "boost_return")
             else model.predict_proba(transformed)[:, 1])
+    if futures:
+        pred = pred.round(8)
     if not np.isfinite(pred).all():
         raise ValueError("Predicciones no finitas.")
     info = dict(mean=scaler.mean_.tolist(), scale=scaler.scale_.tolist(), samples=len(train),

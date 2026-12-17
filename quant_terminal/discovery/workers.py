@@ -37,8 +37,13 @@ def _run(channel, config, project, limits):
     Thread(target=_watch, args=(mp.parent_process(),), daemon=True).start()
     try:
         versions = initialize(limits["threads"], limits["profile"] == "saving")
-        from .data import prepare
-        from .evaluation import internal, external
+        from .futures.contract import applies
+        if applies(config):
+            from .futures.panel import prepare
+            from .futures.search import internal, external
+        else:
+            from .data import prepare
+            from .evaluation import internal, external
 
         panel = prepare(config, project)
         channel.send(("ready", dict(versions=versions, hashes=panel.hashes, clock=panel.clock)))

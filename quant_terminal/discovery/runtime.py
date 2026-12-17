@@ -1,5 +1,6 @@
 """Un coordinador por perfil. Solo se despacha el exterior después de guardar la elección."""
 from contextlib import closing
+from datetime import UTC, datetime
 import os
 import shutil
 import sqlite3
@@ -12,6 +13,7 @@ from quant_backtest import __version__
 from .config import ASSETS, GROUPS, INTERVALS, MODELS, PROTOCOL, SCENARIOS, digest, experiment
 from .data import SPOT, spot_path
 from .evaluation import classify, select
+from .futures import contract, report, search
 from .journal import Journal, Limit, SEALED, acquire, ids, location
 from .models import grid
 from .resources import MIB, PROFILES, RESERVE, budget, capacity, hardware, preset
@@ -31,18 +33,44 @@ def _options(root, project):
     return dict(defaults=experiment({}), asd=experiment({"source": "asd"}), local=local,
                 assets=list(ASSETS), models=list(MODELS), features=GROUPS, intervals=list(INTERVALS),
                 scenarios=list(SCENARIOS), hardware=hw, capacity=capacity(hw),
-                profiles={p: preset(p, hw) for p in PROFILES})
+                profiles={p: preset(p, hw) for p in PROFILES}, futures=contract.options())
+
+
+def _contract(config):
+    if contract.applies(config):
+        return contract.experiment(config), contract.grid, contract.RECIPE_SHA, contract.PROTOCOL
+    return experiment(config), grid, ENGINE, PROTOCOL
+
+
+def _budget(options, hw, spec):
+    if contract.applies(spec):
+        return contract.limits(options, hw, spec["source"] == "asd02")
+    return budget(options, hw, spec["source"] == "asd")
 
 
 def _check(log, hw):
     meta = log.meta
-    spec = experiment(meta["config"])
+    spec, rules, engine, protocol = _contract(meta["config"])
     limits = meta["budget"]
-    if (meta["version"] != __version__ or meta["engine"] != ENGINE or meta["protocol"] != PROTOCOL
-            or meta["signature"] != digest(spec) or grid(spec) != meta["grid"]
+    versions = (contract.VERSION,) if contract.applies(spec) else ("0.27.0", __version__)
+    if (meta["version"] not in versions or meta["engine"] != engine or meta["protocol"] != protocol
+            or meta["signature"] != digest(spec) or rules(spec) != meta["grid"]
             or limits["profile"] not in PROFILES):
         raise ValueError("Cambió la versión, el protocolo o la grilla de la investigación.")
-    budget(limits | {"profile": "custom"}, hw, spec["source"] == "asd")
+    _budget(limits | {"profile": "custom"}, hw, spec)
+    if contract.applies(spec):
+        for fold in range(3):
+            chosen = log.slots.get(f"s{fold}")
+            if chosen is not None:
+                inside = [log.slots[_inner(fold, r["number"])] for r in meta["grid"]]
+                if (any(e["seq"] >= chosen["seq"] for e in inside)
+                        or chosen["rule"] != search.select([e["row"] for e in inside])
+                        or chosen["rule_sha"] != digest(chosen["rule"])):
+                    raise ValueError("La elección guardada no coincide con los ensayos.")
+            outside = log.slots.get(f"e{fold}")
+            if outside and (not chosen or outside["seq"] <= chosen["seq"]
+                            or outside["row"]["rule"] != chosen["rule"]):
+                raise ValueError("Exterior sin elección previa verificada.")
 
 
 def _search(spec, rules):
@@ -75,12 +103,16 @@ class Campaign:
         self.log, self.project, self.owner = log, project, owner
         self.state, self.error = "running", ""
         self.limits = log.meta["budget"]
+        config = log.meta.get("config", {})
+        self.futures = contract.applies(config)
+        self.historical = config.get("source") == "asd02"
         self.pool, self.pids = [], []
         self.prior = usage_of(log) | {"ram": 0}
         if len(log.events) > 1 and state_of(log, exclusive=True) == "interrupted":
             # Recuperación conservadora del tiempo entre el último latido y una interrupción.
-            self.prior["seconds"] += 3
-            self.prior["cpu"] += 3*(1+self.limits["workers"]*self.limits["threads"])
+            gap = 30 if self.futures else 3
+            self.prior["seconds"] += gap
+            self.prior["cpu"] += gap*(1+self.limits["workers"]*self.limits["threads"])
         self.usage = self.prior.copy()
         self.thread = Thread(target=self._run, name="Discovery Lab", daemon=False)
 
@@ -95,13 +127,19 @@ class Campaign:
                 memory += w.stats.memory_info().rss
         self.usage = dict(cpu=self.prior["cpu"]+cpu, seconds=self.prior["seconds"]+elapsed,
                           ram=memory/MIB, peak=max(memory/MIB, self.usage["peak"]))
-        if self.usage["cpu"] >= CPU_SECONDS - 2*(1+self.limits["workers"]*self.limits["threads"]):
+        cpu_limit = contract.BUDGET["per_run_cpu_s"] if self.futures else CPU_SECONDS
+        safety = 15 if self.historical else 2
+        if self.usage["cpu"] >= cpu_limit - safety*(1+self.limits["workers"]*self.limits["threads"]):
             raise Limit("Se alcanzó el límite acumulado de CPU.")
-        if self.usage["seconds"] >= self.limits["seconds"]:
+        deadline = self.log.meta.get("deadline")
+        if deadline and (datetime.fromisoformat(deadline)-datetime.now(UTC)).total_seconds() <= safety:
+            raise Limit("Se alcanzó el plazo UTC del piloto.")
+        if self.usage["seconds"] >= self.limits["seconds"]-(safety if self.historical else 0):
             raise Limit("Se agotó la duración máxima.")
         if self.usage["ram"] > self.limits["ram"] or psutil.virtual_memory().available < RESERVE*MIB:
             raise Limit("Se alcanzó el límite de RAM o la reserva de memoria.")
-        if shutil.disk_usage(self.log.path.parent).free < RESERVE*MIB:
+        reserve = contract.BUDGET["reserve_mib"]+32 if self.historical else RESERVE
+        if shutil.disk_usage(self.log.path.parent).free < reserve*MIB:
             raise Limit("Se alcanzó la reserva de disco.")
         if elapsed-self.heartbeat >= 1:
             self.log.append("usage", usage=self.usage)
@@ -126,7 +164,7 @@ class Campaign:
         key, fold, stage, rule = worker.task
         if kind != "result" or (data["fold"], data["stage"], data["rule"]) != (fold, stage, rule):
             raise ValueError("Respuesta de trabajador fuera de secuencia.")
-        if stage == "external":
+        if stage == "external" and not self.futures:
             data["joint_state"] = (classify(self.log.slots[_inner(fold, rule["number"])]["row"], data)
                                    if rule else "Efectivo")
         row = {k: v for k, v in data.items() if k != "windows"}
@@ -144,8 +182,9 @@ class Campaign:
             if all(k in slots for k, *_ in trials):
                 chosen = f"s{fold}"
                 if chosen not in slots:
-                    rule = select([slots[k]["row"] for k, *_ in trials])
-                    self.log.append("selected", key=chosen, fold=fold, rule=rule,
+                    choose = search.select if self.futures else select
+                    rule = choose([slots[k]["row"] for k, *_ in trials])
+                    self.log.append("selected", key=chosen, fold=fold, rule=rule, rule_sha=digest(rule),
                                     number=rule["number"] if rule else None)
                 trials = [(f"e{fold}", fold, "external", slots[chosen]["rule"])]
             busy = {w.task[0] for w in self.pool if w.task}
@@ -231,13 +270,13 @@ class DiscoveryRuntime:
     def active(self):
         return self.current is not None and self.current.state not in INACTIVE
 
-    def _launch(self, action, payload, project):
+    def _launch(self, action, payload, project, *, pilot=None):
         if self.active:
             raise ValueError("Ya hay una investigación en marcha.")
         hw = hardware(location(self.root))
         if action == "start":
-            spec = experiment(payload["config"])
-            limits = budget(payload.get("budget", {}), hw, spec["source"] == "asd")
+            spec, _, _, _ = _contract(payload["config"])
+            limits = _budget(payload.get("budget", {}), hw, spec)
         owner = acquire(self.root)
         try:
             parent = expected = reference = None
@@ -248,6 +287,8 @@ class DiscoveryRuntime:
                 if action == "resume" and state not in ("paused", "interrupted"):
                     raise ValueError("Solo se puede reanudar una pausa o interrupción.")
                 if action == "repeat":
+                    if contract.applies(log.meta["config"]) and state != "completed":
+                        raise ValueError("Campaña pendiente o incompleta. Solo se replican estudios terminados.")
                     parent = log.id
                     spec, limits = log.meta["config"], log.meta["budget"]
                     if "panel" in log.slots:
@@ -255,12 +296,22 @@ class DiscoveryRuntime:
                     if state == "completed":
                         reference = log.result_hash
             if action != "resume":
-                rules = grid(spec)
+                spec, make_grid, engine, protocol = _contract(spec)
+                rules = make_grid(spec)
                 search = _search(spec, rules)
-                duplicate = next((r["id"] for r in _history(self.root) if r.get("search") == search), None)
+                matches = [r for r in _history(self.root) if r.get("search") == search]
+                futures = contract.applies(spec)
+                if futures and any(r["state"] not in SEALED for r in matches):
+                    raise ValueError("Hay una campaña pendiente. Reanudala para conservar los límites acumulados.")
+                duplicate = matches[0]["id"] if matches else None
                 meta = dict(config=spec, budget=limits, parent=parent, duplicate=duplicate, hardware=hw,
-                            signature=digest(spec), version=__version__, engine=ENGINE, protocol=PROTOCOL,
+                            signature=digest(spec), version=contract.VERSION if futures else __version__,
+                            engine=engine, protocol=protocol,
                             grid=rules, expected=expected, reference=reference)
+                if pilot is not None:
+                    if spec["source"] != "asd02" or pilot not in ("primary", "replica"):
+                        raise ValueError("Etapa del piloto inválida.")
+                    meta.update(pilot=pilot, deadline=contract.BUDGET[pilot+"_deadline"])
                 log = Journal.create(self.root, meta)
             campaign = Campaign(log, project, owner)
             campaign.thread.start()
@@ -314,8 +365,12 @@ class DiscoveryRuntime:
                             raise ValueError("Esta campaña ya terminó.")
                         log.append("cancelled", usage=usage_of(log), result_hash=log.result_hash)
                         return snapshot(log)
+        if action in report.ACTIONS and {"id", "key"} <= p.keys():
+            return report.query(Journal.load(self.root, sid), action, p)
         if action == "detail" and p.keys() == {"id", "key"}:
             log = Journal.load(self.root, sid)
+            if contract.applies(log.meta["config"]):
+                raise ValueError("Usá la consulta de futuros con revelación explícita.")
             if type(p["key"]) is str and log.slots.get(p["key"], {}).get("kind") == "finished":
                 return log.detail(p["key"])
         if action == "verify" and p.keys() == {"id"}:
@@ -325,6 +380,8 @@ class DiscoveryRuntime:
                 log = Journal.load(self.root, sid, verify=True)
                 if state_of(log, exclusive=True) not in SEALED:
                     raise ValueError("Finalizá la campaña antes de exportarla.")
+                if contract.applies(log.meta["config"]) and state_of(log, exclusive=True) != "completed":
+                    raise ValueError("Resultados incompletos de futuros protegidos.")
                 try:
                     return log.export()
                 except Limit as exc:

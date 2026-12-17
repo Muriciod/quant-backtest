@@ -195,9 +195,14 @@ class Journal:
         return digest({k: e["sha"] for k, e in self.slots.items() if e["kind"] == "finished"})
 
     def export(self):
+        from .futures.contract import BUDGET, applies
+        config = self.meta.get("config", {})
+        if applies(config) and self.events[-1]["kind"] != "completed":
+            raise ValueError("Los exteriores se mantienen cerrados hasta finalizar.")
         folder = self.path.parent
         prior = sum(p.stat().st_size for p in folder.glob(self.id+".*"))
-        allowance = min(self.quota-prior, shutil.disk_usage(folder).free-RESERVE*MIB)
+        reserve = BUDGET["reserve_mib"] if config.get("source") == "asd02" else RESERVE
+        allowance = min(self.quota-prior, shutil.disk_usage(folder).free-reserve*MIB)
         if allowance < 128*1024:
             raise Limit("No queda presupuesto para otra exportación.")
         output = folder/f"{self.id}.{uuid4().hex[:8]}.zip"
@@ -237,3 +242,6 @@ class Journal:
                 raise Limit("El informe supera el presupuesto de disco.")
             archive.writestr(key+".json", raw)
         archive.writestr("summary.csv", buf.getvalue().encode("utf-8-sig"))
+        from .futures import contract, report
+        if contract.applies(self.meta.get("config")):
+            report.export(self, archive, stream, allowance)
