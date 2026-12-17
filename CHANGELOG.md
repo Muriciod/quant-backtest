@@ -2,6 +2,8 @@
 
 ## 0.28.0 · Autonomous Futures Alpha Discovery
 
+[Implementación verificada en `main`](https://github.com/Muriciod/quant-backtest/commit/a2473816c9031c39d0409b5b8be0f9c546867dfa) · `a2473816c9031c39d0409b5b8be0f9c546867dfa` · 1.103 pruebas aprobadas.
+
 - [Futuros perpetuos](docs/quant-terminal-user-guide.md) en Discovery Lab. Ejercicios ficticios, informe offline, reproducción fija, verificación y exportación privada. Se conservan contado, el agente de demostración y la biblioteca.
 - [Cartera compartida](docs/discovery-lab-architecture.md) con largos, cortos, efectivo, riesgo por marca y financiación por instante. Ridge y boosting de regresión, tres cortes temporales, desglose económico, gráfico causal con revelación y diagnóstico de fondeo configurable.
 - [ASD-02](results/discovery-0.28.0/README.md) concluyó con **cero candidatos** en cinco perpetuos de 2021–2022. Las 48 puntuaciones fueron negativas y los tres cortes posteriores permanecieron en efectivo. Las 51 huellas coincidieron entre diarios. La calibración es inconclusa y la fase C sigue cerrada.

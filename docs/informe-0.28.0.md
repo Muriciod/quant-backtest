@@ -114,6 +114,7 @@ Para [scalping de 5 a 60 minutos](factibilidad-scalping-0.28.0.md), la ida y vue
 | Cobertura | [af2f87a](https://github.com/Muriciod/quant-backtest/commit/af2f87acc762aa16178669a691a0bf8f15219868) | [Preflight apto](../results/discovery-0.28.0/preflight.json) antes de etiquetas y resultados |
 | Cierre | [c1a9934](https://github.com/Muriciod/quant-backtest/commit/c1a99343821af9c484088b176fda24893a8acbd0) | [Agregados reproducibles](../results/discovery-0.28.0/README.md) y coincidencia íntegra de ambos diarios |
 | Integración | [b9dd3c3](https://github.com/Muriciod/quant-backtest/commit/b9dd3c380501a8e6763db990480ffe16774407e7) | Interfaz de futuros, distribución y pruebas en Windows |
+| Implementación final | [`a2473816c9031c39d0409b5b8be0f9c546867dfa`](https://github.com/Muriciod/quant-backtest/commit/a2473816c9031c39d0409b5b8be0f9c546867dfa) | Referencia fija de reproducción, revelación explícita, comprobaciones de integridad y paquete final |
 
 La primaria y la réplica consumieron 66,61 y 66,45 segundos de CPU de cálculo. Los tiempos de pared, incluida la verificación, fueron 49,94 y 50,53 segundos. Se preservaron dentro de presupuesto los dos diarios de 11.689.984 bytes. No se hizo un tercer cálculo histórico. Se verificó el ZIP de exportación privada de la primaria sin publicarlo.
 
