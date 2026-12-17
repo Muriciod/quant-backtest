@@ -72,9 +72,11 @@ Al completar un avance significativo:
 6. Verificá que la rama remota apunta al commit que publicaste.
 
 - Agrupá los cambios en avances lógicos y verificables. Los commits y pushes ordinarios del trabajo autorizado no requieren autorización adicional.
+- `main` es la única rama permanente del proyecto y la rama predeterminada en GitHub. Usá ramas temporales cuando sean necesarias.
 - Si hay errores conocidos o pruebas fallidas, corregilos antes de publicar o pedí autorización explícita para publicar en ese estado.
-- Respetá las políticas de ramas. Si la rama principal está protegida, publicá la rama de trabajo e informá el procedimiento para integrarla.
-- Preservá el historial y el trabajo ajeno. No uses `force push` ni resuelvas de forma destructiva un conflicto remoto.
+- Al completar una implementación, integrá los cambios verificados en `main`, publicala y comprobá su sincronización con GitHub. Respetá las políticas de protección de ramas y usá el flujo de integración permitido.
+- Eliminá las ramas temporales locales y remotas después de verificar que todo su trabajo está integrado en `main`. Si existe un impedimento para integrarlas con seguridad, conservalas e informalo.
+- Preservá el historial y el trabajo ajeno. No uses `force push`, no reescribas el historial publicado y no elimines trabajo sin verificar su integración. No resuelvas de forma destructiva un conflicto remoto.
 - Excluí credenciales, datos sensibles y datasets masivos de toda publicación.
 
 ## Versionado
