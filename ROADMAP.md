@@ -159,6 +159,12 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 - Como trabajo de ingeniería, contrastar arranque, límites y accesibilidad en otros equipos Windows. Antes de otra campaña, registrar un presupuesto separado y comprobar con simulaciones la cobertura bajo dependencia y la potencia de la decisión conjunta. Ampliar datos o gramática requiere una pregunta y un alcance aprobados previamente.
 - Fase C bloqueada. Sin conexión con el agente, OI-01, pilotos L2 ni cuentas financieras. Mantener 2025 fuera de toda selección, visualización e inferencia. No convertir la réplica del piloto en evidencia independiente.
 
+## 0.28.0 · Autonomous Futures Alpha Discovery
+
+- [Perpetuos en Discovery Lab](docs/informe-0.28.0.md) con cuenta compartida, dos direcciones, abstención, financiación, control de exposición, recuperación de ensayos y diagnóstico hipotético de fondeo.
+- [ASD-02](results/discovery-0.28.0/README.md) cerrada. Las 48 combinaciones de regla y corte tuvieron puntuación negativa. Tres exteriores en efectivo y cero candidatos. La réplica coincidió. No ampliar la búsqueda a partir de esos resultados ni presentar el ahorro relativo como rentabilidad.
+- Próximo paso propuesto para un encargo separado, registrar y dimensionar una calibración sintética de la decisión completa con ventanas de duración histórica. Mantener cerrada C y conservar las reservas. La [factibilidad de scalping](docs/factibilidad-scalping-0.28.0.md) sigue sin evidencia de ejecución.
+
 ## Criterios para investigaciones posteriores
 
 - Para una hipótesis independiente, registrar primero el mecanismo, el calendario, la incertidumbre, los costos y la regla de decisión. El signo inverso de CSM-01 y los regímenes que rindieron mejor ya se observaron y no son pruebas independientes.
@@ -172,4 +178,4 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 
 - Verificar supuestos de ejecución con datos de mayor resolución si una hipótesis justifica el costo. Para órdenes limitadas se necesitaría modelar cola y fills parciales.
 - Antes de pasar de posiciones aisladas a una cartera de derivados, obtener escalones históricos de mantenimiento, reglas de garantía y trayectoria de marca de mayor resolución. Conciliar liquidaciones y gaps bajo reglas fechadas. Mantener el límite de nominal mientras falte esa evidencia.
-- Incorporar simulación de límites diarios y totales de cuentas de fondeo, con calendarios y reglas de valoración explícitos. Validar las reglas sobre escenarios de incumplimiento antes de evaluar estrategias.
+- Conservar los límites diarios y totales ilustrativos incorporados en 0.28.0. Cualquier otra regla de fondeo requiere explicitar calendarios, valoración e incertidumbre sin seleccionar por cumplimiento.

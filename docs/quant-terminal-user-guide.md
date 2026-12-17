@@ -13,6 +13,28 @@ Si ya tenés la carpeta del proyecto, podés abrir directamente `dist\QuantTermi
 
 ## Investigar en Discovery Lab
 
+### Futuros perpetuos en 0.28.0
+
+Abrí **Discovery Lab → Futuros perpetuos**. Todo funciona en esta PC y ninguna orden sale de la simulación. Un perpetuo sigue el precio de una moneda sin fecha de vencimiento. Ir largo apuesta a que suba e ir corto, a que baje. La financiación es un pago entre ambos lados del contrato.
+
+- **Probar con datos ficticios** crea un ejercicio nuevo. Probá primero BTC y ETH con **Señal positiva fuerte** para ver propuestas y operaciones. Después podés probar **Ruido compartido** para entender por qué el programa a veces decide esperar. La señal fuerte es artificial. La semilla identifica la serie generada y permite repetirla.
+- **Ver investigación ASD-02** abre el informe incluido. No recalcula nada y funciona aunque no tengas los datos originales. El piloto histórico de BTC, ETH, NEAR, AVAX y LINK en 2021 y 2022 terminó tres veces en efectivo. No obtuvo un candidato. La cuenta virtual de 10.000 USDT quedó intacta en cada corte.
+- **Reproducir estudio registrado** pide iniciar explícitamente otra copia de la misma receta bajo otro ID. Requiere los originales y el manifiesto correctos en `%USERPROFILE%\QuantBacktest\ASD-02\data`, fuera del ZIP. Si faltan archivos o difieren sus huellas, no se entrena. No reemplaces archivos ni cambies fechas. La aplicación no descarga históricos.
+
+**Para dejarlo trabajando**, elegí Ahorro, Equilibrado o Intensivo. Los perfiles cambian el consumo, no el número de reglas. Minimizá la ventana y dejá la PC encendida sin suspenderla. El cálculo es finito. Mirá el tiempo estimado, los ensayos completos y el uso acumulado. Un ajuste aprende de ejemplos previos y no garantiza que la regla funcione después.
+
+Para continuar más tarde, usá **Pausar** o confirmá la pausa al cerrar. Volvé a **Discovery Lab → Historial**, abrí el ID y pulsá **Reanudar**. No se repiten los ensayos guardados. **Detener** termina el intento y conserva el registro. Si aparece una búsqueda incompleta, revisá el aviso y los recursos. Eso no indica una pérdida económica.
+
+1. En **Resumen**, cambiá de corte y recorré **Capital** o **Caída** con las flechas. La línea discontinua es una regla sencilla que sigue el último movimiento horario. Cada corte empieza de cero con los mismos 10.000 USDT. Un mejor promedio relativo puede deberse enteramente a no haber operado.
+2. En **Selección**, leé los motivos y la puntuación. Se comparan 16 reglas en dos períodos interiores. Si ninguna supera cero con actividad y riesgo aceptables, se guarda efectivo antes de probar el siguiente período exterior. Una combinación puede fallar por varios motivos. En un diario terminado, pulsá el nombre de una regla para ver sus decisiones interiores.
+3. En **Decisiones**, elegí un ejemplo o, desde un diario local, un ensayo, una moneda y una hora. Compará ambos márgenes estimados con el mínimo. Por ejemplo, una suba prevista de 20,75 puntos básicos menos 16 de costos previstos deja 4,75 para el largo. Cien puntos básicos equivalen al 1 %. Pulsá **Revelar desenlace** para ver qué pasó después. En el ejemplo interior de NEAR de las 05 UTC, la suba que se esperaba no ocurrió y el largo perdió 52,29 USDT. Ninguna operación interior suma ganancias o pérdidas al exterior.
+4. En **Fondeo**, mirá distancia al objetivo y márgenes. Es un perfil hipotético de una etapa. Desde un diario finalizado podés modificarlo y aplicarlo a la misma trayectoria. Si la resolución horaria impide saber si se tocó un piso, el diagnóstico puede quedar indeterminado. No mide la probabilidad de aprobar.
+5. **Avanzado** despliega costos, pagos aproximados y sensibilidad. **Ficha técnica** permite comparar huellas. **Exportar** desde un diario terminado guarda un ZIP privado en `%LOCALAPPDATA%\QuantTerminal\discovery` con resumen y detalle CSV/JSON, configuración, unidades y horarios UTC. No lo compartas sin revisar el contenido.
+
+En este equipo los dos diarios del estudio aparecen en **Historial** si se conserva el perfil que los creó. El ZIP portable no incluye diarios. Una réplica usa los mismos datos y no obtiene evidencia independiente. La calibración fue inconclusa. Siguen bloqueadas la confirmación científica y cualquier conexión a cuentas.
+
+### Contado en Discovery Lab
+
 1. Entrá en **Discovery Lab**. Para practicar sin históricos, dejá **Sintético** y **Ruido compartido**. Las monedas identifican series inventadas. Usá **Cómo funciona** para consultar conceptos.
 2. Elegí objetivo, duración de la posición, modelos y familias de variables. **Ver reglas y límites** explica el capital ficticio y los costos de contado. El perfil **Ahorro** deja más recursos para otras aplicaciones. Con **Personalizado** podés limitar procesos, hilos, memoria y disco.
 3. Pulsá **Iniciar investigación**. Cada corte compara reglas en dos períodos internos. Solo la elegida pasa al siguiente período exterior. Puede quedar todo en efectivo. Mirá **Avance**, **Recursos** y **Actividad reciente**. Podés minimizar la aplicación.

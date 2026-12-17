@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.28.0 · Autonomous Futures Alpha Discovery
+
+- [Futuros perpetuos](docs/quant-terminal-user-guide.md) en Discovery Lab. Ejercicios ficticios, informe offline, reproducción fija, verificación y exportación privada. Se conservan contado, el agente de demostración y la biblioteca.
+- [Cartera compartida](docs/discovery-lab-architecture.md) con largos, cortos, efectivo, riesgo por marca y financiación por instante. Ridge y boosting de regresión, tres cortes temporales, desglose económico, gráfico causal con revelación y diagnóstico de fondeo configurable.
+- [ASD-02](results/discovery-0.28.0/README.md) concluyó con **cero candidatos** en cinco perpetuos de 2021–2022. Las 48 puntuaciones fueron negativas y los tres cortes posteriores permanecieron en efectivo. Las 51 huellas coincidieron entre diarios. La calibración es inconclusa y la fase C sigue cerrada.
+- [Validación](docs/validacion-asd-02.md) en tres ciclos. 974 pruebas preservadas y 126 nuevas, 1.100 aprobadas. [Informe, límites y distribución de Windows](docs/informe-0.28.0.md). [Scalping](docs/factibilidad-scalping-0.28.0.md) limitado a factibilidad y costos. Sin órdenes reales ni nuevas reservas abiertas.
+
 ## 0.27.0 · Automated Strategy Discovery
 
 [Implementación verificada en `cx/quant-0270`](https://github.com/Muriciod/quant-backtest/commit/7f5018bfea74d9dab8d063c646148299640939d8) · `7f5018bfea74d9dab8d063c646148299640939d8` · 974 pruebas aprobadas.

@@ -78,7 +78,7 @@ function dlResources(c,b) {
 
 function dlConfigure() {
   const c=dl.cfg,b=dl.budget;
-  dlShow('config',`${dlHeading('Configurá una investigación local con capital ficticio. La confirmación independiente sigue bloqueada.',dlHow()+dlHistoryButton())}
+  dlShow('config',`${dlHeading('Elegí el mercado para investigar con capital ficticio.',dlMarkets('spot')+dlHow()+dlHistoryButton())}
     <form id="dlConfig" class="dl-layout">
       <section class="panel dl-card dl-controls">${dlUniverse(c)}</section>
       <section class="panel dl-card dl-budget">${dlResources(c,b)}</section>

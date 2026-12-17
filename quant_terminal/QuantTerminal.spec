@@ -7,6 +7,8 @@ assets = root / "build" / "terminal-assets"
 files = [(app / "ui", "quant_terminal/ui"), (app / "icon.ico", "quant_terminal"),
          (assets / "library.json", "."), (assets / "avisos.txt", ".")]
 files += [(root / "examples" / f"{coin}_usdt_sintetico.csv", "examples") for coin in ("btc", "eth")]
+files += [(app / "discovery/futures/recipe.json", "quant_terminal/discovery/futures"),
+          (root / "results/discovery-0.28.0/summary.json", "results/discovery-0.28.0")]
 
 a = Analysis(
     [str(app / "__main__.py")],

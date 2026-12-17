@@ -14,7 +14,7 @@ from .library import archive
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "quant_terminal"
 ASSETS = ROOT / "build" / "terminal-assets"
-VERSION = "0.27.0"
+VERSION = "0.28.0"
 
 
 def version_info():
@@ -77,7 +77,9 @@ def check_bundle(bundle):
                                                     ".key", ".env", ".jsonl", ".db", ".pfx", ".sqlite",
                                                     ".sqlite3", ".sqlite3-wal", ".sqlite3-shm", ".part"))
                                     or (name.startswith("demo-") and name.endswith(".json"))
-                                    or name in ("preferences.json", "live-state.json")):
+                                    or name.endswith((".rest.json", ".checksum"))
+                                    or name in ("preferences.json", "live-state.json", "manifest.json", "receipt.json",
+                                                "preflight.json", "primary.json", "replica.json", "coverage.json")):
             raise ValueError(f"Archivo inesperado en la distribución: {name}")
     files = ["quant_terminal/icon.ico", "library.json", "quant_terminal/ui/index.html", "avisos.txt",
              "webview/lib/Microsoft.Web.WebView2.Core.dll", "webview/lib/Microsoft.Web.WebView2.WinForms.dll",
@@ -87,6 +89,15 @@ def check_bundle(bundle):
     for path in [bundle / "QuantTerminal.exe", *(bundle / "_internal" / f for f in files)]:
         if not path.is_file() or not path.stat().st_size:
             raise ValueError(f"Recurso requerido ausente: {path.name}")
+
+
+def check_futures(bundle):
+    from .discovery.futures import contract, publication
+    for path, expected in (("quant_terminal/discovery/futures/recipe.json",contract.RECIPE_SHA),
+                           ("results/discovery-0.28.0/summary.json",publication.SHA)):
+        file = bundle/"_internal"/path
+        if not file.is_file() or hashlib.sha256(file.read_bytes()).hexdigest() != expected:
+            raise ValueError(f"Falta o cambió el recurso ASD-02 {file.name}.")
 
 
 def package(destination):
@@ -102,13 +113,16 @@ def package(destination):
         "Quant Terminal " + VERSION + " · Windows x64\n\n"
         "1. Extraé la carpeta completa. Dejá el ejecutable junto a la carpeta _internal.\n"
         "2. Abrí QuantTerminal.exe con doble clic. Requiere WebView2 Runtime y .NET Framework 4.6.2 o posterior.\n"
-        "3. En Discovery Lab elegí Sintético, revisá los recursos y pulsá Iniciar investigación.\n"
+        "3. En Discovery Lab elegí Futuros perpetuos y pulsá Probar con datos ficticios.\n"
         "4. Pausar conserva el avance. Reanudá desde Historial. Detener cierra la campaña.\n"
-        "5. En Explorador abrí un ID para leer los resultados y por qué se descartó una regla.\n"
+        "5. Ver investigación ASD-02 abre el estudio cerrado. Decisiones permite revelar el desenlace.\n"
         "6. En Agente IA > Demostración podés iniciar otra simulación separada con capital ficticio.\n"
         "7. Configuración incluye la guía. F1 abre el glosario. Funciona sin instalar Python ni usar Internet.\n"
         "8. Solo para replicar ASD-01 se necesitan los CSV originales de contado de BTC y ETH de 2022.\n"
         "   Si ya los tenés, elegí la raíz de Quant Backtest en Datos > Localizar carpetas.\n\n"
+        "9. Reproducir estudio registrado requiere el manifiesto y los originales íntegros de ASD-02\n"
+        "   en QuantBacktest\\ASD-02\\data dentro de tu carpeta de usuario. La aplicación no los descarga.\n"
+        "   El informe de ASD-02 y las simulaciones ficticias funcionan sin esos archivos.\n\n"
         "Los experimentos son exploratorios. Pueden terminar sin candidatos. No habilitan el agente.\n"
         "El inicio es local. La conexión pública solo se activa al confirmar una demo breve del monitor.\n"
         "El observador es descriptivo. Paper Trading sobre mercados reales sigue pendiente de habilitación científica.\n"
@@ -137,6 +151,7 @@ def main():
     prepare()
     subprocess.run([sys.executable, "-m", "PyInstaller", "--clean", "--distpath", str(destination),
                     str(HERE / "QuantTerminal.spec")], cwd=ROOT, check=True)
+    check_futures(destination/"QuantTerminal")
     package(destination)
 
 

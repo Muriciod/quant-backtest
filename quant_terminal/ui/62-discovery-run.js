@@ -43,6 +43,7 @@ function dlPoll() {
 function dlRefresh(changed) {
   const s=dl.run, root=$('#dlRun'), panel=$('#dlContent');
   if(!root) return;
+  if(fpConfig(s.config)) return fpRefresh(s,root);
   if(root.dataset.state!==s.state) {
     $('#dlRunBadge').innerHTML=dlBadge(s.state);
     $('#dlButtons').innerHTML=dlRunControls(s)+(dlBusy(s)?'':dlNewButton());

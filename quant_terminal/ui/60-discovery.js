@@ -14,12 +14,12 @@ Object.assign(glossary, {
   'Importancia de variables':'Cuánto peso tuvo cada dato en un ajuste. Las variables relacionadas pueden repartirse el peso. No demuestra causa y efecto.',
   'Sharpe':'Resultado medio por barra dividido por su variación, expresado a escala de un año. Es inestable con períodos cortos o pocas operaciones.',
   'Semilla':'Número que permite generar otra vez los mismos datos ficticios para la misma configuración y versión.',
-  'Discovery Lab':'Laboratorio local de descubrimiento de reglas. Usa datos sintéticos o una réplica fija de contado. Nunca envía órdenes.',
+  'Discovery Lab':'Laboratorio local de reglas para contado y futuros perpetuos. Permite ejercicios ficticios y réplicas fijas. Nunca envía órdenes.',
 });
 const dl = {
   screen:'config', tab:'summary', charts:[], serial:0, offset:0, compare:[], filter:{},
-  models:{logit:'Logística',boost:'Boosting',tree:'Árbol',ridge:'Ridge'},
-  groups:{price:'Precio',activity:'Actividad',structure:'Estructura',relative:'Entre activos'},
+  models:{logit:'Logística',boost:'Boosting',tree:'Árbol',ridge:'Ridge',boost_return:'Boosting de regresión'},
+  groups:{price:'Precio',activity:'Actividad',structure:'Estructura',relative:'Entre activos',basis:'Precio y divergencia de marca'},
   variables:{log1:'Retorno de 1 vela',log6:'Retorno de 6 velas',range12:'Posición en el rango',rms24:'Volatilidad de 24 velas',
     volume24:'Volumen relativo',sin:'Hora UTC · seno',cos:'Hora UTC · coseno',body:'Cuerpo de vela',atr14:'Amplitud media',
     trend:'Tendencia confirmada',relative:'Fuerza relativa',dispersion:'Dispersión'},
@@ -36,9 +36,10 @@ const dl = {
 const dlApi = (action,p={})=>api('discovery_'+action,p);
 const dlBusy = s=>['running','pausing','stopping'].includes(s?.state);
 const dlPaused = s=>['paused','interrupted'].includes(s?.state);
-const dlData = c=>c.source==='asd'?tag('Contado · 2022'):synthetic();
+const dlData = c=>c.source==='asd02'?tag('Perpetuos · 2021–22'):c.source==='asd'?tag('Contado · 2022'):synthetic();
 const dlAssets = c=>c.assets.join(' · ');
-const dlLabel = c=>c.source==='asd'?'ASD-01 · Contado':dl.scenarios[c.scenario];
+const dlLabel = c=>fpConfig(c)?(c.source==='asd02'?'ASD-02 · Futuros perpetuos':'Futuros perpetuos · '+fpScenarios[c.scenario]):
+  c.source==='asd'?'ASD-01 · Contado':dl.scenarios[c.scenario];
 const dlPeriod = c=>dl.widths[c.interval]+' · '+c.horizon+' velas';
 const dlTime = t=>!isNum(t)?'Calculando…':t<60?Math.floor(t)+' s':Math.floor(t/60)+' min'+(Math.floor(t%60)?' '+Math.floor(t%60)+' s':'');
 const dlStage = r=>r.stage==='internal'?'Interior':'Exterior';
@@ -85,6 +86,7 @@ function dlRestore(render) {
 }
 function dlStartView(s,keep=false) {
   dl.run=s;
+  if(fpConfig(s.config)) return fpRun(s,keep);
   if(!keep) {
     dl.tab='summary';
     dl.compare=[];
@@ -102,6 +104,8 @@ pages.discovery=async(el,extra,id)=>{
   if(id!==epoch) return;
   dl.opt=opt;
   if(!dl.cfg) dlReset();
+  if(extra.resume && dl.screen==='fpSetup') return fpSetup();
+  if(extra.resume && dl.screen==='fpStudy') return fpStudy(true);
   if(extra.resume && dl.screen==='history') return dlHistory(dl.offset);
   if(extra.resume && dl.screen==='detail' && dl.detail) return dlDetailView();
   if(extra.resume && dl.screen==='config') return dlConfigure();
@@ -124,6 +128,7 @@ actions.dlHelp=()=>dialog('Cómo funciona Discovery Lab',`<div class="stack">
   </div>`,'dl-help',btn('Entendido','close','','primary'));
 
 actions.dlNew=async b=>pending(b,async()=>{
+  if(fpConfig(dl.run?.config)) return fpNew();
   const id=epoch;
   const [opt,s]=await Promise.all([dlApi('options'),dlApi('status')]);
   if(id!==epoch) return;

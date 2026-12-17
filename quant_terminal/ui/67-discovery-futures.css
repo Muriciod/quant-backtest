@@ -1,0 +1,55 @@
+/* Perpetuos mantiene la misma escala y paleta que el laboratorio de contado. */
+.fp-market [aria-pressed=true] { color:var(--teal); }
+.fp-pair,.fp-fields,.fp-actions,.fp-band,.fp-resources,.fp-selectors { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space); }
+.fp-fields { grid-template-columns:minmax(0,1.55fr) minmax(100px,1fr); }
+.fp-band,.fp-selectors { grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px 0; }
+.fp-selectors { gap:14px; }
+.panel.fp-band { padding:var(--dp); }
+.fp-band .metric+.metric { border-left:1px solid var(--line); padding-left:var(--dp); }
+.fp-band .metric:not(:last-child) { padding-right:8px; }
+.fp-band strong { font-size:clamp(1.35rem,1.48vw,1.8rem); }
+.fp-resources { grid-template-columns:minmax(185px,1fr) 3fr auto; align-items:center; padding:var(--dp); }
+.fp-coins { gap:12px 18px; }
+.fp-coins .row { font-weight:550; gap:7px; }
+.fp-actions { gap:8px; grid-template-columns:1fr; }
+.fp-actions .btn:first-child { color:var(--teal); min-height:44px; }
+.fp-bottom { margin-top:auto; }
+#fpLimits { display:grid; gap:4px; }
+#fpLimits b,.fp-key b { font-weight:550; color:var(--ink); }
+#fpSetup .dl-picks .btn { padding:8px 6px; gap:4px; font-size:.89rem; }
+#fpSetup .dl-picks .coin { width:19px; height:19px; }
+#fpSetup .dl-picks .btn>span:last-child { width:15px; height:15px; }
+#fpSetup .dl-picks { display:grid; grid-template-columns:repeat(auto-fit,minmax(94px,1fr)); }
+#fpPanel .fp-pair { gap:32px; }
+#fpPanel .dl-facts+.dl-facts { padding-left:20px; border-left:1px solid var(--line); }
+#fpSetup .dl-facts { gap:10px; }
+#fpPager { justify-content:space-between; align-items:end; }
+#fpPager .field { flex:1 1 290px; }
+#fpPager .row { min-height:37px; }
+.fp-key span { display:flex; align-items:center; gap:7px; color:var(--body); }
+.fp-key span:before { content:""; width:22px; border-bottom:solid 2px var(--teal); }
+.fp-key span+span:before { border-bottom:dashed 2px var(--blue); }
+#fpWhen { margin-left:auto; }
+.fp-plot { width:100%; height:clamp(190px,27vh,365px); display:block; min-width:0; }
+#fpPanel .fp-reason { display:block; white-space:normal; min-width:138px; max-width:44ch; text-align:left; line-height:1.5; }
+#fpPanel summary+.stack { margin-top:var(--dg); }
+#fpPanel details { padding:12px 16px; background:var(--sub); border-radius:8px; }
+#fpPanel table small { display:block; margin-top:4px; }
+#fpPanel .dl-facts { gap:12px; }
+#fpPanel .dl-card .dl-facts:only-child { flex:1; }
+#fpPanel .seg,.fp-market { flex-wrap:wrap; }
+#fpPanel #fpOutcome:focus { scroll-margin:14px; }
+@media (max-width:1160px) {
+  #fpPanel :is(td,th) { padding-inline:7px; }
+  #fpPanel th { white-space:normal; }
+  .fp-resources { grid-template-columns:1fr 2.5fr; }
+  .fp-resources .btn { justify-self:start; }
+  .fp-selectors { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:1000px) {
+  #fpPanel .fp-pair { gap:14px; }
+  #fpPanel .dl-facts+.dl-facts { padding:12px 0 0; border-left:none; border-top:1px solid var(--line); }
+  .fp-pair,.fp-resources { grid-template-columns:minmax(0,1fr); }
+  .fp-band { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fp-band .metric:nth-child(3) { padding-left:0; border:0; }
+}

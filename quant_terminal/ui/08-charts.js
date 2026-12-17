@@ -94,9 +94,10 @@ function spark(values) {
   const path = values.map((v,i)=>`${i?'L':'M'}${(i*108/(values.length-1)).toFixed(2)} ${(31-(v-lo)/(hi-lo)*30).toFixed(2)}`).join('');
   return `<svg class="spark" aria-hidden="true" viewBox="0 0 108 32" preserveAspectRatio="none"><path d="${path}" vector-effect="non-scaling-stroke" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.4"/></svg>`;
 }
-function trend(canvas, rows, {get, format, color='teal', axis, onFocus, select, baseline, fixed}={}) {
+function trend(canvas, rows, {get, format, color='teal', axis, onFocus, select, baseline, fixed, compare, marks=[]}={}) {
   let keyIndex;
-  let domain=limits(rows.map(get),.12);
+  const bounds=()=>limits(compare?rows.map(get).concat(rows.map(compare)):rows.map(get),.12);
+  let domain=bounds();
   const at=i=>clamp(i,0,rows.length-1);
   const index=x=>at(Math.round((x-13)/(canvas.clientWidth-right-13)*(rows.length-1)));
   let right=80;
@@ -132,6 +133,15 @@ function trend(canvas, rows, {get, format, color='teal', axis, onFocus, select, 
       rows.forEach((row,i)=>ctx.lineTo(x(i),y(get(row))));
       ctx.lineTo(r,b); ctx.closePath(); ctx.fill();
     }
+    if(compare) {
+      ctx.setLineDash([5,4]);
+      strokeData(ctx,rows,x,y,compare,p.blue,1.8);
+      ctx.setLineDash([]);
+    }
+    for(const {i,text,tone,level} of marks) {
+      line(ctx,x(i),t,x(i),b,p[tone],1,[4,4]);
+      label(ctx,text,x(i)-4,t+level*(size+4),p[tone],'right');
+    }
     strokeData(ctx,rows,x,y,get,p[color],2);
     const hovered=pos && pos.x<=r+5;
     const n=hovered?index(pos.x):keyIndex??fixed??rows.length-1;
@@ -156,7 +166,7 @@ function trend(canvas, rows, {get, format, color='teal', axis, onFocus, select, 
   chart.update=next=>{
     rows=next;
     if(keyIndex!=null) keyIndex=at(keyIndex);
-    domain=limits(rows.map(get),.12);
+    domain=bounds();
     chart.paint();
   };
   return chart;

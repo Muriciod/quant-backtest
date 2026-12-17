@@ -44,7 +44,7 @@ actions.dlVerify=b=>pending(b,async()=>{
   const serial=dl.serial;
   const s=await dlApi('verify',{id:dl.run.id});
   if(serial!==dl.serial) return;
-  const c=s.config, budget=s.budget;
+  const c=s.config, budget=s.budget, futures=fpConfig(c);
   const versions=Object.entries(s.versions).map(([k,v])=>esc(k)+' '+esc(v)).join(' · ');
   const digest=(name,value,id='')=>`<div class="dl-hash"><small>${name}</small><code id="${id}">${esc(value)}</code></div>`;
   dialog('Ficha técnica · '+dlName(s),`<div class="stack">
@@ -68,11 +68,11 @@ actions.dlVerify=b=>pending(b,async()=>{
     <p>Quant Terminal ${esc(s.version)} · ${versions||'Sin panel de cálculo preparado'}</p>
     ${s.error?note(esc(s.error),'info','warn'):''}
     <details><summary>Grilla de reglas</summary>
-      <div class="scroll-table"><table><thead><tr><th>ID</th><th>Modelo · Familia</th><th>Umbral</th><th>Mín. RMS</th><th>K</th><th>Parámetros</th></tr></thead>
-      <tbody>${s.grid.map(r=>`<tr><td>${r.number}</td><td>${dlRule(r)}</td><td>${num(r.threshold)}</td><td>${r.min_rms} pb</td>
+      <div class="scroll-table"><table><thead><tr><th>ID</th><th>Modelo · Familia</th><th>${futures?'Margen · pb':'Umbral'}</th><th>${futures?'Variables':'Mín. RMS'}</th><th>K</th><th>Parámetros</th></tr></thead>
+      <tbody>${s.grid.map(r=>`<tr><td>${r.number}</td><td>${dlRule(r)}</td><td>${num(r.threshold)}</td><td>${futures?r.columns.length:r.min_rms+' pb'}</td>
         <td>${r.complexity}</td><td>${dlParams(r)}</td></tr>`).join('')}</tbody></table></div>
     </details>
-    <details><summary>Reglas de evaluación</summary>${dlPolicy(c)}</details>
+    <details><summary>Reglas de evaluación</summary>${futures?fpPolicy():dlPolicy(c)}</details>
     </div>`,'dl-compare',btn('Cerrar','close','','primary'));
 });
 actions.dlExport=b=>pending(b,async()=>{

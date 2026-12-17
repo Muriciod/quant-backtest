@@ -2,7 +2,9 @@
 
 **Discovery Lab compara reglas y explica por qué pasan o fallan.** Trabaja en tu computadora, con un límite de tiempo y de recursos. Podés usarlo sin Python instalado, sin Codex y sin conexión. Las operaciones tienen capital ficticio. La aplicación no pide claves, no envía órdenes y nunca transfiere una regla al Agente IA.
 
-## Una primera investigación
+Para **Futuros perpetuos** desde 0.28.0, usá la [guía para principiantes](quant-terminal-user-guide.md) y el [informe de ASD-02](informe-0.28.0.md). Las secciones siguientes describen **Contado** y conservan el procedimiento de ASD-01.
+
+## Una primera investigación de contado
 
 1. Si recibiste el ZIP, elegí **Extraer todo**. Abrí `QuantTerminal\QuantTerminal.exe` con doble clic. Conservá la carpeta `_internal` junto al programa. Requiere Windows x64, WebView2 Runtime y .NET Framework 4.6.2 o posterior.
 2. Elegí **Simple** y entrá en **Discovery Lab** desde el menú o Inicio. En una pantalla angosta el acceso se llama **Discovery**. Si estás viendo otra campaña, usá **Nueva investigación**.

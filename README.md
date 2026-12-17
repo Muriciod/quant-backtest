@@ -2,7 +2,15 @@
 
 Quant Backtest es mi laboratorio para investigar estrategias de criptomonedas. Su motor de Python prueba reglas de compra y venta con datos históricos de precio y volumen. En cada momento usa la información que ya estaba disponible, simula los costos de operar y genera reportes que permiten repetir y revisar cada prueba.
 
-## Quant Terminal 0.27.0
+## Quant Terminal 0.28.0
+
+Abrí `dist\QuantTerminal\QuantTerminal.exe` y elegí **Discovery Lab → Futuros perpetuos**. Podés ensayar reglas con datos ficticios, leer el informe sin descargar precios o reproducir exactamente el estudio registrado si tenés sus originales locales. El cálculo usa una cuenta virtual compartida de 10.000 USDT. Podés minimizar la ventana y reanudar desde el historial.
+
+**ASD-02 terminó sin candidatos.** Se evaluaron BTC, ETH, NEAR, AVAX y LINK en perpetuos horarios de 2021 y 2022 con horizonte de cuatro horas. Las 48 puntuaciones interiores fueron negativas. La elección fue efectivo en los tres cortes de 2022 y el resultado exterior fue 0 USDT. La réplica coincidió en las 51 huellas. La confirmación sigue cerrada.
+
+[Primeros pasos](docs/quant-terminal-user-guide.md) · [Informe de 0.28.0](docs/informe-0.28.0.md) · [Resultado reproducible](results/discovery-0.28.0/README.md) · [Factibilidad de scalping](docs/factibilidad-scalping-0.28.0.md)
+
+## Contado y demostraciones anteriores
 
 En **Discovery Lab → Sintético → Iniciar investigación** podés probar cómo se entrenan y comparan reglas con precios inventados. Elegí un presupuesto, seguí el progreso, pausá y reanudá desde el historial. Abrí un ID en **Explorador** para ver sus operaciones, costos y motivos de descarte. El cálculo funciona localmente, sin Codex ni servicios de IA.
 
@@ -24,4 +32,4 @@ python -m venv .venv
 
 ## Qué tengo proyectado
 
-Quiero verificar la aplicación en más equipos Windows y mejorar la medición de falsos descubrimientos con experimentos sintéticos. La exploración histórica se limita al [protocolo registrado](docs/protocolo-asd-01.md). Se mantiene la pausa de las demás líneas, la reserva de todo 2025 y el bloqueo de operaciones reales. [Hoja de ruta](ROADMAP.md) · [Documentación técnica y reproducción de estudios](TECHNICAL_GUIDE.md)
+Quiero verificar la aplicación en más equipos Windows y mejorar la medición de falsos descubrimientos con experimentos sintéticos. En históricos solo se permiten reproducciones exactas de [ASD-01](docs/protocolo-asd-01.md) y [ASD-02](docs/protocolo-asd-02.md). Se mantiene la pausa de las demás líneas, la reserva de todo 2025 y el bloqueo de operaciones reales. [Hoja de ruta](ROADMAP.md) · [Documentación técnica y reproducción de estudios](TECHNICAL_GUIDE.md)

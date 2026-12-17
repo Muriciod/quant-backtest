@@ -1,4 +1,4 @@
-# Compilar Quant Terminal 0.27.0 para Windows
+# Compilar Quant Terminal 0.28.0 para Windows
 
 Si ya tenés el ejecutable, seguí la [guía de uso](quant-terminal-user-guide.md). Esta página está destinada a quien quiera reconstruirlo desde el código.
 
@@ -34,16 +34,16 @@ py -3.11 -m venv build\desktop
 Versiones fijadas en [requirements-build.txt](../quant_terminal/requirements-build.txt). El proceso prepara la biblioteca offline y los avisos en `build\terminal-assets`, valida versiones, aplica [QuantTerminal.spec](../quant_terminal/QuantTerminal.spec), comprueba recursos críticos y archivos prohibidos y crea las siguientes salidas.
 
 - `dist\QuantTerminal\QuantTerminal.exe` y sus dependencias.
-- `dist\QuantTerminal-0.27.0-windows-x64.zip` con la carpeta completa.
-- `dist\QuantTerminal-0.27.0-windows-x64.zip.sha256` para comprobar el ZIP concreto.
+- `dist\QuantTerminal-0.28.0-windows-x64.zip` con la carpeta completa.
+- `dist\QuantTerminal-0.28.0-windows-x64.zip.sha256` para comprobar el ZIP concreto.
 
 Una compilación conserva las salidas anteriores. Si ya existen, usá por ejemplo `.\build\desktop\Scripts\python.exe -m quant_terminal.build --dist build\segunda-entrega`. Extraé el ZIP nuevo antes de probarlo. La detección automática del proyecto busca junto al ejecutable y hasta dos directorios superiores. Fuera de esa ubicación elegí **Datos → Localizar carpetas**. Las marcas de tiempo de Windows y del ZIP pueden cambiar el hash entre compilaciones.
 
 Para contrastar el ZIP local con su archivo de control, compará las dos cadenas hexadecimales.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\dist\QuantTerminal-0.27.0-windows-x64.zip
-Get-Content -LiteralPath .\dist\QuantTerminal-0.27.0-windows-x64.zip.sha256
+Get-FileHash -Algorithm SHA256 -LiteralPath .\dist\QuantTerminal-0.28.0-windows-x64.zip
+Get-Content -LiteralPath .\dist\QuantTerminal-0.28.0-windows-x64.zip.sha256
 ```
 
 La marca original está en [mark.svg](../quant_terminal/ui/mark.svg). El archivo `icon.ico` de varias resoluciones ya está versionado. Para regenerarlo opcionalmente, instalá `Pillow==13.0.0` en el entorno de pruebas y ejecutá `.\.venv\Scripts\python.exe -m quant_terminal.make_icon`. La aplicación distribuida no usa Pillow.
@@ -62,19 +62,38 @@ py -3.11 -m venv .venv
 
 ### Discovery Lab
 
+Para 0.28.0 se incluye la receta registrada de perpetuos y el [informe agregado de ASD-02](../results/discovery-0.28.0/summary.json). La compilación compara ambos SHA-256 con los valores esperados. El ZIP permite nuevos ejercicios ficticios, consulta local y, solo si el usuario lo pide y conserva los originales íntegros fuera del proyecto, la reproducción fija. No contiene el adquirente de históricos, los archivos de mercado ni los diarios de la campaña. La ubicación fija para la reproducción se explica en la [guía de uso](quant-terminal-user-guide.md).
+
+Conservá el ZIP y su archivo de control en la misma carpeta que la distribución descomprimida. Los recorridos de futuros se ejecutan sobre precios artificiales y el resumen público ya calculado. Solo comprueban el diálogo de reproducción cuando hay datos disponibles. El perfil de prueba no acepta ese diálogo. La matriz emula 1366×768 y 1920×1080 a 100 %, 125 % y 150 %. Usá subcarpetas nuevas.
+
+```powershell
+$qa = "$HOME\QuantBacktest\QuantTerminal-QA\0.28.0"
+$exe = ".\dist\QuantTerminal\QuantTerminal.exe"
+$archivo = ".\dist\QuantTerminal-0.28.0-windows-x64.zip"
+.\.venv\Scripts\python.exe -m qa.futures "$qa\futuros-simple" --exe $exe --matrix
+.\.venv\Scripts\python.exe -m qa.futures "$qa\futuros-avanzado" --exe $exe --matrix --advanced
+.\.venv\Scripts\python.exe -m qa.futures "$qa\futuros-claro" --exe $exe --matrix --light
+.\.venv\Scripts\python.exe -m qa.futures "$qa\futuros-accesible" --exe $exe --matrix --light --advanced --accessible
+.\.venv\Scripts\python.exe -m qa.futures_window "$qa\zip-futuros" --archive $archivo
+```
+
+`qa.futures_window` compara cada archivo con el ZIP antes de iniciar la copia extraída. La abre con la acción predeterminada de Windows y prueba el ciclo de trabajo con un perfil temporal, sin Python en PATH. Minimiza, restaura, cierra, interrumpe la instancia de prueba, recupera, repite y cancela. Comprueba las vistas también sin originales, incluido el acceso a la guía, y al final daña deliberadamente **solo el resumen de la copia efímera** para confirmar que la vista rechaza una huella alterada. La carpeta distribuida y las versiones anteriores se conservan.
+
+### Regresión de contado
+
 La receta usa `multiprocessing.freeze_support()` antes de importar la interfaz. Cada hijo usa el mismo EXE. La construcción comprueba la inclusión del árbol compilado, BLAS, la interfaz y las DLL de SQLite. Del directorio de scikit-learn conserva extensiones nativas, bibliotecas de Windows, recursos de presentación y licencias. El hook de origen también arrastra ejemplos de OpenML y código de compilación que aquí se excluyen. Se conservan los avisos de terceros. El verificador sigue rechazando otros CSV, comprimidos, diarios y preferencias.
 
 El recorrido crea un perfil temporal vacío, usa exclusivamente datos inventados y rechaza destinos existentes. En la variante sin `--exe` corre el código fuente. Usá carpetas de salida fuera de Git y de OneDrive.
 
 ```powershell
-$qa = "$HOME\QuantBacktest\QuantTerminal-QA\0.27.0"
+$qa = "$HOME\QuantBacktest\QuantTerminal-QA\0.28.0"
 $exe = ".\dist\QuantTerminal\QuantTerminal.exe"
 .\.venv\Scripts\python.exe -m qa.discovery "$qa\simple" --exe $exe --matrix
 .\.venv\Scripts\python.exe -m qa.discovery "$qa\avanzado" --exe $exe --matrix --advanced
 .\.venv\Scripts\python.exe -m qa.discovery "$qa\claro" --exe $exe --matrix --light
 .\.venv\Scripts\python.exe -m qa.discovery "$qa\claro-avanzado" --exe $exe --matrix --light --advanced
 .\.venv\Scripts\python.exe -m qa.discovery "$qa\accesible" --exe $exe --matrix --accessible --advanced --scale 1.5
-.\.venv\Scripts\python.exe -m qa.discovery_window .\dist\QuantTerminal-0.27.0-windows-x64.zip "$qa\recuperacion"
+.\.venv\Scripts\python.exe -m qa.discovery_window .\dist\QuantTerminal-0.28.0-windows-x64.zip "$qa\recuperacion"
 ```
 
 `qa.discovery_window` comprueba la huella y los miembros del ZIP antes de extraerlos en una carpeta temporal con espacios y acentos. Usa la [acción de apertura predeterminada de Windows](https://docs.python.org/3.11/library/os.html#os.startfile) para el arranque sin depuración. En otras instancias comprueba la minimización, la confirmación del cierre, la interrupción deliberada de su propia ventana, el fin de sus hijos, la recuperación y la igualdad de cada detalle al repetir. Todo el recorrido usa perfiles temporales y presupuestos finitos.
@@ -84,7 +103,7 @@ $exe = ".\dist\QuantTerminal\QuantTerminal.exe"
 Los recorridos del agente utilizan perfiles efímeros. El observador usa transporte de prueba. El ensayo largo omite las esperas de la interfaz, reconcilia cada minuto y deja un resumen. Repetilo en otro destino y compará el campo `decisions_and_account` por caso. `--legacy` admite la copia preservada de 0.25.0 o 0.26.0 para comprobar que sobreviven tema e interfaz. Se puede omitir si no está disponible.
 
 ```powershell
-$qa = "$HOME\QuantBacktest\QuantTerminal-QA\0.27.0"
+$qa = "$HOME\QuantBacktest\QuantTerminal-QA\0.28.0"
 $exe = ".\dist\QuantTerminal\QuantTerminal.exe"
 .\.venv\Scripts\python.exe -m qa.agent --exe $exe --cycle integration --scales --output "$qa\integration"
 .\.venv\Scripts\python.exe -m qa.agent --exe $exe --cycle visual --scales --output "$qa\visual"
@@ -102,11 +121,11 @@ $exe = ".\dist\QuantTerminal\QuantTerminal.exe"
 Los siguientes recorridos históricos de 0.26.0 quedan fuera de la verificación de Discovery Lab. Están preparados para el equipo que tiene las fuentes originales anteriores a 2025. Requieren los datos de minutos, interés abierto y los dos visores locales que se describen en la [guía](quant-terminal-user-guide.md). No descargan mercado. La prueba portable necesita el ZIP y su huella. La revisión interactiva y las capturas esperan el ejecutable en `dist`.
 
 ```powershell
-.\.venv\Scripts\python.exe -m qa.portable dist\QuantTerminal-0.27.0-windows-x64.zip
+.\.venv\Scripts\python.exe -m qa.portable dist\QuantTerminal-0.28.0-windows-x64.zip
 .\.venv\Scripts\python.exe -m qa.exercise
 .\.venv\Scripts\python.exe -m qa.coverage
-.\.venv\Scripts\python.exe -m qa.review --all --extra --output "$HOME\QuantBacktest\QuantTerminal-QA\0.27.0\revision"
-.\.venv\Scripts\python.exe -m qa.review --all --accessible --output "$HOME\QuantBacktest\QuantTerminal-QA\0.27.0\accesibilidad"
+.\.venv\Scripts\python.exe -m qa.review --all --extra --output "$HOME\QuantBacktest\QuantTerminal-QA\0.28.0\revision"
+.\.venv\Scripts\python.exe -m qa.review --all --accessible --output "$HOME\QuantBacktest\QuantTerminal-QA\0.28.0\accesibilidad"
 ```
 
 `qa.native` inicia el EXE sin depuración, comprueba ventana, procesos y puertos TCP en escucha y envía el cierre normal. Los demás recorridos conectan Playwright al control WebView2 del proceso de prueba usando temporalmente un puerto de depuración de bucle local y un perfil separado. No se inicia un navegador adicional. El binario de uso normal no habilita este puerto.
