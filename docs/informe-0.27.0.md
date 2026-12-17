@@ -45,7 +45,7 @@ El piloto tardó 11,30 s activos y alcanzó 353,20 MiB residentes entre trabajad
 
 ## Qué permiten concluir las pruebas
 
-1. **Cálculo y registro.** Pasaron las 838 pruebas originales y 128 nuevas. Se alteraron datos futuros y se inyectaron errores de contabilidad y de diario. La calibración completó 256 trayectorias, 25.296 ajustes y ocho escenarios. En las cuatro nulas hubo 42 netos positivos de 384 exteriores y cero candidatos conjuntos observados. Con 32 trayectorias por escenario, el límite superior marginal del 95 % para al menos un falso candidato todavía es 10,7 %.
+1. **Cálculo y registro.** Pasaron las 838 pruebas originales y 135 nuevas, 973 en total. Se alteraron datos futuros y se inyectaron errores de contabilidad y de diario. La calibración completó 256 trayectorias, 25.296 ajustes y ocho escenarios. En las cuatro nulas hubo 42 netos positivos de 384 exteriores y cero candidatos conjuntos observados. Con 32 trayectorias por escenario, el límite superior marginal del 95 % para al menos un falso candidato todavía es 10,7 %.
 2. **Ventana.** Se verificaron 1366 × 768, 1920 × 1080 y 2560 × 1440, ambos temas y modos, teclado, escalas, contraste, estados y navegación. Se corrigió un botón de historial fuera del área visible. Se repitieron 162 controles con captura en el ejecutable, más 27 en la ubicación de entrega.
 3. **Distribución.** Desde el ZIP extraído en una ruta con espacios y acentos se probó la acción de apertura de Windows, sin Python en PATH. Se verificaron los cuatro modelos, la minimización, el cierre, la interrupción del proceso padre y la reanudación. Las 75 evaluaciones de la campaña sintética recuperada coincidieron con una réplica continua, sin duplicados ni hijos huérfanos. También se probó la compatibilidad con un perfil temporal de 0.26.0.
 
@@ -65,11 +65,11 @@ Imágenes de la ventana real con perfiles de prueba. **Todas son sintéticas**. 
 
 | Archivo o carpeta | Bytes | MiB |
 |---|---:|---:|
-| `dist\QuantTerminal\QuantTerminal.exe` | 18.877.166 | 18,00 |
-| `dist\QuantTerminal`, incluida la carpeta `_internal` | 168.310.622 | 160,51 |
-| `dist\QuantTerminal-0.27.0-windows-x64.zip` | 72.521.278 | 69,16 |
+| `dist\QuantTerminal\QuantTerminal.exe` | 18.877.831 | 18,00 |
+| `dist\QuantTerminal`, incluida la carpeta `_internal` | 168.311.277 | 160,51 |
+| `dist\QuantTerminal-0.27.0-windows-x64.zip` | 72.521.284 | 69,16 |
 
-SHA-256 del ZIP local `09943a173cdc6d14ad80901693073861f69b539ab5aa7b48a4506b09d6717550`. Se conserva su archivo `.sha256`. La [receta de compilación](quant-terminal-build.md) explica cómo comprobar la copia concreta. Se preservaron `dist\QuantTerminal-0.26.0` y su ZIP original. Los binarios y diarios privados quedan fuera de Git.
+SHA-256 del ZIP local `1cec99184c8619a6b103178a339d57a3fc23104f2468a09c3c299d433843e23f`. Se conserva su archivo `.sha256`. La [receta de compilación](quant-terminal-build.md) explica cómo comprobar la copia concreta. Se preservaron `dist\QuantTerminal-0.26.0` y su ZIP original. Los binarios y diarios privados quedan fuera de Git.
 
 Se probó un equipo Windows 11 x64 con Ryzen 7 5800XT, 16 hilos y unos 32 GiB. Se necesita WebView2 Runtime y .NET Framework 4.6.2 o posterior. El ejecutable carece de firma Authenticode. Se simuló la desconexión del control web sin cambiar la red del equipo. Quedan por verificar otras configuraciones físicas de pantalla, lectores de pantalla y otros equipos.
 

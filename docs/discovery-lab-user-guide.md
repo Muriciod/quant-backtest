@@ -23,7 +23,7 @@
 - **Qué predecir** fija un objetivo para toda la campaña. Se puede clasificar una subida, clasificar si el movimiento supera el costo aproximado de 32,05 puntos básicos o estimar el retorno. Un punto básico equivale a 0,01 %. Para el retorno se usa regresión Ridge. Para clasificación se puede comparar logística, árbol y boosting, que ajusta una sucesión corta de árboles.
 - **Mantener la posición** fija 2, 4 o 6 velas. **Precio**, **Actividad**, **Estructura** y **Entre activos** habilitan grupos definidos de antemano. El último requiere varias monedas. Al reducir el máximo de reglas, solo se prueban las primeras de la lista fija. En **Ficha técnica** podés consultar qué entró.
 
-**ASD-01 · Contado** reproduce el [piloto registrado](protocolo-asd-01.md). Si aparece deshabilitado el inicio, elegí **Datos → Localizar carpetas**, indicá la raíz de Quant Backtest y volvé al laboratorio. Se necesitan los mismos archivos horarios de BTCUSDT y ETHUSDT de 2022 bajo `market-data\processed\<símbolo>\1h\2022-01-01_2023-01-01\ohlcv.csv`. Los CSV no están en el ZIP. Se comprueban sus huellas y el calendario. Un archivo distinto impide el cálculo.
+**ASD-01 · Contado** reproduce el [piloto registrado](protocolo-asd-01.md). Si aparece deshabilitado el inicio, elegí **Datos → Localizar carpetas**, indicá la raíz de Quant Backtest y volvé al laboratorio. Se necesitan los mismos archivos horarios de BTCUSDT y ETHUSDT de 2022 bajo `market-data\processed\<símbolo>\1h\2022-01-01_2023-01-01\ohlcv.csv`. Los CSV no están en el ZIP. Se comprueban sus huellas y el calendario. Un archivo distinto, redirigido o con más de un enlace físico impide el cálculo.
 
 Solo se pueden cambiar los recursos de esta réplica. **El piloto no encontró candidatos.** En los dos primeros cortes se mantuvo efectivo. El tercero cerró cuatro operaciones y perdió 48,27 USDT sobre 10.000 simulados. El promedio neto de los tres fue −0,161 %. Es una muestra ya estudiada. La confirmación independiente está bloqueada y todo 2025 permanece reservado.
 
@@ -38,7 +38,7 @@ El panel consulta los núcleos, los hilos y la memoria disponibles. Los valores 
 | Intensivo | Hasta 4, solo si lo elegís | Cuando tenés recursos libres |
 | Personalizado | Según núcleos y RAM | Para fijar también hilos por proceso, memoria y espacio local |
 
-El producto de procesos por hilos tiene un máximo de ocho y se reduce en equipos pequeños. Cada proceso requiere un presupuesto de al menos 512 MiB. Un GiB son 1.024 MiB. Los perfiles dejan una reserva de 512 MiB de RAM y otra de disco. Los controles se revisan periódicamente, de modo que un pico corto puede escapar a la medición. El uso de memoria del panel corresponde a trabajadores. La ventana y WebView2 también consumen recursos.
+El producto de procesos por hilos tiene un máximo de ocho y se reduce en equipos pequeños. Cada proceso requiere un presupuesto de al menos 512 MiB. Un GiB son 1.024 MiB. Los perfiles limitan la memoria de cálculo a la mitad de la RAM física como máximo y dejan una reserva de 512 MiB de RAM y otra de disco. Los controles se revisan periódicamente, de modo que un pico corto puede escapar a la medición. El uso de memoria del panel corresponde a trabajadores. La ventana y WebView2 también consumen recursos.
 
 El tiempo máximo es de trabajo activo, incluidas las preparaciones. El valor predeterminado es 1.800 segundos, equivalentes a 30 minutos. Es un tope. El cálculo termina antes si se agota la lista de reglas. La CPU acumulada suma el tiempo de los trabajadores y del coordinador y puede superar al reloj de pared. Al principio, la estimación restante es imprecisa.
 
@@ -87,7 +87,7 @@ La aplicación admite una investigación en marcha por perfil. Para comenzar otr
 
 ## Reproducir y exportar
 
-1. En **Historial** abrí el ID. Las fechas están en UTC. El recuento incluye campañas con cero candidatos. **Ficha técnica** comprueba la cadena del diario y los detalles. Desplegá **Grilla de reglas** para ver parámetros y parentescos.
+1. En **Historial** abrí el ID. Las fechas están en UTC. El recuento incluye campañas con cero candidatos. **Búsqueda repetida** señala que ya se registró una campaña con los mismos datos y reglas, aunque haya cambiado un máximo. Por ejemplo, si solo existen cuatro combinaciones, pedir cuatro o dieciséis genera la misma búsqueda. **Ficha técnica** comprueba la cadena del diario y los detalles. Desplegá **Grilla de reglas** para ver parámetros y parentescos.
 2. **Repetir** abre un diario distinto con la misma semilla, configuración y presupuesto. Deben coincidir las entradas y las versiones del cálculo. Si la campaña de origen se completó, al finalizar se comparan las huellas de todos los detalles. Las duraciones e identificadores pueden diferir. Un resultado repetido no agrega evidencia nueva.
 3. **Exportar** en una campaña cerrada crea un ZIP local. `summary.csv` resume las evaluaciones, `experiment.json` contiene el registro, `panel.json` contiene el reloj si pudo prepararse y los archivos de cada ensayo incluyen ajuste, órdenes, operaciones y curvas. En el CSV los retornos son fracciones del capital. Por ejemplo, −0,001 corresponde a −0,1 %. Las fechas numéricas de operaciones se expresan en segundos UTC desde 1970.
 

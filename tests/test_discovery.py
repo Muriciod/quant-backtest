@@ -48,6 +48,18 @@ def test_only_allowlisted_spot_file_read_even_if_altered(tmp_path, monkeypatch):
     assert reads == [path]
 
 
+def test_spot_rejects_hardlinked_input_before_reading_any_bytes(tmp_path, monkeypatch):
+    from quant_terminal.discovery.data import prepare
+    source = tmp_path / "fuente-ajena"
+    source.write_bytes(b"no consultar")
+    path = tmp_path / "market-data/processed/BTCUSDT/1h/2022-01-01_2023-01-01/ohlcv.csv"
+    path.parent.mkdir(parents=True)
+    path.hardlink_to(source)
+    monkeypatch.setattr(Path, "read_bytes", lambda self: pytest.fail("Se abrió una entrada enlazada."))
+    with pytest.raises(ValueError, match="contado"):
+        prepare({"source": "asd"}, tmp_path)
+
+
 @pytest.fixture(scope="module")
 def panel():
     from quant_terminal.discovery.data import prepare

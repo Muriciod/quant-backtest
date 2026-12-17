@@ -27,7 +27,8 @@ def spot_path(project, asset):
         raise ValueError("Proyecto o símbolo no autorizado.")
     path = project / f"market-data/processed/{asset}USDT/1h/2022-01-01_2023-01-01/ohlcv.csv"
     try:
-        if not _local(path).is_file() or not 0 < path.stat().st_size <= 4_000_000:
+        info = _local(path).stat()
+        if info.st_nlink != 1 or not path.is_file() or not 0 < info.st_size <= 4_000_000:
             raise ValueError("Archivo de contado no válido.")
     except OSError as exc:
         raise ValueError(f"Falta el CSV local de {asset} de 2022. Revisá Datos → Localizar carpetas.") from exc

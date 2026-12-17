@@ -347,3 +347,59 @@ def test_worker_failure_cleans_up_remaining_workers(tmp_path, monkeypatch):
     c._run()
     assert closed == [1,2]
     assert c.state == "failed" and Journal.load(tmp_path, log.id).events[-1]["kind"] == "failed"
+
+
+def test_lost_pause_write_recovers_in_the_same_window(app, monkeypatch):
+    record = Journal.append
+
+    def lose_pause(log, kind, **fields):
+        if kind == "paused":
+            raise sqlite3.OperationalError("escritura interrumpida")
+        return record(log, kind, **fields)
+
+    monkeypatch.setattr(Journal, "append", lose_pause)
+    sid = call(app, "start", config={"trials": 3}, budget={"profile": "saving"})["id"]
+    wait(app, lambda s: s["done"] > 0)
+    call(app, "pause", id=sid)
+    app.discovery.current.thread.join(15)
+    assert not app.discovery.active
+    status = call(app, "status", id=sid)
+    assert status["state"] == "interrupted" and not status["workers"]
+    assert "cierre" in status["error"] and status["usage"]["ram"] == 0
+    assert call(app, "verify", id=sid)["state"] == "interrupted"
+    assert call(app, "history")["items"][0]["state"] == "interrupted"
+    earlier = status["rows"]
+    assert 0 < len(earlier) < status["total"]
+    call(app, "resume", id=sid)
+    final = wait(app, lambda s: s["state"] == "completed")
+    assert final["done"] == 12 and not final["error"] and final["rows"][:len(earlier)] == earlier
+    assert call(app, "verify", id=sid)["result_hash"] == final["result_hash"]
+
+
+def test_duplicate_uses_effective_grid_but_preserves_requested_limits(app):
+    def stopped(trials):
+        cfg = {"models": ["tree"], "features": ["price"], "trials": trials}
+        run = call(app, "start", config=cfg)
+        call(app, "cancel", id=run["id"])
+        return wait(app, lambda s: s["state"] == "cancelled")
+
+    first = stopped(4)
+    same = stopped(16)
+    assert same["grid"] == first["grid"] and same["duplicate"] == first["id"]
+    assert first["config"]["trials"] == 4 and same["config"]["trials"] == 16
+    assert first["signature"] != same["signature"]
+    shorter = stopped(3)
+    assert len(shorter["grid"]) == 3 and shorter["duplicate"] is None
+
+
+@pytest.mark.parametrize("profile,total,available,processes,ram", [
+    ("intensive", 7900, 6000, 4, 3950),
+    ("balanced", 3900, 2600, 2, 1950),
+    ("intensive", 3900, 2600, 3, 1950),
+    ("balanced", 7900, 1350, 1, 838),
+])
+def test_presets_respect_half_physical_ram(profile, total, available, processes, ram):
+    hw = dict(logical=16, physical=8, available=available, ram=total, free=2000)
+    selected = budget({"profile": profile}, hw)
+    assert selected["workers"] == processes and selected["ram"] == ram
+    assert 512*processes <= ram <= min(total//2, available-512)

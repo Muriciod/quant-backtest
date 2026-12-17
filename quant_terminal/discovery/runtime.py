@@ -3,7 +3,7 @@ from contextlib import closing
 import os
 import shutil
 import sqlite3
-from threading import RLock, Thread
+from threading import RLock, Thread, get_native_id
 from time import monotonic, sleep, thread_time
 
 import psutil
@@ -45,13 +45,20 @@ def _check(log, hw):
     budget(limits | {"profile": "custom"}, hw, spec["source"] == "asd")
 
 
+def _search(spec, rules):
+    # Comparar las reglas efectivas sin perder la huella de las opciones solicitadas.
+    inputs = {k: v for k, v in spec.items() if k not in ("models", "features", "trials")}
+    return digest([inputs, rules])
+
+
 def _history(root):
     result = []
     for sid in ids(root):
         try:
             log = Journal.load(root, sid)
             data = snapshot(log)
-            result.append({k: data[k] for k in ("id", "state", "created", "updated", "config", "signature",
+            data["search"] = _search(data["config"], data["grid"])
+            result.append({k: data[k] for k in ("id", "state", "created", "updated", "config", "signature", "search",
                                                  "parent", "duplicate", "done", "total", "candidates", "error",
                                                  "rejected", "usage", "match", "result_hash")})
         except (OSError, ValueError, sqlite3.Error, KeyError, TypeError, RecursionError):
@@ -70,16 +77,12 @@ class Campaign:
         self.limits = log.meta["budget"]
         self.pool, self.pids = [], []
         self.prior = usage_of(log) | {"ram": 0}
-        if len(log.events) > 1 and state_of(log) == "interrupted":
+        if len(log.events) > 1 and state_of(log, exclusive=True) == "interrupted":
             # Recuperación conservadora del tiempo entre el último latido y una interrupción.
             self.prior["seconds"] += 3
             self.prior["cpu"] += 3*(1+self.limits["workers"]*self.limits["threads"])
         self.usage = self.prior.copy()
         self.thread = Thread(target=self._run, name="Discovery Lab", daemon=False)
-
-    def launch(self):
-        self.log.append("running", pid=os.getpid(), birth=psutil.Process().create_time(), usage=self.prior)
-        self.thread.start()
 
     def _measure(self):
         elapsed = monotonic()-self.started
@@ -189,6 +192,8 @@ class Campaign:
         self.started, self.initial_cpu, self.heartbeat = monotonic(), thread_time(), 0.
         end = "failed"
         try:
+            self.log.append("running", pid=os.getpid(), birth=psutil.Process().create_time(),
+                            tid=get_native_id(), usage=self.prior)
             end = self._loop()
             self._measure()
         except Limit as exc:
@@ -239,12 +244,10 @@ class DiscoveryRuntime:
             if action in ("repeat", "resume"):
                 log = Journal.load(self.root, payload["id"], verify=True)
                 _check(log, hw)
-                state = state_of(log)
+                state = state_of(log, exclusive=True)
                 if action == "resume" and state not in ("paused", "interrupted"):
                     raise ValueError("Solo se puede reanudar una pausa o interrupción.")
                 if action == "repeat":
-                    if state not in INACTIVE:
-                        raise ValueError("La investigación sigue activa.")
                     parent = log.id
                     spec, limits = log.meta["config"], log.meta["budget"]
                     if "panel" in log.slots:
@@ -252,14 +255,15 @@ class DiscoveryRuntime:
                     if state == "completed":
                         reference = log.result_hash
             if action != "resume":
-                signature = digest(spec)
-                duplicate = next((r["id"] for r in _history(self.root) if r.get("signature") == signature), None)
+                rules = grid(spec)
+                search = _search(spec, rules)
+                duplicate = next((r["id"] for r in _history(self.root) if r.get("search") == search), None)
                 meta = dict(config=spec, budget=limits, parent=parent, duplicate=duplicate, hardware=hw,
-                            signature=signature, version=__version__, engine=ENGINE, protocol=PROTOCOL,
-                            grid=grid(spec), expected=expected, reference=reference)
+                            signature=digest(spec), version=__version__, engine=ENGINE, protocol=PROTOCOL,
+                            grid=rules, expected=expected, reference=reference)
                 log = Journal.create(self.root, meta)
             campaign = Campaign(log, project, owner)
-            campaign.launch()
+            campaign.thread.start()
         except BaseException:
             owner.close()
             raise
@@ -293,7 +297,10 @@ class DiscoveryRuntime:
                     return dict(state="idle")
                 if current and current.log.id == sid and self.active:
                     return snapshot(current.log, current)
-                return snapshot(Journal.load(self.root, sid))
+                log = Journal.load(self.root, sid)
+                if current and current.state == "interrupted" and current.log.head == log.head:
+                    return snapshot(log, current)
+                return snapshot(log)
             if action in ("pause", "cancel") and p.keys() == {"id"}:
                 if current and current.log.id == sid and self.active:
                     if current.state == "stopping":
@@ -303,7 +310,7 @@ class DiscoveryRuntime:
                 if action == "cancel":
                     with closing(acquire(self.root)):
                         log = Journal.load(self.root, sid, verify=True)
-                        if state_of(log) not in ("paused", "interrupted"):
+                        if state_of(log, exclusive=True) not in ("paused", "interrupted"):
                             raise ValueError("Esta campaña ya terminó.")
                         log.append("cancelled", usage=usage_of(log), result_hash=log.result_hash)
                         return snapshot(log)
@@ -316,7 +323,7 @@ class DiscoveryRuntime:
         if action == "export" and p.keys() == {"id"}:
             with closing(acquire(self.root)):
                 log = Journal.load(self.root, sid, verify=True)
-                if state_of(log) not in SEALED:
+                if state_of(log, exclusive=True) not in SEALED:
                     raise ValueError("Finalizá la campaña antes de exportarla.")
                 try:
                     return log.export()

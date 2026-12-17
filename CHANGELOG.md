@@ -5,7 +5,7 @@
 - [Discovery Lab](docs/discovery-lab-user-guide.md) en Quant Terminal. Investigación local con perfiles de recursos, progreso, pausa, recuperación, comparación y explicación de descartes. Historial SQLite, exportación y réplicas verificables.
 - [Búsqueda acotada](docs/discovery-lab-architecture.md) con regresión logística y Ridge, árboles y boosting. Selección solo en ventanas interiores, purga temporal, costos, riesgo y evaluación cronológica exterior contra efectivo y compra pasiva.
 - [ASD-01](docs/protocolo-asd-01.md) en contado horario de BTC y ETH de 2022. Cero candidatos de 48 ensayos internos. Dos exteriores en efectivo y un tercero con −0,483 % neto. Media exterior −0,161 %. Coincidieron los resultados del piloto y la réplica.
-- [Validación](docs/discovery-lab-validation.md) con 256 trayectorias sintéticas, 966 pruebas aprobadas incluidas las 838 anteriores y tres ciclos de QA. [Informe, capturas y distribución para Windows](docs/informe-0.27.0.md).
+- [Validación](docs/discovery-lab-validation.md) con 256 trayectorias sintéticas, 973 pruebas aprobadas incluidas las 838 anteriores y tres ciclos de QA. [Informe, capturas y distribución para Windows](docs/informe-0.27.0.md).
 - [Excepción prospectiva A/B](docs/research-policy.md) limitada al laboratorio. Confirmación independiente bloqueada, calibración insuficiente para promoción y 2025 reservado. Sin acceso de la búsqueda a OI-01, L2 ni cuentas. Se conservan el agente y las decisiones anteriores.
 
 ## 0.26.0 · Autonomous AI Paper Trader

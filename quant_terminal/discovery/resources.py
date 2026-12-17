@@ -22,9 +22,10 @@ def capacity(hw):
 
 
 def preset(profile, hw):
-    count = min(PROFILES[profile], capacity(hw), max(1, (hw["available"]-RESERVE)//512))
+    usable = min(hw["ram"]//2, hw["available"]-RESERVE)
+    count = min(PROFILES[profile], capacity(hw), max(1, usable//512))
     return dict(profile=profile, workers=count, threads=1, seconds=1800,
-                ram=min(1024*count, max(512, hw["available"]-RESERVE)), storage=256)
+                ram=min(1024*count, max(512, usable)), storage=256)
 
 
 def budget(values, hw, historical=False):

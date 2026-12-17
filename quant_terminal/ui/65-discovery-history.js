@@ -20,7 +20,7 @@ async function dlHistory(offset=0) {
       <td>${c.models.map(k=>dl.models[k]).join(' · ')}<small>Semilla ${c.seed} · ${dlTrials(c)} reglas</small></td>
       <td>${s.done} / ${s.total}<small>${dlTime(s.usage.seconds)}</small></td>
       <td>${s.candidates}<small>${s.rejected} descartados</small></td>
-      <td>${dlBadge(s.state)}${s.parent?`<small>Réplica de ${esc(s.parent.slice(0,8).toUpperCase())}</small>`:s.duplicate?'<small>Configuración repetida</small>':''}</td>
+      <td>${dlBadge(s.state)}${s.parent?`<small>Réplica de ${esc(s.parent.slice(0,8).toUpperCase())}</small>`:s.duplicate?'<small>Búsqueda repetida</small>':''}</td>
     </tr>`;
   };
   const buttons=dl.run?btn('Volver','dlReview','left','ghost',`data-value="${dl.run.id}"`):'';
@@ -60,7 +60,7 @@ actions.dlVerify=b=>pending(b,async()=>{
       <div><span>Límites</span><b>${budget.ram} MiB RAM · ${budget.storage} MiB disco · ${budget.seconds} s</b></div>
     </div>
     ${digest('Identificador',s.id)}
-    ${s.parent?digest('Réplica de',s.parent):s.duplicate?digest('Misma configuración que',s.duplicate):''}
+    ${s.parent?digest('Réplica de',s.parent):s.duplicate?digest('Misma búsqueda que',s.duplicate):''}
     ${s.match!=null?note(s.match?'Huella idéntica a la de origen.':'La huella difiere de la de origen.','info',s.match?'':'warn'):''}
     ${digest('Resultados guardados · SHA-256',s.result_hash,'dlDigest')}
     ${digest('Configuración',s.signature)}${digest('Protocolo registrado · Git',s.protocol)}

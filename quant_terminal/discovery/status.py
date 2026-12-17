@@ -10,14 +10,19 @@ from .journal import SEALED
 INACTIVE = SEALED + ("paused", "interrupted")
 
 
-def state_of(log):
+def state_of(log, *, exclusive=False):
     end = log.events[-1]["kind"]
     if end in INACTIVE:
         return end
+    # Con el bloqueo exclusivo del perfil, ningún coordinador anterior sigue activo.
+    if exclusive:
+        return "interrupted"
     owner = next((e for e in reversed(log.events) if e["kind"] == "running"), None)
     if owner:
         try:
-            if psutil.Process(owner["pid"]).create_time() == owner["birth"]:
+            process = psutil.Process(owner["pid"])
+            if (process.create_time() == owner["birth"] and
+                    ("tid" not in owner or any(t.id == owner["tid"] for t in process.threads()))):
                 return "running"
         except psutil.Error:
             pass
