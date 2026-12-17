@@ -1,0 +1,334 @@
+"""Un coordinador por perfil. Solo se despacha el exterior después de guardar la elección."""
+from contextlib import closing
+import os
+import shutil
+import sqlite3
+from threading import RLock, Thread
+from time import monotonic, sleep, thread_time
+
+import psutil
+
+from quant_backtest import __version__
+from .config import ASSETS, GROUPS, INTERVALS, MODELS, PROTOCOL, SCENARIOS, digest, experiment
+from .data import SPOT, spot_path
+from .evaluation import classify, select
+from .journal import Journal, Limit, SEALED, acquire, ids, location
+from .models import grid
+from .resources import MIB, PROFILES, RESERVE, budget, capacity, hardware, preset
+from .status import INACTIVE, snapshot, state_of, usage_of
+from .workers import Worker
+
+CPU_SECONDS = 7200
+ENGINE = "756d74374514e7291b654e9feb20419c473ea69a"
+
+
+def _options(root, project):
+    hw = hardware(location(root))
+    try:
+        local = all(spot_path(project, asset) for asset in SPOT)
+    except (ValueError, OSError):
+        local = False
+    return dict(defaults=experiment({}), asd=experiment({"source": "asd"}), local=local,
+                assets=list(ASSETS), models=list(MODELS), features=GROUPS, intervals=list(INTERVALS),
+                scenarios=list(SCENARIOS), hardware=hw, capacity=capacity(hw),
+                profiles={p: preset(p, hw) for p in PROFILES})
+
+
+def _check(log, hw):
+    meta = log.meta
+    spec = experiment(meta["config"])
+    limits = meta["budget"]
+    if (meta["version"] != __version__ or meta["engine"] != ENGINE or meta["protocol"] != PROTOCOL
+            or meta["signature"] != digest(spec) or grid(spec) != meta["grid"]
+            or limits["profile"] not in PROFILES):
+        raise ValueError("Cambió la versión, el protocolo o la grilla de la investigación.")
+    budget(limits | {"profile": "custom"}, hw, spec["source"] == "asd")
+
+
+def _history(root):
+    result = []
+    for sid in ids(root):
+        try:
+            log = Journal.load(root, sid)
+            data = snapshot(log)
+            result.append({k: data[k] for k in ("id", "state", "created", "updated", "config", "signature",
+                                                 "parent", "duplicate", "done", "total", "candidates", "error",
+                                                 "rejected", "usage", "match", "result_hash")})
+        except (OSError, ValueError, sqlite3.Error, KeyError, TypeError, RecursionError):
+            result.append(dict(id=sid, state="corrupt", created="", error="No se pudo verificar el diario."))
+    return sorted(result, key=lambda r: r["created"], reverse=True)
+
+
+def _inner(fold, number):
+    return f"i{fold}-{number}"
+
+
+class Campaign:
+    def __init__(self, log, project, owner):
+        self.log, self.project, self.owner = log, project, owner
+        self.state, self.error = "running", ""
+        self.limits = log.meta["budget"]
+        self.pool, self.pids = [], []
+        self.prior = usage_of(log).copy()
+        if len(log.events) > 1 and state_of(log) == "interrupted":
+            # Recuperación conservadora del tiempo entre el último latido y una interrupción.
+            self.prior["seconds"] += 3
+            self.prior["cpu"] += 3*(1+self.limits["workers"]*self.limits["threads"])
+        self.usage = self.prior.copy()
+        self.thread = Thread(target=self._run, name="Discovery Lab", daemon=False)
+
+    def launch(self):
+        self.log.append("running", pid=os.getpid(), birth=psutil.Process().create_time(), usage=self.prior)
+        self.thread.start()
+
+    def _measure(self):
+        elapsed = monotonic()-self.started
+        cpu = thread_time()-self.initial_cpu
+        memory = 0
+        for w in self.pool:
+            with w.stats.oneshot():
+                times = w.stats.cpu_times()
+                cpu += times.user + times.system
+                memory += w.stats.memory_info().rss
+        self.usage = dict(cpu=self.prior["cpu"]+cpu, seconds=self.prior["seconds"]+elapsed,
+                          ram=memory/MIB, peak=max(memory/MIB, self.usage["peak"]))
+        if self.usage["cpu"] >= CPU_SECONDS - 2*(1+self.limits["workers"]*self.limits["threads"]):
+            raise Limit("Se alcanzó el límite acumulado de CPU.")
+        if self.usage["seconds"] >= self.limits["seconds"]:
+            raise Limit("Se agotó la duración máxima.")
+        if self.usage["ram"] > self.limits["ram"] or psutil.virtual_memory().available < RESERVE*MIB:
+            raise Limit("Se alcanzó el límite de RAM o la reserva de memoria.")
+        if shutil.disk_usage(self.log.path.parent).free < RESERVE*MIB:
+            raise Limit("Se alcanzó la reserva de disco.")
+        if elapsed-self.heartbeat >= 1:
+            self.log.append("usage", usage=self.usage)
+            self.heartbeat = elapsed
+
+    def _prepared(self, data):
+        identity = dict(versions=data["versions"], hashes=data["hashes"], clock_sha=digest(data["clock"]))
+        expected = self.log.slots.get("panel") or self.log.meta.get("expected")
+        if expected and any(expected[k] != v for k, v in identity.items()):
+            raise ValueError("Las huellas del panel, el reloj o las versiones cambiaron.")
+        if "panel" not in self.log.slots:
+            self.log.append("prepared", key="panel", detail={"clock": data["clock"]}, **identity)
+
+    def _receive(self, worker):
+        kind, data = worker.pipe.recv()
+        if kind == "error":
+            raise ValueError("Falló el cálculo local. "+data)
+        if kind == "ready":
+            self._prepared(data)
+            worker.ready = True
+            return
+        key, fold, stage, rule = worker.task
+        if kind != "result" or (data["fold"], data["stage"], data["rule"]) != (fold, stage, rule):
+            raise ValueError("Respuesta de trabajador fuera de secuencia.")
+        if stage == "external":
+            data["joint_state"] = (classify(self.log.slots[_inner(fold, rule["number"])]["row"], data)
+                                   if rule else "Efectivo")
+        row = {k: v for k, v in data.items() if k != "windows"}
+        self.log.append("finished", key=key, detail=data, row=row, fold=fold, stage=stage,
+                        state=data.get("joint_state", data["state"]), usage=self.usage,
+                        number=rule["number"] if rule else None)
+        worker.task = None
+
+    def _dispatch(self):
+        slots = self.log.slots
+        for fold in range(3):
+            if f"e{fold}" in slots:
+                continue
+            trials = [(_inner(fold, r["number"]), fold, "internal", r) for r in self.log.meta["grid"]]
+            if all(k in slots for k, *_ in trials):
+                chosen = f"s{fold}"
+                if chosen not in slots:
+                    rule = select([slots[k]["row"] for k, *_ in trials])
+                    self.log.append("selected", key=chosen, fold=fold, rule=rule,
+                                    number=rule["number"] if rule else None)
+                trials = [(f"e{fold}", fold, "external", slots[chosen]["rule"])]
+            busy = {w.task[0] for w in self.pool if w.task}
+            todo = (t for t in trials if t[0] not in slots and t[0] not in busy)
+            for worker in self.pool:
+                if worker.task or self.state != "running":
+                    continue
+                task = next(todo, None)
+                if task is None:
+                    break
+                key, _, stage, rule = task
+                self.log.append("training", trial=key, fold=fold, stage=stage,
+                                number=rule["number"] if rule else None, model=rule["model"] if rule else None)
+                worker.task = task
+                worker.pipe.send((fold, stage, rule))
+            return False
+        return True
+
+    def _loop(self):
+        self._measure()
+        for _ in range(self.limits["workers"]):
+            if self.state != "running":
+                break
+            w = Worker(self.log.meta["config"], self.project, self.limits)
+            self.pool.append(w)
+            self.pids.append(w.process.pid)
+        while True:
+            self._measure()
+            if self.state == "stopping":
+                return "cancelled"
+            for worker in self.pool:
+                if worker.pipe.poll():
+                    self._receive(worker)
+                elif not worker.process.is_alive():
+                    raise ValueError("Se interrumpió un trabajador de cálculo.")
+            if self.state == "pausing" and not any(w.task for w in self.pool):
+                return "paused"
+            if self.state == "running" and self.pool and all(w.ready for w in self.pool):
+                if self._dispatch():
+                    return "completed"
+            sleep(.025)
+
+    def _run(self):
+        self.started, self.initial_cpu, self.heartbeat = monotonic(), thread_time(), 0.
+        end = "failed"
+        try:
+            end = self._loop()
+            self._measure()
+        except Limit as exc:
+            end, self.error = "limited", str(exc)
+        except ValueError as exc:
+            self.error = str(exc)[:300]
+        except Exception as exc:
+            self.error = f"Se interrumpió la investigación ({type(exc).__name__}). Se conserva el último corte."
+        finally:
+            try:
+                for worker in self.pool:
+                    try:
+                        worker.close()
+                    except (OSError, ValueError) as exc:
+                        end = "failed"
+                        self.error += f" Falló el cierre de un trabajador ({type(exc).__name__})."
+                self.pids.clear()
+                self.usage = self.usage | {"ram": 0}
+                self.log.append(end, usage=self.usage, error=self.error, result_hash=self.log.result_hash)
+            except (OSError, ValueError, sqlite3.Error):
+                end, self.error = "interrupted", "No se pudo guardar el cierre. Revisá el diario y el disco."
+            finally:
+                self.owner.close()
+                self.state = end
+
+
+class DiscoveryRuntime:
+    def __init__(self, root):
+        self.root = root
+        self.lock = RLock()
+        self.current = None
+        self.closed = False
+
+    @property
+    def active(self):
+        return self.current is not None and self.current.state not in INACTIVE
+
+    def _launch(self, action, payload, project):
+        if self.active:
+            raise ValueError("Ya hay una investigación en marcha.")
+        hw = hardware(location(self.root))
+        if action == "start":
+            spec = experiment(payload["config"])
+            limits = budget(payload.get("budget", {}), hw, spec["source"] == "asd")
+        owner = acquire(self.root)
+        try:
+            parent = expected = reference = None
+            if action in ("repeat", "resume"):
+                log = Journal.load(self.root, payload["id"], verify=True)
+                _check(log, hw)
+                state = state_of(log)
+                if action == "resume" and state not in ("paused", "interrupted"):
+                    raise ValueError("Solo se puede reanudar una pausa o interrupción.")
+                if action == "repeat":
+                    if state not in INACTIVE:
+                        raise ValueError("La investigación sigue activa.")
+                    parent = log.id
+                    spec, limits = log.meta["config"], log.meta["budget"]
+                    if "panel" in log.slots:
+                        expected = {k: log.slots["panel"][k] for k in ("hashes", "versions", "clock_sha")}
+                    if state == "completed":
+                        reference = log.result_hash
+            if action != "resume":
+                signature = digest(spec)
+                duplicate = next((r["id"] for r in _history(self.root) if r.get("signature") == signature), None)
+                meta = dict(config=spec, budget=limits, parent=parent, duplicate=duplicate, hardware=hw,
+                            signature=signature, version=__version__, engine=ENGINE, protocol=PROTOCOL,
+                            grid=grid(spec), expected=expected, reference=reference)
+                log = Journal.create(self.root, meta)
+            campaign = Campaign(log, project, owner)
+            campaign.launch()
+        except BaseException:
+            owner.close()
+            raise
+        self.current = campaign
+        return snapshot(log, campaign)
+
+    def request(self, action, p, project):
+        with self.lock:
+            if self.closed:
+                raise ValueError("Ventana cerrada.")
+            if "id" in p and not Journal(self.root, p["id"]).path.is_file():
+                raise ValueError("Investigación inexistente.")
+            if action == "options" and not p:
+                return _options(self.root, project)
+            if action == "history" and p.keys() <= {"offset"}:
+                offset = p.get("offset", 0)
+                if type(offset) is not int or offset < 0:
+                    raise ValueError("Página inválida.")
+                entries = _history(self.root)
+                return dict(items=entries[offset:offset+25], total=len(entries))
+            if ((action == "start" and "config" in p and p.keys() <= {"config", "budget"})
+                    or (action in ("resume", "repeat") and p.keys() == {"id"})):
+                try:
+                    return self._launch(action, p, project)
+                except Limit as exc:
+                    raise ValueError(str(exc)) from exc
+            current = self.current
+            sid = p.get("id", current.log.id if current else None)
+            if action == "status" and p.keys() <= {"id"}:
+                if not p and not current:
+                    return dict(state="idle")
+                if current and current.log.id == sid and self.active:
+                    return snapshot(current.log, current)
+                return snapshot(Journal.load(self.root, sid))
+            if action in ("pause", "cancel") and p.keys() == {"id"}:
+                if current and current.log.id == sid and self.active:
+                    if current.state == "stopping":
+                        raise ValueError("Ya se está deteniendo la investigación.")
+                    current.state = "pausing" if action == "pause" else "stopping"
+                    return snapshot(current.log, current)
+                if action == "cancel":
+                    with closing(acquire(self.root)):
+                        log = Journal.load(self.root, sid, verify=True)
+                        if state_of(log) not in ("paused", "interrupted"):
+                            raise ValueError("Esta campaña ya terminó.")
+                        log.append("cancelled", usage=usage_of(log), result_hash=log.result_hash)
+                        return snapshot(log)
+        if action == "detail" and p.keys() == {"id", "key"}:
+            log = Journal.load(self.root, sid)
+            if type(p["key"]) is str and log.slots.get(p["key"], {}).get("kind") == "finished":
+                return log.detail(p["key"])
+        if action == "verify" and p.keys() == {"id"}:
+            return snapshot(Journal.load(self.root, sid, verify=True))
+        if action == "export" and p.keys() == {"id"}:
+            with closing(acquire(self.root)):
+                log = Journal.load(self.root, sid, verify=True)
+                if state_of(log) not in SEALED:
+                    raise ValueError("Finalizá la campaña antes de exportarla.")
+                try:
+                    return log.export()
+                except Limit as exc:
+                    raise ValueError(str(exc)) from exc
+        raise ValueError("Acción de investigación no disponible o solicitud incompleta.")
+
+    def close(self):
+        with self.lock:
+            self.closed = True
+            if self.active and self.current.state == "running":
+                self.current.state = "pausing"
+            thread = self.current.thread if self.current else None
+        if thread:
+            thread.join()

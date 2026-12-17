@@ -58,6 +58,11 @@ def run(terminal=None):
         return app.call(action, payload)
 
     def closing():
+        if app.discovery.active and not window.create_confirmation_dialog(
+                "Pausar la investigación y salir",
+                "¿Querés guardar los ensayos en curso y cerrar Quant Terminal? "
+                "Podrás reanudar la investigación desde el historial de Discovery Lab."):
+            return False
         if app.agent.active and not window.create_confirmation_dialog(
                 "Detener el agente y salir",
                 "¿Querés detener la demostración y cerrar Quant Terminal? Se cancelarán las entradas "

@@ -14,7 +14,7 @@ from .library import archive
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "quant_terminal"
 ASSETS = ROOT / "build" / "terminal-assets"
-VERSION = "0.26.0"
+VERSION = "0.27.0"
 
 
 def version_info():

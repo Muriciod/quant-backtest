@@ -1,0 +1,83 @@
+"""Proyección de lectura. Ordenar las filas de la ventana no interviene en la selección."""
+from collections import Counter
+
+import psutil
+
+from .config import digest
+from .evaluation import CANDIDATE, EVALUATED
+from .journal import SEALED
+
+INACTIVE = SEALED + ("paused", "interrupted")
+
+
+def state_of(log):
+    end = log.events[-1]["kind"]
+    if end in INACTIVE:
+        return end
+    owner = next((e for e in reversed(log.events) if e["kind"] == "running"), None)
+    if owner:
+        try:
+            if psutil.Process(owner["pid"]).create_time() == owner["birth"]:
+                return "running"
+        except psutil.Error:
+            pass
+    return "interrupted"
+
+
+def usage_of(log):
+    return next((e["usage"] for e in reversed(log.events) if "usage" in e),
+                dict(cpu=0, seconds=0, peak=0, ram=0))
+
+
+def snapshot(log, live=None):
+    events = log.events.copy()
+    state = live.state if live else state_of(log)
+    meta = log.meta
+    panel = log.slots.get("panel", {})
+    total = 3*(len(meta["grid"])+1)
+    rows = []
+    decisions, pending, activity = {}, {}, []
+    trained = abandoned = cash = 0
+    for e in events:
+        kind = e["kind"]
+        if kind == "training":
+            pending[e["trial"]] = e
+        if kind == "finished":
+            pending.pop(e["key"], None)
+            row = e["row"] | {"key": e["key"]}
+            rows.append(row)
+            rule = row["rule"]
+            if rule is not None:
+                decisions[(row["fold"], rule["number"])] = row.get("joint_state", row["state"])
+                trained += 2 if row["stage"] == "internal" else 1
+            else:
+                cash += 1
+        if kind in INACTIVE + ("running",):
+            abandoned += len(pending)
+            pending.clear()
+        if kind not in ("usage", "created"):
+            activity.append({k: e[k] for k in
+                             ("at", "kind", "fold", "trial", "number", "model", "stage", "error", "state")
+                             if k in e})
+    if state == "interrupted":
+        abandoned += len(pending)
+        pending.clear()
+    reasons = Counter(decisions.values())
+    usage = live.usage.copy() if live else usage_of(log)
+    eta = (0 if state == "completed" else
+           round(usage["seconds"]*(total-len(rows))/len(rows)) if rows and state == "running" else None)
+    result_hash = digest({r["key"]: log.slots[r["key"]]["sha"] for r in rows})
+    match = (meta["reference"] == result_hash
+             if state == "completed" and meta.get("reference") else None)
+    return dict(id=log.id, created=events[0]["at"], updated=events[-1]["at"], state=state,
+                config=meta["config"], budget=meta["budget"], version=meta["version"],
+                protocol=meta["protocol"], parent=meta["parent"], duplicate=meta["duplicate"],
+                grid=meta["grid"], hardware=meta["hardware"], signature=meta["signature"],
+                error=(live.error if live else events[-1].get("error", "")),
+                usage=usage, bytes=log.path.stat().st_size, workers=live.pids.copy() if live else [],
+                eta=eta, done=len(rows), total=total, trained=trained, cash=cash, abandoned=abandoned,
+                unselected=reasons[EVALUATED], rejected=sum(n for k, n in reasons.items()
+                                                          if k.startswith("Descartado")),
+                candidates=reasons[CANDIDATE], reasons=dict(reasons), pending=list(pending.values()),
+                rows=rows, activity=activity[-20:], hashes=panel.get("hashes", {}),
+                versions=panel.get("versions", {}), result_hash=result_hash, match=match)

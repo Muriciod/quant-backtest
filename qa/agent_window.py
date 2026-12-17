@@ -11,6 +11,7 @@ import time
 
 import psutil
 
+from quant_backtest import __version__
 from quant_terminal.agent.journal import TradeJournal
 from .agent import configure, isolated, open_agent, request, start, state, stop, tab, wait_seq
 from .review import inspect, ready, wait_chart
@@ -79,7 +80,7 @@ def normal(profile, exe, db, legacy):
         open_agent(p)
         if legacy:
             assert p.locator("html[data-mode=advanced][data-theme=light]").count() == 1
-        assert "0.26.0" in p.locator(".side-foot").inner_text()
+        assert __version__ in p.locator(".side-foot").inner_text()
         configure(p, model="logistic", speed=30, size=1, scenario="volatile")
         start(p)
         wait_seq(p, 30)

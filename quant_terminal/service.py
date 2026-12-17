@@ -13,6 +13,7 @@ from quant_backtest import __version__
 from . import demo, flow, library, market
 from .monitor import Monitor
 from .agent.runtime import AgentRuntime
+from .discovery.runtime import DiscoveryRuntime
 
 ASSETS = ["BTC", "ETH", "NEAR", "AVAX", "LINK"]
 LAYERS = ["v", "ema", "vwap", "oi", "funding", "cvd", "delta"]
@@ -22,7 +23,8 @@ OPTIONS = {"theme": ["dark", "light"], "mode": ["simple", "advanced"],
 DEFAULTS = {key: values[0] for key, values in OPTIONS.items()} | dict(
     favorites=ASSETS, layers=["v"], interval="1h", motion=True, contrast=False, large=False, welcomed=False)
 HEAVY = {"market", "latest", "datasets", "verify", "book", "footprint", "simulate", "document", "library",
-         "agent_verify", "agent_export", "agent_archive", "agent_detail"}
+         "agent_verify", "agent_export", "agent_archive", "agent_detail",
+         "discovery_verify", "discovery_export", "discovery_detail", "discovery_history"}
 
 
 def discover(base: Path):
@@ -75,6 +77,7 @@ class Terminal:
                              storage=external if external.is_dir() else Path.home())
         self.monitor = monitor or Monitor()
         self.agent = AgentRuntime(config.parent / "agente", self.monitor)
+        self.discovery = DiscoveryRuntime(config.parent / "discovery")
         self._lock = RLock()
         self._workers = BoundedSemaphore(2)
         self._closed = False
@@ -153,6 +156,8 @@ class Terminal:
             if action == "reset" and not p:
                 return self._save(DEFAULTS.copy(), {}, [])
         root, local, external = paths["project"], paths["local"], paths["external"]
+        if action.startswith("discovery_"):
+            return self.discovery.request(action[10:], p, root)
         if not p:
             if action == "boot":
                 return self._boot()
@@ -229,5 +234,6 @@ class Terminal:
 
     def close(self):
         self._closed = True
+        self.discovery.close()
         self.agent.close()
         self.monitor.close()
