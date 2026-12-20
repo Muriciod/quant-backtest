@@ -11,6 +11,10 @@ files += [(app / "discovery/futures/recipe.json", "quant_terminal/discovery/futu
           (root / "results/discovery-0.28.0/summary.json", "results/discovery-0.28.0")]
 files += [(app / "discovery/adaptive/recipe.json", "quant_terminal/discovery/adaptive"),
           (root / "results/discovery-0.29.0/eligibility.json", "results/discovery-0.29.0")]
+files += [(app / "discovery/alpha" / name, "quant_terminal/discovery/alpha")
+          for name in ("recipe.json", "methods.json", "calibration.json")]
+files += [(root / "results/discovery-0.30.0" / name, "results/discovery-0.30.0")
+          for name in ("eligibility.json", "calibration.json")]
 
 a = Analysis(
     [str(app / "__main__.py")],

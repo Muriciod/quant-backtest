@@ -44,7 +44,7 @@ def viewport(page, width, height, scale=1):
 
 
 @contextmanager
-def launch(profile, exe=None, fixture=False):
+def launch(profile, exe=None, fixture=False, alpha=False, missing=False):
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
@@ -55,6 +55,13 @@ def launch(profile, exe=None, fixture=False):
     env.pop("PYTHONHOME", None)
     env.pop("VIRTUAL_ENV", None)
     env["LOCALAPPDATA"] = str(profile)
+    if missing:
+        # Perfil del proceso hijo sin el inventario histórico. No se mueven ni renombran los originales.
+        home = profile.parent / "usuario"
+        for role in ("Roaming", "Local"):
+            (home / "AppData" / role).mkdir(exist_ok=True, parents=True)
+        env["USERPROFILE"] = str(home)
+        env["APPDATA"] = str(home / "AppData" / "Roaming")
     env["WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"] = (
         f"--remote-debugging-address=127.0.0.1 --remote-debugging-port={port} --disable-background-networking"
     )
@@ -65,6 +72,8 @@ def launch(profile, exe=None, fixture=False):
         env["PYTHONPATH"] = os.pathsep.join([str(ROOT), str(ROOT / "src")])
         command = [sys.executable, str(ROOT / "qa" / "fake_live.py")] if fixture else [
             sys.executable, "-m", "quant_terminal"]
+    if alpha:
+        command.append("--alpha")
     with (profile / "run.log").open("w", encoding="utf8") as log, sync_playwright() as pw:
         start = time.monotonic()
         proc = subprocess.Popen(command, env=env, cwd=profile, stdout=log, stderr=log)

@@ -30,15 +30,15 @@ async function nightDecisions(s,inside){
   const key=next?.key||inside||fpWindowKey();
   $('#fpPanel').innerHTML=`<section class="panel dl-card">
     <div class="between wrap"><h2>Reproducción causal</h2>
-      <div class="row wrap" id="nightExamples">${examples.length?
+      <div class="row wrap" id="nightExamples">${s.alpha?'':examples.length?
         examples.map((r,i)=>btn('Caso '+(i+1),'nightExample','clock','',`data-value="${i}"`)).join(''):
         btn('Buscar casos registrados','nightSamples','search','ghost')}</div></div>
-    <small>Se eligen la primera ganancia, la primera pérdida y la primera abstención disponibles. Se recorre primero el exterior y después los interiores. Los casos se muestran por corte y ensayo sin indicar el resultado.</small>
+    <small>${s.alpha?'Solo se muestran la elección exterior y el interior finalista guardado. Las variables se conocen al cierre. Las velas de cuatro horas requieren cuatro cierres completos.':'Se eligen la primera ganancia, la primera pérdida y la primera abstención disponibles. Se recorre primero el exterior y después los interiores. Los casos se muestran por corte y ensayo sin indicar el resultado.'}</small>
     <div class="fp-selectors">
       ${fpField('Ensayo','Key',available,key)}
       <label class="field">Período<select id="fpPeriod"></select></label>
       ${fpField('Contrato','Asset',Object.fromEntries([['','Todos'],...fp.w.assets.map(k=>[k,k])]),'')}
-      <input id="fpKind" type="hidden" value="all">
+      ${s.alpha?fpField('Decisiones','Kind',{all:'Todas',trade:'Operaciones',cash:'Abstenciones'},'all'):'<input id="fpKind" type="hidden" value="all">'}
       <div class="night-detail"><small id="nightWindowInfo"></small>${btn('Ver ajuste','nightFit','info','text')}</div>
     </div>
     <div class="row wrap" id="fpPager"></div></section><div class="stack" id="fpDecision"></div>`;
@@ -50,7 +50,7 @@ async function nightDecisions(s,inside){
   };
   setPeriod(next?.period||0);
   $('#fpKey').onchange=()=>{setPeriod();fpList(0);};
-  for(const id of ['Period','Asset']) $('#fp'+id).onchange=()=>fpList(0);
+  for(const id of ['Period','Asset','Kind']) $('#fp'+id).onchange=()=>fpList(0);
   const from=next?Math.floor(next.index/40)*40:0;
   return fpList(from,next?.index);
 }
@@ -69,7 +69,7 @@ actions.nightExample=(_,i)=>{
 };
 actions.nightFit=b=>pending(b,async()=>{
   const serial=dl.serial;
-  const w=await nightApi('window',fp.query);
+  const w=await fpQuery('window',fp.query);
   if(serial!==dl.serial) return;
   const f=w.fit,p=w.prediction;
   if(!f){
@@ -78,7 +78,8 @@ actions.nightFit=b=>pending(b,async()=>{
   }
   const names=w.rule.columns;
   const rows=names.map((name,i)=>[nightTerms[name],num(f.mean?.[i],4),num(f.scale?.[i],4),num(f.weights?.[i],5),num(f.importance?.[i],5)]);
-  dialog('Entrenamiento y predicción',`<div class="stack"><p>${nightParams(w.rule)}</p>
+  dialog('Entrenamiento y predicción',`<div class="stack"><p>${fp.report.alpha?alphaParams(w.rule):nightParams(w.rule)}</p>
+    ${f.vol_limits?'<p>Cuartiles de volatilidad aprendidos · '+f.vol_limits.map(fpBp).join(' y ')+'</p>':''}
     ${fpFacts([['Filas anteriores disponibles',num(f.samples,0)],['Última salida de entrenamiento','Hora '+num(f.last_exit,0)],
       ['Comienzo de la evaluación','Hora '+num(w.bounds[0],0)],['Predicciones',num(p.observations,0)]])}
     ${f.trained?fpTable('Transformación y ajuste',['Variable','Media','Escala','Peso','Importancia'],rows):

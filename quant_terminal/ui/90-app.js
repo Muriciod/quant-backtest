@@ -15,10 +15,13 @@ function loadInventory(refresh=false) {
 async function startApp() {
   try {
     install(await api('boot'));
-    loadInventory().catch(e=>toast(e.message,true));
-    navigate('home');
-    nightSync();
-    if (!prefs.welcomed) welcome();
+    if(state.alpha) navigate('discovery',{alpha:true});
+    else {
+      loadInventory().catch(e=>toast(e.message,true));
+      navigate('home');
+      nightSync();
+      if (!prefs.welcomed) welcome();
+    }
     if (state.warning) toast(state.warning,true);
     main.dataset.ready = 'true';
   } catch (e) {

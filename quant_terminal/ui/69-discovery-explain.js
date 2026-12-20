@@ -1,5 +1,6 @@
 /* La API devuelve solo las 24 horas conocidas hasta que se pide el desenlace. */
-const fpVeto={efectivo:'No hubo una regla admisible. Se decidió conservar el capital antes de abrir el período.',
+const fpVeto={context:'El contexto quedó fuera de la especialidad de la regla.',unknown:'No se pudo identificar el contexto.',
+  side:'La dirección quedó fuera de la política registrada.',efectivo:'No hubo una regla admisible. Se decidió conservar el capital antes de abrir el período.',
   empate:'El modelo no indicó una dirección.',margen:'Después del costo previsto, ninguna dirección supera el margen mínimo.',
   liquidez:'El volumen fue insuficiente.',riesgo:'El freno de riesgo bloqueó la entrada.',
   ocupada:'El contrato ya tenía una posición.',capacidad:'No había capacidad libre para otra posición.',
@@ -21,7 +22,7 @@ async function fpDecisions(){
   }
   const number=fp.inside;
   fp.inside=null;
-  if(nightConfig(s.config)) return nightDecisions(s,number);
+  if(s.alpha||nightConfig(s.config)) return nightDecisions(s,number);
   const initial=number?'i'+fp.fold+'-'+number:fpWindowKey();
   const available=Object.fromEntries([[fpWindowKey(),'Exterior · '+fpName(fp.w.rule)],
     ...s.grid.map(r=>['i'+fp.fold+'-'+r.number,'Interior · '+fpName(r)])]);
@@ -82,13 +83,13 @@ async function fpRead(reveal){
   try{
     const d=example?await dlApi('example',{name:sample,reveal}):await fpQuery('decision',{...fp.query,index:Number(sample),reveal});
     if(serial!==dl.serial) return;
-    const inside=(example?d.key:fp.query.key).startsWith('i');
+    const inside=/^[if]/.test(example?d.key:fp.query.key);
     const label=inside?'Selección interior':'Evaluación exterior';
     const proposal={long:'Propuesta de compra',short:'Propuesta de venta en corto',cash:'Conservar efectivo'}[d.proposed];
     const f=d.estimate_bp;
     const estimate=fpFacts([['Movimiento bruto',fpBp(d.forecast_bp)],['Margen largo',fpBp(d.long_bp)],['Margen corto',fpBp(d.short_bp)],
       ['Mínimo exigido',fpBp(d.threshold)]]);
-    const adaptive=nightConfig(fp.report.config);
+    const adaptive=fp.report.alpha||nightConfig(fp.report.config);
     const features=adaptive?nightFeatures(d):Object.entries(d.features).map(([k,v])=>[fpTermsX[k],num(v,3)+(k==='volume24'?'×':' pb')]);
     const now=`<small>${label} · ${fpName(d.rule)} · ${when(d.signal*1000)}</small>`;
     const buttons=reveal?btn('Ocultar desenlace','fpHide','left'):btn('Revelar desenlace','fpReveal','arrow','primary','id="fpReveal"');
@@ -102,7 +103,7 @@ async function fpRead(reveal){
     </div>
     ${reveal?fpOutcome(d):''}
     ${dlCard('Información disponible al decidir',fpFacts([['Volumen de la vela · USDT',num(Number(d.quote))],...features])+
-      (d.rule?`<small>${adaptive?nightParams(d.rule):dlParams(d.rule)} · Semilla ${fp.report.config.seed} · Versión ${esc(fp.report.version||'0.28.0')}</small>`:''),tag(label))}`;
+      (d.rule?`<small>${fp.report.alpha?alphaParams(d.rule):adaptive?nightParams(d.rule):dlParams(d.rule)} · Semilla ${fp.report.config.seed} · Versión ${esc(fp.report.version||'0.28.0')}</small>`:''),tag(label))}`;
     host.dataset.sample=sample;
     const rows=d.chart, marks=[{i:23,text:'Decisión',tone:'teal',level:0}];
     if(reveal){
@@ -152,6 +153,7 @@ function fpFunding(f){
     ${fpFacts([['Hora evaluada desde',when(f.at*1000)],['Primer incumplimiento probado',f.breach?esc(f.breach)+' · '+when(f.at*1000):'Ninguno'],
        ['Primera hora ambigua',f.ambiguous?when(f.ambiguous*1000):'Ninguna'],['Margen diario restante',signed(f.daily_margin)+' USDT'],
        ['Piso total sobre 10.000 USDT',p.floor_pct+' %'],['Pérdida diaria sobre capital inicial',p.daily_pct+' %']])}
+    ${fp.report.alpha?alphaMargins(f):''}
     <small>Se incluye el resultado flotante y los costos. Tocar un piso ya incumple. El límite diario se resta al capital de las 00 UTC. Frente a una infracción se informan los márgenes del mínimo probado de esa hora. El objetivo se controla al final del día.</small>
   </section>
   ${dlCard('Perfil ilustrativo de una etapa',setup+note('Este diagnóstico no cambia el modelo ni las operaciones. No estima probabilidades, permisos de una firma ni retiros.','shield'))}`;

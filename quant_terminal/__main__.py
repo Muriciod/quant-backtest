@@ -3,6 +3,11 @@ if __name__ == "__main__":
 
     freeze_support()
     import sys
+    if sys.argv[1:2] == ["--alpha-worker"]:
+        if len(sys.argv) != 4:
+            raise SystemExit(2)
+        from quant_terminal.discovery.alpha.runtime import Alpha, coordinate, default_profile
+        raise SystemExit(coordinate(Alpha(default_profile()), *sys.argv[2:]))
     if sys.argv[1:2] == ["--night"]:
         if len(sys.argv) != 4:
             raise SystemExit(2)

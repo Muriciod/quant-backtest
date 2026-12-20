@@ -2,13 +2,17 @@
 
 Quant Backtest es mi laboratorio para investigar estrategias de criptomonedas. Su motor de Python prueba reglas de compra y venta con datos históricos de precio y volumen. En cada momento usa la información que ya estaba disponible, simula los costos de operar y genera reportes que permiten repetir y revisar cada prueba.
 
+## Quant Terminal 0.30.0 · Alpha Discovery V2
+
+Abrí `dist\QuantTerminal\QuantTerminal.exe` y elegí **Discovery Lab → Alpha Discovery V2 → Investigación histórica exploratoria ASD-04 → Deep Research nocturno · 8 h**. Esperá los 360 registros verificados, revisá el presupuesto y pulsá **Iniciar Deep Research**. Mantené el equipo encendido y sin suspensión. Podés cerrar la ventana y seguir, o pausar y recuperar desde Historial V2.
+
+**La primaria está pendiente del titular.** Con cuatro trabajadores el plan de ocho horas comprende 108.000 ensayos, con techo global de 120.000 intentos incluidos reintentos. Reservá 12 GiB libres, incluidos 8 GiB de margen. No se conectan cuentas ni se descargan datos. La calibración reducida de 18 campañas ficticias es inconclusa para ese tamaño. Una estrategia perdedora queda fuera aunque supere una referencia peor. El resultado puede ser efectivo en todos los cortes.
+
+[Guía de uso](docs/alpha-discovery-v2-user-guide.md) · [Informe](docs/informe-0.30.0.md) · [Protocolo](docs/protocolo-asd-04.md) · [Validación](docs/alpha-discovery-v2-validation.md) · [Evidencia](results/discovery-0.30.0/README.md)
+
 ## Quant Terminal 0.29.0
 
-Abrí `dist\QuantTerminal\QuantTerminal.exe` y elegí **Discovery Lab → Futuros perpetuos → Investigación nocturna → Investigación con históricos**. Esperá la verificación local de los 360 registros mensuales. Seleccioná **Nocturno · 8 h → Iniciar investigación**. Podés elegir **Cerrar ventana y seguir**. Dejá el equipo encendido y sin suspensión. El cálculo es local y termina antes si completa el plan.
-
-En el equipo de entrega, la versión anterior se conserva en `dist\QuantTerminal-0.28.0\QuantTerminal.exe` con su ZIP y su huella originales. La carpeta `dist\QuantTerminal` contiene la versión nueva.
-
-**ASD-03 está lista para que el titular inicie la primaria.** No se calcularon nuevos retornos históricos. El plan reparte 720 ensayos entre tres cortes, cinco familias y dos frecuencias. Se verificaron el procedimiento con precios ficticios y los originales de desarrollo de 2021–2022. La calibración es inconclusa y la confirmación sigue cerrada.
+La entrega anterior se conserva en `dist\QuantTerminal-0.29.0\QuantTerminal.exe` y sus diarios se pueden abrir en **Historial ASD-03**. Tras aquella entrega el titular ejecutó la primaria. La [auditoría](docs/auditoria-asd-03.md) verificó 720 ensayos interiores y 591 cierres exteriores. No hubo candidatos completos.
 
 [Guía nocturna](docs/guia-investigacion-nocturna.md) · [Informe de 0.29.0](docs/informe-0.29.0.md) · [Protocolo](docs/protocolo-asd-03.md) · [Evidencias](results/discovery-0.29.0/README.md)
 
@@ -42,4 +46,4 @@ python -m venv .venv
 
 ## Qué tengo proyectado
 
-Quiero verificar la aplicación en más equipos Windows y mejorar la medición de falsos descubrimientos con experimentos sintéticos. En históricos se admiten la primaria de [ASD-03](docs/protocolo-asd-03.md) y las reproducciones autorizadas de esa receta, [ASD-01](docs/protocolo-asd-01.md) y [ASD-02](docs/protocolo-asd-02.md). Se mantiene la pausa de las demás líneas, la reserva de todo 2025 y el bloqueo de operaciones reales. [Hoja de ruta](ROADMAP.md) · [Documentación técnica y reproducción de estudios](TECHNICAL_GUIDE.md)
+Quiero verificar la aplicación en más equipos Windows y mejorar la medición de falsos descubrimientos con experimentos sintéticos. En históricos se admiten la primaria de [ASD-04](docs/protocolo-asd-04.md), su réplica y las reproducciones autorizadas de [ASD-03](docs/protocolo-asd-03.md), [ASD-01](docs/protocolo-asd-01.md) y [ASD-02](docs/protocolo-asd-02.md). Se mantiene la pausa de las demás líneas, la reserva de todo 2025 y el bloqueo de operaciones reales. [Hoja de ruta](ROADMAP.md) · [Documentación técnica y reproducción de estudios](TECHNICAL_GUIDE.md)

@@ -34,14 +34,15 @@ def _protect(window):
     browser.AllowExternalDrop = False
 
 
-def night_exit(app,payload):
+def night_exit(app,payload,study="night"):
     if type(payload) is not dict or payload.keys()!={"id","mode"} or payload["mode"] not in ("continue","pause","cancel"):
         raise ValueError("Elegí cómo cerrar la investigación.")
-    active = app.night.request("status",{})
+    owner = app.alpha if study=="alpha" else app.night
+    active = owner.request("status",{})
     if not active.get("id") or active["id"]!=payload["id"]:
         raise ValueError("Cambió la campaña activa. Volvé a comprobar su estado.")
     if payload["mode"]!="continue":
-        app.night.request(payload["mode"],dict(id=active["id"]))
+        owner.request(payload["mode"],dict(id=active["id"]))
     return active["id"]
 
 
@@ -71,9 +72,9 @@ def run(terminal=None):
         if action=="night_minimize" and payload=={}:
             window.minimize()
             return dict(ok=True,data=True)
-        if action=="night_exit":
+        if action in ("night_exit","alpha_exit"):
             try:
-                approved = night_exit(app,payload)
+                approved = night_exit(app,payload,action.split("_")[0])
             except (ValueError,OSError):
                 return dict(ok=False,error="Revisá la campaña activa antes de cerrar.")
             Thread(target=window.destroy,daemon=True).start()
@@ -82,11 +83,12 @@ def run(terminal=None):
 
     def closing():
         nonlocal approved
-        current = app.call("night_status",{}).get("data",{}).get("id")
-        if current and current!=approved:
-            # FormClosing bloquea el hilo de WebView2. Mostrar las opciones al devolver el control.
-            Thread(target=window.run_js,args=("nightCloseDialog()",),daemon=True).start()
-            return False
+        for study in ("alpha","night"):
+            current = app.call(study+"_status",{}).get("data",{}).get("id")
+            if current and current!=approved:
+                # FormClosing bloquea el hilo de WebView2. Mostrar las opciones al devolver el control.
+                Thread(target=window.run_js,args=(f"nightCloseDialog('{study}')",),daemon=True).start()
+                return False
         approved = None
         if app.discovery.active and not window.create_confirmation_dialog(
                 "Pausar la investigación y salir",

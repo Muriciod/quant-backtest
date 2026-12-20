@@ -83,7 +83,8 @@ def test_night_bundle_needs_both_pinned_files_and_version(tmp_path):
     from quant_backtest import __version__
     from quant_terminal import build
     from quant_terminal.discovery.adaptive import contract,inputs
-    assert __version__==build.VERSION==contract.RECIPE["version"]=="0.29.0"
+    assert contract.RECIPE["version"]=="0.29.0"
+    assert __version__==build.VERSION=="0.30.0"
     assert inputs.approved()["months"]==360 and len(inputs.PREFLIGHT)==40
     for file in (Path(contract.__file__).with_name("recipe.json"),inputs.ELIGIBILITY):
         with pytest.raises(ValueError,match="ASD-03"):

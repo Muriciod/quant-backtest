@@ -11,7 +11,7 @@ from quant_terminal.discovery.futures import contract, publication
 
 def test_futures_files_verified_against_published_digests(tmp_path):
     assert contract.VERSION == "0.28.0"  # El estudio archivado conserva su propia versión.
-    assert __version__ == build.VERSION == "0.29.0"
+    assert __version__ == build.VERSION == "0.30.0"
     assert tomllib.loads((build.ROOT/"pyproject.toml").read_text(encoding="utf8"))["project"]["version"] == __version__
     for file in (Path(contract.__file__).with_name("recipe.json"),publication.FILE):
         with pytest.raises(ValueError):

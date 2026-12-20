@@ -171,6 +171,21 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 - [ASD-03](docs/informe-0.29.0.md) habilitada para exploración A/B en 1 h y 4 h. Primaria histórica **pendiente de inicio por el titular**. Conservar sus tres elecciones, incluso efectivo, rechazos y errores. Si se reproduce, comparar los diarios por clave sin elegir por rendimiento.
 - [Calibración](docs/validacion-asd-03.md) de 18 campañas completas con cinco activos ficticios. La precisión es insuficiente para confirmar. Para estudiar tasas bajas de error hará falta registrar más réplicas y capacidad de cálculo. Para frecuencias subhorarias faltan datos de ejecución. Mantener C y todo 2025 cerrados.
 
+## 0.30.0 · Alpha Discovery V2
+
+- La [auditoría posterior de ASD-03](docs/auditoria-asd-03.md) conserva el resultado desfavorable de la primaria privada. Se mantiene la versión 0.29.0.
+- [ASD-04](docs/protocolo-asd-04.md) queda lista para el inicio del titular. Revisar integridad, actividad, controles, riesgos y abstenciones del procedimiento completo. Una eventual réplica exige otro ID y la misma receta. Sin selección por exteriores ni acceso a la reserva.
+- La [calibración](results/discovery-0.30.0/calibration.md) solo alcanza al diagnóstico reducido. Para caracterizar el perfil profundo hacen falta campañas de igual tamaño y un presupuesto independiente. Una candidatura permitiría proponer un registro posterior sobre datos genuinamente independientes.
+
+## Hitos condicionales, sin implementación ni autorización de ejecución
+
+| Versión | Línea | Condición previa |
+|---|---|---|
+| 0.31.0 | Prediction Market Research | Estudiar factibilidad de fuentes, costos, reglas de resolución y alcance permitido |
+| 0.32.0 | AI Market Analyst | Investigación contextual separada del buscador y del agente |
+| 0.33.0 | Live Paper Trading | Autorización específica, candidato elegible y protocolo prospectivo aprobado |
+| 0.34.0 | Prop Firm Simulator | Reglas verificadas y candidatos que justifiquen evaluarlas |
+
 ## Criterios para investigaciones posteriores
 
 - Para una hipótesis independiente, registrar primero el mecanismo, el calendario, la incertidumbre, los costos y la regla de decisión. El signo inverso de CSM-01 y los regímenes que rindieron mejor ya se observaron y no son pruebas independientes.

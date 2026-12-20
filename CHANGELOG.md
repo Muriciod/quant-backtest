@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.30.0 · Alpha Discovery V2
+
+- [ASD-04](docs/protocolo-asd-04.md) separa controles y rentabilidad absoluta. 50.400 configuraciones por corte, siete opciones de modelo, seis contextos, cinco familias y dos frecuencias. Todas las selecciones preceden a la evaluación exterior.
+- [Deep Research local](docs/alpha-discovery-v2-user-guide.md) con plan por capacidad, diario compacto, pausa, recuperación, réplica, dos ZIP y revisión offline. Con cuatro trabajadores el objetivo N8 es 108.000, techo global de 120.000 intentos.
+- [Auditoría de ASD-03](docs/auditoria-asd-03.md) sin reevaluar descartes. [Calibración reducida](results/discovery-0.30.0/calibration.md) sin falsas candidaturas en diez recorridos nulos y con dos omisiones de señal localizada. Sin precisión confirmatoria. Comprobados 360 registros de 2021–2022, sin nuevas etiquetas. Primaria y réplica pendientes del titular.
+- [Validación](docs/alpha-discovery-v2-validation.md) e [informe de entrega](docs/informe-0.30.0.md). Fase C, OI, L2, reserva de 2025 y toda operación financiera siguen cerrados.
+
 ## 0.29.0 · Adaptive Alpha Discovery
 
 [Implementación verificada en `main`](https://github.com/Muriciod/quant-backtest/commit/c6e99a8bcb45c18bdbfa960070f01880b07e8054) · `c6e99a8bcb45c18bdbfa960070f01880b07e8054` · 1.277 pruebas aprobadas. 1.103 de la base y 174 casos adicionales.

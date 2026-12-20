@@ -25,9 +25,9 @@
 
 ## Secuencia
 
-- [ ] **Registro y auditoría.** Contrastar diarios y exportación con fórmula, sin reejecutar. Publicar y verificar en main las restricciones y la receta de calibración antes del diagnóstico.
-- [ ] **Método.** En `alpha/search.py` probar `propose`, `internal`, `select`, `external` y `decision` con mutaciones, pérdidas y señales inventadas. Correr `tests/test_alpha_search.py` y documentar el método.
-- [ ] **Presupuesto y ejecución.** Probar cuotas, campaña interrumpida y cierre previo a exteriores en `tests/test_alpha_runtime.py`. Implementar `alpha/{contract,campaign,runner,runtime}.py`, probar distribución de cargas, verificación, réplicas y exportación. Registrar y publicar la receta dimensionada.
-- [ ] **Calibración.** En `alpha/calibration.py` y `qa/alpha_calibration.py` contrastar semillas emparejadas V1/V2. Publicar dictamen y evidencia. Verificar el inventario sin etiquetas antes de habilitar el inicio manual.
-- [ ] **Escritorio.** Conectar `Alpha.request`, informe y guía a Discovery Lab, probar con perfiles temporales. Compilar con `python -m quant_terminal.build --dist` en una carpeta nueva, contrastar SHA-256, abrir también la portable extraída y comprobar pausa, cierre, historial y ZIP.
+- [x] **Registro y auditoría.** Contrastar diarios y exportación con fórmula, sin reejecutar. Publicar y verificar en main las restricciones y la receta de calibración antes del diagnóstico.
+- [x] **Método.** En `alpha/search.py` probar `propose`, `internal`, `select`, `external` y `decision` con mutaciones, pérdidas y señales inventadas. Correr `tests/test_alpha_search.py` y documentar el método.
+- [x] **Presupuesto y ejecución.** Probar cuotas, campaña interrumpida y cierre previo a exteriores en `tests/test_alpha_runtime.py`. Implementar `alpha/{contract,campaign,runner,runtime}.py`, probar distribución de cargas, verificación, réplicas y exportación. Registrar y publicar la receta dimensionada.
+- [x] **Calibración.** En `alpha/calibration.py` y `qa/alpha_calibration.py` contrastar semillas emparejadas V1/V2. Publicar dictamen y evidencia. Verificar el inventario sin etiquetas antes de habilitar el inicio manual.
+- [x] **Escritorio.** Conectar `Alpha.request`, informe y guía a Discovery Lab, probar con perfiles temporales. Compilar con `python -m quant_terminal.build --dist` en una carpeta nueva, contrastar SHA-256, abrir también la portable extraída y comprobar pausa, cierre, historial y ZIP.
 - [ ] **Entrega.** Completar documentación y las tres rondas, correr `python -m pytest`, revisar diff, publicar y verificar main, registrar hash de versión y abrir el EXE sin despachar investigación.

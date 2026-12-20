@@ -100,6 +100,8 @@ pages.discovery=async(el,extra,id)=>{
   dl.root=el;
   release=dlClear;
   repaint=()=>dl.charts.forEach(c=>c.paint());
+  if(extra.alpha) return alphaSetup();
+  if(extra.resume && dl.screen.startsWith('alpha')) return alphaRestore();
   const [opt,current]=await Promise.all([dlApi('options'),dlApi('status')]);
   if(id!==epoch) return;
   dl.opt=opt;

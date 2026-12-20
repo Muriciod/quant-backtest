@@ -11,7 +11,7 @@ const fpWhy={risk:'Se activó un freno de riesgo',score:'Puntuación de cero o m
   outscored:'Otra regla admisible quedó por delante',net:'Neto de cero o menos',excess:'No superó a la referencia',
   adverse:'El neto adverso medio no fue positivo'};
 const fpName=r=>r?`Regla ${r.number} · ${dl.models[r.model]}`:'Efectivo';
-const fpQuery=(action,p)=>nightConfig(fp.report.config)?nightApi(action,p):dlApi(action,p);
+const fpQuery=(action,p)=>fp.report.alpha?alphaApi(action,p):nightConfig(fp.report.config)?nightApi(action,p):dlApi(action,p);
 
 function fpRun(s,keep){
   if(s.state==='completed') return fpReport(s,keep);
@@ -99,7 +99,7 @@ async function fpPanel(){
   dlClear();
   const serial=dl.serial, s=fp.report, fold=fp.fold;
   const examples=!s.id&&fp.tab==='decisions';
-  $('#fpCuts').hidden=examples;
+  $('#fpCuts').hidden=examples||s.alpha&&['rules','calibration'].includes(fp.tab);
   const panel=$('#fpPanel');
   for(const [name,value] of [['fpTab',fp.tab],['fpFold',String(fold)]])
     $$('[data-do='+name+']').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===value));
@@ -113,10 +113,11 @@ async function fpPanel(){
     w.rule=selected.rule;
     const from=day(w.curve[0][0]*1000), to=day(w.curve.at(-1)[0]*1000-1);
     $('#fpDates').textContent=`${from} – ${to} UTC · ${fpName(w.rule)}`;
-    if(fp.tab==='rules') panel.innerHTML=nightConfig(s.config)?nightStats(s):fpRules(s,w);
-    if(fp.tab==='explore') nightExplorer(s);
+    if(fp.tab==='rules') panel.innerHTML=s.alpha?alphaStats(s):nightConfig(s.config)?nightStats(s):fpRules(s,w);
+    if(fp.tab==='calibration') panel.innerHTML=alphaCalibration(s);
+    if(fp.tab==='explore') s.alpha?await alphaExplorer(s):nightExplorer(s);
     if(fp.tab==='summary'){
-      panel.innerHTML=fpSummary(s,w);
+      panel.innerHTML=s.alpha?alphaSummary(s,w):fpSummary(s,w);
       fpDraw(w);
     }
     if(fp.tab==='funded') fpFunding(w.funded);
@@ -187,13 +188,17 @@ function fpEconomics(w){
   const m=w.metrics;
   const methods=[['Elección',m,w.scenarios.stress],['Referencia',w.controls.reference.base,w.controls.reference.adverse],
     ['Pasiva',w.controls.passive.base,w.controls.passive.adverse]];
+  if(fp.report.alpha){
+    if(w.ablation) methods.push(['Sin contexto',w.ablation.base,w.ablation.adverse]);
+    if(w.mechanism) methods.push(['Control de familia',w.mechanism.base,w.mechanism.adverse]);
+  }
   const rows=methods.map(([name,a,b])=>[name,a.count,signed(a.gross*10000),num(a.costs*10000),signed(a.funding),
     signed(a.net*10000),signed(b.net*10000),pc(a.drawdown),pc(a.exposure),num(a.turnover)+'×']);
   const proxy=v=>v.payments?`${v.proxy_count}/${v.payments} · ±${num(v.proxy_uncertainty,4)} USDT`:'Sin pagos';
   const limits=v=>v.map(x=>signed(x*10000,3)).join(' a ')+' pb';
   return dlCard('Alternativas para el mismo corte',`
     ${fpTable('Comparación en USDT',['Procedimiento','Cierres','Bruto','Costos','Financiación','Neto','Adverso','Caída','Exposición','Rotación'],rows)}
-    <p>Importes en USDT. El efectivo mantiene los 10.000 iniciales. La referencia usa la última hora y la pasiva ${nightConfig(fp.report.config)?'toma posiciones largas con tope conjunto de 0,50×':'abre hasta un 10 % por contrato'}. La exposición es la media bruta y la rotación suma ambos lados sobre capital inicial.</p>
+    <p>Importes en USDT. El efectivo mantiene los 10.000 iniciales. La referencia usa la última hora y la pasiva ${fp.report.alpha||nightConfig(fp.report.config)?'toma posiciones largas con tope conjunto de 0,50×':'abre hasta un 10 % por contrato'}. La exposición es la media bruta y la rotación suma ambos lados sobre capital inicial.</p>
     <details ${advanced()?'open':''}><summary>Costos, riesgo e incertidumbre</summary><div class="stack">
     <div class="fp-pair">${fpFacts([['Días con cierres',m.days],['Operaciones positivas',m.count?pc(m.win_rate):'No aplica'],
       ['Ganancia media · USDT',fpAmounts(m.avg_win)],['Pérdida media · USDT',fpAmounts(m.avg_loss)],
@@ -205,7 +210,7 @@ function fpEconomics(w){
       [name,(a.base_risk??a.risk)?'Sí':'No',b.risk?'Sí':'No',proxy(a)]))}
     <p>Las marcas aproximadas se desplazan ±10 pb. El soporte mide el costo máximo que absorberían el bruto y la financiación sobre el nominal de entrada. Si es negativo, ni operar gratis alcanzaría.</p>
     ${fpFacts([['Neto diario medio · 90 %',limits(w.intervals.net)],['Exceso diario medio · 90 %',limits(w.intervals.excess)]])}
-    <small>399 remuestreos de bloques de dos días. Intervalos para la elección ya hecha. No incluyen la incertidumbre de buscar entre ${nightConfig(fp.report.config)?'5.600 configuraciones posibles':'16 reglas'}. Sin reconstrucción de colas de órdenes, liquidaciones ni mínimos históricos.</small></div></details>`);
+    <small>399 remuestreos de bloques de ${fp.report.alpha?'cinco':'dos'} días. Intervalos para la elección ya hecha. No incluyen la incertidumbre de buscar entre ${fp.report.alpha?'las configuraciones de ASD-04':nightConfig(fp.report.config)?'5.600 configuraciones posibles':'16 reglas'}. Sin reconstrucción de colas de órdenes, liquidaciones ni mínimos históricos.</small></div></details>`);
 }
 
 function fpRules(s,w){

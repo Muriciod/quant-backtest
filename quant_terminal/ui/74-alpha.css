@@ -1,0 +1,37 @@
+.alpha-preflight { border-top:3px solid var(--teal); gap:calc(.84 * var(--dg)); }
+.alpha-preflight .loading { min-height:130px; }
+.alpha-preflight .dl-facts,#alphaRun .dl-facts { gap:10px; }
+.alpha-preflight .dl-hash code { font-size:.85rem; }
+.alpha-fields,.alpha-target { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.alpha-fields { grid-template-columns:1.14fr minmax(15rem,1fr); }
+.alpha-target { background:var(--sub); border-radius:9px; padding:14px; }
+.alpha-target strong { font-size:1.5rem; }
+.alpha-target .metric:first-child strong { color:var(--teal); }
+#alphaSetup pre { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--sub); padding:16px; border-radius:9px; line-height:1.6; }
+#alphaSetup :is(summary,details),#alphaReport summary { cursor:pointer; }
+#alphaHistory small { display:block; margin-top:4px; }
+#alphaProgress { width:100%; height:11px; }
+#alphaPhase h2 { font-size:1.04rem; }
+#alphaRun .fp-band strong { font-size:clamp(1.09rem,1.4vw,1.52rem); }
+#alphaReport .seg { flex-wrap:wrap; }
+#alphaReport .dl-tabs { gap:10px; }
+#alphaReport .dl-facts b { overflow-wrap:anywhere; }
+#alphaReport .night-bars>div,#alphaRun .night-bars>div { grid-template-columns:minmax(100px,10rem) 1fr auto; }
+#alphaReport .night-bars b,#alphaRun .night-bars b { min-width:3rem; }
+.alpha-bars { display:grid; gap:12px; }
+.alpha-bars>div { display:grid; align-items:center; grid-template-columns:minmax(80px,1fr) minmax(60px,1.4fr) minmax(4.5rem,auto); gap:8px; }
+.alpha-bars span { color:var(--body); font-size:.91rem; }
+.alpha-bars>div>div { height:10px; position:relative; background:var(--sub); }
+.alpha-bars>div>div::before { content:''; position:absolute; left:50%; top:-3px; bottom:-3px; border-left:1px solid var(--bold-line); }
+.alpha-bars i { position:absolute; display:block; left:50%; height:100%; background:currentColor; }
+.alpha-bars i.negative { left:auto; right:50%; }
+.alpha-bars b { text-align:right; font-weight:550; }
+@media(max-width:1190px) {
+  .alpha-fields { grid-template-columns:1fr; }
+  #alphaSetup .night-steps { grid-template-columns:1fr; }
+  #alphaSetup .night-steps>div { display:flex; flex-wrap:wrap; justify-content:space-between; }
+}
+@media(max-width:1000px) {
+  #alphaSetup,#alphaRun .dl-layout,#alphaReport .dl-layout { grid-template-columns:minmax(0,1fr); }
+  #alphaSetup .alpha-preflight { grid-row:1; }
+}

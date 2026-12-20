@@ -13,6 +13,10 @@ Si ya tenés la carpeta del proyecto, podés abrir directamente `dist\QuantTermi
 
 ## Investigar en Discovery Lab
 
+### Alpha Discovery V2 en 0.30.0
+
+Abrí **Discovery Lab → Alpha Discovery V2 → Deep Research nocturno · 8 h**. Leé la [guía de Alpha Discovery V2](alpha-discovery-v2-user-guide.md) antes de iniciar. Una demostración sintética de 15 minutos como máximo permite practicar sin reservar la campaña histórica.
+
 ### Investigación nocturna en 0.29.0
 
 Abrí **Discovery Lab → Futuros perpetuos → Investigación nocturna**. Para practicar, elegí **Demostración ficticia → Prueba · 15 min**. Para la primaria ASD-03 elegí **Investigación con históricos → Nocturno · 8 h**, esperá los 360 registros verificados y pulsá **Iniciar investigación** una vez. La computadora debe permanecer encendida y sin suspensión. Elegí **Cerrar ventana y seguir** para dejar el investigador trabajando sin interfaz.

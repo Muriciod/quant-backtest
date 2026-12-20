@@ -14,7 +14,7 @@ from .library import archive
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "quant_terminal"
 ASSETS = ROOT / "build" / "terminal-assets"
-VERSION = "0.29.0"
+VERSION = "0.30.0"
 
 
 def version_info():
@@ -109,6 +109,16 @@ def check_adaptive(bundle):
             raise ValueError(f"Falta o cambió el recurso ASD-03 {file.name}.")
 
 
+def check_alpha(bundle):
+    from .discovery.alpha import contract as c, inputs
+    inputs.approved()
+    for name,expected in (("recipe",c.RECIPE_SHA),("methods",c.RECIPE["methods_sha256"]),
+                          ("calibration",c.RECIPE["calibration_sha256"])):
+        c.verified(bundle/"_internal/quant_terminal/discovery/alpha"/(name+".json"),expected)
+    for name,expected in (("eligibility",inputs.ELIGIBILITY_SHA),("calibration",inputs.CALIBRATION_SHA)):
+        c.verified(bundle/"_internal/results/discovery-0.30.0"/(name+".json"),expected)
+
+
 def package(destination):
     bundle = destination / "QuantTerminal"
     check_bundle(bundle)
@@ -117,6 +127,7 @@ def package(destination):
                  "sklearn/ensemble/_hist_gradient_boosting/_predictor*.pyd"]
     resources.extend(p.relative_to(ROOT).as_posix() for p in (HERE/"ui").glob("6*-discovery*"))
     resources.extend(p.relative_to(ROOT).as_posix() for p in (HERE/"ui").glob("7*-night*"))
+    resources.extend(p.relative_to(ROOT).as_posix() for p in (HERE/"ui").glob("7*-alpha*"))
     for resource in resources:
         if not any(p.is_file() and p.stat().st_size for p in (bundle/"_internal").glob(resource)):
             raise ValueError(f"Quant Terminal requiere {resource}.")
@@ -124,10 +135,11 @@ def package(destination):
         "Quant Terminal " + VERSION + " · Windows x64\n\n"
         "1. Extraé la carpeta completa. Dejá el ejecutable junto a la carpeta _internal.\n"
         "2. Abrí QuantTerminal.exe con doble clic. Requiere WebView2 Runtime y .NET Framework 4.6.2 o posterior.\n"
-        "3. En Discovery Lab elegí Futuros perpetuos > Investigación nocturna.\n"
-        "   Para ASD-03 seleccioná Investigación con históricos y Nocturno (8 h). Revisá los límites.\n"
-        "   Con los datos verificados, Iniciar investigación reserva la primaria. Solo iniciá una vez.\n"
-        "   Para practicar, cambiá a Demostración ficticia > Prueba (15 min).\n"
+        "3. En Discovery Lab elegí Alpha Discovery V2 > Investigación histórica exploratoria ASD-04.\n"
+        "   Elegí Deep Research nocturno (8 h). Revisá el objetivo y la cuota con 8 GiB libres de reserva.\n"
+        "   Con los datos verificados, Iniciar Deep Research reserva la primaria. Solo iniciá una vez.\n"
+        "   Para practicar, cambiá a Demostración sintética > Prueba rápida (15 min).\n"
+        "   Historial ASD-03 conserva los diarios de Investigación nocturna de la versión anterior.\n"
         "4. Dejá la PC encendida y sin suspensión. Podés elegir Cerrar ventana y seguir.\n"
         "   Abrí de nuevo el mismo EXE y usá Historial. Pausar conserva el avance. Detener es definitivo.\n"
         "   El informe local y los originales son privados. Revisá informe.md antes de compartirlo.\n"
@@ -136,7 +148,7 @@ def package(destination):
         "7. Configuración incluye la guía. F1 abre el glosario. Funciona sin instalar Python ni usar Internet.\n"
         "8. Solo para replicar ASD-01 se necesitan los CSV originales de contado de BTC y ETH de 2022.\n"
         "   Si ya los tenés, elegí la raíz de Quant Backtest en Datos > Localizar carpetas.\n\n"
-        "9. La primaria ASD-03, su réplica y la reproducción de ASD-02 requieren los originales y el manifiesto de ASD-02\n"
+        "9. Los históricos ASD-04, ASD-03 y ASD-02 requieren los originales y el manifiesto de ASD-02\n"
         "   en QuantBacktest\\ASD-02\\data dentro de tu carpeta de usuario. La aplicación no los descarga.\n"
         "   El informe de ASD-02 y las simulaciones ficticias funcionan sin esos archivos.\n\n"
         "Los experimentos son exploratorios. Pueden terminar sin candidatos. No habilitan el agente.\n"
@@ -169,6 +181,7 @@ def main():
                     str(HERE / "QuantTerminal.spec")], cwd=ROOT, check=True)
     check_futures(destination/"QuantTerminal")
     check_adaptive(destination/"QuantTerminal")
+    check_alpha(destination/"QuantTerminal")
     package(destination)
 
 
