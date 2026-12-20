@@ -32,6 +32,12 @@ Otra receta, familia, parámetro fuera de rango, calendario o ampliación histó
 
 El [dictamen sintético](validacion-asd-03.md) y la [comprobación de originales](preflight-asd-03.md) habilitaron únicamente la exploración de 1 h y 4 h. Se completó el plan de 18 campañas ficticias. Dos réplicas por escenario son insuficientes para acotar la tasa de falsos candidatos al nivel exigido. La disponibilidad técnica de las entradas no consume el inicio de la primaria ni equivale a una evaluación económica.
 
+### Extensión específica a ASD-04 · 0.30.0
+
+El encargo del 20 de diciembre de 2026 amplía solo A/B en Discovery Lab al procedimiento dependiente de ASD-03. Se exceptúan la pausa, la novedad y la acreditación previa de reserva, potencia e inferencia confirmatoria para explorar con la muestra de desarrollo conocida. Se mantienen la integridad técnica, el registro previo, la trazabilidad de cada intento, los costos, la separación temporal y el veto de promoción. Una calibración reducida se informa como inconclusa para Deep Research.
+
+Solo originales mensuales habilitados de BTC, ETH, NEAR, AVAX y LINK en perpetuos USD-M de 2021–2022. Durante implementación se permite únicamente la comprobación de lectura, cobertura y recursos históricos sin etiquetas ni retornos nuevos. Registrar el diagnóstico ficticio antes de medirlo. Publicar receta y presupuesto medidos, evidencia técnica y cobertura antes de la acción del titular. La primaria y una réplica opcional tienen diarios y topes propios. La opción de 24 h requiere receta y confirmación separadas y nunca extiende una sesión. Seleccionar todos los cortes antes de evaluar exteriores y conservar efectivo, pérdidas, fallos y abandonos. Sin sustitución de muestra, búsqueda posterior, compra, captura, servicios ni habilitación de C.
+
 ## Puertas en orden
 
 1. **Pregunta y novedad.** Registrar ID, familia, autor, fecha UTC, predicción direccional, mecanismo, contraparte económica, rival y resultado que la refutaría. Comparar por escrito con el catálogo de intentos, incluidas variantes descartadas antes de programar. Si solo cambia signo, umbral, activo, régimen, salida o horizonte tras observar resultados, marcarla como variante dependiente. No promoverla como descubrimiento independiente.

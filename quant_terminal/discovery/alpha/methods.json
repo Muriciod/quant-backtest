@@ -1,0 +1,40 @@
+{
+  "id": "ASD-04",
+  "revision": 1,
+  "parent_sha256": "95130b62c42582fd52d85920eacdd96ff1daeaaade9e4dd0177b34861751ac1d",
+  "inherit": ["assets", "input", "designs", "inner_count", "warmup_hours", "entry", "delay_entry", "purge_hours", "holding_hours", "families", "capital_usdt", "cost_per_side_bp", "funding_provision_bp", "proxy_stress_bp", "risk", "audit_tolerance_usdt", "funded"],
+  "grid": {
+    "parent_fields": ["lookbacks", "models", "depth", "min_leaf", "learning_rate", "bins", "exits"],
+    "estimator_seed": 2903,
+    "margins_bp": [0, 10, 20, 40],
+    "contexts": ["any", "trend", "range", "quiet", "active", "market"],
+    "sides": ["both", "long", "short"],
+    "risk_bp": 10,
+    "gross_bp": 5000,
+    "size": 50400
+  },
+  "regimes": {
+    "vol_percentiles": [25, 75],
+    "min_strength": 1,
+    "active_ratio": 1.2
+  },
+  "search": {
+    "strata": ["family", "step", "model", "level"],
+    "elite": 10,
+    "cycle": ["elite", "coverage", "elite", "explore", "elite", "coverage", "elite", "explore", "elite", "coverage"],
+    "prune_after": 1,
+    "max_attempts_per_fold": 40000
+  },
+  "selection": {
+    "min_trades": 6, "min_days": 3, "pooled_trades": 30, "pooled_days": 10,
+    "positive_windows": 2, "max_top3": 0.6, "max_day": 0.6,
+    "dd": 0.25, "dispersion": 0.5, "complexity_bp": 0.1, "minimum_score": 0
+  },
+  "controls": ["cash", "reference", "passive", "ablation", "mechanism"],
+  "outer": {
+    "required": 3, "min_trades": 12, "min_days": 6,
+    "net_positive_each": true, "adverse_mean_positive": true,
+    "diagnostics": ["free", "delay", "proxy_stress_bp", "funded"]
+  },
+  "bootstrap": {"primary": 5, "days": [2, 5, 10, 20], "draws": 399, "percentiles": [5, 95], "seed": 300400}
+}

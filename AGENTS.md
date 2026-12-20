@@ -58,6 +58,13 @@ La línea principal es **Systematic Day Trading**. La línea complementaria es *
 - Mantené los originales y las verificaciones privadas fuera de Git y OneDrive. Conservá todos los intentos y cargos acumulados, incluso interrumpidos. QA de escritorio solo con perfiles aislados y campañas ficticias. No publiques bases, preferencias, capturas privadas, binarios ni rutas personales.
 - Preservá el [dictamen sintético](docs/validacion-asd-03.md) y la [habilitación sin etiquetas](docs/preflight-asd-03.md) publicados. Solo 1 h y 4 h. Los diagnósticos y el benchmark son ficticios. No deduzcas un resultado histórico de ellos ni repitas la calibración formal en QA. Antes de tocar una distribución, verificá los ZIP y conservá las versiones anteriores.
 
+### Excepción específica de Discovery Lab en 0.30.0
+
+- El titular autoriza exclusivamente A/B de ASD-04. Durante desarrollo se permiten sintéticos y comprobación de lectura y cobertura de los originales mensuales de ASD-02, sin etiquetas ni retornos históricos nuevos. Preservá íntegros ASD-01 a ASD-03. La auditoría de ASD-03 solo usa artefactos ya guardados. Nunca reevalúes descartes en exteriores.
+- Registrá el diagnóstico antes de obtener resultados. Publicá y verificá el protocolo, la receta dimensionada, la integridad sintética y el manifiesto antes de habilitar el inicio histórico. Solo los cinco perpetuos de 2021–2022, 1 h y 4 h. Mantené cerrados otros años, fuentes mixtas, OI, L2, confirmación, cuentas y operaciones.
+- La primaria de ocho horas y la única réplica opcional requieren clics independientes del titular en el EXE. Intensivo exige receta y confirmación separadas. Nunca los inicies en QA. Máximo global de 120.000 intentos y 240.000 propuestas, contando interrupciones. Conservá cada cargo y cada resultado. Las tres elecciones preceden a la evaluación exterior. No reabras la búsqueda tras ella.
+- Respetá diarios privados, exportaciones y cachés fuera de Git y OneDrive. Antes de reemplazar una distribución comprobá los ZIP y preservá las versiones anteriores. Perfiles de QA aislados y ficticios, sin servicios ni cambios del sistema.
+
 ## Política científica desde 0.24.0
 
 Aplicá en orden la [política de investigación](docs/research-policy.md) a preguntas nuevas. La excepción A/B anterior solo alcanza al laboratorio. Las restricciones anteriores y cualquier condición más estricta siguen vigentes para la confirmación y para todo otro estudio. No reabras protocolos, reservas ni decisiones históricas.

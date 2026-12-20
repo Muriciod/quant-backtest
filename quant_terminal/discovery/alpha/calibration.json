@@ -1,0 +1,24 @@
+{
+  "id": "ASD-04-calibration-r1",
+  "registered_utc": "2026-12-20",
+  "verdict": "reduced",
+  "scenarios": ["iid", "common", "tails", "dependence", "friction", "positive", "negative", "partial", "break"],
+  "nulls": ["iid", "common", "tails", "dependence", "friction"],
+  "alternatives": ["positive", "negative", "partial"],
+  "design": "demo",
+  "diagnostic_seeds": [3040100, 3040101],
+  "local_seeds": [3040200, 3040201],
+  "batches": [12, 8],
+  "modes": ["v1", "v2", "adaptive"],
+  "diagnostic_limits": {"cpu_s": 3600, "active_s": 1800, "workers": 2, "threads": 1, "mib": 512},
+  "generator": {
+    "common_variance": 0.6, "noise_bp": 35, "clip": 5,
+    "pulse_hours": 12, "cycle_hours": 48, "strong_bp": 40, "weak_bp": 0.25,
+    "break_at": "end_of_first_outer"
+  },
+  "oracle": {"step": 1, "horizon": 4, "exit": "time", "risk_bp": 10, "gross_bp": 5000, "lookback": 24, "threshold": 0},
+  "interval": "Clopper-Pearson",
+  "confidence": 0.95,
+  "error_goal": 0.05,
+  "power_goal": 0.8
+}
