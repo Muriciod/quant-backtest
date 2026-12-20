@@ -2,12 +2,12 @@
 Object.assign(glossary, {
   'Machine Learning':'Un modelo aprende una relación a partir de ejemplos. Puede aprender ruido y fallar en el período siguiente.',
   'Entrenamiento':'El modelo ajusta sus números mirando únicamente ejemplos anteriores al corte. Esos datos no miden su desempeño futuro.',
-  'Validación':'Primero se comparan las reglas en dos períodos posteriores al ajuste. Solo la elegida llega al período exterior siguiente.',
+  'Validación':'Primero se comparan las reglas en períodos posteriores al ajuste. Solo la elegida llega al período exterior siguiente.',
   'Sobreajuste':'Una regla puede parecer buena por haberse adaptado a coincidencias del pasado. Probar muchas variantes aumenta ese riesgo.',
   'Hiperparámetros':'Son decisiones previas al ajuste, por ejemplo cuántos árboles se permiten. Solo se comparan en las ventanas internas.',
   'Rentabilidad bruta':'Cambio de valor de la simulación antes de comisiones y diferencias de ejecución, sobre el capital inicial.',
   'Rentabilidad neta':'Resultado que queda tras comisiones, spread y deslizamiento, sobre el capital inicial.',
-  'Candidato':'En contado, una regla que supera los filtros de ambos interiores y del exterior de un corte. En ASD-02, el procedimiento debe superar los filtros en los tres exteriores y tener un neto adverso agregado positivo. En ambos casos falta confirmación independiente.',
+  'Candidato':'En contado, una regla que supera los filtros de ambos interiores y del exterior de un corte. En ASD-02 y ASD-03, el procedimiento debe superar los filtros en los tres exteriores y tener un neto adverso medio positivo. Falta confirmación independiente.',
   'Evidencia independiente':'Requiere datos realmente nuevos y un plan congelado antes de conocerlos. Esta fase está bloqueada.',
   'Costos':'Se cobra al entrar y salir. El precio simulado incluye parte de la distancia entre puntas y un deslizamiento adicional.',
   'Riesgo':'La simulación puede perder capital. Si una cuenta cae un 8 % desde su máximo, deja de aceptar entradas en ese período.',
@@ -104,6 +104,8 @@ pages.discovery=async(el,extra,id)=>{
   if(id!==epoch) return;
   dl.opt=opt;
   if(!dl.cfg) dlReset();
+  if(extra.night) return nightOpen(extra.night);
+  if(extra.resume && dl.screen.startsWith('night')) return nightRestore();
   if(extra.resume && dl.screen==='fpSetup') return fpSetup();
   if(extra.resume && dl.screen==='fpStudy') return fpStudy(true);
   if(extra.resume && dl.screen==='history') return dlHistory(dl.offset);

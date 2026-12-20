@@ -23,7 +23,7 @@ async function dlHistory(offset=0) {
       <td>${dlBadge(s.state)}${s.parent?`<small>Réplica de ${esc(s.parent.slice(0,8).toUpperCase())}</small>`:s.duplicate?'<small>Búsqueda repetida</small>':''}</td>
     </tr>`;
   };
-  const buttons=dl.run?btn('Volver','dlReview','left','ghost',`data-value="${dl.run.id}"`):'';
+  const buttons=nightHistoryButton('Historial nocturno')+(dl.run?btn('Volver','dlReview','left','ghost',`data-value="${dl.run.id}"`):'');
   dlShow('history',`${heading('Historial de campañas','Abrí un ID para ver los resultados. Las campañas interrumpidas solo se reanudan cuando lo indicás.',buttons+dlNewButton())}
     <section class="panel" id="dlHistory">
       <div class="panel-head wrap"><h2>${total} ${total===1?'investigación':'investigaciones'}</h2>

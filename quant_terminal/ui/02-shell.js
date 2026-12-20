@@ -91,12 +91,13 @@ function chromeUI() {
   const theme = prefs.theme==='dark';
   $('#bar').innerHTML = `<span class="breadcrumb">${names[view]}</span>
     <button type="button" class="find" data-do="find" title="Buscar · Ctrl+K" aria-label="Buscar en Quant Terminal">${icon('search',16)}<span>Buscar</span><kbd>Ctrl K</kbd></button>
-    <span class="spacer"></span><div hidden class="row" id="aiBadge"></div>
+    <span class="spacer"></span><div hidden id="nightBadge"></div><div hidden class="row" id="aiBadge"></div>
     ${choices({simple:'Simple',advanced:'Avanzado'},prefs.mode,'mode','Nivel de experiencia')}
     <div class="vline"></div>${ibtn(theme?'Tema claro':'Tema oscuro','theme',theme?'sun':'moon')}
     ${btn('<span>Ayuda</span>','glossary','help','ghost help','aria-label="Abrir glosario" title="Glosario · F1"')}`;
   updateService(view==='agent'&&ai.mode==='observer'&&ai.data?.rows?ai.data:activeStatus);
   aiBadge();
+  nightBadge();
 }
 function updateService(status=activeStatus) {
   if (!status || !$('#service')) return;

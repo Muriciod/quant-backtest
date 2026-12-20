@@ -7,6 +7,8 @@ from pathlib import Path
 from ..futures.contract import HOUR, RECIPE as PREVIOUS, RECIPE_SHA as PARENT
 
 PROTOCOL = "904f348797bddf26bc9f17c79f080faabae65c44"
+PREFLIGHT = "851c81a242f88af174c37cc30212005ecdcbdebb"
+ELIGIBILITY_SHA = "a72d9e53780dd91baa5c8b4540d19a18a46d0aaa5b0d38b5f6a3da873a10c966"
 RECIPE_SHA = "95130b62c42582fd52d85920eacdd96ff1daeaaade9e4dd0177b34861751ac1d"
 
 

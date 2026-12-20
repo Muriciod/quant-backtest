@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.29.0 · Adaptive Alpha Discovery
+
+1.267 pruebas aprobadas. 1.103 de la base y 164 casos adicionales.
+
+- [Investigación nocturna](docs/guia-investigacion-nocturna.md) para Windows. Hasta ocho horas locales, inicio explícito, cuatro procesos de cálculo como máximo, cierre de ventana con o sin pausa, recuperación, historial y exportación privada. Se conservan la distribución 0.28.0 y las campañas anteriores.
+- [ASD-03](docs/protocolo-asd-03.md) amplía el diseño a cinco familias, 1 h y 4 h, 5.600 configuraciones posibles y 720 ensayos interiores en tres cortes. Riesgo monetario conjunto, exposición con margen de seguridad, vencimiento o barreras, reglas simples, Ridge y dos métodos de árboles. Comparación con efectivo, regla direccional y referencia pasiva.
+- [Evidencia](results/discovery-0.29.0/README.md) de 18 campañas de calibración ficticias. Cero candidaturas completas en diez recorridos de ruido, seis con algún corte favorable. Precisión insuficiente para confirmar. [Preflight](docs/preflight-asd-03.md) de 360 registros de 2021–2022 sin evaluar retornos. **Primaria y réplica históricas pendientes del titular**. Fase C cerrada.
+- [Validación técnica](docs/validacion-tecnica-0.29.0.md) y [entrega](docs/informe-0.29.0.md). Próximo paso autorizado, iniciar la primaria desde el ejecutable y revisar los tres cortes antes de solicitar una réplica fiel. Las sesiones privadas no se publican automáticamente.
+
 ## 0.28.0 · Autonomous Futures Alpha Discovery
 
 [Implementación verificada en `main`](https://github.com/Muriciod/quant-backtest/commit/a2473816c9031c39d0409b5b8be0f9c546867dfa) · `a2473816c9031c39d0409b5b8be0f9c546867dfa` · 1.103 pruebas aprobadas.

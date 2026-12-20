@@ -33,8 +33,10 @@ def test_library_covers_all_versions_and_original_decisions():
 def test_offline_package_is_limited_to_reviewed_material_and_explains_pauses():
     raw = archive(ROOT)
     files = raw["documents"]
-    assert len(files) == 78
+    assert len(files) == 79
     assert "quant-terminal-user-guide.md" in files
+    assert "Cerrar ventana y seguir" in files["guia-investigacion-nocturna.md"]["body"]
+    assert 'data-doc="guia-investigacion-nocturna.md"' in files["quant-terminal-user-guide.md"]["body"]
     assert "informe-0.25.0.md" not in files
     assert {k for k, d in files.items() if d["body"] is None} == {"ofa-0.15.0.html", "carry-0.13.0.html"}
     for r in raw["studies"][:3]:

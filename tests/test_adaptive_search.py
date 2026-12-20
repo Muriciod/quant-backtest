@@ -103,13 +103,24 @@ def test_exterior_mutation_cannot_change_interior_selection_inputs(sample):
     for (step,w),cols in modified.x.items():
         for col in cols.values():
             col[end//step:] *= -1
-    rule = s.propose(config(),0,[])[0]
-    controls = [s.benchmarks(short,b) for b in c.windows("demo",0)[:-1]]
-    metrics = [s.control_metrics(r) for r in controls]
-    one = s.internal(short,0,rule,metrics)
-    assert digest(one)==digest(s.internal(modified.prefix(end),0,rule,metrics))
+    def choice(data):
+        controls = [s.control_metrics(s.benchmarks(data,b)) for b in c.windows("demo",0)[:-1]]
+        rows = []
+        for size in c.batches(config()):
+            proposals = s.propose(config(),0,rows)
+            assert len(proposals)==size
+            for rule in proposals:
+                result = s.internal(data,0,rule,controls)
+                detail = result.pop("windows")
+                rows.append(result|{"windows_sha":digest(detail)})
+        return rows,s.select(config(),0,rows),controls
+
+    rows,selected,metrics = choice(short)
+    repeated,again,checks = choice(modified.prefix(end))
+    assert len(rows)==40 and selected is not None
+    assert digest(rows)==digest(repeated) and selected==again and metrics==checks
     with pytest.raises(ValueError):
-        s.external(short,0,rule,metrics[0])
+        s.external(short,0,selected,metrics[0])
 
 
 def test_pruning_and_score_breakdown(sample):

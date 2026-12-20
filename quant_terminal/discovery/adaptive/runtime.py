@@ -19,6 +19,7 @@ from .contract import (ASSETS, BUDGET as B, CALIBRATION, PROTOCOL, RECIPE, RECIP
 
 ACTIVE = ("queued","running","pausing","stopping")
 SCHEMA = 1
+RESERVED = "Primaria reservada. Abrí el historial del perfil original para reanudar o pedir una réplica fiel."
 
 
 def limits(hw,spec,options,*,replica=False,spent=0):
@@ -57,6 +58,11 @@ def guard(usage,budget,offset):
         return "paused"
 
 
+def _commands(log):
+    with closing(_open(log.path)) as db:
+        db.execute("CREATE TABLE IF NOT EXISTS commands(token TEXT, action TEXT, PRIMARY KEY(token,action))")
+
+
 def create(root,spec,hw,options,parent=None):
     spec = experiment(spec)
     budget = limits(hw,spec,options,replica=parent is not None)
@@ -66,8 +72,7 @@ def create(root,spec,hw,options,parent=None):
                 config=spec,hardware=hw,budget=budget,signature=digest(spec),
                 parent=parent.id if parent else None,reference=reference,expected=expected)
     log = Journal.create(root,meta)
-    with closing(_open(log.path)) as db:
-        db.execute("CREATE TABLE commands(token TEXT, action TEXT, PRIMARY KEY(token,action))")
+    _commands(log)
     return log
 
 
@@ -227,6 +232,8 @@ class Night:
         if spec["source"]=="asd03":
             with closing(acquire(self.profile)):
                 self.verified = False
+                if _safe(location(self.shared)/"primary.ref").exists():
+                    raise ValueError(RESERVED)
                 proof = _historical().preflight()
                 self.verified = True
         return dict(budget=resources,hardware=hw,config=spec,proof=proof,
@@ -280,17 +287,26 @@ class Night:
                     sources.preflight()
                 ref = _safe(self.shared/"primary.ref")
                 first = ref.read_text(encoding="ascii") if ref.exists() else None
+                # Un corte entre la creación de SQLite y la reserva deja solo el evento inicial.
+                unstarted = (action=="resume" and first is None and not log.meta["parent"]
+                             and len(log.events)==1 and log.events[0]["kind"]=="created")
                 if (any(r["state"]=="corrupt" or r.get("config")==spec and r["state"] not in SEALED
                         and r["id"]!=p.get("id") for r in history)
-                        or action=="start" and (first or any(r.get("config")==spec for r in history))
+                        or action=="start" and (first is not None or any(r.get("config")==spec for r in history))
                         or action=="repeat" and first!=parent.id
-                        or action=="resume" and first!=(log.meta["parent"] or log.id)):
-                    raise ValueError("Primaria reservada. Usá su diario para reanudar o pedir una réplica fiel.")
+                        or action=="resume" and not unstarted and first!=(log.meta["parent"] or log.id)):
+                    raise ValueError(RESERVED)
             if action!="resume":
                 log = create(self.root,spec,hw,options,parent)
-                if real and parent is None:
-                    with ref.open("x",encoding="ascii") as stream:
-                        stream.write(log.id)
+            elif len(log.events)==1:
+                _commands(log)
+            if real and (action=="start" or unstarted):
+                pending = self.shared/(uuid4().hex+".part")
+                with pending.open("x",encoding="ascii") as stream:
+                    stream.write(log.id)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                pending.rename(ref)
             usage = prior(log)
             budget = limits(hw,spec,options,replica=bool(log.meta["parent"]),spent=log.path.stat().st_size)
             try:
@@ -330,9 +346,19 @@ class Night:
             return next((r for r in self.history() if r["state"] in ACTIVE),dict(state="idle"))
         if "id" not in p:
             raise ValueError("Elegí un diario de investigación.")
-        log = Journal.load(self.root,p["id"],verify=action=="verify")
+        log = Journal.load(self.root,p["id"])
         _check(log)
-        if action in ("status","verify") and p.keys()=={"id"}:
+        if action=="verify" and p.keys()=={"id"}:
+            if log.events[-1]["kind"] in SEALED:
+                log = Journal.load(self.root,p["id"],verify=True)
+                _check(log)
+            else:
+                # Leer por clave permite al coordinador confirmar nuevos resultados entre lecturas.
+                for key,event in log.slots.items():
+                    if "sha" in event:
+                        log.detail(key)
+            return snapshot(log)
+        if action=="status" and p.keys()=={"id"}:
             return snapshot(log)
         if action in ("pause","cancel") and p.keys()=={"id"}:
             if state(log) in ACTIVE:

@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 from secrets import token_urlsafe
 import sys
+from threading import Thread
 
 
 def page(root):
@@ -33,6 +34,17 @@ def _protect(window):
     browser.AllowExternalDrop = False
 
 
+def night_exit(app,payload):
+    if type(payload) is not dict or payload.keys()!={"id","mode"} or payload["mode"] not in ("continue","pause","cancel"):
+        raise ValueError("Elegí cómo cerrar la investigación.")
+    active = app.night.request("status",{})
+    if not active.get("id") or active["id"]!=payload["id"]:
+        raise ValueError("Cambió la campaña activa. Volvé a comprobar su estado.")
+    if payload["mode"]!="continue":
+        app.night.request(payload["mode"],dict(id=active["id"]))
+    return active["id"]
+
+
 def run(terminal=None):
     from quant_terminal.service import Terminal
     import webview
@@ -52,11 +64,30 @@ def run(terminal=None):
         return Path(folders[0]) if folders else None
 
     app = terminal or Terminal(root, app_dir / "preferences.json", choose=choose)
+    approved = None
 
     def request(action, payload):
+        nonlocal approved
+        if action=="night_minimize" and payload=={}:
+            window.minimize()
+            return dict(ok=True,data=True)
+        if action=="night_exit":
+            try:
+                approved = night_exit(app,payload)
+            except (ValueError,OSError):
+                return dict(ok=False,error="Revisá la campaña activa antes de cerrar.")
+            Thread(target=window.destroy,daemon=True).start()
+            return dict(ok=True,data=True)
         return app.call(action, payload)
 
     def closing():
+        nonlocal approved
+        current = app.call("night_status",{}).get("data",{}).get("id")
+        if current and current!=approved:
+            # FormClosing bloquea el hilo de WebView2. Mostrar las opciones al devolver el control.
+            Thread(target=window.run_js,args=("nightCloseDialog()",),daemon=True).start()
+            return False
+        approved = None
         if app.discovery.active and not window.create_confirmation_dialog(
                 "Pausar la investigación y salir",
                 "¿Querés guardar los ensayos en curso y cerrar Quant Terminal? "

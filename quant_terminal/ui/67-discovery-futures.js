@@ -15,7 +15,7 @@ const fpTerms={
   'Sobreajuste':'Se produce cuando una regla aprende coincidencias que dejan de servir en el período siguiente.',
   'Precio de marca':'Valor usado para medir el riesgo de una posición abierta. Para entrar y salir se simula el precio negociado, con impacto.',
   'Referencia':'Apuesta por la dirección del último movimiento horario cuando alcanza a cubrir el costo estimado. Usa los mismos límites.',
-  'Interior y exterior':'Dos períodos interiores sirven para comparar. Se guarda una regla o efectivo y se prueba esa decisión en el período siguiente.',
+  'Interior y exterior':'Se comparan dos períodos en ASD-02 y tres en ASD-03. Se guarda una regla o efectivo y se prueba esa decisión en el período siguiente.',
   'Cuenta de fondeo':'Ejemplo de objetivo y pisos de pérdida aplicado a una cuenta simulada. Es independiente del pago de financiación de los contratos.'
 };
 Object.assign(glossary,fpTerms);
@@ -27,7 +27,7 @@ const fpField=(label,id,values,value)=>`<label class="field">${label}<select id=
 const fpNumber=(label,id,value,max,min=1)=>`<label class="field">${label}<input type="number" id="fp${id}" value="${value}" min="${min}" max="${max}" step="1" required></label>`;
 const fpCodes=coins=>coins.map(k=>`<span class="row">${coin(k,true)}${k}</span>`).join('');
 actions.fpHelp=()=>dialog('Futuros perpetuos · Glosario',`<div class="stack">
-  <p>La terminal ensaya 16 reglas en dos períodos previos. Elige por puntuación y riesgo. Tres cortes siguientes miden el procedimiento completo, incluyendo las veces que se queda en efectivo.</p>
+  <p>ASD-02 ensaya 16 reglas por corte. La investigación nocturna de ASD-03 explora hasta 240. Se elige por puntuación y riesgo. Los tres cortes miden el procedimiento completo, incluyendo las veces que se queda en efectivo.</p>
   <div class="search-list dl-terms">${Object.entries(fpTerms).map(([k,v])=>`<details><summary>${k}</summary><p>${v}</p></details>`).join('')}</div>
   ${note('Investigación exploratoria. No habilita señales actuales, cuentas, órdenes ni confirmación científica.','shield')}</div>`,
   'dl-help',btn('Entendido','close','','primary'));
@@ -51,8 +51,10 @@ function fpSetup(){
     note('Faltan originales o cambió el manifiesto. Podés leer el informe sin los archivos de mercado.','info','warn');
   const selector=assets.map(k=>btn(coin(k,true)+k+`<span>${icon('check',14)}</span>`,'fpAsset','','',
     `data-value="${k}" aria-pressed="${fp.assets.includes(k)}"`)).join('');
-  dlShow('fpSetup',`${dlHeading('¿Puede una predicción a cuatro horas cubrir el costo de operar?',dlMarkets('futures')+fpHelp()+dlHistoryButton())}
+  dlShow('fpSetup',`${dlHeading('Investigación local con contratos perpetuos y capital ficticio.',dlMarkets('futures')+fpHelp()+dlHistoryButton())}
     <div id="fpSetup" class="stack">
+    ${nightEntry()}
+    <h2>ASD-02 · Predicciones a cuatro horas</h2>
     <div class="fp-band panel">${metric('Cuenta compartida','10.000 USDT','Capital virtual por período')}
       ${metric('Exposición máxima','1×','Hasta 20 % por contrato')}
       ${metric('Freno por caída','8 %','Desde el máximo observado')}

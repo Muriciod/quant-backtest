@@ -13,7 +13,9 @@ from quant_backtest import __version__
 from . import demo, flow, library, market
 from .monitor import Monitor
 from .agent.runtime import AgentRuntime
+from .discovery.adaptive.runtime import Night
 from .discovery.runtime import DiscoveryRuntime
+from .discovery.journal import Limit
 
 ASSETS = ["BTC", "ETH", "NEAR", "AVAX", "LINK"]
 LAYERS = ["v", "ema", "vwap", "oi", "funding", "cvd", "delta"]
@@ -25,7 +27,9 @@ DEFAULTS = {key: values[0] for key, values in OPTIONS.items()} | dict(
 HEAVY = {"market", "latest", "datasets", "verify", "book", "footprint", "simulate", "document", "library",
          "agent_verify", "agent_export", "agent_archive", "agent_detail",
          "discovery_verify", "discovery_export", "discovery_detail", "discovery_history",
-         "discovery_window", "discovery_decisions", "discovery_decision", "discovery_funded", "discovery_study"}
+         "discovery_window", "discovery_decisions", "discovery_decision", "discovery_funded", "discovery_study",
+         "night_check", "night_verify", "night_export", "night_history", "night_report", "night_repeat",
+         "night_resume", "night_samples", "night_window", "night_decision", "night_decisions", "night_funded"}
 
 
 def discover(base: Path):
@@ -79,6 +83,7 @@ class Terminal:
         self.monitor = monitor or Monitor()
         self.agent = AgentRuntime(config.parent / "agente", self.monitor)
         self.discovery = DiscoveryRuntime(config.parent / "discovery")
+        self.night = Night(self.discovery.root)
         self._lock = RLock()
         self._workers = BoundedSemaphore(2)
         self._closed = False
@@ -150,6 +155,8 @@ class Terminal:
     def _dispatch(self, action, p):
         if action.startswith("agent_"):
             return self.agent.request(action[6:], p)
+        if action.startswith("night_"):
+            return self.night.request(action[6:], p)
         with self._lock:
             paths = self.defaults | self.directories
             if action == "save":
@@ -224,7 +231,7 @@ class Terminal:
             else:
                 data = self._dispatch(action, payload)
             return {"ok": True, "data": data}
-        except ValueError as exc:
+        except (ValueError, Limit) as exc:
             return {"ok": False, "error": str(exc)[:350]}
         except sqlite3.Error:
             return {"ok": False, "error": "No se pudo acceder al diario local. Revisá el disco y los permisos."}

@@ -92,6 +92,26 @@ def test_queue_token_excludes_double_writer_and_guards_controls(tmp_path,monkeyp
     assert d.request("history",{})["items"][0]["id"]==sid
 
 
+def test_active_integrity_check_never_scans_all_blobs_under_one_read_lock(tmp_path,monkeypatch):
+    d = rt.Night(tmp_path/"discovery")
+    monkeypatch.setattr(rt,"launch",lambda *args:None)
+    log = rt.create(d.root,FAKE,HW,QUICK)
+    log.append("finished",key="e0",stage="external",fold=0,row={},detail=dict(synthetic=1))
+    log.append("queued",token=log.id,limits=log.meta["budget"],usage=usage_of(log))
+    checked = []
+    read,load = rt.Journal.detail,rt.Journal.load
+    def detail(self,key):
+        checked.append(key)
+        return read(self,key)
+    def scan(root,sid,verify=False):
+        assert not verify, "No bloquear al escritor mientras se descomprime el diario"
+        return load(root,sid)
+    monkeypatch.setattr(rt.Journal,"load",staticmethod(scan))
+    monkeypatch.setattr(rt.Journal,"detail",detail)
+    current = d.request("verify",dict(id=log.id))
+    assert current["state"]=="queued" and checked==["e0"] and "decision" not in current
+
+
 def test_no_results_without_seal_or_full_replay(tmp_path):
     d = rt.Night(tmp_path/"discovery")
     log = rt.create(d.root,FAKE,HW,QUICK)

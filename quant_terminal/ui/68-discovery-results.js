@@ -11,6 +11,7 @@ const fpWhy={risk:'Se activó un freno de riesgo',score:'Puntuación de cero o m
   outscored:'Otra regla admisible quedó por delante',net:'Neto de cero o menos',excess:'No superó a la referencia',
   adverse:'El neto adverso medio no fue positivo'};
 const fpName=r=>r?`Regla ${r.number} · ${dl.models[r.model]}`:'Efectivo';
+const fpQuery=(action,p)=>nightConfig(fp.report.config)?nightApi(action,p):dlApi(action,p);
 
 function fpRun(s,keep){
   if(s.state==='completed') return fpReport(s,keep);
@@ -106,13 +107,14 @@ async function fpPanel(){
   panel.innerHTML=loading('Leyendo el resultado guardado…');
   try{
     const selected=fpOuters(s)[fold];
-    const w=s.id?await dlApi('window',{id:s.id,key:fpWindowKey()}):selected;
+    const w=s.id?await fpQuery('window',{id:s.id,key:fpWindowKey()}):selected;
     if(dl.serial!==serial) return;
     fp.w=w;
     w.rule=selected.rule;
     const from=day(w.curve[0][0]*1000), to=day(w.curve.at(-1)[0]*1000-1);
     $('#fpDates').textContent=`${from} – ${to} UTC · ${fpName(w.rule)}`;
-    if(fp.tab==='rules') panel.innerHTML=fpRules(s,w);
+    if(fp.tab==='rules') panel.innerHTML=nightConfig(s.config)?nightStats(s):fpRules(s,w);
+    if(fp.tab==='explore') nightExplorer(s);
     if(fp.tab==='summary'){
       panel.innerHTML=fpSummary(s,w);
       fpDraw(w);
@@ -136,8 +138,8 @@ function fpSummary(s,w){
   const cost=totals.reduce((n,r)=>n+r.metrics.costs,0)*10000/3;
   const failedByFold=[0,1,2,null].map(k=>[k==null?'Conjunto':'Corte '+(k+1),failed.filter(r=>r[0]===k).map(r=>fpWhy[r[2]]).join(' · ')||'Cumple']);
   return `<section class="panel dl-card" id="fpVerdict">
-    <div class="between wrap"><h2>${title}</h2>${tag(s.config.source==='asd02'?'Simulación histórica':'Datos ficticios')}</div>
-    <p>${comment}</p>
+    <div class="between wrap"><h2>${title}</h2>${tag(s.config.source==='asd02'||nightReal(s.config)?'Simulación histórica':'Datos ficticios')}</div>
+    <p>${comment}</p>${nightConfig(s.config)?nightFinding(s):''}
     <div class="fp-band">${metric('Neto medio',signed(mean.net*10000),'USDT por corte',signClass(mean.net))}
       ${metric('Costo de operar',num(cost),'USDT por corte')}
       ${metric('Frente a la referencia',signed(mean.excess*10000),'USDT por corte',outcome==='cash'?'':signClass(mean.excess))}
@@ -160,9 +162,10 @@ function fpSummary(s,w){
     ['Corte','Elección','Cierres','Bruto','Costos','Financiación','Neto','Adverso','Referencia','Caída'],
     totals.map(({rule,metrics:a},i)=>[i+1,rule?'Regla '+rule.number:'Efectivo',a.count,signed(10000*a.gross),num(10000*a.costs),
       signed(a.funding),signed(10000*a.net),signed(10000*a.adverse),signed(10000*a.reference),pc(a.drawdown)])),tag('USDT'))}</div>
-  ${dlCard('¿Qué falta para confiar?',fpFacts(failedByFold)+`<p>En la calibración previa con 48 ejercicios de ruido, 7 tuvieron algún corte favorable. Ninguno pasó el criterio completo. La muestra sintética es pequeña y usa un calendario reducido.</p>`)}
+  ${dlCard('¿Qué falta para confiar?',fpFacts(failedByFold)+(nightConfig(s.config)?nightEvidence(s):`<p>En la calibración previa con 48 ejercicios de ruido, 7 tuvieron algún corte favorable. Ninguno pasó el criterio completo. La muestra sintética es pequeña y usa un calendario reducido.</p>`))}
   ${fpEconomics(w)}
-  ${s.id?dlCard('Consumo acumulado',dlUsage(s),tag(dl.profiles[s.budget.profile])):''}`;
+  ${nightConfig(s.config)?nightComparison(w):''}
+  ${s.id?dlCard('Consumo acumulado',nightConfig(s.config)?nightUsage(s):dlUsage(s),tag(dl.profiles[s.budget.profile])):''}`;
 }
 function fpDraw(w){
   const drop=fp.axis==='drop', value=row=>drop?-row[2]*100:row[1], fmt=v=>drop?num(v,2)+' %':num(v,0);
@@ -190,7 +193,7 @@ function fpEconomics(w){
   const limits=v=>v.map(x=>signed(x*10000,3)).join(' a ')+' pb';
   return dlCard('Alternativas para el mismo corte',`
     ${fpTable('Comparación en USDT',['Procedimiento','Cierres','Bruto','Costos','Financiación','Neto','Adverso','Caída','Exposición','Rotación'],rows)}
-    <p>Importes en USDT. El efectivo mantiene los 10.000 iniciales. La referencia usa la última hora y la pasiva abre hasta un 10 % por contrato. La exposición es la media bruta y la rotación suma ambos lados sobre capital inicial.</p>
+    <p>Importes en USDT. El efectivo mantiene los 10.000 iniciales. La referencia usa la última hora y la pasiva ${nightConfig(fp.report.config)?'toma posiciones largas con tope conjunto de 0,50×':'abre hasta un 10 % por contrato'}. La exposición es la media bruta y la rotación suma ambos lados sobre capital inicial.</p>
     <details ${advanced()?'open':''}><summary>Costos, riesgo e incertidumbre</summary><div class="stack">
     <div class="fp-pair">${fpFacts([['Días con cierres',m.days],['Operaciones positivas',m.count?pc(m.win_rate):'No aplica'],
       ['Ganancia media · USDT',fpAmounts(m.avg_win)],['Pérdida media · USDT',fpAmounts(m.avg_loss)],
@@ -202,7 +205,7 @@ function fpEconomics(w){
       [name,(a.base_risk??a.risk)?'Sí':'No',b.risk?'Sí':'No',proxy(a)]))}
     <p>Las marcas aproximadas se desplazan ±10 pb. El soporte mide el costo máximo que absorberían el bruto y la financiación sobre el nominal de entrada. Si es negativo, ni operar gratis alcanzaría.</p>
     ${fpFacts([['Neto diario medio · 90 %',limits(w.intervals.net)],['Exceso diario medio · 90 %',limits(w.intervals.excess)]])}
-    <small>399 remuestreos de bloques de dos días. Intervalos para la elección ya hecha. No incluyen la incertidumbre de buscar entre 16 reglas. Sin reconstrucción de colas de órdenes, liquidaciones ni mínimos históricos.</small></div></details>`);
+    <small>399 remuestreos de bloques de dos días. Intervalos para la elección ya hecha. No incluyen la incertidumbre de buscar entre ${nightConfig(fp.report.config)?'5.600 configuraciones posibles':'16 reglas'}. Sin reconstrucción de colas de órdenes, liquidaciones ni mínimos históricos.</small></div></details>`);
 }
 
 function fpRules(s,w){

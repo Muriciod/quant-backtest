@@ -13,6 +13,12 @@ Si ya tenés la carpeta del proyecto, podés abrir directamente `dist\QuantTermi
 
 ## Investigar en Discovery Lab
 
+### Investigación nocturna en 0.29.0
+
+Abrí **Discovery Lab → Futuros perpetuos → Investigación nocturna**. Para practicar, elegí **Demostración ficticia → Prueba · 15 min**. Para la primaria ASD-03 elegí **Investigación con históricos → Nocturno · 8 h**, esperá los 360 registros verificados y pulsá **Iniciar investigación** una vez. La computadora debe permanecer encendida y sin suspensión. Elegí **Cerrar ventana y seguir** para dejar el investigador trabajando sin interfaz.
+
+Al volver, usá **Ver informe** o **Historial nocturno**. Consultá la [guía de investigación nocturna](guia-investigacion-nocturna.md) para conocer los controles de recuperación, los límites de recursos, la réplica y cómo compartir un resumen sin divulgar tus diarios.
+
 ### Futuros perpetuos en 0.28.0
 
 Abrí **Discovery Lab → Futuros perpetuos**. Todo funciona en esta PC y ninguna orden sale de la simulación. Un perpetuo sigue el precio de una moneda sin fecha de vencimiento. Ir largo apuesta a que suba e ir corto, a que baje. La financiación es un pago entre ambos lados del contrato.

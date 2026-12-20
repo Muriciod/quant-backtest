@@ -52,7 +52,7 @@ def _check(log, hw):
     meta = log.meta
     spec, rules, engine, protocol = _contract(meta["config"])
     limits = meta["budget"]
-    versions = (contract.VERSION,) if contract.applies(spec) else ("0.27.0", __version__)
+    versions = (contract.VERSION,) if contract.applies(spec) else ("0.27.0", "0.28.0", __version__)
     if (meta["version"] not in versions or meta["engine"] != engine or meta["protocol"] != protocol
             or meta["signature"] != digest(spec) or rules(spec) != meta["grid"]
             or limits["profile"] not in PROFILES):

@@ -114,7 +114,37 @@ def test_another_profile_cannot_reserve_a_new_primary(tmp_path,monkeypatch):
     for app in (first_app,second_app):
         with pytest.raises(ValueError):
             app.request("start",params)
+    with pytest.raises(ValueError,match="Primaria reservada"):
+        second_app.request("check",params)
     assert launched==[one["id"]] and not second_app.history()
+
+
+def test_power_cut_before_primary_reservation_recovers_only_the_untouched_journal(tmp_path,monkeypatch):
+    hw = dict(physical=8,logical=16,ram=32000,available=14000,free=24000)
+    monkeypatch.setattr(runtime,"hardware",lambda root:hw)
+    monkeypatch.setattr(data,"approved",lambda:{})
+    monkeypatch.setattr(data,"preflight",lambda:dict(months=360))
+    launches = []
+    monkeypatch.setattr(runtime,"launch",lambda sid,token:launches.append(sid))
+    app = runtime.Night(tmp_path/"profile")
+    app.shared = tmp_path/"guard"
+    config,budget = {"source":"asd03"},dict(preset="night",profile="balanced")
+    record = runtime.create(app.root,config,hw,budget)
+    assert len(record.events)==1 and not app.shared.exists()
+    with runtime.sqlite3.connect(record.path) as db:
+        db.execute("DROP TABLE commands")  # Corte después de registrar la receta.
+    db.close()
+    with pytest.raises(ValueError,match="Primaria reservada"):
+        app.request("start",dict(config=config,budget=budget))
+    assert app.request("resume",dict(id=record.id))["state"]=="queued"
+    marker = app.shared/"primary.ref"
+    assert marker.read_text()==record.id and launches==[record.id]
+    record = runtime.Journal.load(app.root,record.id)
+    record.append("interrupted",usage=dict(seconds=4,cpu=3,peak=50,ram=0))
+    marker.unlink()
+    with pytest.raises(ValueError,match="Primaria reservada"):
+        app.request("resume",dict(id=record.id))
+    assert launches==[record.id]
 
 
 def test_inventory_recounts_all_symbols_and_binds_months_to_panel():

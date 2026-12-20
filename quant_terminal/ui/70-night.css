@@ -1,0 +1,50 @@
+.night-entry,.night-meta,.night-result { display:flex; align-items:center; gap:var(--dg); flex-wrap:wrap; }
+.night-entry { padding:var(--dp); border-color:color-mix(in srgb,var(--teal) 45%,var(--line)); }
+.night-entry>div:nth-child(2) { flex:1 1 280px; }
+.night-entry p { margin-top:5px; }
+.night-glyph { display:grid; place-items:center; width:44px; height:44px; background:var(--teal-deep); color:var(--teal); border-radius:10px; }
+.night-meta { justify-content:space-between; padding-block:4px; color:var(--body); }
+.night-meta b { color:var(--ink); }
+.night-result { gap:4px 14px; padding-block:10px; color:var(--body); border-block:1px solid var(--line); }
+.night-result b,.dl-badge.queued,#nightBadge .btn { color:var(--teal); }
+#nightBadge .btn { padding:6px; }
+#nightBadge .btn:hover { background:var(--teal-deep); }
+#nightSetup .seg,#nightReport .seg { flex-wrap:wrap; }
+#nightSetup .night-source button { flex:1 1 180px; min-height:37px; }
+#nightSetup .night-source [aria-pressed=true] { color:var(--teal); }
+#nightSetup .dl-facts,#nightRun .dl-facts { gap:9px; }
+#nightSetup .dl-facts b { text-align:right; }
+#nightResources { position:static; }
+#nightResources .seg button { flex:1 1 100px; min-height:34px; white-space:normal; }
+.night-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.night-steps>div { display:grid; gap:4px; padding-top:8px; border-top:3px solid var(--blue); }
+.night-steps>div:nth-child(2) { border-color:var(--teal); }
+.night-steps>div:last-child { border-color:var(--amber); }
+.night-steps b { font-size:.94rem; }
+.night-path code { overflow-wrap:anywhere; font-size:.88rem; }
+#nightResources .loading { min-height:120px; padding:20px 0; }
+#nightStart,.night-close .btn { min-height:42px; }
+.night-close .danger { margin-top:4px; }
+#nightHistory small { display:block; }
+#nightProgress { width:100%; height:11px; }
+#nightRun .fp-band strong { font-size:clamp(1.18rem,1.5vw,1.64rem); }
+#nightPhase h2 { font-size:1.04rem; }
+#nightReport .dl-tabs { gap:10px; }
+#nightReport .dl-facts b { overflow-wrap:anywhere; }
+.night-detail { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.night-pager { padding-top:14px; }
+.night-bars { display:grid; gap:12px; }
+.night-bars>div { display:grid; align-items:center; grid-template-columns:minmax(105px,10rem) 1fr 3rem; gap:10px; }
+.night-bars span { font-size:.91rem; color:var(--body); }
+.night-bars progress { width:100%; height:12px; }
+.night-bars b { text-align:right; }
+@media (max-width:1120px) {
+  #nightBadge .btn span { display:none; }
+  #nightResources .seg button { flex:1 1 120px; }
+}
+@media (max-width:980px) {
+  #nightSetup.dl-layout,#nightRun .dl-layout { grid-template-columns:minmax(0,1fr); }
+  #nightSetup .night-source { width:100%; }
+  #nightSetup .night-steps { grid-template-columns:1fr; }
+  #nightSetup .night-steps>div { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; }
+}

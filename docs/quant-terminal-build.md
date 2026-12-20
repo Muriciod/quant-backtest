@@ -1,4 +1,4 @@
-# Compilar Quant Terminal 0.28.0 para Windows
+# Compilar Quant Terminal 0.29.0 para Windows
 
 Si ya tenés el ejecutable, seguí la [guía de uso](quant-terminal-user-guide.md). Esta página está destinada a quien quiera reconstruirlo desde el código.
 
@@ -34,16 +34,16 @@ py -3.11 -m venv build\desktop
 Versiones fijadas en [requirements-build.txt](../quant_terminal/requirements-build.txt). El proceso prepara la biblioteca offline y los avisos en `build\terminal-assets`, valida versiones, aplica [QuantTerminal.spec](../quant_terminal/QuantTerminal.spec), comprueba recursos críticos y archivos prohibidos y crea las siguientes salidas.
 
 - `dist\QuantTerminal\QuantTerminal.exe` y sus dependencias.
-- `dist\QuantTerminal-0.28.0-windows-x64.zip` con la carpeta completa.
-- `dist\QuantTerminal-0.28.0-windows-x64.zip.sha256` para comprobar el ZIP concreto.
+- `dist\QuantTerminal-0.29.0-windows-x64.zip` con la carpeta completa.
+- `dist\QuantTerminal-0.29.0-windows-x64.zip.sha256` para comprobar el ZIP concreto.
 
 Una compilación conserva las salidas anteriores. Si ya existen, usá por ejemplo `.\build\desktop\Scripts\python.exe -m quant_terminal.build --dist build\segunda-entrega`. Extraé el ZIP nuevo antes de probarlo. La detección automática del proyecto busca junto al ejecutable y hasta dos directorios superiores. Fuera de esa ubicación elegí **Datos → Localizar carpetas**. Las marcas de tiempo de Windows y del ZIP pueden cambiar el hash entre compilaciones.
 
 Para contrastar el ZIP local con su archivo de control, compará las dos cadenas hexadecimales.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\dist\QuantTerminal-0.28.0-windows-x64.zip
-Get-Content -LiteralPath .\dist\QuantTerminal-0.28.0-windows-x64.zip.sha256
+Get-FileHash -Algorithm SHA256 -LiteralPath .\dist\QuantTerminal-0.29.0-windows-x64.zip
+Get-Content -LiteralPath .\dist\QuantTerminal-0.29.0-windows-x64.zip.sha256
 ```
 
 La marca original está en [mark.svg](../quant_terminal/ui/mark.svg). El archivo `icon.ico` de varias resoluciones ya está versionado. Para regenerarlo opcionalmente, instalá `Pillow==13.0.0` en el entorno de pruebas y ejecutá `.\.venv\Scripts\python.exe -m quant_terminal.make_icon`. La aplicación distribuida no usa Pillow.
@@ -61,6 +61,19 @@ py -3.11 -m venv .venv
 ```
 
 ### Discovery Lab
+
+Desde 0.29.0 se incluyen también la [receta ASD-03](../quant_terminal/discovery/adaptive/recipe.json) y la [habilitación publicada](../results/discovery-0.29.0/eligibility.json), verificadas por SHA-256. El mismo EXE sirve para la ventana, el coordinador local y el arranque de los procesos de cálculo. No se instalan servicios. Conservá la carpeta completa hasta que el coordinador haya cerrado. La [guía nocturna](guia-investigacion-nocturna.md) explica dónde se guarda cada diario y cómo salir.
+
+Para verificar el ejecutable en un perfil nuevo, elegí etiquetas de QA sin uso previo. La primera orden comprueba el manifiesto local sin iniciar una campaña. Las otras dos usan exclusivamente un ejercicio ficticio y revisan su informe. Las capturas opcionales quedan fuera del proyecto. Ver [validación técnica](validacion-tecnica-0.29.0.md).
+
+```powershell
+$exe = ".\dist\QuantTerminal\QuantTerminal.exe"
+.\.venv\Scripts\python.exe -m qa.night local-01 verify --exe $exe
+.\.venv\Scripts\python.exe -m qa.night local-02 finish --profile intensive --exe $exe
+.\.venv\Scripts\python.exe -m qa.night local-02 report --matrix --exe $exe
+```
+
+### Compatibilidad con los recorridos anteriores
 
 Para 0.28.0 se incluye la receta registrada de perpetuos y el [informe agregado de ASD-02](../results/discovery-0.28.0/summary.json). La compilación compara ambos SHA-256 con los valores esperados. El ZIP permite nuevos ejercicios ficticios, consulta local y, solo si el usuario lo pide y conserva los originales íntegros fuera del proyecto, la reproducción fija. No contiene el adquirente de históricos, los archivos de mercado ni los diarios de la campaña. La ubicación fija para la reproducción se explica en la [guía de uso](quant-terminal-user-guide.md).
 

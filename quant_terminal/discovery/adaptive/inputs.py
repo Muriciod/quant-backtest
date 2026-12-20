@@ -9,13 +9,11 @@ from ..futures import sources
 from ..futures.contract import HISTORY
 from ..futures.panel import validate
 from . import panel
-from .contract import ASSETS, GRID, PROTOCOL, RECIPE, RECIPE_SHA, first, read_recipe
+from .contract import ASSETS, ELIGIBILITY_SHA, GRID, PREFLIGHT, PROTOCOL, RECIPE, RECIPE_SHA, first, read_recipe
 
 SYNTHETIC = "7a5360e303b9247816e7a7ae462aa4b85309a0dd"
 CALIBRATION_SHA = "497d01f6c006e87b7ec4349efe40c2c1e36fa3c867838ed8ee939e1360a99dcc"
 ELIGIBILITY = Path(__file__).resolve().parents[3]/"results"/"discovery-0.29.0"/"eligibility.json"
-ELIGIBILITY_SHA = ""
-PREFLIGHT = ""
 HOURS = RECIPE["input"]["bars"]
 BLOCKED = "Falta la habilitación publicada de ASD-03 o cambió su contenido. Verificá la distribución."
 

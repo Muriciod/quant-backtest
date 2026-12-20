@@ -30,6 +30,8 @@ Se exige publicar y verificar en orden registro y límites, dictamen sintético 
 
 Otra receta, familia, parámetro fuera de rango, calendario o ampliación histórica necesita autorización y registro prospectivos. Se mantienen las restricciones de las campañas archivadas, las exclusiones de 2025 y de todos los años reales ajenos a este intervalo, OI, L2, archivos mixtos y ejecución financiera. La fase C permanece cerrada aun si el resultado pareciere favorable.
 
+El [dictamen sintético](validacion-asd-03.md) y la [comprobación de originales](preflight-asd-03.md) habilitaron únicamente la exploración de 1 h y 4 h. Se completó el plan de 18 campañas ficticias. Dos réplicas por escenario son insuficientes para acotar la tasa de falsos candidatos al nivel exigido. La disponibilidad técnica de las entradas no consume el inicio de la primaria ni equivale a una evaluación económica.
+
 ## Puertas en orden
 
 1. **Pregunta y novedad.** Registrar ID, familia, autor, fecha UTC, predicción direccional, mecanismo, contraparte económica, rival y resultado que la refutaría. Comparar por escrito con el catálogo de intentos, incluidas variantes descartadas antes de programar. Si solo cambia signo, umbral, activo, régimen, salida o horizonte tras observar resultados, marcarla como variante dependiente. No promoverla como descubrimiento independiente.

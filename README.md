@@ -2,6 +2,14 @@
 
 Quant Backtest es mi laboratorio para investigar estrategias de criptomonedas. Su motor de Python prueba reglas de compra y venta con datos históricos de precio y volumen. En cada momento usa la información que ya estaba disponible, simula los costos de operar y genera reportes que permiten repetir y revisar cada prueba.
 
+## Quant Terminal 0.29.0
+
+Abrí `dist\QuantTerminal\QuantTerminal.exe` y elegí **Discovery Lab → Futuros perpetuos → Investigación nocturna → Investigación con históricos**. Esperá la verificación local de los 360 registros mensuales. Seleccioná **Nocturno · 8 h → Iniciar investigación**. Podés elegir **Cerrar ventana y seguir**. Dejá el equipo encendido y sin suspensión. El cálculo es local y termina antes si completa el plan.
+
+**ASD-03 está lista para que el titular inicie la primaria.** No se calcularon nuevos retornos históricos. El plan reparte 720 ensayos entre tres cortes, cinco familias y dos frecuencias. Se verificaron el procedimiento con precios ficticios y los originales de desarrollo de 2021–2022. La calibración es inconclusa y la confirmación sigue cerrada.
+
+[Guía nocturna](docs/guia-investigacion-nocturna.md) · [Informe de 0.29.0](docs/informe-0.29.0.md) · [Protocolo](docs/protocolo-asd-03.md) · [Evidencias](results/discovery-0.29.0/README.md)
+
 ## Quant Terminal 0.28.0
 
 Abrí `dist\QuantTerminal\QuantTerminal.exe` y elegí **Discovery Lab → Futuros perpetuos**. Podés ensayar reglas con datos ficticios, leer el informe sin descargar precios o reproducir exactamente el estudio registrado si tenés sus originales locales. El cálculo usa una cuenta virtual compartida de 10.000 USDT. Podés minimizar la ventana y reanudar desde el historial.
@@ -32,4 +40,4 @@ python -m venv .venv
 
 ## Qué tengo proyectado
 
-Quiero verificar la aplicación en más equipos Windows y mejorar la medición de falsos descubrimientos con experimentos sintéticos. En históricos solo se permiten reproducciones exactas de [ASD-01](docs/protocolo-asd-01.md) y [ASD-02](docs/protocolo-asd-02.md). Se mantiene la pausa de las demás líneas, la reserva de todo 2025 y el bloqueo de operaciones reales. [Hoja de ruta](ROADMAP.md) · [Documentación técnica y reproducción de estudios](TECHNICAL_GUIDE.md)
+Quiero verificar la aplicación en más equipos Windows y mejorar la medición de falsos descubrimientos con experimentos sintéticos. En históricos se admiten la primaria de [ASD-03](docs/protocolo-asd-03.md) y las reproducciones autorizadas de esa receta, [ASD-01](docs/protocolo-asd-01.md) y [ASD-02](docs/protocolo-asd-02.md). Se mantiene la pausa de las demás líneas, la reserva de todo 2025 y el bloqueo de operaciones reales. [Hoja de ruta](ROADMAP.md) · [Documentación técnica y reproducción de estudios](TECHNICAL_GUIDE.md)

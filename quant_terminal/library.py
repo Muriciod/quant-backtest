@@ -37,8 +37,9 @@ PAUSES = {
     "MON-01": "Para saber si una noticia sorprendió al mercado, necesitamos conocer qué se esperaba justo antes del anuncio. Faltaba ese registro.",
 }
 
-# Solo documentos publicados hasta 0.24.0 y la guía local. No empaquetar notas nuevas de docs/.
+# Solo documentos publicados hasta 0.24.0 y guías locales revisadas.
 ANNEXES = {
+    "guia-investigacion-nocturna",
     "aclaraciones-0.15.0", "activos-0.12.0", "addenda-carry-0.13.0", "almacenamiento-0.20.0",
     "calidad-0.15.0", "calidad-temporal-0.20.0", "continuidad-0.20.0", "datos-0.7.0",
     "economia-0.21.0", "factibilidad-0.22.0", "feasibility-0.24.0", "mercados-0.8.0",

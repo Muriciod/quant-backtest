@@ -15,7 +15,8 @@ def test_no_campaign_data_in_package(tmp_path, name):
         build.check_bundle(tmp_path)
 
 
-def test_package_requires_discovery_and_native_extensions(tmp_path, monkeypatch):
+def test_package_requires_discovery_and_native_extensions(tmp_path_factory, monkeypatch):
+    tmp_path = tmp_path_factory.mktemp("bundle")
     monkeypatch.setattr(build, "check_bundle", lambda bundle: None)
     root = tmp_path / "QuantTerminal" / "_internal"
     files = ["_sqlite3.pyd", "sqlite3.dll", "quant_terminal/ui/50-agent.js"]
@@ -24,15 +25,20 @@ def test_package_requires_discovery_and_native_extensions(tmp_path, monkeypatch)
         path = root/name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(b"QA")
-    for binary in ["sklearn/tree/_tree", "scipy/linalg/_fblas"]:
+    for binary in ["sklearn/tree/_tree", "scipy/linalg/_fblas", "sklearn/ensemble/_hist_gradient_boosting/_predictor"]:
         with pytest.raises(ValueError, match=Path(binary).name):
             build.package(tmp_path)
         path = root / f"{binary}.cp311-win_amd64.pyd"
         path.parent.mkdir(parents=True)
         path.write_bytes(b"QA")
+    with pytest.raises(ValueError, match="night"):
+        build.package(tmp_path)
+    for source in (build.HERE/"ui").glob("7*-night*"):
+        (root/source.relative_to(build.ROOT)).write_bytes(b"QA")
     build.package(tmp_path)
     with ZipFile(next(tmp_path.glob("*.zip"))) as z:
-        assert "Discovery Lab" in z.read("QuantTerminal/LEEME.txt").decode("utf8")
+        readme = z.read("QuantTerminal/LEEME.txt").decode("utf8")
+        assert "Discovery Lab" in readme and "Investigación nocturna" in readme
 
 
 @pytest.mark.parametrize("name", ["QuantTerminal/../otro.exe", "otra.exe", "QuantTerminal/./otro.exe",

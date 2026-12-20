@@ -165,6 +165,12 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 - [ASD-02](results/discovery-0.28.0/README.md) cerrada. Las 48 combinaciones de regla y corte tuvieron puntuación negativa. Tres exteriores en efectivo y cero candidatos. La réplica coincidió. No ampliar la búsqueda a partir de esos resultados ni presentar el ahorro relativo como rentabilidad.
 - Próximo paso propuesto para un encargo separado, registrar y dimensionar una calibración sintética de la decisión completa con ventanas de duración histórica. Mantener cerrada C y conservar las reservas. La [factibilidad de scalping](docs/factibilidad-scalping-0.28.0.md) sigue sin evidencia de ejecución.
 
+## 0.29.0 · Adaptive Alpha Discovery
+
+- [Investigación nocturna](docs/guia-investigacion-nocturna.md) en Windows. Búsqueda por lotes adaptativos, riesgo monetario compartido, salidas temporales o por barreras, diario recuperable y revisión offline de decisiones y gastos.
+- [ASD-03](docs/informe-0.29.0.md) habilitada para exploración A/B en 1 h y 4 h. Primaria histórica **pendiente de inicio por el titular**. Conservar sus tres elecciones, incluso efectivo, rechazos y errores. Si se reproduce, comparar los diarios por clave sin elegir por rendimiento.
+- [Calibración](docs/validacion-asd-03.md) de 18 campañas completas con cinco activos ficticios. La precisión es insuficiente para confirmar. Para estudiar tasas bajas de error hará falta registrar más réplicas y capacidad de cálculo. Para frecuencias subhorarias faltan datos de ejecución. Mantener C y todo 2025 cerrados.
+
 ## Criterios para investigaciones posteriores
 
 - Para una hipótesis independiente, registrar primero el mecanismo, el calendario, la incertidumbre, los costos y la regla de decisión. El signo inverso de CSM-01 y los regímenes que rindieron mejor ya se observaron y no son pruebas independientes.

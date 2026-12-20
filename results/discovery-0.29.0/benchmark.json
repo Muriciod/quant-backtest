@@ -1,0 +1,303 @@
+{
+  "version": "0.29.0",
+  "recipe": "95130b62c42582fd52d85920eacdd96ff1daeaaade9e4dd0177b34861751ac1d",
+  "protocol": "904f348797bddf26bc9f17c79f080faabae65c44",
+  "config": {
+    "design": "mirror",
+    "scenario": "positive",
+    "seed": 2903,
+    "source": "fictitious"
+  },
+  "counts": {
+    "inside": 2018,
+    "base": 2021,
+    "adverse": 2021,
+    "controls": 48,
+    "diagnostic": 6,
+    "proposals": 720,
+    "duplicates": 0,
+    "invalid": 0,
+    "batches": 15,
+    "attempts": 735
+  },
+  "unique": 648,
+  "evaluated": 720,
+  "pruned": 71,
+  "fits": 1893,
+  "predictions": 5753790,
+  "operations": 1008147,
+  "simulations": 4096,
+  "favorable": 3,
+  "result_hash": "a2d550660f5f0eb3841c70811993e81040685698ec7b942f8cab02759d38d6a6",
+  "errors": 0,
+  "abandoned": 0,
+  "usage": {
+    "cpu": 1088.765625,
+    "seconds": 365.953,
+    "peak": 2767.082031
+  },
+  "workers": 4,
+  "threads": 1,
+  "hardware": {
+    "available": 13252,
+    "free": 60894,
+    "logical": 16,
+    "physical": 8,
+    "ram": 32690
+  },
+  "at_open": "2026-12-20T09:49:42.333038+00:00",
+  "at_close": "2026-12-20T09:55:48.905750+00:00",
+  "fingerprints": 753,
+  "stats": {
+    "reasons": {
+      "count": 26,
+      "days": 22,
+      "excess": 95,
+      "outscored": 551,
+      "risk": 48,
+      "concentration": 14,
+      "score": 59,
+      "net": 9
+    },
+    "first": {
+      "count": 25,
+      "excess": 36,
+      "outscored": 551,
+      "risk": 48,
+      "concentration": 5,
+      "score": 52
+    },
+    "funnel": [
+      720,
+      649,
+      554,
+      3
+    ],
+    "families": {
+      "continuation": 115,
+      "reversion": 277,
+      "expansion": 66,
+      "basis": 185,
+      "context": 77
+    },
+    "clocks": {
+      "1": 536,
+      "4": 184
+    },
+    "exits": {
+      "time": 371,
+      "atr": 349
+    },
+    "positive": 650,
+    "gross_positive": 655
+  },
+  "models": {
+    "boost": 186,
+    "ridge": 212,
+    "hist": 246,
+    "rule": 76
+  },
+  "stages": [
+    {
+      "stage": "data_and_boot",
+      "active_s": 3.313,
+      "cpu_s": 3.6875
+    },
+    {
+      "stage": "inner_with_controls_1",
+      "active_s": 93.812,
+      "cpu_s": 308.296875
+    },
+    {
+      "stage": "selection_controls_external_1",
+      "active_s": 6.219,
+      "cpu_s": 5.953125
+    },
+    {
+      "stage": "inner_with_controls_2",
+      "active_s": 102.484,
+      "cpu_s": 349.546875
+    },
+    {
+      "stage": "selection_controls_external_2",
+      "active_s": 6.953,
+      "cpu_s": 6.828125
+    },
+    {
+      "stage": "inner_with_controls_3",
+      "active_s": 116.36,
+      "cpu_s": 377.96875
+    },
+    {
+      "stage": "selection_controls_external_3",
+      "active_s": 7.515,
+      "cpu_s": 7.484375
+    },
+    {
+      "stage": "verify_and_close",
+      "active_s": 29.297,
+      "cpu_s": 29
+    }
+  ],
+  "cuts": [
+    {
+      "cut": 1,
+      "planned": 240,
+      "evaluated": 240,
+      "pruned": 27,
+      "eligible": 188,
+      "fits": 627,
+      "selection": 1599,
+      "external": {
+        "gross_usdt": "102717.34478723945119117891733",
+        "fees_usdt": "7437.575282118714338664390218143267",
+        "spread_usdt": "1487.517110770638612521901867207",
+        "slippage_usdt": "1487.517110770638612521901867207",
+        "funding_usdt": "11.757036239165323432008118167",
+        "net_usdt": "92316.4923198186249509027314956098",
+        "capital_end_usdt": "102316.4923198186249509027314956098",
+        "drawdown": 0.012698092352386125,
+        "max_exposure": 0.7610858700603047,
+        "count": 1741,
+        "reference_net_usdt": "11959.29037310117849455279907876413",
+        "passive_net_usdt": "1334.19881133413779211426236184559",
+        "adverse_net_usdt": "80308.52194742281442920358564532197"
+      }
+    },
+    {
+      "cut": 2,
+      "planned": 240,
+      "evaluated": 240,
+      "pruned": 20,
+      "eligible": 186,
+      "fits": 635,
+      "selection": 3911,
+      "external": {
+        "gross_usdt": "86051.3913039382287434370738",
+        "fees_usdt": "7516.11781258680465512431984839262",
+        "spread_usdt": "1503.22528354518700978943883842",
+        "slippage_usdt": "1503.22528354518700978943883842",
+        "funding_usdt": "248.77620770851859538327372282",
+        "net_usdt": "75777.59913196956866411714999758738",
+        "capital_end_usdt": "85777.59913196956866411714999758738",
+        "drawdown": 0.019137321656794447,
+        "max_exposure": 0.7790906651995838,
+        "count": 1830,
+        "reference_net_usdt": "11204.20118545619855302980864583052",
+        "passive_net_usdt": "-62.58223463417876305449720598147",
+        "adverse_net_usdt": "63010.63107484776454706063112273877"
+      }
+    },
+    {
+      "cut": 3,
+      "planned": 240,
+      "evaluated": 240,
+      "pruned": 24,
+      "eligible": 180,
+      "fits": 628,
+      "selection": 1599,
+      "external": {
+        "gross_usdt": "100051.99355357870419123742054",
+        "fees_usdt": "7676.712500054296542153420907977946",
+        "spread_usdt": "1535.344501050730380004768006344",
+        "slippage_usdt": "1535.344501050730380004768006344",
+        "funding_usdt": "10.914587727991003207101184892",
+        "net_usdt": "89315.50663915093789228156480422603",
+        "capital_end_usdt": "99315.50663915093789228156480422603",
+        "drawdown": 0.010212914957817393,
+        "max_exposure": 0.7642015508665966,
+        "count": 1771,
+        "reference_net_usdt": "9188.42791365038272015020557332214",
+        "passive_net_usdt": "308.69401835239774012986662670046",
+        "adverse_net_usdt": "76600.98660839809356703423484565857"
+      }
+    }
+  ],
+  "journal_bytes": 681431040,
+  "candidate": true,
+  "audit": {
+    "counts": {
+      "control_trades": 33864,
+      "inner_accounts": 2018,
+      "inner_base": 1008147,
+      "adverse_trades": 1006849,
+      "external_accounts": 3,
+      "external_base": 5342
+    },
+    "fingerprints": 753,
+    "result_hash": "a2d550660f5f0eb3841c70811993e81040685698ec7b942f8cab02759d38d6a6",
+    "journal_bytes": 681431040,
+    "zip_bytes": 738803411
+  },
+  "zip_sha256": "c65e29eff45be66088a68b43254859770fcaa2fdd2fee115dfeaeb6364c2eae8",
+  "units": {
+    "peak": "MiB",
+    "seconds": "active seconds",
+    "cpu": "aggregate CPU seconds",
+    "drawdown": "fraction",
+    "max_exposure": "ratio",
+    "hardware_memory_and_disk": "MiB"
+  },
+  "scope": "Demostración ficticia con señal fuerte. Fuera de calibración. Primaria y réplica de mercado sin iniciar.",
+  "repetition": {
+    "zip_sha256": "62e4f5bd022db73c153beacc406c3bd12bdb44eb38570e8144b4f920370ae507",
+    "hardware": {
+      "available": 13479,
+      "free": 57754,
+      "logical": 16,
+      "physical": 8,
+      "ram": 32690
+    },
+    "at_open": "2026-12-20T10:16:13.857826+00:00",
+    "at_close": "2026-12-20T10:22:29.503580+00:00",
+    "journal_bytes": 681504768,
+    "usage": {
+      "cpu": 1096.4375,
+      "seconds": 375.047,
+      "peak": 2770.195312
+    },
+    "stages": [
+      {
+        "stage": "data_and_boot",
+        "active_s": 3.14,
+        "cpu_s": 3.5625
+      },
+      {
+        "stage": "inner_with_controls_1",
+        "active_s": 96.297,
+        "cpu_s": 310.328125
+      },
+      {
+        "stage": "selection_controls_external_1",
+        "active_s": 6.016,
+        "cpu_s": 6.015625
+      },
+      {
+        "stage": "inner_with_controls_2",
+        "active_s": 108.156,
+        "cpu_s": 350.25
+      },
+      {
+        "stage": "selection_controls_external_2",
+        "active_s": 7.016,
+        "cpu_s": 7.0625
+      },
+      {
+        "stage": "inner_with_controls_3",
+        "active_s": 117,
+        "cpu_s": 382.3125
+      },
+      {
+        "stage": "selection_controls_external_3",
+        "active_s": 7.594,
+        "cpu_s": 7.515625
+      },
+      {
+        "stage": "verify_and_close",
+        "active_s": 29.828,
+        "cpu_s": 29.390625
+      }
+    ],
+    "result_hash": "a2d550660f5f0eb3841c70811993e81040685698ec7b942f8cab02759d38d6a6"
+  }
+}

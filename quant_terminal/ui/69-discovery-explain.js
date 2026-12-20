@@ -2,7 +2,8 @@
 const fpVeto={efectivo:'No hubo una regla admisible. Se decidió conservar el capital antes de abrir el período.',
   empate:'El modelo no indicó una dirección.',margen:'Después del costo previsto, ninguna dirección supera el margen mínimo.',
   liquidez:'El volumen fue insuficiente.',riesgo:'El freno de riesgo bloqueó la entrada.',
-  ocupada:'El contrato ya tenía una posición.',capacidad:'No había capacidad libre para otra posición.'};
+  ocupada:'El contrato ya tenía una posición.',capacidad:'No había capacidad libre para otra posición.',
+  volatilidad:'La volatilidad observada era nula. No se autorizó tamaño.'};
 const fpTermsX={log1:'Variación logarítmica de 1 h',log6:'Variación logarítmica de 6 h',abs1:'Variación absoluta de 1 h',
   range:'Rango de la vela',rms24:'Volatilidad de 24 h',volume24:'Volumen relativo',basis:'Distancia a la marca'};
 async function fpDecisions(){
@@ -20,6 +21,7 @@ async function fpDecisions(){
   }
   const number=fp.inside;
   fp.inside=null;
+  if(nightConfig(s.config)) return nightDecisions(s,number);
   const initial=number?'i'+fp.fold+'-'+number:fpWindowKey();
   const available=Object.fromEntries([[fpWindowKey(),'Exterior · '+fpName(fp.w.rule)],
     ...s.grid.map(r=>['i'+fp.fold+'-'+r.number,'Interior · '+fpName(r)])]);
@@ -41,24 +43,24 @@ actions.fpExample=(b,v)=>{
   $$('[data-do=fpExample]').forEach(x=>x.setAttribute('aria-pressed',x===b));
   return fpRead(false);
 };
-async function fpList(offset){
+async function fpList(offset,initial){
   dlClear();
   const serial=dl.serial, key=$('#fpKey').value;
-  $('#fpPeriod').disabled=key===fpWindowKey();
+  $('#fpPeriod').disabled=key===fpWindowKey()||$('#fpPeriod').options.length===1;
   if($('#fpPeriod').disabled) $('#fpPeriod').value='0';
   fp.query={id:fp.report.id,key,period:Number($('#fpPeriod').value)};
   const pager=$('#fpPager');
   pager.innerHTML=loading('Leyendo decisiones…');
   $('#fpDecision').innerHTML='';
   try{
-    const {items,total}=await dlApi('decisions',{...fp.query,offset,asset:$('#fpAsset').value||null,kind:$('#fpKind').value});
+    const {items,total}=await fpQuery('decisions',{...fp.query,offset,asset:$('#fpAsset').value||null,kind:$('#fpKind').value});
     if(serial!==dl.serial) return;
     if(!items.length){
       pager.innerHTML=note('No hay decisiones con esos filtros. Probá con Todas o con un ensayo interior.','info');
       return;
     }
     const list=Object.fromEntries(items.map(x=>[x.index,`${x.asset} · ${when(x.signal*1000)}`]));
-    pager.innerHTML=fpField('Decisión observada','Pick',list,items[0].index)+
+    pager.innerHTML=fpField('Decisión observada','Pick',list,initial??items[0].index)+
       `<div class="row">${ibtn('Anteriores','fpPage','left',`data-value="${offset-40}" ${offset?'':'disabled'}`)}
       <span class="small">${offset+1}–${offset+items.length} de ${num(total,0)}</span>
       ${ibtn('Siguientes','fpPage','right',`data-value="${offset+40}" ${offset+40>=total?'disabled':''}`)}</div>`;
@@ -78,7 +80,7 @@ async function fpRead(reveal){
   host.innerHTML=loading('Leyendo el instante de decisión…');
   delete host.dataset.sample;
   try{
-    const d=example?await dlApi('example',{name:sample,reveal}):await dlApi('decision',{...fp.query,index:Number(sample),reveal});
+    const d=example?await dlApi('example',{name:sample,reveal}):await fpQuery('decision',{...fp.query,index:Number(sample),reveal});
     if(serial!==dl.serial) return;
     const inside=(example?d.key:fp.query.key).startsWith('i');
     const label=inside?'Selección interior':'Evaluación exterior';
@@ -86,7 +88,8 @@ async function fpRead(reveal){
     const f=d.estimate_bp;
     const estimate=fpFacts([['Movimiento bruto',fpBp(d.forecast_bp)],['Margen largo',fpBp(d.long_bp)],['Margen corto',fpBp(d.short_bp)],
       ['Mínimo exigido',fpBp(d.threshold)]]);
-    const features=Object.entries(d.features).map(([k,v])=>[fpTermsX[k],num(v,3)+(k==='volume24'?'×':' pb')]);
+    const adaptive=nightConfig(fp.report.config);
+    const features=adaptive?nightFeatures(d):Object.entries(d.features).map(([k,v])=>[fpTermsX[k],num(v,3)+(k==='volume24'?'×':' pb')]);
     const now=`<small>${label} · ${fpName(d.rule)} · ${when(d.signal*1000)}</small>`;
     const buttons=reveal?btn('Ocultar desenlace','fpHide','left'):btn('Revelar desenlace','fpReveal','arrow','primary','id="fpReveal"');
     const reason=fpVeto[d.veto]||'La entrada se intenta una hora más tarde, sujeta a posición, capacidad y riesgo.';
@@ -99,11 +102,11 @@ async function fpRead(reveal){
     </div>
     ${reveal?fpOutcome(d):''}
     ${dlCard('Información disponible al decidir',fpFacts([['Volumen de la vela · USDT',num(Number(d.quote))],...features])+
-      (d.rule?`<small>${dlParams(d.rule)} · Semilla ${fp.report.config.seed} · Versión ${esc(fp.report.version||'0.28.0')}</small>`:''),tag(label))}`;
+      (d.rule?`<small>${adaptive?nightParams(d.rule):dlParams(d.rule)} · Semilla ${fp.report.config.seed} · Versión ${esc(fp.report.version||'0.28.0')}</small>`:''),tag(label))}`;
     host.dataset.sample=sample;
     const rows=d.chart, marks=[{i:23,text:'Decisión',tone:'teal',level:0}];
     if(reveal){
-      const end=d.trade?23+(d.trade.exit-d.signal)/3600:28;
+      const end=adaptive?rows.length-1:d.trade?23+(d.trade.exit-d.signal)/3600:28;
       rows.length=end+1;
       rows[24][1]=Number(d.outcome.entry);
       rows[end][1]=Number(d.trade?.exit_ref??d.outcome.exit);
@@ -123,9 +126,9 @@ function fpOutcome(d){
     ['Cierre',esc(t.reason)],['Pagos de financiación',t.payments.length]])}
     ${fpFacts([['Bruto',fpAmounts(t.gross)],['Comisiones',signed(-Number(t.fees))],['Spread',signed(-Number(t.spread))],
       ['Deslizamiento',signed(-Number(t.slippage))],['Financiación',fpAmounts(t.funding)],['Neto',fpAmounts(t.net)]])}</div>`:
-    `<p>${fpVeto[d.veto]} El precio de referencia se movió ${fpBp(outcome.movement_bp)} en cuatro horas. La cuenta no tuvo una operación por esta decisión.</p>`;
+    `<p>${fpVeto[d.veto]} El precio de referencia se movió ${fpBp(outcome.movement_bp)} en ${outcome.hours||4} horas. La cuenta no tuvo una operación por esta decisión.</p>`;
   return `<div id="fpOutcome" tabindex="-1">${dlCard(t?'Resultado simulado · '+fpAmounts(t.net)+' USDT':'Sin operación',
-    detail+`<small>Aperturas de referencia · ${price(Number(outcome.entry))} → ${price(Number(t?.exit_ref??outcome.exit))} USDT. Los precios de ejecución ya incluyen spread y deslizamiento.</small>`,
+    detail+(t&&outcome.hours?nightTrade(d):'')+`<small>Precios de referencia · ${price(Number(outcome.entry))} → ${price(Number(t?.exit_ref??outcome.exit))} USDT. Los precios de ejecución ya incluyen spread y deslizamiento.</small>`,
     tag('Desenlace'))}</div>`;
 }
 
@@ -161,6 +164,6 @@ actions.fpApply=b=>pending(b,async()=>{
     if(!input.reportValidity()) return;
     settings[k]=input.valueAsNumber;
   }
-  const result=await dlApi('funded',{id:fp.report.id,key:fpWindowKey(),settings});
+  const result=await fpQuery('funded',{id:fp.report.id,key:fpWindowKey(),settings});
   if(serial===dl.serial) dlRestore(()=>fpFunding(result));
 });

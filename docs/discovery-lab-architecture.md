@@ -1,4 +1,19 @@
-# Arquitectura de Discovery Lab · 0.28.0
+# Arquitectura de Discovery Lab · 0.29.0
+
+## Investigación nocturna · 0.29.0
+
+El [contrato ASD-03](protocolo-asd-03.md) agrega `asd03` y `fictitious`. Las rutas de contado y del piloto de perpetuos conservan sus identificadores, contratos y diarios. La [interfaz](../quant_terminal/ui/70-night.js) envía solo parámetros validados al [puente local](../quant_terminal/service.py). El botón de inicio crea una reserva de primaria para el usuario de Windows y un diario privado por campaña. La demostración no consume esa reserva.
+
+| Paso | Responsabilidad |
+|---|---|
+| [Preparación](../quant_terminal/discovery/adaptive/inputs.py) | Comprueba receta, habilitación, procedencia, bytes, reloj y cobertura. El preflight no invoca el ajuste. Al iniciar se vuelven a leer y comprobar los mismos originales. La adquisición opcional no forma parte del ejecutable. |
+| [Ventana y control](../quant_terminal/discovery/adaptive/runtime.py) | `Night` mantiene historial y comandos de pausa o cancelación por token. El mismo ejecutable en modo `--night` obtiene el bloqueo SQLite exclusivo. Abrir otra ventana permite consultar progreso sin crear un segundo escritor. La ventana se puede cerrar mientras continúa ese proceso. |
+| [Coordinador](../quant_terminal/discovery/adaptive/runner.py) | Mide recursos del grupo, reconstruye el prefijo confirmado, carga las series y despacha trabajos a procesos de un hilo. Cada envío contiene el prefijo que termina en la frontera admitida, sin ruta al diario. Si pierde al coordinador, el trabajador sale. |
+| [Campaña](../quant_terminal/discovery/adaptive/campaign.py) | Orden fijo de lotes. Los interiores preceden a la elección y esta precede a los controles y al resultado del exterior. Los cierres parciales de ventanas tienen su propia huella. El orden de llegada se guarda y el estado del muestreo se reconstruye en orden canónico. |
+| [Buscador](../quant_terminal/discovery/adaptive/search.py) | Combina reglas tipadas de cinco familias. La selección solo acepta observaciones interiores del corte. La [cuenta](../quant_terminal/discovery/adaptive/economy.py) y su [reconstrucción](../quant_terminal/discovery/adaptive/audit.py) controlan el riesgo y los flujos por separado. |
+| [Salida](../quant_terminal/discovery/adaptive/report.py) | Un diario completo habilita inspección, replay, fondeo y exportación. Los ID descartados solo tienen evaluación interior. La réplica usa un diario y presupuesto propios y compara las huellas de propuestas, decisiones y trabajos con la primaria. |
+
+La [guía](guia-investigacion-nocturna.md) explica las acciones del titular. La [validación técnica](validacion-tecnica-0.29.0.md) registra los límites comprobados y las aproximaciones.
 
 ## Futuros perpetuos · 0.28.0
 

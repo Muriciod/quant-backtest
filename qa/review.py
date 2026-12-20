@@ -57,7 +57,8 @@ def inspect(p, label, folder):
     }""")
     if info["long"] or info["missing"] or info["clipped"] or any(d > 2 for _, _, _, d in info["canvases"]):
         print(label, info, flush=True)
-    p.screenshot(path=folder / (label + ".png"), animations="disabled", scale="css")
+    if folder is not None:
+        p.screenshot(path=folder / (label + ".png"), animations="disabled", scale="css")
     return info
 
 
