@@ -1,0 +1,116 @@
+{
+  "verdict": "apto",
+  "design": "history",
+  "phase": "A/B",
+  "version": "0.29.0",
+  "protocol": "904f348797bddf26bc9f17c79f080faabae65c44",
+  "recipe": "95130b62c42582fd52d85920eacdd96ff1daeaaade9e4dd0177b34861751ac1d",
+  "synthetic": "7a5360e303b9247816e7a7ae462aa4b85309a0dd",
+  "calibration": "497d01f6c006e87b7ec4349efe40c2c1e36fa3c867838ed8ee939e1360a99dcc",
+  "calendar": {
+    "start": "2021-01-01",
+    "outer": [
+      "2022-01-01",
+      "2022-05-01",
+      "2022-09-01",
+      "2023-01-01"
+    ],
+    "inner_days": 30
+  },
+  "enabled": [
+    "1h",
+    "4h"
+  ],
+  "feasibility_only": [
+    "15m",
+    "5m"
+  ],
+  "coverage": [
+    {
+      "symbol": "BTCUSDT",
+      "sha256": "f507221097919be8abb5e5151e0363592be97821902ee5158f37310b66796960",
+      "payments": 2190,
+      "proxy": 2190,
+      "delayed": 1456,
+      "contract_1h": 17520,
+      "mark_1h": 17520,
+      "vwap_1h_12": 17509,
+      "vwap_1h_24": 17497,
+      "contract_4h": 4380,
+      "mark_4h": 4380,
+      "vwap_4h_12": 4369,
+      "vwap_4h_24": 4357
+    },
+    {
+      "symbol": "ETHUSDT",
+      "sha256": "654e05bbb3c987e84267e026ef9cfa9d5a26c0f870707d89c1ec8e1597c35e36",
+      "payments": 2190,
+      "proxy": 2190,
+      "delayed": 1456,
+      "contract_1h": 17520,
+      "mark_1h": 17520,
+      "vwap_1h_12": 17509,
+      "vwap_1h_24": 17497,
+      "contract_4h": 4380,
+      "mark_4h": 4380,
+      "vwap_4h_12": 4369,
+      "vwap_4h_24": 4357
+    },
+    {
+      "symbol": "NEARUSDT",
+      "sha256": "3f3281768490fceecb1c14ae3a9f9f4ba850c68162d1b76f8ef26d9f6031c914",
+      "payments": 2190,
+      "proxy": 2190,
+      "delayed": 1456,
+      "contract_1h": 17520,
+      "mark_1h": 17520,
+      "vwap_1h_12": 17509,
+      "vwap_1h_24": 17497,
+      "contract_4h": 4380,
+      "mark_4h": 4380,
+      "vwap_4h_12": 4369,
+      "vwap_4h_24": 4357
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "sha256": "4f905dbaa9b219eb0465ac370ab12adcc074d92bb75ff84ecef4060a2365ab5c",
+      "payments": 2190,
+      "proxy": 2190,
+      "delayed": 1456,
+      "contract_1h": 17520,
+      "mark_1h": 17520,
+      "vwap_1h_12": 17509,
+      "vwap_1h_24": 17497,
+      "contract_4h": 4380,
+      "mark_4h": 4380,
+      "vwap_4h_12": 4369,
+      "vwap_4h_24": 4357
+    },
+    {
+      "symbol": "LINKUSDT",
+      "sha256": "eab38ac5e2dcbf80946a164c58b62fafb91441a4ea4208140df9e4e70ae3f277",
+      "payments": 2190,
+      "proxy": 2190,
+      "delayed": 1456,
+      "contract_1h": 17520,
+      "mark_1h": 17520,
+      "vwap_1h_12": 17509,
+      "vwap_1h_24": 17497,
+      "contract_4h": 4380,
+      "mark_4h": 4380,
+      "vwap_4h_12": 4369,
+      "vwap_4h_24": 4357
+    }
+  ],
+  "source_manifest": "results/discovery-0.28.0/manifest.json",
+  "source_sha256": "fdcaab24d16363ce8f20de4addc6c29253af55d64653afcb2edc5fd634700d56",
+  "provider": "Binance USD-M",
+  "months": 360,
+  "archives": 346,
+  "checksums": 346,
+  "rest": 134,
+  "bytes_without_checksums": 8863862,
+  "manifest_sha256": "1f8e264ebb2d8e5e1c1fffb8626ed476914a8f85fcf2cc91b879619812661833",
+  "coverage_sha256": "2d6e47c9700e705bdb7590ff598ac98b6f35799cef9aca7f048bf73c54ef1f0c",
+  "preflight_sha256": "4777433a2f3e8449aca8dbffeea82520090ea568f5e0606d5ccf8500814f510d"
+}

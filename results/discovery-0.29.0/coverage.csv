@@ -1,0 +1,6 @@
+symbol,sha256,payments,proxy,delayed,contract_1h,mark_1h,vwap_1h_12,vwap_1h_24,contract_4h,mark_4h,vwap_4h_12,vwap_4h_24,utc_start,utc_end_exclusive,1h,4h,15m,5m,1m
+BTCUSDT,f507221097919be8abb5e5151e0363592be97821902ee5158f37310b66796960,2190,2190,1456,17520,17520,17509,17497,4380,4380,4369,4357,2021-01-01T00:00:00Z,2023-01-01T00:00:00Z,original,derivada,solo_factibilidad,solo_factibilidad,excluida
+ETHUSDT,654e05bbb3c987e84267e026ef9cfa9d5a26c0f870707d89c1ec8e1597c35e36,2190,2190,1456,17520,17520,17509,17497,4380,4380,4369,4357,2021-01-01T00:00:00Z,2023-01-01T00:00:00Z,original,derivada,solo_factibilidad,solo_factibilidad,excluida
+NEARUSDT,3f3281768490fceecb1c14ae3a9f9f4ba850c68162d1b76f8ef26d9f6031c914,2190,2190,1456,17520,17520,17509,17497,4380,4380,4369,4357,2021-01-01T00:00:00Z,2023-01-01T00:00:00Z,original,derivada,solo_factibilidad,solo_factibilidad,excluida
+AVAXUSDT,4f905dbaa9b219eb0465ac370ab12adcc074d92bb75ff84ecef4060a2365ab5c,2190,2190,1456,17520,17520,17509,17497,4380,4380,4369,4357,2021-01-01T00:00:00Z,2023-01-01T00:00:00Z,original,derivada,solo_factibilidad,solo_factibilidad,excluida
+LINKUSDT,eab38ac5e2dcbf80946a164c58b62fafb91441a4ea4208140df9e4e70ae3f277,2190,2190,1456,17520,17520,17509,17497,4380,4380,4369,4357,2021-01-01T00:00:00Z,2023-01-01T00:00:00Z,original,derivada,solo_factibilidad,solo_factibilidad,excluida
