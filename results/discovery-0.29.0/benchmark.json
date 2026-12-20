@@ -299,5 +299,80 @@
       }
     ],
     "result_hash": "a2d550660f5f0eb3841c70811993e81040685698ec7b942f8cab02759d38d6a6"
+  },
+  "distribution": {
+    "zip_sha256": "b34cf2c195c170c846c51af9c1995ddd08e2fe1d61e541b1e728ca5172d59d70",
+    "hardware": {
+      "available": 13467,
+      "free": 53968,
+      "logical": 16,
+      "physical": 8,
+      "ram": 32690
+    },
+    "at_open": "2026-12-20T10:48:37.546221+00:00",
+    "at_close": "2026-12-20T10:54:49.936634+00:00",
+    "journal_bytes": 681484288,
+    "usage": {
+      "cpu": 1092.609375,
+      "seconds": 371.75,
+      "peak": 2800.335938
+    },
+    "stages": [
+      {
+        "stage": "data_and_boot",
+        "active_s": 3.015,
+        "cpu_s": 3.4375
+      },
+      {
+        "stage": "inner_with_controls_1",
+        "active_s": 97.141,
+        "cpu_s": 310.078125
+      },
+      {
+        "stage": "selection_controls_external_1",
+        "active_s": 6.062,
+        "cpu_s": 5.953125
+      },
+      {
+        "stage": "inner_with_controls_2",
+        "active_s": 102.782,
+        "cpu_s": 350.671875
+      },
+      {
+        "stage": "selection_controls_external_2",
+        "active_s": 7.015,
+        "cpu_s": 6.875
+      },
+      {
+        "stage": "inner_with_controls_3",
+        "active_s": 118.266,
+        "cpu_s": 379.984375
+      },
+      {
+        "stage": "selection_controls_external_3",
+        "active_s": 8.422,
+        "cpu_s": 7.34375
+      },
+      {
+        "stage": "verify_and_close",
+        "active_s": 29.047,
+        "cpu_s": 28.265625
+      }
+    ],
+    "result_hash": "a2d550660f5f0eb3841c70811993e81040685698ec7b942f8cab02759d38d6a6",
+    "audit": {
+      "counts": {
+        "control_trades": 33864,
+        "inner_accounts": 2018,
+        "inner_base": 1008147,
+        "adverse_trades": 1006849,
+        "external_accounts": 3,
+        "external_base": 5342
+      },
+      "fingerprints": 753,
+      "result_hash": "a2d550660f5f0eb3841c70811993e81040685698ec7b942f8cab02759d38d6a6",
+      "journal_bytes": 681484288,
+      "zip_bytes": 738866005
+    }
   }
 }

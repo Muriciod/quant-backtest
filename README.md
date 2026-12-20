@@ -6,6 +6,8 @@ Quant Backtest es mi laboratorio para investigar estrategias de criptomonedas. S
 
 Abrí `dist\QuantTerminal\QuantTerminal.exe` y elegí **Discovery Lab → Futuros perpetuos → Investigación nocturna → Investigación con históricos**. Esperá la verificación local de los 360 registros mensuales. Seleccioná **Nocturno · 8 h → Iniciar investigación**. Podés elegir **Cerrar ventana y seguir**. Dejá el equipo encendido y sin suspensión. El cálculo es local y termina antes si completa el plan.
 
+En el equipo de entrega, la versión anterior se conserva en `dist\QuantTerminal-0.28.0\QuantTerminal.exe` con su ZIP y su huella originales. La carpeta `dist\QuantTerminal` contiene la versión nueva.
+
 **ASD-03 está lista para que el titular inicie la primaria.** No se calcularon nuevos retornos históricos. El plan reparte 720 ensayos entre tres cortes, cinco familias y dos frecuencias. Se verificaron el procedimiento con precios ficticios y los originales de desarrollo de 2021–2022. La calibración es inconclusa y la confirmación sigue cerrada.
 
 [Guía nocturna](docs/guia-investigacion-nocturna.md) · [Informe de 0.29.0](docs/informe-0.29.0.md) · [Protocolo](docs/protocolo-asd-03.md) · [Evidencias](results/discovery-0.29.0/README.md)

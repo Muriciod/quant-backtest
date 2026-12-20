@@ -3,10 +3,11 @@ from collections import Counter
 from contextlib import closing
 import csv
 from decimal import Decimal
+from hashlib import sha256
 from html import escape
 from io import StringIO
 
-from ..config import canonical
+from ..config import canonical, digest
 from ..futures.account import ESTIMATE, ROUNDTRIP
 from ..futures.funded import diagnose
 from ..futures.report import _utc, _window
@@ -254,13 +255,26 @@ def _summary(archive,s):
     archive.writestr("informe.html","\n".join(html))
 
 
+class _Files:
+    """Huellas de los bytes exportados, sin volver a leer el diario ni el ZIP."""
+    def __init__(self,archive):
+        self.archive = archive
+        self.checksums = []
+
+    def writestr(self,name,body):
+        raw = body.encode("utf-8") if isinstance(body,str) else body
+        self.archive.writestr(name,raw)
+        self.checksums.append(f"{sha256(raw).hexdigest()}  {name}\n")
+
+
 def export(log,archive,stream,allowance):
     last = log.events[-1]
     if (last["kind"]!="completed" or not checkpoint(log)
             or any(last[k]!=v for k,v in _difference(log).items())):
         raise ValueError("No se pudo verificar la búsqueda completa.")
     data = overview(log)
-    _summary(archive,data)
+    files = _Files(archive)
+    _summary(files,data)
     manifest = dict(versions=data["identity"]["versions"],inputs=data["identity"]["hashes"],
                     recipe=RECIPE,protocol=PROTOCOL,recipe_sha256=RECIPE_SHA,timezone="UTC",
                     units=dict(net="fracción de 10000 USDT",gross="fracción de 10000 USDT",costs="fracción de 10000 USDT",
@@ -269,14 +283,23 @@ def export(log,archive,stream,allowance):
                                drawdown="fracción del máximo",qty="contratos lineales con signo",time="segundos Unix UTC"),
                     note="Importes exactos en cadenas de decimales. CSV de operaciones base. "
                          "Detalle por clave en JSON. Los enteros de decisions indexan trades desde cero. "
-                         "El orden es tiempo y luego símbolo de receta. Los precios originales se conservan aparte.")
+                         "El orden es tiempo y luego símbolo de receta. Los precios originales se conservan aparte.",
+                    integrity="SHA256SUMS cubre cada archivo exportado salvo el propio índice. "
+                              "En audit.json, export_chain parte del ID de report.json y encadena SHA-256 "
+                              "sobre [huella anterior, evento exportado] en JSON UTF-8 compacto de claves ordenadas. "
+                              "chain, hashes y las columnas sha256 corresponden al diario original, que incluye "
+                              "los identificadores de proceso y las entradas privadas de los controles.")
     if data["config"]["source"]=="asd03":
         from .inputs import evidence
         manifest["historical"] = evidence()
-    archive.writestr("manifest.json",canonical(manifest))
-    archive.writestr("report.json",canonical(data))
+    files.writestr("manifest.json",canonical(manifest))
+    files.writestr("report.json",canonical(data))
     events = [{k:v for k,v in e.items() if k not in ("pid","pids","birth","token")} for e in log.events]
-    archive.writestr("audit.json",canonical(dict(events=events,hashes=campaign.fingerprints(log),chain=log.head)))
+    chain = log.id
+    for event in events:
+        chain = digest([chain,event])
+    files.writestr("audit.json",canonical(dict(events=events,hashes=campaign.fingerprints(log),
+                                               chain=log.head,export_chain=chain)))
     buf = StringIO()
     writer = csv.writer(buf)
     fields = ["gross_usdt","fees_usdt","spread_usdt","slippage_usdt","funding_usdt","net_usdt",
@@ -302,6 +325,7 @@ def export(log,archive,stream,allowance):
                                  " | ".join(x[2] for x in row["reasons"]),_utc(w["curve"][0][0]),
                                  _utc(w["curve"][-1][0]),*(w["metrics"][k] for k in fields),
                                  w["stress"]["metrics"]["net_usdt"],controls[control],event["sha"]])
-            trades_csv(archive,key,row)
-        archive.writestr("detail/"+key+".json",canonical(row))
-    archive.writestr("summary.csv",buf.getvalue().encode("utf-8-sig"))
+            trades_csv(files,key,row)
+        files.writestr("detail/"+key+".json",canonical(row))
+    files.writestr("summary.csv",buf.getvalue().encode("utf-8-sig"))
+    archive.writestr("SHA256SUMS","".join(files.checksums))

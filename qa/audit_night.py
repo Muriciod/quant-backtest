@@ -12,7 +12,26 @@ import sys
 from zipfile import ZipFile
 
 from quant_terminal.discovery.journal import Journal, location
-from .window import LOCAL
+
+
+def verify_export(archive):
+    """Se puede ejecutar solo con el ZIP, incluso sin el perfil que lo produjo."""
+    names = archive.namelist()
+    entries = archive.read("SHA256SUMS").decode("ascii").splitlines()
+    assert len(names)==len(set(names))==len(entries)+1
+    pending = set(names)-{"SHA256SUMS"}
+    for entry in entries:
+        expected,name = entry.split("  ",1)
+        pending.remove(name)
+        assert sha256(archive.read(name)).hexdigest()==expected,name
+    assert not pending
+    audit = json.loads(archive.read("audit.json"))
+    chain = json.loads(archive.read("report.json"))["id"]
+    for i,event in enumerate(audit["events"],1):
+        assert event["seq"]==i and not {"token","pid","pids","birth"} & event.keys()
+        encoded = json.dumps([chain,event],sort_keys=True,separators=(",",":"),ensure_ascii=False)
+        chain = sha256(encoded.encode("utf-8")).hexdigest()
+    assert chain==audit["export_chain"]
 
 
 def rows(archive,name):
@@ -128,6 +147,7 @@ def audit(log,source):
 
 
 def main(label):
+    from .window import LOCAL
     assert __debug__ and re.fullmatch("[a-z0-9-]{2,40}",label)
     folder = location(LOCAL/"qa-0290"/label/"profile"/"QuantTerminal"/"discovery"/"night")
     for source in sorted(folder.glob("*.zip")):

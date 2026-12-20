@@ -110,6 +110,13 @@ def test_published_exe_benchmark_is_synthetic_reconciled_and_repeated():
     assert b["counts"]["inside"]==3*b["evaluated"]-2*b["pruned"]
     assert b["simulations"]==2*(b["counts"]["inside"]+3)+48+6
     assert b["result_hash"]==b["repetition"]["result_hash"]==b["audit"]["result_hash"]
+    delivered = b["distribution"]
+    assert delivered["result_hash"]==delivered["audit"]["result_hash"]==b["result_hash"]
+    assert delivered["audit"]["fingerprints"]==b["fingerprints"]
+    assert delivered["audit"]["counts"]==b["audit"]["counts"]
+    assert delivered["audit"]["journal_bytes"]==delivered["journal_bytes"]
+    assert delivered["journal_bytes"]+delivered["audit"]["zip_bytes"]<4*2**30
+    assert delivered["zip_sha256"] in (ROOT/"docs/informe-0.29.0.md").read_text(encoding="utf8")
     assert b["audit"]["fingerprints"]==b["fingerprints"]==753
     assert b["audit"]["counts"]["inner_base"]==b["operations"]
     assert sum(c["fits"] for c in b["cuts"])+3==b["fits"]
@@ -117,7 +124,7 @@ def test_published_exe_benchmark_is_synthetic_reconciled_and_repeated():
     assert sum(b["models"].values())==sum(b["stats"]["families"].values())==720
     assert sum(b["stats"]["first"].values())+b["stats"]["funnel"][-1]==720
     assert b["journal_bytes"]+b["audit"]["zip_bytes"]<4*2**30
-    for run in (b,b["repetition"]):
+    for run in (b,b["repetition"],delivered):
         assert sum(s["active_s"] for s in run["stages"])==pytest.approx(run["usage"]["seconds"],abs=.01)
         assert sum(s["cpu_s"] for s in run["stages"])==pytest.approx(run["usage"]["cpu"],abs=.01)
         assert run["usage"]["cpu"]<86400 and run["usage"]["seconds"]<28800

@@ -237,6 +237,9 @@ def test_one_and_two_processes_resume_same_interrupted_batch_and_match(tmp_path,
             assert b"https://" not in archive.read("informe.html")
             assert b"token" not in archive.read("audit.json")
             assert "inputs" not in json.loads(archive.read("detail/b0-0.json"))
+            assert "SHA256SUMS" in archive.namelist()
+            from qa.audit_night import verify_export
+            verify_export(archive)
             rows = list(csv.DictReader(archive.read("summary.csv").decode("utf-8-sig").splitlines()))
             assert len(rows)==summary["counts"]["base"]
             for i in range(3):
@@ -310,3 +313,114 @@ def test_first_replica_difference_uses_dispatch_order_not_completion_order(tmp_p
     for key in ("b0-0","b0-1"):
         log.meta["reference"][key]=log.slots[key]["sha"]
     assert _difference(log)["difference"]=="i0-2"
+
+
+def test_initialization_failure_never_exposes_a_corrupt_campaign(tmp_path,monkeypatch):
+    app = rt.Night(tmp_path/"profile")
+    original = Journal.append
+    def cut(log,kind,**fields):
+        assert kind=="created"
+        raise OSError("corte antes de confirmar")
+    monkeypatch.setattr(Journal,"append",cut)
+    with pytest.raises(OSError,match="corte"):
+        rt.create(app.root,FAKE,HW,QUICK)
+    assert app.history()==[]
+    partial = list(app.root.iterdir())
+    assert partial and all(p.suffix!=".sqlite3" for p in partial)
+    monkeypatch.setattr(Journal,"append",original)
+    new = rt.create(app.root,FAKE,HW,QUICK)
+    assert [r["id"] for r in app.history()]==[new.id] and all(p.exists() for p in partial)
+    assert Journal.load(app.root,new.id,verify=True).head==new.head
+
+
+def test_cancel_is_definitive_if_coordinator_dies_before_sealing(tmp_path,monkeypatch):
+    app = rt.Night(tmp_path/"profile")
+    monkeypatch.setattr(rt,"launch",lambda *a:None)
+    sid = app.request("start",dict(config=FAKE,budget=QUICK))["id"]
+    assert app.request("cancel",dict(id=sid))["state"]=="stopping"
+    monkeypatch.setattr(rt,"_age",lambda e:61)
+    assert app.history()[0]["state"]=="cancelled"
+    for action in ("resume","repeat","report","export"):
+        with pytest.raises(ValueError):
+            app.request(action,dict(id=sid))
+    assert len([e for e in Journal.load(app.root,sid).events if e["kind"]=="queued"])==1
+
+
+def test_cancel_with_worker_cut_counts_the_lost_attempt(tmp_path):
+    app = rt.Night(tmp_path/"profile")
+    log = rt.create(app.root,FAKE,HW,QUICK)
+    log.append("queued",token=log.id,limits=log.meta["budget"],usage=usage_of(log))
+    log.append("running",pid=1,birth=-1,usage=usage_of(log))
+    campaign.dispatch(log,next(campaign.plan(log))[0],usage_of(log),log.id)
+    rt.command(log,log.id,"cancel")
+    status = app.request("status",dict(id=log.id))
+    assert status["state"]=="cancelled"
+    assert status["abandoned"]==status["attempts"]==1 and status["pending"]==0
+    assert "decision" not in status
+
+
+@pytest.mark.parametrize("action,expected",[("pause","paused"),("cancel","cancelled")])
+def test_accepted_last_command_precedes_final_seal(tmp_path,monkeypatch,action,expected):
+    from quant_terminal.discovery.adaptive.runner import Runner
+
+    log = rt.create(tmp_path,FAKE,HW,QUICK)
+    log.append("queued",token=log.id,limits=log.meta["budget"],usage=usage_of(log))
+    runner = Runner(log,monotonic())
+    monkeypatch.setattr(runner,"_monitor",lambda:runner.stop.wait())
+    def last_command():
+        rt.command(log,log.id,action)
+        return "completed"
+    monkeypatch.setattr(runner,"_work",last_command)
+    assert runner.run()==0
+    last = Journal.load(tmp_path,log.id,verify=True).events[-1]
+    assert last["kind"]==expected and "fingerprint" not in last
+
+
+def test_command_from_stale_window_cannot_acknowledge_after_seal_or_new_owner(tmp_path):
+    log = rt.create(tmp_path,FAKE,HW,QUICK)
+    log.append("queued",token=log.id,limits=log.meta["budget"],usage=usage_of(log))
+    old = Journal.load(tmp_path,log.id)
+    log.append("paused",usage=usage_of(log))
+    with pytest.raises(ValueError):
+        rt.command(old,log.id,"cancel")
+    log.append("queued",token="b"*32,limits=log.meta["budget"],usage=usage_of(log))
+    with pytest.raises(ValueError):
+        rt.command(old,log.id,"cancel")
+    assert rt.command(log,log.id) is None and rt.command(log,"b"*32) is None
+
+
+def test_resume_preserves_extension_and_accumulated_cost(tmp_path,monkeypatch):
+    app = rt.Night(tmp_path/"profile")
+    monkeypatch.setattr(rt,"hardware",lambda _:HW)
+    monkeypatch.setattr(rt,"launch",lambda *a:None)
+    log = rt.create(app.root,FAKE,HW,dict(profile="balanced",preset="balanced"))
+    log.append("paused",usage=dict(seconds=7190,cpu=12000,peak=1500,ram=0))
+    extension = dict(profile="intensive",preset="night")
+    app.request("resume",dict(id=log.id,budget=extension))
+    log = Journal.load(app.root,log.id)
+    log.append("paused",usage=dict(seconds=7203,cpu=12037,peak=2500,ram=0))
+    current = app.request("resume",dict(id=log.id))
+    assert current["budget"]["preset"]=="night" and current["budget"]["profile"]=="intensive"
+    assert current["usage"]["seconds"]==7203 and current["usage"]["cpu"]==12037
+
+
+def test_cancel_and_close_are_serialized_across_connections(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    writer = rt.create(tmp_path,FAKE,HW,QUICK)
+    writer.append("queued",token=writer.id,limits=writer.meta["budget"],usage=usage_of(writer))
+    reader = Journal.load(tmp_path,writer.id)
+    barrier = Barrier(2,timeout=10)
+    def stop():
+        barrier.wait()
+        try:
+            return rt.command(reader,reader.id,"cancel")
+        except ValueError:
+            return "rejected"
+    with ThreadPoolExecutor(1) as pool:
+        request = pool.submit(stop)
+        barrier.wait()
+        terminal = rt.transition(writer,"completed",usage=usage_of(writer),fingerprint="test")
+        assert (request.result(),terminal) in {("stopping","cancelled"),("rejected","completed")}
+    assert Journal.load(tmp_path,reader.id).events[-1]["kind"]==terminal

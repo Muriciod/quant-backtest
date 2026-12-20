@@ -13,6 +13,10 @@ El [contrato ASD-03](protocolo-asd-03.md) agrega `asd03` y `fictitious`. Las rut
 | [Buscador](../quant_terminal/discovery/adaptive/search.py) | Combina reglas tipadas de cinco familias. La selección solo acepta observaciones interiores del corte. La [cuenta](../quant_terminal/discovery/adaptive/economy.py) y su [reconstrucción](../quant_terminal/discovery/adaptive/audit.py) controlan el riesgo y los flujos por separado. |
 | [Salida](../quant_terminal/discovery/adaptive/report.py) | Un diario completo habilita inspección, replay, fondeo y exportación. Los ID descartados solo tienen evaluación interior. La réplica usa un diario y presupuesto propios y compara las huellas de propuestas, decisiones y trabajos con la primaria. |
 
+Un diario nuevo conserva su nombre provisional hasta confirmar la cabecera y el primer evento. Tanto la aceptación de una orden como la transición de estado toman el bloqueo de escritura antes de comprobar el estado actual. Una cancelación aceptada impide reanudar u obtener un informe aun si el proceso se corta antes de registrar su salida. Se conserva la última duración elegida al retomar.
+
+El informe privado distingue las huellas del diario original de los archivos exportados. `SHA256SUMS` cubre cada entrada del ZIP salvo el índice mismo. La cadena `export_chain` de `audit.json` se reconstruye con los eventos después de retirar los datos de proceso. [El verificador independiente](../qa/audit_night.py) comprueba ambos sin acceder al diario. Estas huellas permiten detectar inconsistencias y no certifican la identidad de quien creó el archivo.
+
 La [guía](guia-investigacion-nocturna.md) explica las acciones del titular. La [validación técnica](validacion-tecnica-0.29.0.md) registra los límites comprobados y las aproximaciones.
 
 ## Futuros perpetuos · 0.28.0

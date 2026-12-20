@@ -2,7 +2,7 @@
 
 ## 0.29.0 · Adaptive Alpha Discovery
 
-1.267 pruebas aprobadas. 1.103 de la base y 164 casos adicionales.
+1.277 pruebas aprobadas. 1.103 de la base y 174 casos adicionales.
 
 - [Investigación nocturna](docs/guia-investigacion-nocturna.md) para Windows. Hasta ocho horas locales, inicio explícito, cuatro procesos de cálculo como máximo, cierre de ventana con o sin pausa, recuperación, historial y exportación privada. Se conservan la distribución 0.28.0 y las campañas anteriores.
 - [ASD-03](docs/protocolo-asd-03.md) amplía el diseño a cinco familias, 1 h y 4 h, 5.600 configuraciones posibles y 720 ensayos interiores en tres cortes. Riesgo monetario conjunto, exposición con margen de seguridad, vencimiento o barreras, reglas simples, Ridge y dos métodos de árboles. Comparación con efectivo, regla direccional y referencia pasiva.

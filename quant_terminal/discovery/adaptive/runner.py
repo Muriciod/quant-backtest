@@ -15,7 +15,7 @@ from ..resources import MIB, hardware
 from ..workers import Worker, _watch, initialize
 from . import campaign, panel
 from .contract import BUDGET as B, SEARCH, batches, read_recipe
-from .runtime import command, guard, limits
+from .runtime import command, guard, limits, transition
 
 
 class PrefixError(ValueError):
@@ -310,5 +310,5 @@ class Runner:
             self._measure()
             self.usage = self.usage | {"ram":0}
             extra = _difference(log) if outcome=="completed" else {}
-            log.append(outcome,usage=self.usage,error=message,**extra)
+            outcome = transition(log,outcome,usage=self.usage,error=message,**extra)
         return 0 if outcome in ("completed","paused","cancelled") else 1

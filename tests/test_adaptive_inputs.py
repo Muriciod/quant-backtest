@@ -119,6 +119,24 @@ def test_another_profile_cannot_reserve_a_new_primary(tmp_path,monkeypatch):
     assert launched==[one["id"]] and not second_app.history()
 
 
+def test_changed_sources_between_preview_and_click_do_not_spend_primary(tmp_path,monkeypatch):
+    app = runtime.Night(tmp_path/"profile")
+    app.shared = tmp_path/"guard"
+    params = dict(config={"source":"asd03"},budget=dict(preset="night",profile="balanced"))
+    monkeypatch.setattr(runtime,"hardware",lambda root:dict(physical=8,logical=16,ram=32000,available=14000,free=24000))
+    monkeypatch.setattr(data,"approved",lambda:{})
+    monkeypatch.setattr(data,"preflight",lambda:dict(months=360))
+    calls = []
+    monkeypatch.setattr(runtime,"launch",lambda *args:calls.append(args))
+    assert app.request("check",params)["proof"]["months"]==360
+    def changed():
+        raise ValueError("Cambió un original")
+    monkeypatch.setattr(data,"preflight",changed)
+    with pytest.raises(ValueError,match="original"):
+        app.request("start",params)
+    assert not calls and not app.history() and not (app.shared/"primary.ref").exists()
+
+
 def test_power_cut_before_primary_reservation_recovers_only_the_untouched_journal(tmp_path,monkeypatch):
     hw = dict(physical=8,logical=16,ram=32000,available=14000,free=24000)
     monkeypatch.setattr(runtime,"hardware",lambda root:hw)

@@ -7,7 +7,7 @@ ASD-03 compara procedimientos de futuros perpetuos sin enviar órdenes. En cada 
 1. Abrí **QuantTerminal.exe** en la carpeta completa. Si aparece la bienvenida, elegí **Simple** y **Omitir**. Entrá en **Discovery Lab → Futuros perpetuos → Investigación nocturna**.
 2. Elegí **Investigación con históricos**. Esperá la comprobación de los **360 registros mensuales** de Binance USDⓈ-M. La pantalla muestra BTC, ETH, NEAR, AVAX y LINK de 2021 y 2022. La aplicación no descarga archivos ni necesita claves.
 3. Elegí **Nocturno · 8 h**. **Intensivo** solicita hasta cuatro trabajadores, **Equilibrado** hasta dos y **Ahorro** uno. La terminal los reduce según la memoria y los núcleos disponibles. La duración y el uso del equipo son controles distintos. Comprobá el espacio y el tope de memoria que muestra la pantalla.
-4. Con la computadora conectada a la corriente, encendida y sin suspensión durante el trabajo, pulsá una sola vez **Iniciar investigación**. Esto reserva la primaria histórica. Comprobá el identificador y el primer avance. Se conserva el progreso aunque cierres Codex o pierdas Internet.
+4. Con la computadora conectada a la corriente, encendida y sin suspensión durante el trabajo, pulsá una sola vez **Iniciar investigación**. Esperá unos segundos mientras se verifican otra vez los originales antes de reservar la primaria histórica. Comprobá el identificador y el primer avance. Se conserva el progreso aunque cierres Codex o pierdas Internet.
 5. Podés **Minimizar** o elegir **Cerrar ventana y seguir**. En este último caso se cierra la interfaz y sigue el coordinador local. No cierres sesión en Windows, apagues ni suspendas la PC. Quant Terminal no modifica la energía del equipo ni se inicia solo al encenderlo.
 
 Si querés practicar sin reservar la primaria, cambiá primero a **Demostración ficticia** y **Prueba · 15 min**. La señal fuerte se incorporó a los precios para probar el método. El escenario de ruido sirve para observar falsos indicios. La semilla permite repetir el recorrido. El calendario corto contiene 63 días inventados y 120 ensayos. El calendario completo reproduce el tamaño del diseño de 720 ensayos con años inventados.
@@ -15,7 +15,7 @@ Si querés practicar sin reservar la primaria, cambiá primero a **Demostración
 ## Cómo se usa el presupuesto
 
 - Ocho horas es el límite acumulado de trabajo activo. El procedimiento termina antes si completa el plan. Reserva cinco minutos y parte de la CPU para verificar y cerrar. La CPU suma el consumo de los procesos y puede superar el tiempo de reloj. El cálculo termina si se agota primero un tope de recursos.
-- La duración **Equilibrado · 2 h** pausa el trabajo al acercarse a dos horas, si el plan no terminó. Usá **Reanudar** para otro tramo o **Continuar hasta 8 h** para el saldo restante. El ejercicio de 15 minutos mantiene su límite propio.
+- La duración **Equilibrado · 2 h** pausa el trabajo al acercarse a dos horas, si el plan no terminó. Usá **Reanudar** para otro tramo o **Continuar hasta 8 h** para el saldo restante. Si volvés a pausar, se recuerda la última duración elegida y todo el tiempo consumido. El ejercicio de 15 minutos mantiene su límite propio.
 - El investigador escribe en `%LOCALAPPDATA%\QuantTerminal\discovery\night`. Hay hasta 1.536 MiB para el diario, 4 GiB en total con sus exportaciones, otro tanto para la réplica y una reserva libre de 8 GiB. La primaria requiere al menos 16 GiB disponibles al comenzar. No se borran diarios para liberar espacio.
 - El avance cuenta ensayos interiores, grupos de controles y evaluaciones exteriores terminadas. Un ensayo podado se detuvo tras la primera validación por una condición preestablecida. Cuenta como intento. El tiempo restante se estima con los trabajos ya guardados y puede variar según los modelos y la actividad simulada. Las ganancias exteriores quedan ocultas hasta completar los tres cortes.
 
@@ -44,6 +44,8 @@ Una **candidatura exploratoria** exige ganar neto y superar la referencia en cad
 ## Guardar y compartir
 
 Usá **Ficha técnica** para consultar las huellas y **Exportar informe** para generar un ZIP privado al lado del diario. Abrí **informe.html** sin conexión. Para pedir una revisión, leé **informe.md** y compartí solo el resumen revisado, la versión, la semilla y la huella de resultado. No envíes la base SQLite, el ZIP completo, los originales ni capturas que incluyan rutas personales. La aplicación no transmite resultados.
+
+Dentro del ZIP, `SHA256SUMS` identifica los archivos tal como se exportaron. El programa retira los datos de los procesos y las entradas de precios de los controles. Por eso las huellas del diario original y las del informe privado pueden diferir. La verificación de la **Ficha técnica** se hace contra el diario local.
 
 **Réplica fiel** recorre de nuevo el plan en un diario separado tras otro inicio explícito. La coincidencia comprueba reproducibilidad y no suma evidencia independiente. Si hay diferencias, conservá ambos diarios y anotá la primera clave indicada. No elijas la ejecución más rentable.
 

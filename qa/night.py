@@ -207,6 +207,8 @@ def review(p,sid,capture):
     path = Path(p.inner_text("#nightSaved"))
     assert path.is_relative_to(LOCAL/"qa-0290")
     with ZipFile(path) as z:
+        from .audit_night import verify_export
+        verify_export(z)
         assert z.testzip() is None
         html = z.read("informe.html").lower()
         assert b"default-src 'none'" in html and b"<script" not in html

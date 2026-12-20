@@ -1,6 +1,7 @@
 """Puente local. El coordinador posee el diario y sobrevive al cierre de la ventana."""
 from contextlib import closing, ExitStack
 from datetime import UTC, datetime
+import json
 import os
 from pathlib import Path
 import sqlite3
@@ -109,17 +110,40 @@ def prior(log):
     return usage | dict(seconds=usage["seconds"]+gap,cpu=usage["cpu"]+gap*(1+workers),ram=0)
 
 
+def _requested(db,token):
+    actions = {row[0] for row in db.execute("SELECT action FROM commands WHERE token=?",(token,))}
+    if "cancel" in actions:
+        return "stopping"
+    if "pause" in actions:
+        return "pausing"
+
+
 def command(log,token,action=None):
     with closing(_open(log.path)) as db, db:
         if action is not None:
             if action not in ("pause","cancel"):
                 raise ValueError("Comando de control inválido.")
+            db.execute("BEGIN IMMEDIATE")
+            queued = _last(log,"queued")
+            newer = db.execute("SELECT event FROM events WHERE seq>?",(len(log.events),))
+            if (not queued or queued["token"]!=token or log.events[-1]["kind"] in INACTIVE
+                    or any(json.loads(row[0])["kind"] in INACTIVE+("queued",) for row in newer)):
+                raise ValueError("El estado de la investigación cambió. Volvé a consultar el diario.")
             db.execute("INSERT OR IGNORE INTO commands VALUES (?,?)",(token,action))
-        values = dict(db.execute("SELECT action,1 FROM commands WHERE token=?",(token,)))
-        if "cancel" in values:
-            return "stopping"
-        if "pause" in values:
-            return "pausing"
+        return _requested(db,token)
+
+
+def transition(log,kind,**fields):
+    # Una orden aceptada debe prevalecer incluso entre el último sondeo y el cierre.
+    with closing(_open(log.path)) as db:
+        db.execute("BEGIN IMMEDIATE")
+        owner = _last(log,"queued")
+        pending = _requested(db,owner["token"]) if owner else None
+        if pending=="stopping":
+            kind,fields = "cancelled",dict(usage=fields["usage"],error="Detenida por el titular.")
+        elif pending=="pausing" and kind=="completed":
+            kind,fields = "paused",dict(usage=fields["usage"],error="")
+        return log.append(kind,transaction=db,**fields)["kind"]
 
 
 def state(log):
@@ -128,8 +152,13 @@ def state(log):
         base = "queued" if -1<=_age(last)<60 else "interrupted"
     else:
         base = state_of(log)
-    if base in ACTIVE:
-        return command(log,_last(log,"queued")["token"]) or base
+    if base in ACTIVE or base=="interrupted":
+        owner = _last(log,"queued")
+        pending = command(log,owner["token"]) if owner else None
+        if base in ACTIVE:
+            return pending or base
+        if pending=="stopping":
+            return "cancelled"
     return base
 
 
@@ -161,7 +190,7 @@ def snapshot(log):
         if kind in INACTIVE + ("queued",):
             abandoned += len(pending)
             pending.clear()
-    if current=="interrupted":
+    if current in INACTIVE:
         abandoned += len(pending)
         pending.clear()
     meta = log.meta
@@ -220,7 +249,6 @@ class Night:
         self.profile = profile
         self.root = profile/"night"
         self.shared = Path.home()/"QuantBacktest"/"ASD-03"/"coordinator"
-        self.verified = False
 
     def check(self,config,budget):
         read_recipe()
@@ -231,11 +259,9 @@ class Night:
         proof = None
         if spec["source"]=="asd03":
             with closing(acquire(self.profile)):
-                self.verified = False
                 if _safe(location(self.shared)/"primary.ref").exists():
                     raise ValueError(RESERVED)
                 proof = _historical().preflight()
-                self.verified = True
         return dict(budget=resources,hardware=hw,config=spec,proof=proof,
                     trials=3*sum(batches(spec)),start=dates["start"],end=dates["outer"][-1])
 
@@ -266,7 +292,8 @@ class Night:
                 log = Journal.load(self.root,p["id"],verify=True)
                 _check(log)
                 spec = log.meta["config"]
-                b = log.meta["budget"]
+                last = _last(log,"queued")
+                b = last["limits"] if last else log.meta["budget"]
                 options = p.get("budget",{k:b[k] for k in ("preset","profile")})
                 if action=="repeat":
                     if state(log)!="completed":
@@ -281,10 +308,6 @@ class Night:
                 limits(hw,spec,options,replica=bool(parent) or action=="resume" and bool(log.meta["parent"]),
                        spent=log.path.stat().st_size if action=="resume" else 0)
                 owner.enter_context(closing(acquire(self.shared)))
-                sources = _historical()
-                sources.approved()
-                if not self.verified:
-                    sources.preflight()
                 ref = _safe(self.shared/"primary.ref")
                 first = ref.read_text(encoding="ascii") if ref.exists() else None
                 # Un corte entre la creación de SQLite y la reserva deja solo el evento inicial.
@@ -296,6 +319,8 @@ class Night:
                         or action=="repeat" and first!=parent.id
                         or action=="resume" and not unstarted and first!=(log.meta["parent"] or log.id)):
                     raise ValueError(RESERVED)
+                # La vista previa puede llevar horas abierta. Verificar antes de consumir la primaria.
+                _historical().preflight()
             if action!="resume":
                 log = create(self.root,spec,hw,options,parent)
             elif len(log.events)==1:
@@ -312,14 +337,15 @@ class Night:
             try:
                 guard(usage|dict(ram=0,free=hw["free"],available=hw["available"],age=0),budget,usage["seconds"])
             except Limit as exc:
-                log.append("limited",error=str(exc),usage=usage)
+                transition(log,"limited",error=str(exc),usage=usage)
                 raise ValueError(str(exc)) from exc
             token = uuid4().hex
-            log.append("queued",token=token,limits=budget,hardware=hw,usage=usage)
+            if transition(log,"queued",token=token,limits=budget,hardware=hw,usage=usage)!="queued":
+                return snapshot(log)
             try:
                 launch(log.id,token)
             except OSError as exc:
-                log.append("interrupted",usage=usage,error="No se pudo iniciar el proceso independiente.")
+                transition(log,"interrupted",usage=usage,error="No se pudo iniciar el proceso independiente.")
                 raise ValueError("Revisá la instalación y reanudá la investigación.") from exc
             return snapshot(log)
 

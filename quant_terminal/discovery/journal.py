@@ -1,5 +1,5 @@
 """Una cadena de transacciones por campaña. Los detalles se cargan a pedido."""
-from contextlib import closing
+from contextlib import closing, nullcontext
 import csv
 from datetime import UTC, datetime
 from hashlib import sha256
@@ -129,10 +129,16 @@ class Journal:
     def create(cls, root, meta):
         log = cls(root, uuid4().hex)
         log.path.parent.mkdir(exist_ok=True, parents=True)
+        # El historial solo reconoce diarios con cabecera y primer evento confirmados.
+        final = log.path
+        if final.exists() or final.is_symlink():
+            raise FileExistsError(final)
+        log.path = final.with_suffix(".part")
         log.path.touch(exist_ok=False)
         with closing(_open(log.path)) as db:
             db.executescript(SCHEMA)
         log.append("created", meta=meta)
+        log.path = log.path.rename(final)
         return log
 
     def _record(self, event, head):
@@ -141,7 +147,7 @@ class Journal:
         self.events.append(event)
         self.head = head
 
-    def append(self, kind, *, key=None, detail=None, **fields):
+    def append(self, kind, *, key=None, detail=None, transaction=None, **fields):
         if (self.events and self.events[-1]["kind"] in SEALED or key is not None and
                 (key in self.slots or not re.fullmatch("[a-z0-9-]{1,24}", key))):
             raise ValueError("Campaña cerrada o registro duplicado.")
@@ -160,8 +166,9 @@ class Journal:
                 self.path.stat().st_size + len(payload or b"") + 256*1024 > self.quota):
             raise Limit("Se alcanzó el límite de almacenamiento del diario.")
         head = digest([self.head, event])
-        with closing(_open(self.path)) as db, db:
-            db.execute("BEGIN IMMEDIATE")
+        with (closing(_open(self.path)) if transaction is None else nullcontext(transaction)) as db, db:
+            if transaction is None:
+                db.execute("BEGIN IMMEDIATE")
             last = db.execute("SELECT seq,hash FROM events ORDER BY seq DESC LIMIT 1").fetchone()
             if last != ((seq-1, self.head) if seq > 1 else None):
                 raise ValueError("Otra sesión modificó la investigación.")

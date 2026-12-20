@@ -97,3 +97,29 @@ def test_overlapping_filter_denominators_and_nonselected_do_not_gain_exteriors()
     assert report_data["families"]=={"context":3}
     assert report_data["clocks"]=={"1":3}
     assert report_data["scores"]==[7,7]
+
+
+def test_export_verification_detects_changed_controls_and_filtered_chain():
+    from hashlib import sha256
+    import json
+    from qa.audit_night import verify_export
+
+    event = {"seq":1,"kind":"created"}
+    header = sha256(b'["demo",{"kind":"created","seq":1}]').hexdigest()
+    for fault in (None,"detail","chain"):
+        saved = BytesIO()
+        chain = header if fault!="chain" else "0"*64
+        contents = {"report.json":b'{"id":"demo"}',"detail/b0-0.json":b"{}",
+                    "audit.json":json.dumps(dict(events=[event],export_chain=chain)).encode()}
+        with ZipFile(saved,"w") as z:
+            z.writestr("SHA256SUMS","".join(f"{sha256(v).hexdigest()}  {k}\n" for k,v in contents.items()))
+            if fault=="detail":
+                contents["detail/b0-0.json"] = b'{"modificado":true}'
+            for k,v in contents.items():
+                z.writestr(k,v)
+        with ZipFile(saved) as z:
+            if fault:
+                with pytest.raises(AssertionError):
+                    verify_export(z)
+            else:
+                verify_export(z)
