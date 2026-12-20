@@ -1,0 +1,92 @@
+{
+  "id": "ASD-04",
+  "revision": 1,
+  "version": "0.30.0",
+  "seed": 3040001,
+  "registered_utc": "2026-12-20",
+  "methods_sha256": "9a8c3ac442f2af4abc6879c94b66ba14216a142b3d5d838f52fdc2ea5ca48dea",
+  "calibration_sha256": "0bff61ac22869245c50f79c7a4027ac28b065ca12dfd9540b15fd686d5ef810d",
+  "manifest_sha256": "fdcaab24d16363ce8f20de4addc6c29253af55d64653afcb2edc5fd634700d56",
+  "budget": {
+    "workers": 4,
+    "threads": 1,
+    "coordinator_mib": 1536,
+    "worker_mib": 896,
+    "free_ram_mib": 1024,
+    "reserve_mib": 8192,
+    "timeout_s": 300,
+    "attempts": 120000,
+    "proposals": 240000,
+    "spend": 0,
+    "download": 0
+  },
+  "profiles": {
+    "test": {
+      "seconds": 900,
+      "cpu": 2700,
+      "output": 1024,
+      "close": 120,
+      "first": 12,
+      "batch": 8,
+      "extra": 1
+    },
+    "balanced": {
+      "seconds": 7200,
+      "cpu": 21600,
+      "output": 2048,
+      "close": 600,
+      "first": 1200,
+      "batch": 400,
+      "extra": 18
+    },
+    "night": {
+      "seconds": 28800,
+      "cpu": 86400,
+      "output": 4096,
+      "close": 3600,
+      "first": 4000,
+      "batch": 800,
+      "extra": 40
+    },
+    "intensive": {
+      "seconds": 86400,
+      "cpu": 259200,
+      "output": 4096,
+      "close": 10800,
+      "first": 3900,
+      "batch": 1000,
+      "extra": 36
+    }
+  },
+  "planning": {
+    "benchmark_batches": [
+      80,
+      40,
+      40,
+      40,
+      40
+    ],
+    "wall_s_per_trial": 0.2301,
+    "cpu_s_per_trial": 0.621,
+    "conservative_factor": 1.1,
+    "scale_denominator": 4,
+    "technical_deadline_s": 300,
+    "dispatch_reserve_s": 15,
+    "supplement": {
+      "night": {
+        "seed": 3041000,
+        "rounds": 200
+      },
+      "intensive": {
+        "seed": 3042000,
+        "rounds": 600
+      },
+      "min_remaining_s": 120,
+      "min_room_mib": 64
+    },
+    "audit": [
+      "selected",
+      "first_rejected"
+    ]
+  }
+}

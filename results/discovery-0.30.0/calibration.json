@@ -1,0 +1,5115 @@
+{
+  "versions": {
+    "python": "3.11.8",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scipy": "1.17.1",
+    "sklearn": "1.8.0",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "calibration": "0bff61ac22869245c50f79c7a4027ac28b065ca12dfd9540b15fd686d5ef810d",
+  "methods": "9a8c3ac442f2af4abc6879c94b66ba14216a142b3d5d838f52fdc2ea5ca48dea",
+  "runs": [
+    {
+      "seed": 3040100,
+      "scenario": "iid",
+      "inputs": {
+        "BTCUSDT": "76f68229b5f59cc670dc5176917dd6d6968bc722a9fed3b134a8b771116be0fa",
+        "ETHUSDT": "22b2e8da48226864f90f8e464ddddfe9e26cacbe7e0c4139ad4c230da1ba442e",
+        "NEARUSDT": "0d5a45a60e1fb8a1b65f36d6b98c352249f2a262ab83adccc9a83b594bbfc964",
+        "AVAXUSDT": "c2090ea9df0c8fdedea34bfa9069193df2c3bcfef45bf1ee98c9dd52bf6949d5",
+        "LINKUSDT": "7f866bacd909b58ae39fdbd0f4b91d04040a5338931fdc90cce90c178bd84ed0"
+      },
+      "counts": {
+        "simulations": 262,
+        "pruned": 42,
+        "shared_cpu_s": 1.203125,
+        "adaptive_cpu_s": 1.0625,
+        "hits": 10,
+        "misses": 87,
+        "fits": 45,
+        "predictions": 51585
+      },
+      "modes": {
+        "v1": {
+          "scenario": "iid",
+          "candidate": false,
+          "outcome": "insufficient",
+          "favorable": 1,
+          "cash": 2,
+          "risk": 0,
+          "lower_positive": 1,
+          "first_asset_usdt": -7.887739647902586,
+          "chosen": [
+            null,
+            null,
+            48404
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0073917096043454155
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.004682667628107421
+          ],
+          "fingerprints": [
+            "cc59bcb81d6c6ee434e8a88e09ba85faef29ff605c8392cfa9968434c8e13ff0",
+            "1da76be2d37399ff6f16c5e074165e7a5e8dfcbf8dc167d15258cb4600536fec",
+            "d7fd41b7cf024517a79d199ff4ee1498b5c392d33cd196d41c87dc33e35531a7"
+          ]
+        },
+        "v2": {
+          "scenario": "iid",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "cc59bcb81d6c6ee434e8a88e09ba85faef29ff605c8392cfa9968434c8e13ff0",
+            "1da76be2d37399ff6f16c5e074165e7a5e8dfcbf8dc167d15258cb4600536fec",
+            "b5aabb27bedf87c51ef12e856e73088ca2a8de5a063d43719387d52897852ae9"
+          ]
+        },
+        "adaptive": {
+          "scenario": "iid",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "cc59bcb81d6c6ee434e8a88e09ba85faef29ff605c8392cfa9968434c8e13ff0",
+            "1da76be2d37399ff6f16c5e074165e7a5e8dfcbf8dc167d15258cb4600536fec",
+            "b5aabb27bedf87c51ef12e856e73088ca2a8de5a063d43719387d52897852ae9"
+          ]
+        }
+      },
+      "interior": [
+        {
+          "proposals": [
+            41895,
+            45516,
+            7409,
+            38263,
+            34593,
+            15552,
+            27538,
+            18832,
+            23422,
+            43377,
+            19597,
+            15389,
+            17780,
+            7597,
+            44423,
+            6373,
+            18815,
+            17187,
+            43436,
+            39263
+          ],
+          "prefix": "a8bc388a236e437dbaee973cc4b955e83dde77e951ebb72b8fdf16f06e3a61e0",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 7,
+          "duplicate": 11
+        },
+        {
+          "proposals": [
+            1123,
+            36943,
+            25142,
+            11646,
+            16956,
+            24318,
+            3263,
+            4555,
+            45895,
+            32865,
+            12942,
+            24900,
+            22261,
+            46237,
+            2150,
+            22140,
+            21220,
+            46070,
+            4034,
+            13603
+          ],
+          "prefix": "24e646df901ed2b8691d45c64eba12be4c398fb3256de7bd2b80c6426d4c7650",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 8,
+          "duplicate": 11
+        },
+        {
+          "proposals": [
+            48404,
+            27015,
+            25856,
+            30968,
+            23157,
+            46318,
+            41364,
+            17853,
+            8121,
+            29650,
+            31610,
+            16600,
+            48397,
+            17202,
+            9147,
+            22870,
+            41376,
+            46595,
+            49406,
+            36049
+          ],
+          "prefix": "692bfaaea2ba1622387b291e81976fc63f933dc1bc1ce49a8fab112005db0c9c",
+          "eligible": [
+            1,
+            0,
+            0
+          ],
+          "duplicate_initial": 7,
+          "duplicate": 10
+        }
+      ],
+      "oracle": [
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        }
+      ],
+      "active_s": 3.4690000000118744,
+      "cpu_s": 3.453125
+    },
+    {
+      "seed": 3040100,
+      "scenario": "common",
+      "inputs": {
+        "BTCUSDT": "66c6198588396d0af1489b2de88078262a6136e1b166628637cc803a6caa4eef",
+        "ETHUSDT": "04650e1d0cf76f6817e5cf4b21476ee269b3f59c2be193aa5e040a016d06e4aa",
+        "NEARUSDT": "55319def97730fbe22e0d60313fb937ca2a6fbf5b74fa640b9f0a6da6a532874",
+        "AVAXUSDT": "cdc81a5df6c26a30dd9d9e93fb72215dd3d96f0921d6194de8fb17f3c5beb362",
+        "LINKUSDT": "fdaeb15f30602c849c5f8edaf6dd9dfbcdfb78b3d9dbf3a903c002571500c88f"
+      },
+      "counts": {
+        "simulations": 278,
+        "pruned": 39,
+        "shared_cpu_s": 1.6875,
+        "adaptive_cpu_s": 0.8125,
+        "hits": 11,
+        "misses": 92,
+        "fits": 68,
+        "predictions": 53235
+      },
+      "modes": {
+        "v1": {
+          "scenario": "common",
+          "candidate": false,
+          "outcome": "loss",
+          "favorable": 0,
+          "cash": 2,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": -3.0271197085178385,
+          "chosen": [
+            null,
+            36943,
+            null
+          ],
+          "net": [
+            0.0,
+            -0.0008458532257684972,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            -0.0011949838024763607,
+            0.0
+          ],
+          "fingerprints": [
+            "3c44da6628ab462b32747738cfc3f878540bed7a39304552cda844fd02c8e5c0",
+            "38e18ded8fd8db99d99e2942b1a4f1399a229e25d197a6e23adeac65e81d2a5c",
+            "694c9e4ab9765777281789a3aa8386b080a50db3b99becabcf6d24fe07455aa4"
+          ]
+        },
+        "v2": {
+          "scenario": "common",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "3c44da6628ab462b32747738cfc3f878540bed7a39304552cda844fd02c8e5c0",
+            "cfd4c895f534cc6f934b246f048cf8aaf0b7802f6e2889aff4a7623e4b9e6f6b",
+            "694c9e4ab9765777281789a3aa8386b080a50db3b99becabcf6d24fe07455aa4"
+          ]
+        },
+        "adaptive": {
+          "scenario": "common",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "3c44da6628ab462b32747738cfc3f878540bed7a39304552cda844fd02c8e5c0",
+            "cfd4c895f534cc6f934b246f048cf8aaf0b7802f6e2889aff4a7623e4b9e6f6b",
+            "694c9e4ab9765777281789a3aa8386b080a50db3b99becabcf6d24fe07455aa4"
+          ]
+        }
+      },
+      "interior": [
+        {
+          "proposals": [
+            41895,
+            45516,
+            7409,
+            38263,
+            34593,
+            15552,
+            27538,
+            18832,
+            23422,
+            43377,
+            19597,
+            15389,
+            18708,
+            7597,
+            45569,
+            6373,
+            30625,
+            17187,
+            44423,
+            39263
+          ],
+          "prefix": "acaf3e2a8b308922200034578a9940ce807ca6f7e54b4edaed00e529f7566952",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 6,
+          "duplicate": 12
+        },
+        {
+          "proposals": [
+            1123,
+            36943,
+            25142,
+            11646,
+            16956,
+            24318,
+            3263,
+            4555,
+            45895,
+            32865,
+            12942,
+            24900,
+            41844,
+            46237,
+            16945,
+            22140,
+            39923,
+            46070,
+            5511,
+            13603
+          ],
+          "prefix": "e24c07b891e0546d2a10494e015de20c2b884dd7c7393b3c4c298ad6792c4b23",
+          "eligible": [
+            1,
+            0,
+            0
+          ],
+          "duplicate_initial": 3,
+          "duplicate": 6
+        },
+        {
+          "proposals": [
+            48404,
+            27015,
+            25856,
+            30968,
+            23157,
+            46318,
+            41364,
+            17853,
+            8121,
+            29650,
+            31610,
+            16600,
+            9147,
+            17202,
+            48397,
+            22870,
+            41376,
+            46595,
+            8087,
+            36049
+          ],
+          "prefix": "5070d5b1f1a1a5e5a5e99e5c9a134d47c4706160cc78656a301f256c449e71c6",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 7,
+          "duplicate": 8
+        }
+      ],
+      "oracle": [
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        }
+      ],
+      "active_s": 3.7339999999967404,
+      "cpu_s": 3.703125
+    },
+    {
+      "seed": 3040100,
+      "scenario": "tails",
+      "inputs": {
+        "BTCUSDT": "02acbbc4e6b4444998d38c5b61abf5d22be7c6cf463c2528f86ab4a027e2fa32",
+        "ETHUSDT": "6c69e8f49bac8240949ce05887d452dfcde149c0b71ae0ce38b6fd70e8b3c195",
+        "NEARUSDT": "2a722f9dec9c8bc0c90fdb4303661b3b813c64800c8fd49016af65ba74bff8c7",
+        "AVAXUSDT": "1ebefea4c442301f4faa57ee63d7e210a9d842313ef10694387a0a000c60129d",
+        "LINKUSDT": "198fd1a7749f9508fa6546f9b8b93d55b1abfddb0a9802c4c59cc678b571491f"
+      },
+      "counts": {
+        "simulations": 246,
+        "pruned": 46,
+        "shared_cpu_s": 1.015625,
+        "adaptive_cpu_s": 0.921875,
+        "hits": 14,
+        "misses": 75,
+        "fits": 40,
+        "predictions": 46625
+      },
+      "modes": {
+        "v1": {
+          "scenario": "tails",
+          "candidate": false,
+          "outcome": "loss",
+          "favorable": 0,
+          "cash": 2,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 20.5250044949064,
+          "chosen": [
+            null,
+            null,
+            48404
+          ],
+          "net": [
+            0.0,
+            0.0,
+            -0.0007343208109078686
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            -0.0029016668936087775
+          ],
+          "fingerprints": [
+            "0ccc59efeaedee9764a7bdd7c517a5b01ca5b6d71ebc65aecfc65c5a69c672b6",
+            "9c936714c75f41c52d9d2186aaac0deee3915c1379e06b474022f6780bde44f9",
+            "9eca5b08b94bd38dd2cb6ad3bcb5296c79643379e384e9c49c48765da0da5de6"
+          ]
+        },
+        "v2": {
+          "scenario": "tails",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "0ccc59efeaedee9764a7bdd7c517a5b01ca5b6d71ebc65aecfc65c5a69c672b6",
+            "9c936714c75f41c52d9d2186aaac0deee3915c1379e06b474022f6780bde44f9",
+            "556da57c365c74804df3144c808b956263a036845601f7e26f30e09211dd4102"
+          ]
+        },
+        "adaptive": {
+          "scenario": "tails",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "0ccc59efeaedee9764a7bdd7c517a5b01ca5b6d71ebc65aecfc65c5a69c672b6",
+            "9c936714c75f41c52d9d2186aaac0deee3915c1379e06b474022f6780bde44f9",
+            "556da57c365c74804df3144c808b956263a036845601f7e26f30e09211dd4102"
+          ]
+        }
+      },
+      "interior": [
+        {
+          "proposals": [
+            41895,
+            45516,
+            7409,
+            38263,
+            34593,
+            15552,
+            27538,
+            18832,
+            23422,
+            43377,
+            19597,
+            15389,
+            44423,
+            7597,
+            43436,
+            6373,
+            43452,
+            17187,
+            41469,
+            39263
+          ],
+          "prefix": "5d403cc33bac780f5a496b0a75638597a2b6df512b17751600c13fd300d1b073",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 9,
+          "duplicate": 12
+        },
+        {
+          "proposals": [
+            1123,
+            36943,
+            25142,
+            11646,
+            16956,
+            24318,
+            3263,
+            4555,
+            45895,
+            32865,
+            12942,
+            24900,
+            2150,
+            46237,
+            4034,
+            22140,
+            5120,
+            46070,
+            4102,
+            13603
+          ],
+          "prefix": "f66fec720d57ab910c42c34579a4f74f04b376b78e00a409aa61cf7ee62ce726",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 10,
+          "duplicate": 13
+        },
+        {
+          "proposals": [
+            48404,
+            27015,
+            25856,
+            30968,
+            23157,
+            46318,
+            41364,
+            17853,
+            8121,
+            29650,
+            31610,
+            16600,
+            9147,
+            17202,
+            48397,
+            22870,
+            41376,
+            46595,
+            8087,
+            36049
+          ],
+          "prefix": "e5eb47aace4730e11a58c719ba4f96c49b96f05c001532b371529ec118d15871",
+          "eligible": [
+            1,
+            0,
+            0
+          ],
+          "duplicate_initial": 8,
+          "duplicate": 12
+        }
+      ],
+      "oracle": [
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        }
+      ],
+      "active_s": 3.1410000000032596,
+      "cpu_s": 3.03125
+    },
+    {
+      "seed": 3040100,
+      "scenario": "dependence",
+      "inputs": {
+        "BTCUSDT": "7e9b3b542c49c4d877ccefeaf46e0f54eb350db0d743b90d8730e25dd923a550",
+        "ETHUSDT": "7481f3aef9dcc30d63afc27274d4e3d4de825edb3ce6ea54fe26ef1ad91d348f",
+        "NEARUSDT": "f653826dfa101dd3599cad0aa92b620b4aeb8449e5d3c808c486a642980d68ed",
+        "AVAXUSDT": "ee43927ced053c5eb77f4fb8d017138a4c54ccfaec104e4ee51db3f3addc8c8a",
+        "LINKUSDT": "23a554ee9c2c62f94c9363e24863a3fe6f8aa3ecc6569bd15a1b89e13f1d8b6b"
+      },
+      "counts": {
+        "simulations": 290,
+        "pruned": 38,
+        "shared_cpu_s": 1.78125,
+        "adaptive_cpu_s": 1.015625,
+        "hits": 8,
+        "misses": 98,
+        "fits": 68,
+        "predictions": 56340
+      },
+      "modes": {
+        "v1": {
+          "scenario": "dependence",
+          "candidate": false,
+          "outcome": "loss",
+          "favorable": 0,
+          "cash": 1,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": -41.22637648809702,
+          "chosen": [
+            34593,
+            24318,
+            null
+          ],
+          "net": [
+            -0.0050009317277977345,
+            -0.0061696522682145385,
+            0.0
+          ],
+          "adverse": [
+            -0.00844381718812506,
+            -0.006817235288966328,
+            0.0
+          ],
+          "fingerprints": [
+            "0a48f136d2c0056115090b2640c1f26d0b0a97f1d3eb9601a58c29c4430f32c3",
+            "9dce02c867e5d77089c7c0b512032f022866694b3139db6fe4020eb84ba827ed",
+            "6648973d9bbf1c82b2a09a93c5e02366ca7f3e21d42aded1270846a5f15af8f7"
+          ]
+        },
+        "v2": {
+          "scenario": "dependence",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "8313f81bea2469a5fcfb6789dfbb3ce50f752a2961a0e782084aad504c35387b",
+            "4830ed441105fb7604d3ff5e592ab341de2bb45faf047ea58c98642c369adeff",
+            "6648973d9bbf1c82b2a09a93c5e02366ca7f3e21d42aded1270846a5f15af8f7"
+          ]
+        },
+        "adaptive": {
+          "scenario": "dependence",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "8313f81bea2469a5fcfb6789dfbb3ce50f752a2961a0e782084aad504c35387b",
+            "4830ed441105fb7604d3ff5e592ab341de2bb45faf047ea58c98642c369adeff",
+            "6648973d9bbf1c82b2a09a93c5e02366ca7f3e21d42aded1270846a5f15af8f7"
+          ]
+        }
+      },
+      "interior": [
+        {
+          "proposals": [
+            41895,
+            45516,
+            7409,
+            38263,
+            34593,
+            15552,
+            27538,
+            18832,
+            23422,
+            43377,
+            19597,
+            15389,
+            39263,
+            7597,
+            30625,
+            6373,
+            28570,
+            17187,
+            44423,
+            39264
+          ],
+          "prefix": "36014b11577f30fc49e41b81ea7ff47c6c1ee412bf5ece643740f6d60e07777f",
+          "eligible": [
+            2,
+            0,
+            0
+          ],
+          "duplicate_initial": 3,
+          "duplicate": 5
+        },
+        {
+          "proposals": [
+            1123,
+            36943,
+            25142,
+            11646,
+            16956,
+            24318,
+            3263,
+            4555,
+            45895,
+            32865,
+            12942,
+            24900,
+            22261,
+            46237,
+            39923,
+            22140,
+            31880,
+            46070,
+            22172,
+            13603
+          ],
+          "prefix": "75ef58f05d74fce4db2bf49a7266ff98e812d723161a48e26dc30c31e1a3ff71",
+          "eligible": [
+            1,
+            0,
+            0
+          ],
+          "duplicate_initial": 4,
+          "duplicate": 8
+        },
+        {
+          "proposals": [
+            48404,
+            27015,
+            25856,
+            30968,
+            23157,
+            46318,
+            41364,
+            17853,
+            8121,
+            29650,
+            31610,
+            16600,
+            22870,
+            17202,
+            9147,
+            23840,
+            48397,
+            46595,
+            41376,
+            36049
+          ],
+          "prefix": "f2d1ac33cb553340ab687db1bc26f985dd510b21e60d512e8f995b5fb5e36d51",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 5,
+          "duplicate": 8
+        }
+      ],
+      "oracle": [
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        }
+      ],
+      "active_s": 4.171999999991385,
+      "cpu_s": 4.125
+    },
+    {
+      "seed": 3040100,
+      "scenario": "friction",
+      "inputs": {
+        "BTCUSDT": "5b56a89314d69205fb68094920d5020f0ba342ae5f7e004146ea09384ad56bf4",
+        "ETHUSDT": "6031666cd86cd384bb1a8eb3f17ad287e016cf9f1b57d4b4b1e6d8aa5d43f779",
+        "NEARUSDT": "43359e453792185fe1315646bba1b405d332a8a21d4ddad037cfb84ecb13a010",
+        "AVAXUSDT": "a5f40ccef53256915a296ea71c1c79b56575e8c80adeae3a516b7e4f9ce271f8",
+        "LINKUSDT": "abbb6473ed7afed843b96ef23fb2a1d14807abe9d9d12e73f805253585cf25b8"
+      },
+      "counts": {
+        "simulations": 272,
+        "pruned": 40,
+        "shared_cpu_s": 1.484375,
+        "adaptive_cpu_s": 1.21875,
+        "hits": 12,
+        "misses": 89,
+        "fits": 59,
+        "predictions": 51370
+      },
+      "modes": {
+        "v1": {
+          "scenario": "friction",
+          "candidate": false,
+          "outcome": "loss",
+          "favorable": 0,
+          "cash": 2,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": -9.452441445083139,
+          "chosen": [
+            null,
+            null,
+            8121
+          ],
+          "net": [
+            0.0,
+            0.0,
+            -0.003576406530025117
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            -0.004810789011296856
+          ],
+          "fingerprints": [
+            "1c2331a41e23a53652a53f0073150385583d3da1300fb0c7433602a2371a2bf1",
+            "c80ab8f85150325124ba02e4d11de091d98cbe16982f420e8648f0cbd257f9b8",
+            "d2f4e420f8218b2eb82b36f940d66e57c66e032106374b3edbdfb0e99e8be532"
+          ]
+        },
+        "v2": {
+          "scenario": "friction",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "1c2331a41e23a53652a53f0073150385583d3da1300fb0c7433602a2371a2bf1",
+            "c80ab8f85150325124ba02e4d11de091d98cbe16982f420e8648f0cbd257f9b8",
+            "affa5338c6f9e6e7d976fc911054bfa6cd15cf97069c2eb5bb24f3bf3a6e6584"
+          ]
+        },
+        "adaptive": {
+          "scenario": "friction",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "1c2331a41e23a53652a53f0073150385583d3da1300fb0c7433602a2371a2bf1",
+            "c80ab8f85150325124ba02e4d11de091d98cbe16982f420e8648f0cbd257f9b8",
+            "affa5338c6f9e6e7d976fc911054bfa6cd15cf97069c2eb5bb24f3bf3a6e6584"
+          ]
+        }
+      },
+      "interior": [
+        {
+          "proposals": [
+            41895,
+            45516,
+            7409,
+            38263,
+            34593,
+            15552,
+            27538,
+            18832,
+            23422,
+            43377,
+            19597,
+            15389,
+            30625,
+            7597,
+            44423,
+            6373,
+            30653,
+            17187,
+            43436,
+            39263
+          ],
+          "prefix": "ee53ce6385263b06cf8ce25cc7f3b6de156e1cd4b21fbc4dd09349fbdf1dbad3",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 6,
+          "duplicate": 9
+        },
+        {
+          "proposals": [
+            1123,
+            36943,
+            25142,
+            11646,
+            16956,
+            24318,
+            3263,
+            4555,
+            45895,
+            32865,
+            12942,
+            24900,
+            5511,
+            46237,
+            22140,
+            22172,
+            39923,
+            46070,
+            2150,
+            13603
+          ],
+          "prefix": "7c72db5bd5efb4b340bc45b3456e89dd0207849bf6750f93222609b39d676174",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 5,
+          "duplicate": 10
+        },
+        {
+          "proposals": [
+            48404,
+            27015,
+            25856,
+            30968,
+            23157,
+            46318,
+            41364,
+            17853,
+            8121,
+            29650,
+            31610,
+            16600,
+            9147,
+            17202,
+            48397,
+            22870,
+            41376,
+            46595,
+            8087,
+            36049
+          ],
+          "prefix": "3fe8ae4f3556c5b50afba0c56edf210067f10d14ee32206061733966077c5979",
+          "eligible": [
+            1,
+            0,
+            0
+          ],
+          "duplicate_initial": 4,
+          "duplicate": 6
+        }
+      ],
+      "oracle": [
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        }
+      ],
+      "active_s": 4.0310000000026776,
+      "cpu_s": 4.015625
+    },
+    {
+      "seed": 3040100,
+      "scenario": "positive",
+      "inputs": {
+        "BTCUSDT": "a530ca698d88be3fc0af87a7f8cf2cabaa3db537500cb9fd9a16bcb031048bf7",
+        "ETHUSDT": "070320d494c07cc8b184a5f3fc23b24180c095c10c4833baec437555da6a7674",
+        "NEARUSDT": "9034574c6bd57ceeb088bca53ac757995fd04e9752019834de49f1900a24afd7",
+        "AVAXUSDT": "af7712f705faae89edff7adabd7d09c04d485297252036eed3cfbc2ba43faa0c",
+        "LINKUSDT": "7f4d154c3fe545ed5519d56b66cf8f53bccca4db706652afce217563723ac684"
+      },
+      "counts": {
+        "simulations": 352,
+        "pruned": 23,
+        "shared_cpu_s": 2.890625,
+        "adaptive_cpu_s": 2.171875,
+        "hits": 9,
+        "misses": 129,
+        "fits": 111,
+        "predictions": 74570
+      },
+      "modes": {
+        "v1": {
+          "scenario": "positive",
+          "candidate": true,
+          "outcome": "candidate",
+          "favorable": 3,
+          "cash": 0,
+          "risk": 0,
+          "lower_positive": 3,
+          "first_asset_usdt": 203.55999499666802,
+          "chosen": [
+            18832,
+            25142,
+            25856
+          ],
+          "net": [
+            0.02965287479521654,
+            0.04176806905468558,
+            0.04196560796086104
+          ],
+          "adverse": [
+            0.027727299592970888,
+            0.032930857682004024,
+            0.03734693803497037
+          ],
+          "fingerprints": [
+            "9095c173d014ba195bc96603eb6deb776778a6bc83a18b66333ef99a03802ed1",
+            "9e2913cea558e19813eb5ed0f729b0c86fbac2d26ca1dd3d38a4b15a2d96cc1d",
+            "e8cc049bd42a18ecb98d764bfbd096a102ef0c8327e61939218380b9e49fc6df"
+          ]
+        },
+        "v2": {
+          "scenario": "positive",
+          "candidate": true,
+          "outcome": "candidate",
+          "favorable": 3,
+          "cash": 0,
+          "risk": 0,
+          "lower_positive": 3,
+          "first_asset_usdt": 203.55999499666802,
+          "chosen": [
+            18832,
+            25142,
+            25856
+          ],
+          "net": [
+            0.02965287479521654,
+            0.04176806905468558,
+            0.04196560796086104
+          ],
+          "adverse": [
+            0.027727299592970888,
+            0.032930857682004024,
+            0.03734693803497037
+          ],
+          "fingerprints": [
+            "9095c173d014ba195bc96603eb6deb776778a6bc83a18b66333ef99a03802ed1",
+            "9e2913cea558e19813eb5ed0f729b0c86fbac2d26ca1dd3d38a4b15a2d96cc1d",
+            "e8cc049bd42a18ecb98d764bfbd096a102ef0c8327e61939218380b9e49fc6df"
+          ]
+        },
+        "adaptive": {
+          "scenario": "positive",
+          "candidate": true,
+          "outcome": "candidate",
+          "favorable": 3,
+          "cash": 0,
+          "risk": 0,
+          "lower_positive": 3,
+          "first_asset_usdt": 226.49214831122134,
+          "chosen": [
+            6373,
+            25142,
+            25856
+          ],
+          "net": [
+            0.035390953736547694,
+            0.04176806905468558,
+            0.04196560796086104
+          ],
+          "adverse": [
+            0.030567762210986234,
+            0.032930857682004024,
+            0.03734693803497037
+          ],
+          "fingerprints": [
+            "3b5362de55270dbf186b4988f2e62c0e68a4299c6ff16075e04034e7acec39ec",
+            "9e2913cea558e19813eb5ed0f729b0c86fbac2d26ca1dd3d38a4b15a2d96cc1d",
+            "e8cc049bd42a18ecb98d764bfbd096a102ef0c8327e61939218380b9e49fc6df"
+          ]
+        }
+      },
+      "interior": [
+        {
+          "proposals": [
+            41895,
+            45516,
+            7409,
+            38263,
+            34593,
+            15552,
+            27538,
+            18832,
+            23422,
+            43377,
+            19597,
+            15389,
+            17780,
+            7597,
+            12340,
+            6373,
+            28570,
+            17187,
+            7429,
+            39263
+          ],
+          "prefix": "cc5a967440608b7ffc9b98f8f6f6c7be13a1a5ebb35dd8393d7154ad873f414f",
+          "eligible": [
+            4,
+            4,
+            8
+          ],
+          "duplicate_initial": 2,
+          "duplicate": 2
+        },
+        {
+          "proposals": [
+            1123,
+            36943,
+            25142,
+            11646,
+            16956,
+            24318,
+            3263,
+            4555,
+            45895,
+            32865,
+            12942,
+            24900,
+            22140,
+            46237,
+            5511,
+            22172,
+            39923,
+            46070,
+            4222,
+            13603
+          ],
+          "prefix": "35160da21f6b761b9a5aa6ed370c978fa0dc90da754334ad565877f032dd0b00",
+          "eligible": [
+            5,
+            5,
+            10
+          ],
+          "duplicate_initial": 5,
+          "duplicate": 7
+        },
+        {
+          "proposals": [
+            48404,
+            27015,
+            25856,
+            30968,
+            23157,
+            46318,
+            41364,
+            17853,
+            8121,
+            29650,
+            31610,
+            16600,
+            22870,
+            17202,
+            48397,
+            23840,
+            29631,
+            46595,
+            31579,
+            36049
+          ],
+          "prefix": "391def21e654746cf940742e35b6502d78a3e531240c7d0c717a615588b0997f",
+          "eligible": [
+            6,
+            6,
+            9
+          ],
+          "duplicate_initial": 2,
+          "duplicate": 3
+        }
+      ],
+      "oracle": [
+        {
+          "base": {
+            "net": 0.060158750558611924,
+            "count": 65,
+            "long": 65,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.05272641862992603,
+            "count": 65,
+            "long": 65,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.06606984179117688,
+            "count": 65,
+            "long": 65,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.058592770853560155,
+            "count": 65,
+            "long": 65,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.05526471694740356,
+            "count": 65,
+            "long": 65,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.04786940071115567,
+            "count": 65,
+            "long": 65,
+            "short": 0,
+            "risk": false
+          }
+        }
+      ],
+      "active_s": 6.875,
+      "cpu_s": 6.84375
+    },
+    {
+      "seed": 3040100,
+      "scenario": "negative",
+      "inputs": {
+        "BTCUSDT": "8f0aa952ceccd9675b40f2e38145c8d7d9be7d421f1aa6b6d1b0b32ad7474dd9",
+        "ETHUSDT": "0513fcca5f85d01b18c097ed19ab6d889472df0d25851734ccd4c598f5c28fef",
+        "NEARUSDT": "fd4f9bfbd2058142747ee45cbdfb8fbae0b2c2ba92c09a332a38a34a6cfce91f",
+        "AVAXUSDT": "f4655cbd346c0a9aa3f6081b70449a1d416c7b19d7ecddf4ddfbeda45088b940",
+        "LINKUSDT": "65bd3bf65a2c4a44f0f75e498e9cce3c92406ac35fe2eaa6301e872588589677"
+      },
+      "counts": {
+        "simulations": 364,
+        "pruned": 21,
+        "shared_cpu_s": 3.4375,
+        "adaptive_cpu_s": 2.28125,
+        "hits": 7,
+        "misses": 136,
+        "fits": 115,
+        "predictions": 83505
+      },
+      "modes": {
+        "v1": {
+          "scenario": "negative",
+          "candidate": true,
+          "outcome": "candidate",
+          "favorable": 3,
+          "cash": 0,
+          "risk": 0,
+          "lower_positive": 3,
+          "first_asset_usdt": 190.1920871880464,
+          "chosen": [
+            15552,
+            4555,
+            29650
+          ],
+          "net": [
+            0.03328064918231268,
+            0.05137925043506795,
+            0.022690347928279408
+          ],
+          "adverse": [
+            0.02479450345895458,
+            0.03780246936756397,
+            0.020130563852873193
+          ],
+          "fingerprints": [
+            "96461ad9c854af9b7a3f5a8191c12da9b0c1e5a3926f0575bcd82b8bdeb8cb5e",
+            "2aad1f0f2b74f552208020df09287791a149bfd1dd696af0a6392e98d14a61f1",
+            "b7d4406491a362622124fc966c06312d8d43f63777119453aa5a8bd292143ecf"
+          ]
+        },
+        "v2": {
+          "scenario": "negative",
+          "candidate": true,
+          "outcome": "candidate",
+          "favorable": 3,
+          "cash": 0,
+          "risk": 0,
+          "lower_positive": 3,
+          "first_asset_usdt": 190.1920871880464,
+          "chosen": [
+            15552,
+            4555,
+            29650
+          ],
+          "net": [
+            0.03328064918231268,
+            0.05137925043506795,
+            0.022690347928279408
+          ],
+          "adverse": [
+            0.02479450345895458,
+            0.03780246936756397,
+            0.020130563852873193
+          ],
+          "fingerprints": [
+            "96461ad9c854af9b7a3f5a8191c12da9b0c1e5a3926f0575bcd82b8bdeb8cb5e",
+            "2aad1f0f2b74f552208020df09287791a149bfd1dd696af0a6392e98d14a61f1",
+            "b7d4406491a362622124fc966c06312d8d43f63777119453aa5a8bd292143ecf"
+          ]
+        },
+        "adaptive": {
+          "scenario": "negative",
+          "candidate": true,
+          "outcome": "candidate",
+          "favorable": 3,
+          "cash": 0,
+          "risk": 0,
+          "lower_positive": 3,
+          "first_asset_usdt": 231.0258649344256,
+          "chosen": [
+            15552,
+            5511,
+            29631
+          ],
+          "net": [
+            0.03328064918231268,
+            0.05940332396289711,
+            0.026823247750810974
+          ],
+          "adverse": [
+            0.02479450345895458,
+            0.047582211191214065,
+            0.024526027974061337
+          ],
+          "fingerprints": [
+            "96461ad9c854af9b7a3f5a8191c12da9b0c1e5a3926f0575bcd82b8bdeb8cb5e",
+            "f2d8442170d95765ae04c6afd99e4834c10c535ac406e152e263c74877fd4c32",
+            "80d0090312d4eb8eae0185ed4aa8ff95a1b9cd04b20ced876c6021aba072ff24"
+          ]
+        }
+      },
+      "interior": [
+        {
+          "proposals": [
+            41895,
+            45516,
+            7409,
+            38263,
+            34593,
+            15552,
+            27538,
+            18832,
+            23422,
+            43377,
+            19597,
+            15389,
+            12525,
+            7597,
+            17780,
+            6373,
+            21382,
+            17187,
+            30625,
+            39263
+          ],
+          "prefix": "c8b0bff4d88cd29c6bc4805687fccac03713226d05926eb80784b86b95abc42f",
+          "eligible": [
+            7,
+            7,
+            12
+          ],
+          "duplicate_initial": 2,
+          "duplicate": 5
+        },
+        {
+          "proposals": [
+            1123,
+            36943,
+            25142,
+            11646,
+            16956,
+            24318,
+            3263,
+            4555,
+            45895,
+            32865,
+            12942,
+            24900,
+            5511,
+            46237,
+            12946,
+            22140,
+            23870,
+            46070,
+            41844,
+            13603
+          ],
+          "prefix": "dcd6de6d37d42459214b4e37ab9b6fb1fd7c721fa6df29bcd94d919b59fd0e6b",
+          "eligible": [
+            6,
+            7,
+            12
+          ],
+          "duplicate_initial": 3,
+          "duplicate": 5
+        },
+        {
+          "proposals": [
+            48404,
+            27015,
+            25856,
+            30968,
+            23157,
+            46318,
+            41364,
+            17853,
+            8121,
+            29650,
+            31610,
+            16600,
+            29631,
+            17202,
+            19621,
+            22870,
+            45323,
+            46595,
+            9147,
+            36049
+          ],
+          "prefix": "98ff8a7614eaf0f3fce59deafcd5fa47bad2a89fafde0c37da71fda0ea0a4d64",
+          "eligible": [
+            4,
+            6,
+            10
+          ],
+          "duplicate_initial": 3,
+          "duplicate": 6
+        }
+      ],
+      "oracle": [
+        {
+          "base": {
+            "net": 0.047718191727075046,
+            "count": 65,
+            "long": 0,
+            "short": 65,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.04047714952339501,
+            "count": 65,
+            "long": 0,
+            "short": 65,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.05523170856086409,
+            "count": 65,
+            "long": 0,
+            "short": 65,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.047943843149636234,
+            "count": 65,
+            "long": 0,
+            "short": 65,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.05440584815343789,
+            "count": 65,
+            "long": 0,
+            "short": 65,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.04712266321357764,
+            "count": 65,
+            "long": 0,
+            "short": 65,
+            "risk": false
+          }
+        }
+      ],
+      "active_s": 7.735000000000582,
+      "cpu_s": 7.6875
+    },
+    {
+      "seed": 3040100,
+      "scenario": "partial",
+      "inputs": {
+        "BTCUSDT": "69484d3d7fc3ad9a38334426095181597175987906fec4cfdfd4555c2ec582fa",
+        "ETHUSDT": "ed471eae9fbd992ebf9f42600e80d408a7fdd0bc0776da612c0718c0d7d0eb05",
+        "NEARUSDT": "2f4a90429e580380a8a9fe7586d9d2691975e31e65b624e666bbbd8992fd23a2",
+        "AVAXUSDT": "e9bbf18d3ebe03c984ed49b2d94ff1f2d47cc1cead2fa3126eb8fe2804e43965",
+        "LINKUSDT": "65c08b739deffd3f865021d2f2967133038f7a74fec793dec74a1c073e70b664"
+      },
+      "counts": {
+        "simulations": 306,
+        "pruned": 35,
+        "shared_cpu_s": 1.9375,
+        "adaptive_cpu_s": 1.03125,
+        "hits": 2,
+        "misses": 112,
+        "fits": 89,
+        "predictions": 58585
+      },
+      "modes": {
+        "v1": {
+          "scenario": "partial",
+          "candidate": false,
+          "outcome": "insufficient",
+          "favorable": 2,
+          "cash": 0,
+          "risk": 0,
+          "lower_positive": 1,
+          "first_asset_usdt": 106.7113236132003,
+          "chosen": [
+            18832,
+            4555,
+            29650
+          ],
+          "net": [
+            0.0014740762104439964,
+            0.0013335298821727883,
+            0.0045697752205539986
+          ],
+          "adverse": [
+            0.0011764565240441381,
+            3.828168623651582e-05,
+            0.0038421416962129483
+          ],
+          "fingerprints": [
+            "fc99869f9549a7c11b298a820d7db849a4ab565680b3789720bc617784c73588",
+            "098cb98aebb3de8c0d668ed5449ab483a612061bba772580921cab6f7b2cedc0",
+            "1cf74bfb480027f715de4430c5cf2d9fe596a6655677f8533a2eb3cce308a2b2"
+          ]
+        },
+        "v2": {
+          "scenario": "partial",
+          "candidate": false,
+          "outcome": "insufficient",
+          "favorable": 0,
+          "cash": 1,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 52.86334579514774,
+          "chosen": [
+            18832,
+            4555,
+            null
+          ],
+          "net": [
+            0.0014740762104439964,
+            0.0013335298821727883,
+            0.0
+          ],
+          "adverse": [
+            0.0011764565240441381,
+            3.828168623651582e-05,
+            0.0
+          ],
+          "fingerprints": [
+            "fc99869f9549a7c11b298a820d7db849a4ab565680b3789720bc617784c73588",
+            "098cb98aebb3de8c0d668ed5449ab483a612061bba772580921cab6f7b2cedc0",
+            "8c099bdbc2237542393866251286f9f932b4130bce37263d20e3b878ee6948eb"
+          ]
+        },
+        "adaptive": {
+          "scenario": "partial",
+          "candidate": false,
+          "outcome": "insufficient",
+          "favorable": 1,
+          "cash": 1,
+          "risk": 0,
+          "lower_positive": 1,
+          "first_asset_usdt": 83.34121599553708,
+          "chosen": [
+            6373,
+            4555,
+            null
+          ],
+          "net": [
+            0.00436435093741573,
+            0.0013335298821727883,
+            0.0
+          ],
+          "adverse": [
+            0.0029197678624282536,
+            3.828168623651582e-05,
+            0.0
+          ],
+          "fingerprints": [
+            "c7beb55c29a02ee2c09bf0b23542c5fd2e8f9d126e5f9c87d352a22ff016c840",
+            "098cb98aebb3de8c0d668ed5449ab483a612061bba772580921cab6f7b2cedc0",
+            "8c099bdbc2237542393866251286f9f932b4130bce37263d20e3b878ee6948eb"
+          ]
+        }
+      },
+      "interior": [
+        {
+          "proposals": [
+            41895,
+            45516,
+            7409,
+            38263,
+            34593,
+            15552,
+            27538,
+            18832,
+            23422,
+            43377,
+            19597,
+            15389,
+            17780,
+            7597,
+            18708,
+            6373,
+            30625,
+            17187,
+            28570,
+            39263
+          ],
+          "prefix": "15d7bbd5c1613d4996e4e98d53c8e3a79b05aea50800d9824c2b8645a2b6ef94",
+          "eligible": [
+            1,
+            1,
+            2
+          ],
+          "duplicate_initial": 4,
+          "duplicate": 6
+        },
+        {
+          "proposals": [
+            1123,
+            36943,
+            25142,
+            11646,
+            16956,
+            24318,
+            3263,
+            4555,
+            45895,
+            32865,
+            12942,
+            24900,
+            5511,
+            46237,
+            39923,
+            22140,
+            2150,
+            46070,
+            4492,
+            13603
+          ],
+          "prefix": "4ec9469153900d89a021259608d181c02a66b678f3a06faf18ccc8fd4f628ada",
+          "eligible": [
+            1,
+            1,
+            1
+          ],
+          "duplicate_initial": 6,
+          "duplicate": 8
+        },
+        {
+          "proposals": [
+            48404,
+            27015,
+            25856,
+            30968,
+            23157,
+            46318,
+            41364,
+            17853,
+            8121,
+            29650,
+            31610,
+            16600,
+            29631,
+            17202,
+            45323,
+            22870,
+            19621,
+            46595,
+            23840,
+            36049
+          ],
+          "prefix": "4832573392e367bec7fa0ffc2f448351fdd6f61198eb17715fa856c532614883",
+          "eligible": [
+            2,
+            0,
+            0
+          ],
+          "duplicate_initial": 3,
+          "duplicate": 4
+        }
+      ],
+      "oracle": [
+        {
+          "base": {
+            "net": 0.00742036855950348,
+            "count": 13,
+            "long": 13,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.006003375504216445,
+            "count": 13,
+            "long": 13,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.00791823298662249,
+            "count": 13,
+            "long": 13,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.006500049207402963,
+            "count": 13,
+            "long": 13,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.010109947277043594,
+            "count": 13,
+            "long": 13,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.008689856541395662,
+            "count": 13,
+            "long": 13,
+            "short": 0,
+            "risk": false
+          }
+        }
+      ],
+      "active_s": 4.702999999994063,
+      "cpu_s": 4.578125
+    },
+    {
+      "seed": 3040100,
+      "scenario": "break",
+      "inputs": {
+        "BTCUSDT": "6e3873cc2eed4e7562dd1bc1040cc4df0e0e7b3817c1230f3247e1a3a2bc86c6",
+        "ETHUSDT": "82631d28cc774fefdcdbd56c4713e23b4148ba40be07b9842efea0ccb708513e",
+        "NEARUSDT": "55269193e1c93e4ebfbd8f34e729722bc34f31178b0cb749ceaf2026c41e2fef",
+        "AVAXUSDT": "55e9b3eeb50be5c6047cbb25999508f72de22264a6760990403c1875f9de1cc2",
+        "LINKUSDT": "2fba61d3b10121359f105c26455dc8e0b32dc091a768f06ee2aac6164c9dc4fa"
+      },
+      "counts": {
+        "simulations": 374,
+        "pruned": 20,
+        "shared_cpu_s": 2.890625,
+        "adaptive_cpu_s": 2.140625,
+        "hits": 8,
+        "misses": 138,
+        "fits": 116,
+        "predictions": 77040
+      },
+      "modes": {
+        "v1": {
+          "scenario": "break",
+          "candidate": false,
+          "outcome": "insufficient",
+          "favorable": 2,
+          "cash": 0,
+          "risk": 0,
+          "lower_positive": 1,
+          "first_asset_usdt": 5.184535875637989,
+          "chosen": [
+            15389,
+            4555,
+            48404
+          ],
+          "net": [
+            0.03346903923468352,
+            -0.016225798235850856,
+            0.004026070045433302
+          ],
+          "adverse": [
+            0.02602052011912665,
+            -0.028960389569729277,
+            0.0017471768439191746
+          ],
+          "fingerprints": [
+            "b2f6646b426e8efe5b38c0e0659419c5c7eebec3f4f05cc0c58008933e04e539",
+            "ca01d356dd887e940e61ca58f3cf962efc246bd65f7b1c9ca8f0d2e68f069bef",
+            "05aa47389d9d979bcb7f0cb637cf7747f191d790ea8fb207e4e390a617701f5d"
+          ]
+        },
+        "v2": {
+          "scenario": "break",
+          "candidate": false,
+          "outcome": "insufficient",
+          "favorable": 1,
+          "cash": 0,
+          "risk": 0,
+          "lower_positive": 1,
+          "first_asset_usdt": 6.5021413958262055,
+          "chosen": [
+            18832,
+            4555,
+            48404
+          ],
+          "net": [
+            0.020846806927542615,
+            -0.016225798235850856,
+            0.004026070045433302
+          ],
+          "adverse": [
+            0.0188186026706392,
+            -0.028960389569729277,
+            0.0017471768439191746
+          ],
+          "fingerprints": [
+            "01cb53074f8b0619fb42192e44e50bf668e671305f860e12a3dd0892f7615e01",
+            "ca01d356dd887e940e61ca58f3cf962efc246bd65f7b1c9ca8f0d2e68f069bef",
+            "05aa47389d9d979bcb7f0cb637cf7747f191d790ea8fb207e4e390a617701f5d"
+          ]
+        },
+        "adaptive": {
+          "scenario": "break",
+          "candidate": false,
+          "outcome": "insufficient",
+          "favorable": 1,
+          "cash": 0,
+          "risk": 0,
+          "lower_positive": 1,
+          "first_asset_usdt": 22.001415810079386,
+          "chosen": [
+            7597,
+            46237,
+            48404
+          ],
+          "net": [
+            0.025095844352398994,
+            -0.010959120261804296,
+            0.004026070045433302
+          ],
+          "adverse": [
+            0.019843517638458114,
+            -0.019122970528922083,
+            0.0017471768439191746
+          ],
+          "fingerprints": [
+            "9bfc5e8bb60add101a2d01d43553608ae2f63b6985f49e5069499e6f4f2db833",
+            "061de7ba26c98f571f0c67368f5b8979b9f6bf5e09261f2612f4d14a893234d1",
+            "05aa47389d9d979bcb7f0cb637cf7747f191d790ea8fb207e4e390a617701f5d"
+          ]
+        }
+      },
+      "interior": [
+        {
+          "proposals": [
+            41895,
+            45516,
+            7409,
+            38263,
+            34593,
+            15552,
+            27538,
+            18832,
+            23422,
+            43377,
+            19597,
+            15389,
+            17780,
+            7597,
+            12340,
+            6373,
+            28570,
+            17187,
+            7429,
+            39263
+          ],
+          "prefix": "d76a4997fb85cfba5707b81849e3a57bf50206a7ced8db8989e3330223b419d2",
+          "eligible": [
+            3,
+            3,
+            7
+          ],
+          "duplicate_initial": 3,
+          "duplicate": 3
+        },
+        {
+          "proposals": [
+            1123,
+            36943,
+            25142,
+            11646,
+            16956,
+            24318,
+            3263,
+            4555,
+            45895,
+            32865,
+            12942,
+            24900,
+            5511,
+            46237,
+            39923,
+            22140,
+            4222,
+            46070,
+            2150,
+            13603
+          ],
+          "prefix": "19cac942842f3dad04d8391e998e643dcd07c325cdca93b36c6add006fabdc34",
+          "eligible": [
+            5,
+            5,
+            11
+          ],
+          "duplicate_initial": 4,
+          "duplicate": 6
+        },
+        {
+          "proposals": [
+            48404,
+            27015,
+            25856,
+            30968,
+            23157,
+            46318,
+            41364,
+            17853,
+            8121,
+            29650,
+            31610,
+            16600,
+            48397,
+            17202,
+            29631,
+            22870,
+            19621,
+            46595,
+            31579,
+            36049
+          ],
+          "prefix": "f54cbb028c24adf1bf9081f7e95139463ad08b5f5a790354a4f49ec25312f7c8",
+          "eligible": [
+            6,
+            3,
+            4
+          ],
+          "duplicate_initial": 2,
+          "duplicate": 3
+        }
+      ],
+      "oracle": [
+        {
+          "base": {
+            "net": 0.03912233917589404,
+            "count": 65,
+            "long": 65,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.031849037958973,
+            "count": 65,
+            "long": 65,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        }
+      ],
+      "active_s": 7.01600000000326,
+      "cpu_s": 6.984375
+    },
+    {
+      "seed": 3040101,
+      "scenario": "iid",
+      "inputs": {
+        "BTCUSDT": "9b4a6b9a24dc5d3985284abb3e9941c1a619d4c27a694fa942e7780d521802e4",
+        "ETHUSDT": "6d1560ce57824a43387ff9f69f5f695d0169c8b2c5e9bf1f0be4d7c4dd6642a2",
+        "NEARUSDT": "20af3ae5c184494a3e1415a79d627168f920030ea1b3ae1e307459e5c18ab385",
+        "AVAXUSDT": "886ba2ce09601f557ec6aa3e965a642e829fa837250c51cc86d9146fb6a02229",
+        "LINKUSDT": "fa797992ae3ae0621458ff6efad7b3c53b31aaf0c8d8e43f3fc2923a3e29c08f"
+      },
+      "counts": {
+        "simulations": 238,
+        "pruned": 47,
+        "shared_cpu_s": 1.15625,
+        "adaptive_cpu_s": 0.640625,
+        "hits": 7,
+        "misses": 79,
+        "fits": 71,
+        "predictions": 36820
+      },
+      "modes": {
+        "v1": {
+          "scenario": "iid",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "af37da61c419e673dad3cb77d157a900641687f85915b18a9ad8216a82e04dfe",
+            "eeca046ef6d6bd1c91022dd43eedf8a47f1bb224ff25e2b7ab3a72de63772409",
+            "df0cead76c0d6b1d7bab921e70081110441fe94264fd0567405b26dec4118a64"
+          ]
+        },
+        "v2": {
+          "scenario": "iid",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "af37da61c419e673dad3cb77d157a900641687f85915b18a9ad8216a82e04dfe",
+            "eeca046ef6d6bd1c91022dd43eedf8a47f1bb224ff25e2b7ab3a72de63772409",
+            "df0cead76c0d6b1d7bab921e70081110441fe94264fd0567405b26dec4118a64"
+          ]
+        },
+        "adaptive": {
+          "scenario": "iid",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "af37da61c419e673dad3cb77d157a900641687f85915b18a9ad8216a82e04dfe",
+            "eeca046ef6d6bd1c91022dd43eedf8a47f1bb224ff25e2b7ab3a72de63772409",
+            "df0cead76c0d6b1d7bab921e70081110441fe94264fd0567405b26dec4118a64"
+          ]
+        }
+      },
+      "interior": [
+        {
+          "proposals": [
+            3450,
+            38547,
+            43691,
+            37616,
+            17592,
+            6365,
+            35977,
+            9663,
+            23731,
+            18030,
+            31078,
+            44540,
+            18586,
+            16749,
+            19037,
+            42735,
+            18667,
+            1816,
+            19040,
+            38629
+          ],
+          "prefix": "80525cfb486e4c5a3ec79ee318727a16036e825fca668fe6b17c2c57dd445cb8",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 6,
+          "duplicate": 9
+        },
+        {
+          "proposals": [
+            19614,
+            43755,
+            6986,
+            25312,
+            1109,
+            17337,
+            43293,
+            1005,
+            43606,
+            39862,
+            13940,
+            12262,
+            6995,
+            26407,
+            78,
+            7020,
+            16564,
+            36872,
+            8943,
+            22239
+          ],
+          "prefix": "fcceda16acf29a3fe4ad2fdfecccf4dc5e186e02ef10c1c23ea1e6bb2b32265a",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 6,
+          "duplicate": 6
+        },
+        {
+          "proposals": [
+            2221,
+            48294,
+            2773,
+            16584,
+            25764,
+            27811,
+            18451,
+            43940,
+            15995,
+            21506,
+            24988,
+            35502,
+            16678,
+            32745,
+            49380,
+            826,
+            28928,
+            606,
+            19663,
+            17576
+          ],
+          "prefix": "c0db6545e51e1a6f5253460e3920bfcc962a656af3e8cc9087a4cd6f33854c8a",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 7,
+          "duplicate": 15
+        }
+      ],
+      "oracle": [
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        }
+      ],
+      "active_s": 2.9689999999973224,
+      "cpu_s": 2.953125
+    },
+    {
+      "seed": 3040101,
+      "scenario": "common",
+      "inputs": {
+        "BTCUSDT": "ecd0c8b0f69b320fff0d89977e8ca6d2ac956c71971990f6d96e72e426b5ada8",
+        "ETHUSDT": "00b4c462be7eb55af83e22fe4a6e3fd61fd07ffae9ff75b6b983d029cad0b0d1",
+        "NEARUSDT": "28bcd2f8729e1e4a276f3f475e0e8f84be1464771581109964e89e67c5d67817",
+        "AVAXUSDT": "4d1fe2b98c868c471285518a14c35a03570c7460f5f165a430a97205c1b99d79",
+        "LINKUSDT": "5e3b53c647d9044af9e6714e1d08c43d9207d26ae097596e1c5cd8e303ba6997"
+      },
+      "counts": {
+        "simulations": 238,
+        "pruned": 47,
+        "shared_cpu_s": 1.15625,
+        "adaptive_cpu_s": 0.75,
+        "hits": 5,
+        "misses": 81,
+        "fits": 70,
+        "predictions": 41605
+      },
+      "modes": {
+        "v1": {
+          "scenario": "common",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "69a1a61946d8f64e88ceb0d2f7e5ac9204ceac5c8f8da7aac8806efda3b7718e",
+            "2de0c137db995da73f35f8340118c49a241751507c14b492311fc9aca2c620e0",
+            "9879f8c1dd088bde68b32d4bf1f36692fc78fd875f7453ffde50d3b84c306c41"
+          ]
+        },
+        "v2": {
+          "scenario": "common",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "69a1a61946d8f64e88ceb0d2f7e5ac9204ceac5c8f8da7aac8806efda3b7718e",
+            "2de0c137db995da73f35f8340118c49a241751507c14b492311fc9aca2c620e0",
+            "9879f8c1dd088bde68b32d4bf1f36692fc78fd875f7453ffde50d3b84c306c41"
+          ]
+        },
+        "adaptive": {
+          "scenario": "common",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "69a1a61946d8f64e88ceb0d2f7e5ac9204ceac5c8f8da7aac8806efda3b7718e",
+            "2de0c137db995da73f35f8340118c49a241751507c14b492311fc9aca2c620e0",
+            "9879f8c1dd088bde68b32d4bf1f36692fc78fd875f7453ffde50d3b84c306c41"
+          ]
+        }
+      },
+      "interior": [
+        {
+          "proposals": [
+            3450,
+            38547,
+            43691,
+            37616,
+            17592,
+            6365,
+            35977,
+            9663,
+            23731,
+            18030,
+            31078,
+            44540,
+            6382,
+            16749,
+            40517,
+            42735,
+            7408,
+            1816,
+            43615,
+            38629
+          ],
+          "prefix": "bd6573e793c93711bbb67f3013874bc9a05d0135a3354382085c1a6d78f96b58",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 6,
+          "duplicate": 11
+        },
+        {
+          "proposals": [
+            19614,
+            43755,
+            6986,
+            25312,
+            1109,
+            17337,
+            43293,
+            1005,
+            43606,
+            39862,
+            13940,
+            12262,
+            22239,
+            26407,
+            78,
+            6995,
+            7020,
+            36872,
+            22302,
+            24336
+          ],
+          "prefix": "88b37aef8c827849d01b5873756463c892b4cf0cd7093cdc1520b985bee9e069",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 7,
+          "duplicate": 9
+        },
+        {
+          "proposals": [
+            2221,
+            48294,
+            2773,
+            16584,
+            25764,
+            27811,
+            18451,
+            43940,
+            15995,
+            21506,
+            24988,
+            35502,
+            28928,
+            32745,
+            17443,
+            826,
+            26802,
+            606,
+            19551,
+            16678
+          ],
+          "prefix": "661ec6746955c49239eba0aa6987ae3ee79cbae655e7d4c07445ecdfc0f969dc",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 7,
+          "duplicate": 13
+        }
+      ],
+      "oracle": [
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        }
+      ],
+      "active_s": 3.047000000005937,
+      "cpu_s": 3.046875
+    },
+    {
+      "seed": 3040101,
+      "scenario": "tails",
+      "inputs": {
+        "BTCUSDT": "9dd2fe436199a730ec76abe545f5f019bb32a8f0e8acc125583423731c15acae",
+        "ETHUSDT": "f73abff84f83713a964ff359beaa983a63faa73d6ffbf6236fd5719d5379bade",
+        "NEARUSDT": "220d780be7ddec192633647db217956ff3234a70b71703a7c7a7d52633be4bbd",
+        "AVAXUSDT": "9dba48a06799468b2089689143a245019b5f482b7ec580f9b974445882de67db",
+        "LINKUSDT": "912bea228dbc0ec3a95f9415486192bbf643c9c596f063dfe31b97a42612d0ad"
+      },
+      "counts": {
+        "simulations": 232,
+        "pruned": 50,
+        "shared_cpu_s": 1.03125,
+        "adaptive_cpu_s": 0.671875,
+        "hits": 9,
+        "misses": 72,
+        "fits": 61,
+        "predictions": 37260
+      },
+      "modes": {
+        "v1": {
+          "scenario": "tails",
+          "candidate": false,
+          "outcome": "loss",
+          "favorable": 0,
+          "cash": 2,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": -23.870804316777924,
+          "chosen": [
+            null,
+            null,
+            18451
+          ],
+          "net": [
+            0.0,
+            0.0,
+            -0.009450145274975508
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            -0.012216160592684358
+          ],
+          "fingerprints": [
+            "4c93a618545887dac8b01e5509531e68a0bc7264654268575428cc34ce53cd0c",
+            "ff970738f11ed11dce2a7501376544a262bf5ffc98a54a834f3d0048f11cc05b",
+            "20b85f1f02b844a631f99e1101aea7d5dc5c9c8b9ef57971940446e880ec3673"
+          ]
+        },
+        "v2": {
+          "scenario": "tails",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "4c93a618545887dac8b01e5509531e68a0bc7264654268575428cc34ce53cd0c",
+            "ff970738f11ed11dce2a7501376544a262bf5ffc98a54a834f3d0048f11cc05b",
+            "4cb2a84d36d6b2e61415f63083445bd29d8d603df211b3c6397bfb7ea469ba57"
+          ]
+        },
+        "adaptive": {
+          "scenario": "tails",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "4c93a618545887dac8b01e5509531e68a0bc7264654268575428cc34ce53cd0c",
+            "ff970738f11ed11dce2a7501376544a262bf5ffc98a54a834f3d0048f11cc05b",
+            "4cb2a84d36d6b2e61415f63083445bd29d8d603df211b3c6397bfb7ea469ba57"
+          ]
+        }
+      },
+      "interior": [
+        {
+          "proposals": [
+            3450,
+            38547,
+            43691,
+            37616,
+            17592,
+            6365,
+            35977,
+            9663,
+            23731,
+            18030,
+            31078,
+            44540,
+            37548,
+            16749,
+            19037,
+            42735,
+            36569,
+            1816,
+            19040,
+            38629
+          ],
+          "prefix": "de021a7334743bfe018d07fb94dd5eed5b85405cc20ce2d95402f61f4ef22da6",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 7,
+          "duplicate": 14
+        },
+        {
+          "proposals": [
+            19614,
+            43755,
+            6986,
+            25312,
+            1109,
+            17337,
+            43293,
+            1005,
+            43606,
+            39862,
+            13940,
+            12262,
+            78,
+            26407,
+            1076,
+            6995,
+            9,
+            36872,
+            5100,
+            22239
+          ],
+          "prefix": "21b5e41f1dc9a90ba8665e73a9e0431dbc3e4815e49e3a4d2ae3308b23597356",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 10,
+          "duplicate": 11
+        },
+        {
+          "proposals": [
+            2221,
+            48294,
+            2773,
+            16584,
+            25764,
+            27811,
+            18451,
+            43940,
+            15995,
+            21506,
+            24988,
+            35502,
+            17443,
+            32745,
+            28928,
+            826,
+            19551,
+            606,
+            26802,
+            16678
+          ],
+          "prefix": "4f9f2c1efcac7eef3b0c9743b8f892718c88d935739a5d9d661360d4f4c842ca",
+          "eligible": [
+            1,
+            0,
+            0
+          ],
+          "duplicate_initial": 8,
+          "duplicate": 15
+        }
+      ],
+      "oracle": [
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        }
+      ],
+      "active_s": 2.952999999994063,
+      "cpu_s": 2.953125
+    },
+    {
+      "seed": 3040101,
+      "scenario": "dependence",
+      "inputs": {
+        "BTCUSDT": "ed0c2063cb0e4b4d793225bbc4c5577e8356cadcfba816a4d2117606ff8fd87f",
+        "ETHUSDT": "b2061ca003c598940bcd0db86dddc2e2b777a4da0383e3d34693d3c83a0bdf68",
+        "NEARUSDT": "1222684a7ec9def6657322d7f91e10d93c93c11ce0b90d4d9c7a7ccf93eb6b5e",
+        "AVAXUSDT": "32582c582dd7472173e591e56f7c0d3be15169d236d0cf5e2b9367c02d295373",
+        "LINKUSDT": "5e650b2ce07830c58585f7117fff155bfd741f8860eb18bacec30cf6e83139ac"
+      },
+      "counts": {
+        "simulations": 286,
+        "pruned": 35,
+        "shared_cpu_s": 1.3125,
+        "adaptive_cpu_s": 0.84375,
+        "hits": 7,
+        "misses": 103,
+        "fits": 96,
+        "predictions": 44240
+      },
+      "modes": {
+        "v1": {
+          "scenario": "dependence",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "a66d85bea02f772da5609173b0f5caf72d60f09d7cfd6c5457bfc2044d374b04",
+            "4bafe6ff970df718f5c4dbc50cad4923033fa0e74c122725914751b6384b851d",
+            "1210fae88b01e2b4c7bb28889cdb92656d8332614dee7282c66eb88d2e2c289e"
+          ]
+        },
+        "v2": {
+          "scenario": "dependence",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "a66d85bea02f772da5609173b0f5caf72d60f09d7cfd6c5457bfc2044d374b04",
+            "4bafe6ff970df718f5c4dbc50cad4923033fa0e74c122725914751b6384b851d",
+            "1210fae88b01e2b4c7bb28889cdb92656d8332614dee7282c66eb88d2e2c289e"
+          ]
+        },
+        "adaptive": {
+          "scenario": "dependence",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "a66d85bea02f772da5609173b0f5caf72d60f09d7cfd6c5457bfc2044d374b04",
+            "4bafe6ff970df718f5c4dbc50cad4923033fa0e74c122725914751b6384b851d",
+            "1210fae88b01e2b4c7bb28889cdb92656d8332614dee7282c66eb88d2e2c289e"
+          ]
+        }
+      },
+      "interior": [
+        {
+          "proposals": [
+            3450,
+            38547,
+            43691,
+            37616,
+            17592,
+            6365,
+            35977,
+            9663,
+            23731,
+            18030,
+            31078,
+            44540,
+            18586,
+            16749,
+            37548,
+            42735,
+            19037,
+            1816,
+            6382,
+            38629
+          ],
+          "prefix": "b5d465d9dd0e84e167246f5e687858c04b33cf88daa3c3b762b3d14c48995f6c",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 4,
+          "duplicate": 6
+        },
+        {
+          "proposals": [
+            19614,
+            43755,
+            6986,
+            25312,
+            1109,
+            17337,
+            43293,
+            1005,
+            43606,
+            39862,
+            13940,
+            12262,
+            10279,
+            26407,
+            22239,
+            6995,
+            36733,
+            36872,
+            7020,
+            22302
+          ],
+          "prefix": "aa5ef5d7d8a771e9960c142867fc08a70c3fb606517498bc6d22a36541881674",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 4,
+          "duplicate": 6
+        },
+        {
+          "proposals": [
+            2221,
+            48294,
+            2773,
+            16584,
+            25764,
+            27811,
+            18451,
+            43940,
+            15995,
+            21506,
+            24988,
+            35502,
+            17443,
+            32745,
+            28928,
+            826,
+            19551,
+            606,
+            26802,
+            16678
+          ],
+          "prefix": "06c83eb42d3c1d4acec6c735799bcf07d1641f91b379848cdc87e7723e2b4360",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 6,
+          "duplicate": 11
+        }
+      ],
+      "oracle": [
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        }
+      ],
+      "active_s": 3.2820000000065193,
+      "cpu_s": 3.234375
+    },
+    {
+      "seed": 3040101,
+      "scenario": "friction",
+      "inputs": {
+        "BTCUSDT": "6d70c3c5c7f2a0cf9d85578674ea6b049dfaa61e644620d34be3d12dccd7dfc9",
+        "ETHUSDT": "95319712a8d87dcf3852a4f50e896d1022927eb46d4255c4c8e4a3fb80f0c76a",
+        "NEARUSDT": "43ceb2fcb7e4b4325992ec1ed01cb9b6648eebf694571f6d7fc043e1be2531d6",
+        "AVAXUSDT": "4ae6222d9b985863c0db2dd56c2706eae33383211f474e49512ae06ae94fc370",
+        "LINKUSDT": "951b6fe69843d882bcb3c67078f7b10d3bd538f3f389f251c699647c224c5e3a"
+      },
+      "counts": {
+        "simulations": 266,
+        "pruned": 40,
+        "shared_cpu_s": 1.46875,
+        "adaptive_cpu_s": 1.0,
+        "hits": 5,
+        "misses": 95,
+        "fits": 85,
+        "predictions": 50100
+      },
+      "modes": {
+        "v1": {
+          "scenario": "friction",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "c38ef5b8267b2784cfe3c67e8ec57afd50dbd624a009d1239a43ee9fdf79b982",
+            "ea98f41d4389bdbca301d62fd45a2d088b132301e0e3688c88886129427f7d0c",
+            "42b5c622a3795471b432612ad27749356356ec4c6fab869614a29114477332c2"
+          ]
+        },
+        "v2": {
+          "scenario": "friction",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "c38ef5b8267b2784cfe3c67e8ec57afd50dbd624a009d1239a43ee9fdf79b982",
+            "ea98f41d4389bdbca301d62fd45a2d088b132301e0e3688c88886129427f7d0c",
+            "42b5c622a3795471b432612ad27749356356ec4c6fab869614a29114477332c2"
+          ]
+        },
+        "adaptive": {
+          "scenario": "friction",
+          "candidate": false,
+          "outcome": "cash",
+          "favorable": 0,
+          "cash": 3,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 0.0,
+          "chosen": [
+            null,
+            null,
+            null
+          ],
+          "net": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fingerprints": [
+            "c38ef5b8267b2784cfe3c67e8ec57afd50dbd624a009d1239a43ee9fdf79b982",
+            "ea98f41d4389bdbca301d62fd45a2d088b132301e0e3688c88886129427f7d0c",
+            "42b5c622a3795471b432612ad27749356356ec4c6fab869614a29114477332c2"
+          ]
+        }
+      },
+      "interior": [
+        {
+          "proposals": [
+            3450,
+            38547,
+            43691,
+            37616,
+            17592,
+            6365,
+            35977,
+            9663,
+            23731,
+            18030,
+            31078,
+            44540,
+            37548,
+            16749,
+            40517,
+            42735,
+            36569,
+            1816,
+            43615,
+            38629
+          ],
+          "prefix": "4a05a2c266fd861159d2307b18166351e2d2b68087c7a25b629ab905d46efb0d",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 6,
+          "duplicate": 11
+        },
+        {
+          "proposals": [
+            19614,
+            43755,
+            6986,
+            25312,
+            1109,
+            17337,
+            43293,
+            1005,
+            43606,
+            39862,
+            13940,
+            12262,
+            36733,
+            26407,
+            78,
+            6995,
+            7020,
+            36872,
+            38802,
+            22239
+          ],
+          "prefix": "31b1b08d6c45c8dc5f8a017fb2558654b264b0ec4ef646e7f133a3cdd6b2f5a8",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 6,
+          "duplicate": 8
+        },
+        {
+          "proposals": [
+            2221,
+            48294,
+            2773,
+            16584,
+            25764,
+            27811,
+            18451,
+            43940,
+            15995,
+            21506,
+            24988,
+            35502,
+            826,
+            32745,
+            10954,
+            4768,
+            28928,
+            606,
+            17443,
+            16678
+          ],
+          "prefix": "4f11ba5f9f82a1d23a7391d4b9ac619b990b54688bc2336b63fbd5530816da49",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 5,
+          "duplicate": 8
+        }
+      ],
+      "oracle": [
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        }
+      ],
+      "active_s": 3.562999999994645,
+      "cpu_s": 3.53125
+    },
+    {
+      "seed": 3040101,
+      "scenario": "positive",
+      "inputs": {
+        "BTCUSDT": "edf7ef5a8887db98eab23b038543d5cdec597175987a8c86c2d5400d69c14306",
+        "ETHUSDT": "44f6612246da984c15bb7bcc59fcc3db4334ecb4ff112d23f519b3d62839f9b6",
+        "NEARUSDT": "0cd1e8fa418d14f7d873091217c574bc95444de564a1e951c33ed3a3cf743423",
+        "AVAXUSDT": "ba8a753a150d229b4a5609ad7ff5e63fcbbea7297840a27ced65aa917bee7dd4",
+        "LINKUSDT": "477fc085d7353b10c91a5da913c527899dd199943443ca0225827326e9c8e7f6"
+      },
+      "counts": {
+        "simulations": 348,
+        "pruned": 24,
+        "shared_cpu_s": 2.765625,
+        "adaptive_cpu_s": 1.5,
+        "hits": 7,
+        "misses": 129,
+        "fits": 122,
+        "predictions": 77695
+      },
+      "modes": {
+        "v1": {
+          "scenario": "positive",
+          "candidate": true,
+          "outcome": "candidate",
+          "favorable": 3,
+          "cash": 0,
+          "risk": 0,
+          "lower_positive": 3,
+          "first_asset_usdt": 216.60357976186936,
+          "chosen": [
+            35977,
+            12262,
+            24988
+          ],
+          "net": [
+            0.037784644556428236,
+            0.03283563023548817,
+            0.04339051027364828
+          ],
+          "adverse": [
+            0.03251963788655867,
+            0.02147888366439625,
+            0.036667157763542194
+          ],
+          "fingerprints": [
+            "593a09a3482a87c4c6a84ef4e9cbde6d33368a7ee14671a87d81d0a4d4a1a7cf",
+            "4bf733f45aa1b1ed108abb420aa5415b50b77ddd5f567feba930cc63177d6717",
+            "4796ba5e2540af986afbd885465fb0215b1e7266744735dcf662d9bcda727ce2"
+          ]
+        },
+        "v2": {
+          "scenario": "positive",
+          "candidate": true,
+          "outcome": "candidate",
+          "favorable": 3,
+          "cash": 0,
+          "risk": 0,
+          "lower_positive": 3,
+          "first_asset_usdt": 252.95292969935127,
+          "chosen": [
+            35977,
+            6986,
+            24988
+          ],
+          "net": [
+            0.037784644556428236,
+            0.04144929391378725,
+            0.04339051027364828
+          ],
+          "adverse": [
+            0.03251963788655867,
+            0.03670419508448956,
+            0.036667157763542194
+          ],
+          "fingerprints": [
+            "593a09a3482a87c4c6a84ef4e9cbde6d33368a7ee14671a87d81d0a4d4a1a7cf",
+            "3caa69fd98cac19ae6e4774ca3a43455b6a6077e802b35fb55c9e1d5925ab7b4",
+            "4796ba5e2540af986afbd885465fb0215b1e7266744735dcf662d9bcda727ce2"
+          ]
+        },
+        "adaptive": {
+          "scenario": "positive",
+          "candidate": true,
+          "outcome": "candidate",
+          "favorable": 3,
+          "cash": 0,
+          "risk": 0,
+          "lower_positive": 3,
+          "first_asset_usdt": 252.95292969935127,
+          "chosen": [
+            35977,
+            6986,
+            24988
+          ],
+          "net": [
+            0.037784644556428236,
+            0.04144929391378725,
+            0.04339051027364828
+          ],
+          "adverse": [
+            0.03251963788655867,
+            0.03670419508448956,
+            0.036667157763542194
+          ],
+          "fingerprints": [
+            "593a09a3482a87c4c6a84ef4e9cbde6d33368a7ee14671a87d81d0a4d4a1a7cf",
+            "3caa69fd98cac19ae6e4774ca3a43455b6a6077e802b35fb55c9e1d5925ab7b4",
+            "4796ba5e2540af986afbd885465fb0215b1e7266744735dcf662d9bcda727ce2"
+          ]
+        }
+      },
+      "interior": [
+        {
+          "proposals": [
+            3450,
+            38547,
+            43691,
+            37616,
+            17592,
+            6365,
+            35977,
+            9663,
+            23731,
+            18030,
+            31078,
+            44540,
+            34989,
+            16749,
+            40517,
+            42735,
+            24714,
+            1816,
+            6382,
+            38629
+          ],
+          "prefix": "b2d6d41450496917d574ff2491b321deb786a388175964591029b6c6acd53d8f",
+          "eligible": [
+            3,
+            6,
+            10
+          ],
+          "duplicate_initial": 2,
+          "duplicate": 6
+        },
+        {
+          "proposals": [
+            19614,
+            43755,
+            6986,
+            25312,
+            1109,
+            17337,
+            43293,
+            1005,
+            43606,
+            39862,
+            13940,
+            12262,
+            6995,
+            26407,
+            10279,
+            7020,
+            36733,
+            36872,
+            11916,
+            22239
+          ],
+          "prefix": "943af266b3bf96cc73e3a15113c1163e33e0f2f30a940481893b7999e69c2dd9",
+          "eligible": [
+            3,
+            7,
+            10
+          ],
+          "duplicate_initial": 2,
+          "duplicate": 4
+        },
+        {
+          "proposals": [
+            2221,
+            48294,
+            2773,
+            16584,
+            25764,
+            27811,
+            18451,
+            43940,
+            15995,
+            21506,
+            24988,
+            35502,
+            24927,
+            32745,
+            17443,
+            826,
+            10954,
+            606,
+            23548,
+            16678
+          ],
+          "prefix": "46eebb192fc6d2bdf99b35120c1bb8997274689e291ed1e18a6fb208ac712dab",
+          "eligible": [
+            6,
+            8,
+            11
+          ],
+          "duplicate_initial": 3,
+          "duplicate": 6
+        }
+      ],
+      "oracle": [
+        {
+          "base": {
+            "net": 0.05513298807733906,
+            "count": 65,
+            "long": 65,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.04773864998992299,
+            "count": 65,
+            "long": 65,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.06420193672696108,
+            "count": 65,
+            "long": 65,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.05673900706819142,
+            "count": 65,
+            "long": 65,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.06497385667143994,
+            "count": 65,
+            "long": 65,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.057505100981790735,
+            "count": 65,
+            "long": 65,
+            "short": 0,
+            "risk": false
+          }
+        }
+      ],
+      "active_s": 5.968000000008033,
+      "cpu_s": 5.859375
+    },
+    {
+      "seed": 3040101,
+      "scenario": "negative",
+      "inputs": {
+        "BTCUSDT": "0dedd1b8ce4bd82299e72c92eccbfbe0fb5e42c724252448a5a8903447a9ff08",
+        "ETHUSDT": "297abc1a228eebbb1121b2b4427abff17c5dd1e5f09069d7350e30536fa2c75f",
+        "NEARUSDT": "e932048d11be66dae8a7c4434946dac7df16ead524056f10faedc4c1cb84d5c1",
+        "AVAXUSDT": "7fa793999bbd5cb058c965271910ad9eda2eaf9905f882a60d059cf5f77f8353",
+        "LINKUSDT": "f336967fcdec223c529db28e3be8936e55f47b69d6a97e53bb8cb76d9b71539f"
+      },
+      "counts": {
+        "simulations": 388,
+        "pruned": 15,
+        "shared_cpu_s": 2.6875,
+        "adaptive_cpu_s": 2.234375,
+        "hits": 10,
+        "misses": 145,
+        "fits": 138,
+        "predictions": 83475
+      },
+      "modes": {
+        "v1": {
+          "scenario": "negative",
+          "candidate": true,
+          "outcome": "candidate",
+          "favorable": 3,
+          "cash": 0,
+          "risk": 0,
+          "lower_positive": 3,
+          "first_asset_usdt": 186.2484730202825,
+          "chosen": [
+            35977,
+            43293,
+            18451
+          ],
+          "net": [
+            0.03059365999607764,
+            0.045078813208046145,
+            0.021664509942861468
+          ],
+          "adverse": [
+            0.025978013820967847,
+            0.031865770070630385,
+            0.018710258806972656
+          ],
+          "fingerprints": [
+            "20e993216af9579c11c5a821a20eb642ad0426ddc12c4c9c005a2eb715dc952f",
+            "70c67a8365dc115f59b4664d564403d6303be09f196065e543a2fe7e775dfdd8",
+            "1a350bf9dcb0329062249223513b76a76f38e5d51f3a60b831605b8c5f5e429c"
+          ]
+        },
+        "v2": {
+          "scenario": "negative",
+          "candidate": true,
+          "outcome": "candidate",
+          "favorable": 3,
+          "cash": 0,
+          "risk": 0,
+          "lower_positive": 3,
+          "first_asset_usdt": 186.2484730202825,
+          "chosen": [
+            35977,
+            43293,
+            18451
+          ],
+          "net": [
+            0.03059365999607764,
+            0.045078813208046145,
+            0.021664509942861468
+          ],
+          "adverse": [
+            0.025978013820967847,
+            0.031865770070630385,
+            0.018710258806972656
+          ],
+          "fingerprints": [
+            "20e993216af9579c11c5a821a20eb642ad0426ddc12c4c9c005a2eb715dc952f",
+            "70c67a8365dc115f59b4664d564403d6303be09f196065e543a2fe7e775dfdd8",
+            "1a350bf9dcb0329062249223513b76a76f38e5d51f3a60b831605b8c5f5e429c"
+          ]
+        },
+        "adaptive": {
+          "scenario": "negative",
+          "candidate": true,
+          "outcome": "candidate",
+          "favorable": 3,
+          "cash": 0,
+          "risk": 0,
+          "lower_positive": 3,
+          "first_asset_usdt": 234.66326724981133,
+          "chosen": [
+            38629,
+            43293,
+            35469
+          ],
+          "net": [
+            0.026711498020361536,
+            0.045078813208046145,
+            0.03414218324764924
+          ],
+          "adverse": [
+            0.024246796086377045,
+            0.031865770070630385,
+            0.02951984674843917
+          ],
+          "fingerprints": [
+            "7850df8d40894aa6fc1e3ca0a005bde1e14e116458672989cf4cf772bb1ae880",
+            "70c67a8365dc115f59b4664d564403d6303be09f196065e543a2fe7e775dfdd8",
+            "3db8e5a3180e090a5b297617c08876f594fef15ed42d065082a0bd7ceae8c401"
+          ]
+        }
+      },
+      "interior": [
+        {
+          "proposals": [
+            3450,
+            38547,
+            43691,
+            37616,
+            17592,
+            6365,
+            35977,
+            9663,
+            23731,
+            18030,
+            31078,
+            44540,
+            34989,
+            16749,
+            18586,
+            42735,
+            24714,
+            1816,
+            37548,
+            38629
+          ],
+          "prefix": "20b2cdd3ed835a8adcbfce50fec47117866b57ba5c23564567ae4244b2b4f113",
+          "eligible": [
+            2,
+            5,
+            13
+          ],
+          "duplicate_initial": 3,
+          "duplicate": 3
+        },
+        {
+          "proposals": [
+            19614,
+            43755,
+            6986,
+            25312,
+            1109,
+            17337,
+            43293,
+            1005,
+            43606,
+            39862,
+            13940,
+            12262,
+            45238,
+            26407,
+            16410,
+            6995,
+            44579,
+            36872,
+            10279,
+            22239
+          ],
+          "prefix": "faf583c6ea14a7e1bf2f348aedef16b11877429f12c844d7823dd620d31e3f2d",
+          "eligible": [
+            2,
+            5,
+            9
+          ],
+          "duplicate_initial": 1,
+          "duplicate": 3
+        },
+        {
+          "proposals": [
+            2221,
+            48294,
+            2773,
+            16584,
+            25764,
+            27811,
+            18451,
+            43940,
+            15995,
+            21506,
+            24988,
+            35502,
+            17443,
+            32745,
+            35469,
+            826,
+            24927,
+            606,
+            16678,
+            19663
+          ],
+          "prefix": "febfffc0a649641fc46808b653361aace94edb90f6a4087dc7cc0e28927c13c1",
+          "eligible": [
+            8,
+            8,
+            14
+          ],
+          "duplicate_initial": 2,
+          "duplicate": 2
+        }
+      ],
+      "oracle": [
+        {
+          "base": {
+            "net": 0.050830774069643585,
+            "count": 65,
+            "long": 0,
+            "short": 65,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.043567974492496865,
+            "count": 65,
+            "long": 0,
+            "short": 65,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.057560075540737395,
+            "count": 65,
+            "long": 0,
+            "short": 65,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.05025903152584526,
+            "count": 65,
+            "long": 0,
+            "short": 65,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.05532592364039251,
+            "count": 65,
+            "long": 0,
+            "short": 65,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.04803753551804556,
+            "count": 65,
+            "long": 0,
+            "short": 65,
+            "risk": false
+          }
+        }
+      ],
+      "active_s": 6.687999999994645,
+      "cpu_s": 6.59375
+    },
+    {
+      "seed": 3040101,
+      "scenario": "partial",
+      "inputs": {
+        "BTCUSDT": "88b0d253be13010b62efa9f5324f01b27c1cd7ef1c751a6c732445143ff5dd2a",
+        "ETHUSDT": "873070df7f36e6bd5817472dddab12bc53afd2646791abef40252266331618f7",
+        "NEARUSDT": "19321bd59934d91bee831c4085c27fc7421aad25b148c5f1a7e089ccc181bdb6",
+        "AVAXUSDT": "5bcb4e6c17314e1db27ecc06f85942056e465f6fe9e471ffdca293164600d46d",
+        "LINKUSDT": "f8470e4d1e1248d95725d0925ffd7f5ef7da4603dcdfaac2379bcd061b8a3816"
+      },
+      "counts": {
+        "simulations": 298,
+        "pruned": 34,
+        "shared_cpu_s": 1.90625,
+        "adaptive_cpu_s": 0.953125,
+        "hits": 13,
+        "misses": 101,
+        "fits": 94,
+        "predictions": 53830
+      },
+      "modes": {
+        "v1": {
+          "scenario": "partial",
+          "candidate": false,
+          "outcome": "insufficient",
+          "favorable": 2,
+          "cash": 1,
+          "risk": 0,
+          "lower_positive": 1,
+          "first_asset_usdt": 106.76677386484732,
+          "chosen": [
+            null,
+            6986,
+            2773
+          ],
+          "net": [
+            0.0,
+            0.005008682110838763,
+            0.004696136609245387
+          ],
+          "adverse": [
+            0.0,
+            0.0025330123257838607,
+            0.0036188113736279723
+          ],
+          "fingerprints": [
+            "5dc1b4451ff4cdfb551c2d3cc908d54161f313bff1eb93b14a980bcfa4916d8a",
+            "b884e0cd0e4d1f6b22fac30f7799f36aad9578c298724a6f0acc8e1489f7f5e8",
+            "5d6b172cd6d4d47b2e45cf36479803f8f7158c8306c4bad4370da1baed11ca09"
+          ]
+        },
+        "v2": {
+          "scenario": "partial",
+          "candidate": false,
+          "outcome": "insufficient",
+          "favorable": 1,
+          "cash": 2,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 62.24898619080192,
+          "chosen": [
+            null,
+            6986,
+            null
+          ],
+          "net": [
+            0.0,
+            0.005008682110838763,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0025330123257838607,
+            0.0
+          ],
+          "fingerprints": [
+            "5dc1b4451ff4cdfb551c2d3cc908d54161f313bff1eb93b14a980bcfa4916d8a",
+            "b884e0cd0e4d1f6b22fac30f7799f36aad9578c298724a6f0acc8e1489f7f5e8",
+            "00c231a77923a3fb3a03453b2bdfbd6842dbbaef5c820485cfb1929e51b5564f"
+          ]
+        },
+        "adaptive": {
+          "scenario": "partial",
+          "candidate": false,
+          "outcome": "insufficient",
+          "favorable": 1,
+          "cash": 2,
+          "risk": 0,
+          "lower_positive": 0,
+          "first_asset_usdt": 62.24898619080192,
+          "chosen": [
+            null,
+            6986,
+            null
+          ],
+          "net": [
+            0.0,
+            0.005008682110838763,
+            0.0
+          ],
+          "adverse": [
+            0.0,
+            0.0025330123257838607,
+            0.0
+          ],
+          "fingerprints": [
+            "5dc1b4451ff4cdfb551c2d3cc908d54161f313bff1eb93b14a980bcfa4916d8a",
+            "b884e0cd0e4d1f6b22fac30f7799f36aad9578c298724a6f0acc8e1489f7f5e8",
+            "00c231a77923a3fb3a03453b2bdfbd6842dbbaef5c820485cfb1929e51b5564f"
+          ]
+        }
+      },
+      "interior": [
+        {
+          "proposals": [
+            3450,
+            38547,
+            43691,
+            37616,
+            17592,
+            6365,
+            35977,
+            9663,
+            23731,
+            18030,
+            31078,
+            44540,
+            34989,
+            16749,
+            6382,
+            42735,
+            37548,
+            1816,
+            38629,
+            38594
+          ],
+          "prefix": "e232a3f14b24d5f8df63a73501265337f0b95d1851b62f781df18fa7ff10f1d3",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 6,
+          "duplicate": 12
+        },
+        {
+          "proposals": [
+            19614,
+            43755,
+            6986,
+            25312,
+            1109,
+            17337,
+            43293,
+            1005,
+            43606,
+            39862,
+            13940,
+            12262,
+            6995,
+            26407,
+            36733,
+            7020,
+            10279,
+            36872,
+            22239,
+            22302
+          ],
+          "prefix": "dd3a2ee96d09392ab37fe45866285e225f2d137e090fa1d4027162725c64c240",
+          "eligible": [
+            2,
+            1,
+            1
+          ],
+          "duplicate_initial": 5,
+          "duplicate": 6
+        },
+        {
+          "proposals": [
+            2221,
+            48294,
+            2773,
+            16584,
+            25764,
+            27811,
+            18451,
+            43940,
+            15995,
+            21506,
+            24988,
+            35502,
+            826,
+            32745,
+            24927,
+            4768,
+            10954,
+            606,
+            17443,
+            16678
+          ],
+          "prefix": "252f8e145b3d7e49dafeeb22f7c1cbae07f74b78a85d8cbe28480e917c351dca",
+          "eligible": [
+            4,
+            0,
+            0
+          ],
+          "duplicate_initial": 4,
+          "duplicate": 10
+        }
+      ],
+      "oracle": [
+        {
+          "base": {
+            "net": 0.013707513489804203,
+            "count": 13,
+            "long": 13,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.012275436898966163,
+            "count": 13,
+            "long": 13,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.010450105504639526,
+            "count": 13,
+            "long": 13,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.00902584960212048,
+            "count": 13,
+            "long": 13,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.009522061225137398,
+            "count": 13,
+            "long": 13,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.008100029815783272,
+            "count": 13,
+            "long": 13,
+            "short": 0,
+            "risk": false
+          }
+        }
+      ],
+      "active_s": 4.25,
+      "cpu_s": 4.171875
+    },
+    {
+      "seed": 3040101,
+      "scenario": "break",
+      "inputs": {
+        "BTCUSDT": "44462a4364a6bc2ee5dd22cce5a648742967bed09d56702ec4c000fa5b832db0",
+        "ETHUSDT": "633089ef93f31871591d0f91740b89d00bb6ae0cfff756c5b57d7101219e96e8",
+        "NEARUSDT": "04dc70ed678643dea3c8ad2ab3d286621afa14e3117e97ca30ba812ae04df9d6",
+        "AVAXUSDT": "69b48169a3e75c8205e3c9156346de27c6a8a89ef44bdb5a9aeb2c55eb5619d3",
+        "LINKUSDT": "83d166d9d9f57da1c27e630bc251228fd832ad7eca386eaa7db3fd49e2f0d691"
+      },
+      "counts": {
+        "simulations": 336,
+        "pruned": 24,
+        "shared_cpu_s": 2.890625,
+        "adaptive_cpu_s": 1.796875,
+        "hits": 9,
+        "misses": 125,
+        "fits": 118,
+        "predictions": 74375
+      },
+      "modes": {
+        "v1": {
+          "scenario": "break",
+          "candidate": false,
+          "outcome": "insufficient",
+          "favorable": 1,
+          "cash": 1,
+          "risk": 0,
+          "lower_positive": 1,
+          "first_asset_usdt": 25.254272409718013,
+          "chosen": [
+            35977,
+            6986,
+            null
+          ],
+          "net": [
+            0.040853344799777314,
+            -0.02195980236823174,
+            0.0
+          ],
+          "adverse": [
+            0.035346584914880234,
+            -0.027281858976831733,
+            0.0
+          ],
+          "fingerprints": [
+            "895bc28552f6f044fec2602e7e4e589032ed13518cbb36ab2a30cae4303fca75",
+            "2988045bf4dd805039479739a03022d26142b95bd53800cb6c48716856786499",
+            "da7856b2c556d9378ea9080f9cf1ee165d9ebd704d4e732b92d237a859f3eba2"
+          ]
+        },
+        "v2": {
+          "scenario": "break",
+          "candidate": false,
+          "outcome": "insufficient",
+          "favorable": 1,
+          "cash": 1,
+          "risk": 0,
+          "lower_positive": 1,
+          "first_asset_usdt": 25.254272409718013,
+          "chosen": [
+            35977,
+            6986,
+            null
+          ],
+          "net": [
+            0.040853344799777314,
+            -0.02195980236823174,
+            0.0
+          ],
+          "adverse": [
+            0.035346584914880234,
+            -0.027281858976831733,
+            0.0
+          ],
+          "fingerprints": [
+            "895bc28552f6f044fec2602e7e4e589032ed13518cbb36ab2a30cae4303fca75",
+            "2988045bf4dd805039479739a03022d26142b95bd53800cb6c48716856786499",
+            "da7856b2c556d9378ea9080f9cf1ee165d9ebd704d4e732b92d237a859f3eba2"
+          ]
+        },
+        "adaptive": {
+          "scenario": "break",
+          "candidate": false,
+          "outcome": "insufficient",
+          "favorable": 1,
+          "cash": 1,
+          "risk": 0,
+          "lower_positive": 1,
+          "first_asset_usdt": 25.254272409718013,
+          "chosen": [
+            35977,
+            6986,
+            null
+          ],
+          "net": [
+            0.040853344799777314,
+            -0.02195980236823174,
+            0.0
+          ],
+          "adverse": [
+            0.035346584914880234,
+            -0.027281858976831733,
+            0.0
+          ],
+          "fingerprints": [
+            "895bc28552f6f044fec2602e7e4e589032ed13518cbb36ab2a30cae4303fca75",
+            "2988045bf4dd805039479739a03022d26142b95bd53800cb6c48716856786499",
+            "da7856b2c556d9378ea9080f9cf1ee165d9ebd704d4e732b92d237a859f3eba2"
+          ]
+        }
+      },
+      "interior": [
+        {
+          "proposals": [
+            3450,
+            38547,
+            43691,
+            37616,
+            17592,
+            6365,
+            35977,
+            9663,
+            23731,
+            18030,
+            31078,
+            44540,
+            34989,
+            16749,
+            40517,
+            42735,
+            6382,
+            1816,
+            24714,
+            38629
+          ],
+          "prefix": "f5bf3abfd24a14f31634d21bda33b06d6f882122e295395edfcf45e11c57af44",
+          "eligible": [
+            3,
+            5,
+            9
+          ],
+          "duplicate_initial": 4,
+          "duplicate": 8
+        },
+        {
+          "proposals": [
+            19614,
+            43755,
+            6986,
+            25312,
+            1109,
+            17337,
+            43293,
+            1005,
+            43606,
+            39862,
+            13940,
+            12262,
+            6995,
+            26407,
+            36733,
+            7020,
+            11916,
+            36872,
+            10279,
+            22239
+          ],
+          "prefix": "c0f1074c727d9f25a60130c5a54cef524fc6894ba7ccd531f36f882a1aa9864b",
+          "eligible": [
+            4,
+            5,
+            10
+          ],
+          "duplicate_initial": 3,
+          "duplicate": 5
+        },
+        {
+          "proposals": [
+            2221,
+            48294,
+            2773,
+            16584,
+            25764,
+            27811,
+            18451,
+            43940,
+            15995,
+            21506,
+            24988,
+            35502,
+            23548,
+            32745,
+            24927,
+            826,
+            17443,
+            606,
+            10954,
+            16678
+          ],
+          "prefix": "ff647282eb1fa77a54a26b6b60a2463192416005edbc9ecba0707babe31d0420",
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "duplicate_initial": 3,
+          "duplicate": 6
+        }
+      ],
+      "oracle": [
+        {
+          "base": {
+            "net": 0.0544545155348913,
+            "count": 65,
+            "long": 65,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.04706533230129715,
+            "count": 65,
+            "long": 65,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        },
+        {
+          "base": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          },
+          "adverse": {
+            "net": 0.0,
+            "count": 0,
+            "long": 0,
+            "short": 0,
+            "risk": false
+          }
+        }
+      ],
+      "active_s": 6.25,
+      "cpu_s": 6.078125
+    }
+  ],
+  "status": "completed",
+  "trials_per_fold": 20,
+  "workers": 1,
+  "verdict": "reduced",
+  "aggregate": {
+    "v1": {
+      "iid": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 1,
+        "cash": 5,
+        "partial": 1,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      },
+      "common": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 0,
+        "cash": 5,
+        "partial": 0,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      },
+      "tails": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 0,
+        "cash": 4,
+        "partial": 0,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      },
+      "dependence": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 0,
+        "cash": 4,
+        "partial": 0,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      },
+      "friction": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 0,
+        "cash": 5,
+        "partial": 0,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      },
+      "positive": {
+        "n": 2,
+        "candidates": 2,
+        "favorable": 6,
+        "cash": 0,
+        "partial": 2,
+        "interval": [
+          0.15811388300839305,
+          1.0
+        ],
+        "upper95": 1.0,
+        "mcse": 0.2635231383473649
+      },
+      "negative": {
+        "n": 2,
+        "candidates": 2,
+        "favorable": 6,
+        "cash": 0,
+        "partial": 2,
+        "interval": [
+          0.15811388300839305,
+          1.0
+        ],
+        "upper95": 1.0,
+        "mcse": 0.2635231383473649
+      },
+      "partial": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 4,
+        "cash": 1,
+        "partial": 2,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      },
+      "break": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 3,
+        "cash": 1,
+        "partial": 2,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      }
+    },
+    "v2": {
+      "iid": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 0,
+        "cash": 6,
+        "partial": 0,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      },
+      "common": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 0,
+        "cash": 6,
+        "partial": 0,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      },
+      "tails": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 0,
+        "cash": 6,
+        "partial": 0,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      },
+      "dependence": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 0,
+        "cash": 6,
+        "partial": 0,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      },
+      "friction": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 0,
+        "cash": 6,
+        "partial": 0,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      },
+      "positive": {
+        "n": 2,
+        "candidates": 2,
+        "favorable": 6,
+        "cash": 0,
+        "partial": 2,
+        "interval": [
+          0.15811388300839305,
+          1.0
+        ],
+        "upper95": 1.0,
+        "mcse": 0.2635231383473649
+      },
+      "negative": {
+        "n": 2,
+        "candidates": 2,
+        "favorable": 6,
+        "cash": 0,
+        "partial": 2,
+        "interval": [
+          0.15811388300839305,
+          1.0
+        ],
+        "upper95": 1.0,
+        "mcse": 0.2635231383473649
+      },
+      "partial": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 1,
+        "cash": 3,
+        "partial": 1,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      },
+      "break": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 2,
+        "cash": 1,
+        "partial": 2,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      }
+    },
+    "adaptive": {
+      "iid": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 0,
+        "cash": 6,
+        "partial": 0,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      },
+      "common": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 0,
+        "cash": 6,
+        "partial": 0,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      },
+      "tails": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 0,
+        "cash": 6,
+        "partial": 0,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      },
+      "dependence": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 0,
+        "cash": 6,
+        "partial": 0,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      },
+      "friction": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 0,
+        "cash": 6,
+        "partial": 0,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      },
+      "positive": {
+        "n": 2,
+        "candidates": 2,
+        "favorable": 6,
+        "cash": 0,
+        "partial": 2,
+        "interval": [
+          0.15811388300839305,
+          1.0
+        ],
+        "upper95": 1.0,
+        "mcse": 0.2635231383473649
+      },
+      "negative": {
+        "n": 2,
+        "candidates": 2,
+        "favorable": 6,
+        "cash": 0,
+        "partial": 2,
+        "interval": [
+          0.15811388300839305,
+          1.0
+        ],
+        "upper95": 1.0,
+        "mcse": 0.2635231383473649
+      },
+      "partial": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 2,
+        "cash": 3,
+        "partial": 2,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      },
+      "break": {
+        "n": 2,
+        "candidates": 0,
+        "favorable": 2,
+        "cash": 1,
+        "partial": 2,
+        "interval": [
+          0.0,
+          0.841886116991607
+        ],
+        "upper95": 0.7763932022500009,
+        "mcse": 0.26352313834736496
+      }
+    }
+  },
+  "cpu_s": 85.3125,
+  "active_s": 85.64100000000326,
+  "peak_bytes": 238559232
+}
