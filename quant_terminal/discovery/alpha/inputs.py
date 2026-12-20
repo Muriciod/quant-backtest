@@ -1,0 +1,42 @@
+"""Solo evidencia publicada y cobertura del inventario mensual verificado."""
+from pathlib import Path
+
+from ..adaptive import inputs as previous
+from . import contract as c
+
+RESULTS = Path(__file__).resolve().parents[3]/"results"/"discovery-0.30.0"
+CALIBRATION_SHA = "b0d0a232231bb9e6aadd159fb4377ee89454120767cf5664e8a38cc7a8ecb50c"
+ELIGIBILITY_SHA = "642b6bb2f499062d713b40927bdaeaf869231b78f987d3888e85ed3e8c1c7603"
+PUBLICATION = ""
+
+
+def evidence():
+    proof = c.verified(RESULTS/"calibration.json",CALIBRATION_SHA)
+    if (proof["methods"]!=c.RECIPE["methods_sha256"] or proof["calibration"]!=c.RECIPE["calibration_sha256"]
+            or proof["status"]!="completed" or len(proof["runs"])!=18):
+        raise ValueError("Calibración ausente o incompatible.")
+    return proof
+
+
+def approved():
+    c.read_recipe()
+    evidence()
+    if not PUBLICATION:
+        raise ValueError("Falta el registro técnico publicado de ASD-04.")
+    proof = c.verified(RESULTS/"eligibility.json",ELIGIBILITY_SHA)
+    if (proof["protocol"]!=c.PROTOCOL or proof["recipe"]!=c.RECIPE_SHA or proof["status"]!="apto"
+            or proof["source_sha256"]!=c.RECIPE["manifest_sha256"] or proof["months"]!=360
+            or proof["enabled"]!=["1h","4h"] or proof["labels"] or proof["returns"]
+            or proof["calibration"]!=CALIBRATION_SHA or proof["coverage"]!=previous.approved()["coverage"]):
+        raise ValueError("No coincide el preflight publicado.")
+    return proof
+
+
+def verified_series():
+    approved()
+    return previous.verified_series()
+
+
+def preflight():
+    approved()
+    return previous.preflight()|dict(eligibility=ELIGIBILITY_SHA,preflight=PUBLICATION)
