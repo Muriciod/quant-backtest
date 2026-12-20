@@ -65,10 +65,10 @@ def _run(channel, config, project, limits):
 
 
 class Worker:
-    def __init__(self, config, project, limits):
+    def __init__(self, config, project, limits, *, target=_run):
         ctx = mp.get_context("spawn")
         self.pipe, child = ctx.Pipe()
-        self.process = ctx.Process(target=_run, args=(child, config, project, limits), daemon=True)
+        self.process = ctx.Process(target=target, args=(child, config, project, limits), daemon=True)
         self.process.start()
         child.close()
         self.stats = psutil.Process(self.process.pid)

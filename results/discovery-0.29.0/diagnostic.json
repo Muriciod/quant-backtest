@@ -1,0 +1,141 @@
+{
+  "recipe": "95130b62c42582fd52d85920eacdd96ff1daeaaade9e4dd0177b34861751ac1d",
+  "protocol": "904f348797bddf26bc9f17c79f080faabae65c44",
+  "design_sha": "f1770ac54af33065aa63fec06493d36524624acdba47c9b5f1d25d890a2319e2",
+  "versions": {
+    "python": "3.11.8",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scipy": "1.17.1",
+    "sklearn": "1.8.0",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "started": "2026-12-20T08:43:39.750811+00:00",
+  "finished": "2026-12-20T08:44:05.717342+00:00",
+  "workers": 1,
+  "peak": 364199936,
+  "done": 1,
+  "pending": [],
+  "failed": {},
+  "stop": "completa",
+  "calibration": "inconclusa",
+  "cpu": 23.59375,
+  "wall": 27.139999999999418,
+  "scenarios": {
+    "positive": {
+      "candidate": {
+        "hits": 1,
+        "n": 1,
+        "rate": 1.0,
+        "mcse": 0.4330127018922193,
+        "lower": 0.11508681709840704,
+        "upper": 1
+      },
+      "any_favorable": 1,
+      "cash": 0,
+      "false_partial": 0
+    }
+  },
+  "rows": [
+    {
+      "name": "positive",
+      "seed": 2902999,
+      "hash": "5a945a631dbfb3d676c7aae555bd5e426299f6c7ca91b029a2ec5b224edb9c79",
+      "candidate": true,
+      "pruned": 9,
+      "evaluated": 120,
+      "fits": 325,
+      "operations": 44452,
+      "predictions": 204475,
+      "simulations": 744,
+      "cash": 0,
+      "selected": [
+        3671,
+        607,
+        1376
+      ],
+      "favorable": 3,
+      "long": 220,
+      "short": 278,
+      "risk": 0,
+      "costs_usdt": 1159.7955214028016,
+      "false_partial": false,
+      "seconds": 24.014999999999418,
+      "cpu": 20.234375,
+      "phases": {
+        "control": 1.03125,
+        "internal": 18.4375,
+        "external": 0.328125
+      },
+      "bytes": 659456,
+      "unique": 119,
+      "vetoes": {
+        "concentration": 3,
+        "count": 8,
+        "days": 8,
+        "excess": 26,
+        "net": 4,
+        "risk": 1,
+        "score": 18
+      },
+      "affordable": 108,
+      "concentration": 0,
+      "outcome": "candidate",
+      "cuts": [
+        {
+          "net_usdt": "1966.63176286217219733022517908650",
+          "fees_usdt": "331.09057254503443203156276345350",
+          "spread_usdt": "66.21816299915399739333474276",
+          "slippage_usdt": "66.21816299915399739333474276",
+          "funding_usdt": "5.65130585616351464499242806",
+          "reference": 0.05627605326800515,
+          "adverse": 0.1467000108898449,
+          "drawdown": 0.010219313857446826,
+          "count": 202,
+          "long": 90,
+          "short": 112,
+          "risk": false
+        },
+        {
+          "net_usdt": "2294.66865729301629918138942593429",
+          "fees_usdt": "173.53191908172527162525375107571",
+          "spread_usdt": "34.70643458788796445013083453",
+          "slippage_usdt": "34.70643458788796445013083453",
+          "funding_usdt": "-0.96369995573650450883805393",
+          "reference": 0.04604652184633425,
+          "adverse": 0.20278918410617974,
+          "drawdown": 0.00804365553248063,
+          "count": 104,
+          "long": 47,
+          "short": 57,
+          "risk": false
+        },
+        {
+          "net_usdt": "1821.34562742099043960662500578574",
+          "fees_usdt": "323.8026740596908168328480661862652",
+          "spread_usdt": "64.7605802711335354205556896090",
+          "slippage_usdt": "64.7605802711335354205556896090",
+          "funding_usdt": "1.70969342024902346199710319",
+          "reference": 0.0335457722625323,
+          "adverse": 0.13383550443907236,
+          "drawdown": 0.015721546157583755,
+          "count": 192,
+          "long": 83,
+          "short": 109,
+          "risk": false
+        }
+      ]
+    }
+  ],
+  "bytes": 660816,
+  "script": "3324f1a667d0498814d8bc84f97dc45de9dbfd31c8cc89f1cfbacb76f44bfbcb",
+  "hardware": {
+    "logical": 16,
+    "physical": 8,
+    "ram": 32690,
+    "available": 13570,
+    "free": 61668
+  },
+  "disk": 662585
+}

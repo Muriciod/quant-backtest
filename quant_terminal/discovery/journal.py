@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import shutil
 import sqlite3
+import stat
 from uuid import uuid4
 from zipfile import ZipFile, ZIP_DEFLATED
 import zlib
@@ -53,8 +54,16 @@ def _safe(path):
 
 
 def _check_files(path):
-    for p in (path, Path(str(path)+"-journal"), Path(str(path)+"-wal"), Path(str(path)+"-shm")):
-        _safe(p)
+    _safe(path)
+    # SQLite crea y retira estos vecinos durante cada escritura. Una sola consulta sin seguir enlaces.
+    for suffix in ("-journal","-wal","-shm"):
+        try:
+            info = Path(str(path)+suffix).lstat()
+        except FileNotFoundError:
+            continue
+        if (not stat.S_ISREG(info.st_mode) or info.st_nlink>1 or
+                getattr(info,"st_file_attributes",0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+            raise ValueError("Archivo de investigación redirigido.")
 
 
 def _open(path):
@@ -197,12 +206,17 @@ class Journal:
     def export(self):
         from .futures.contract import BUDGET, applies
         config = self.meta.get("config", {})
-        if applies(config) and self.events[-1]["kind"] != "completed":
+        adaptive = config.get("source") in ("asd03", "fictitious")
+        if (adaptive or applies(config)) and self.events[-1]["kind"] != "completed":
             raise ValueError("Los exteriores se mantienen cerrados hasta finalizar.")
         folder = self.path.parent
         prior = sum(p.stat().st_size for p in folder.glob(self.id+".*"))
         reserve = BUDGET["reserve_mib"] if config.get("source") == "asd02" else RESERVE
-        allowance = min(self.quota-prior, shutil.disk_usage(folder).free-reserve*MIB)
+        quota = self.quota
+        if adaptive:
+            from .adaptive.contract import BUDGET as night
+            reserve, quota = night["reserve_mib"], night["output_mib"]*MIB
+        allowance = min(quota-prior, shutil.disk_usage(folder).free-reserve*MIB)
         if allowance < 128*1024:
             raise Limit("No queda presupuesto para otra exportación.")
         output = folder/f"{self.id}.{uuid4().hex[:8]}.zip"
@@ -221,6 +235,9 @@ class Journal:
         return dict(path=str(output), bytes=output.stat().st_size, result_hash=self.result_hash)
 
     def _write(self, archive, stream, allowance):
+        if self.meta.get("config", {}).get("source") in ("asd03", "fictitious"):
+            from .adaptive.report import export
+            return export(self, archive, stream, allowance)
         manifest = dict(id=self.id, chain=self.head, result_hash=self.result_hash, events=self.events,
                         phase="Exploración y validación interna. Confirmación bloqueada.")
         archive.writestr("experiment.json", canonical(manifest))
