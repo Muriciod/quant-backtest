@@ -2,6 +2,8 @@
 
 ## 0.30.0 · Alpha Discovery V2
 
+[Implementación verificada en `main`](https://github.com/Muriciod/quant-backtest/commit/67e01fa99aa1057e704b090e257d7beb9cb31bd1) · `67e01fa99aa1057e704b090e257d7beb9cb31bd1` · 1.338 pruebas aprobadas, 61 más que la base.
+
 - [ASD-04](docs/protocolo-asd-04.md) separa controles y rentabilidad absoluta. 50.400 configuraciones por corte, siete opciones de modelo, seis contextos, cinco familias y dos frecuencias. Todas las selecciones preceden a la evaluación exterior.
 - [Deep Research local](docs/alpha-discovery-v2-user-guide.md) con plan por capacidad, diario compacto, pausa, recuperación, réplica, dos ZIP y revisión offline. Con cuatro trabajadores el objetivo N8 es 108.000, techo global de 120.000 intentos.
 - [Auditoría de ASD-03](docs/auditoria-asd-03.md) sin reevaluar descartes. [Calibración reducida](results/discovery-0.30.0/calibration.md) sin falsas candidaturas en diez recorridos nulos y con dos omisiones de señal localizada. Sin precisión confirmatoria. Comprobados 360 registros de 2021–2022, sin nuevas etiquetas. Primaria y réplica pendientes del titular.

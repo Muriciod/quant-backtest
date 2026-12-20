@@ -1,5 +1,7 @@
 # Quant Terminal 0.30.0 · Alpha Discovery V2
 
+[Implementación verificada en `main`](https://github.com/Muriciod/quant-backtest/commit/67e01fa99aa1057e704b090e257d7beb9cb31bd1) · `67e01fa99aa1057e704b090e257d7beb9cb31bd1` · 1.338 pruebas aprobadas, 61 más que la base.
+
 **Entrega del 20 de diciembre de 2026 UTC.** La primaria histórica ASD-04 queda pendiente del clic del titular. Las comprobaciones con datos reales se limitaron a integridad, calendario y cobertura. No hay un retorno, estrategia ganadora ni decisión económica de ASD-04 que comunicar.
 
 ## Preparar la investigación
