@@ -76,6 +76,8 @@ El diagnóstico se puede ajustar después de la selección. Tres ventanas no est
 
 ## 9. Versión y verificaciones
 
+[Implementación verificada en `main`](https://github.com/Muriciod/quant-backtest/commit/c6e99a8bcb45c18bdbfa960070f01880b07e8054) · `c6e99a8bcb45c18bdbfa960070f01880b07e8054` · 1.277 pruebas aprobadas.
+
 La [validación técnica](validacion-tecnica-0.29.0.md) documenta los tres ciclos, correcciones, comparaciones y limitaciones de Windows. La [compilación](quant-terminal-build.md) produce una carpeta portable y el ZIP `dist\QuantTerminal-0.29.0-windows-x64.zip`. SHA-256 de este ZIP local, `b34cf2c195c170c846c51af9c1995ddd08e2fe1d61e541b1e728ca5172d59d70`. La compilación anterior se conserva en `dist\QuantTerminal-0.28.0` con su ZIP original. Solo se publica el código, las pruebas, documentación y agregados autorizados. El [registro de versión](../CHANGELOG.md) identifica la implementación en `main`.
 
 ## 10. Al día siguiente
