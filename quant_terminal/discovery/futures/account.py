@@ -91,10 +91,13 @@ class Account:
             lowest, highest = min(lowest, self.cash), max(highest, self.cash)
         return lowest-initial, highest-initial
 
-    def close(self, j, i, at, reason):
+    def exit_order(self, j, i, unwind, last):
+        if unwind or i == self.held[j].exit or last:
+            return ("riesgo" if unwind else "vencimiento"), self.panel.markets[j].candles[i].open
+
+    def close(self, j, at, reason, reference):
         item = self.held.pop(j)
         p = item.position
-        reference = self.panel.markets[j].candles[i].open
         result = p.settlement(reference)
         units = abs(p.quantity)
         spread = units*(p.reference+reference)*self.cost["spread"]/BPS
@@ -105,6 +108,12 @@ class Account:
                            gross=str(result.gross), net=str(result.net), fees=str(result.fees), spread=str(spread),
                            slippage=str(result.slippage-spread), funding=str(result.funding),
                            payments=item.payments, reason=reason)
+
+    def size(self, j, origin, value, target, unit, sign, ref):
+        return target/unit, {}
+
+    def allocation(self, value, gross, total, proposed):
+        return min(D(1), max(ZERO, ENTRY_CAP*value-gross)/total)
 
     def batch(self, i, origin, at, predictions, threshold, due, value, gross):
         proposed = []
@@ -135,24 +144,29 @@ class Account:
             fill = ref*(1+sign*self.fees.slippage_bps/BPS)
             unit = max(ref, fill, mark)
             target = min(value*self.share, quote*PARTICIPATION)
-            quantity = target/unit
+            quantity, limits = self.size(j, origin, value, target, unit, sign, ref)
+            if not quantity:
+                self.reject(index, "volatilidad")
+                continue
             total += quantity*(unit+fill*self.fees.entry_fee_bps/BPS+max(ZERO, sign*(fill-mark)))
-            proposed.append((self.panel.markets[j].symbol, j, index, sign, quantity, ref))
+            proposed.append((self.panel.markets[j].symbol, j, index, sign, quantity, ref, limits))
         if not proposed:
             return
-        scale = min(D(1), max(ZERO, ENTRY_CAP*value-gross)/total)
-        for symbol, j, index, sign, quantity, ref in sorted(proposed):
+        scale = self.allocation(value, gross, total, proposed)
+        for symbol, j, index, sign, quantity, ref, limits in sorted(proposed):
             q = sign*(quantity*scale).quantize(QUANTUM, rounding=ROUND_DOWN)
             if not q:
                 self.reject(index, "capacidad")
                 continue
+            if limits:
+                limits.update(authorized=str(abs(q)), risk_usdt=str(abs(q)*limits.pop("unit_risk")))
             candle = self.panel.markets[j].candles[i]
             p = LinearPosition(candle.timestamp, value, q, ref, self.fees)
             self.cash -= p.entry_fee
             self.fills += 1
             signal = int(self.panel.markets[j].candles[origin].timestamp.timestamp())+3600
             record = dict(asset=symbol, signal=signal, entry=at, entry_ref=str(ref), entry_fill=str(p.entry),
-                          entry_fee=str(p.entry_fee), qty=str(q), scale=str(scale), decision=index)
+                          entry_fee=str(p.entry_fee), qty=str(q), scale=str(scale), decision=index, **limits)
             self.decisions[index] = len(self.trades)
             self.trades.append(record)
             self.held[j] = Holding(p, due, record)
@@ -191,7 +205,7 @@ def simulate(panel, start, stop, predicted, threshold, scenario, *, passive=Fals
         return _run(account, start, stop, predicted, threshold, delay, passive)
 
 
-def _run(book, start, stop, predicted, threshold, delay, passive):
+def _run(book, start, stop, predicted, threshold, delay, passive, *, step=1, horizon=4, purge=6):
     first = book.panel.markets[0].candles
     stamp = int(first[start].timestamp.timestamp())
     equity, path, curve = [CAPITAL], [], [[stamp, float(CAPITAL), 0.]]
@@ -203,13 +217,15 @@ def _run(book, start, stop, predicted, threshold, delay, passive):
         if book.held:
             book.fund(i, True)
             for j in sorted(book.held, key=lambda k: book.panel.markets[k].symbol):
-                if unwind or i == book.held[j].exit or i == stop-1:
-                    book.close(j, i, at, "riesgo" if unwind else "vencimiento")
+                order = book.exit_order(j, i, unwind, i == stop-1)
+                if order:
+                    book.close(j, at, *order)
         value, gross = book.observe(i, at, "tras salidas")
         origin = i-delay
-        if origin >= start and i+4 < stop and (not passive or origin == start):
-            guesses = ([None]*len(book.panel.markets) if predicted is None else predicted[origin-start])
-            book.batch(i, origin, at, guesses, threshold, stop-1 if passive else i+4, value, gross)
+        if (origin >= start and (origin+1)%step == 0 and origin+purge < stop and i+horizon < stop
+                and (not passive or origin == start)):
+            guesses = ([None]*len(book.panel.markets) if predicted is None else predicted[(origin-start)//step])
+            book.batch(i, origin, at, guesses, threshold, stop-1 if passive else i+horizon, value, gross)
             book.observe(i, at, "tras entradas")
         cash_before = book.cash
         debits, credits = book.fund(i, False)
