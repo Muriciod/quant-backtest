@@ -1,0 +1,123 @@
+{
+  "id": "ASD-03",
+  "revision": 1,
+  "registered_utc": "2026-12-20",
+  "owner": "Quant Backtest · titular y Codex",
+  "phase": ["A", "B"],
+  "version": "0.29.0",
+  "seed": 2903,
+  "provider": "Binance USD-M",
+  "assets": ["BTC", "ETH", "NEAR", "AVAX", "LINK"],
+  "input": {
+    "manifest_sha256": "fdcaab24d16363ce8f20de4addc6c29253af55d64653afcb2edc5fd634700d56",
+    "parent_recipe_sha256": "9ad7bab41c8035cff05be5862595345da6c501a6fef727e6523bb9333d7ec4e9",
+    "source": "1h",
+    "required": ["klines", "markPriceKlines", "fundingRate"],
+    "derived_hours": [4],
+    "feasibility_only": ["15m", "5m"],
+    "years": [2021, 2022],
+    "bars": 17520,
+    "payments": 2190,
+    "payment_skew_ms": 60000
+  },
+  "designs": {
+    "history": {"start": "2021-01-01", "outer": ["2022-01-01", "2022-05-01", "2022-09-01", "2023-01-01"], "inner_days": 30},
+    "mirror": {"start": "2001-01-01", "outer": ["2002-01-01", "2002-05-01", "2002-09-01", "2003-01-01"], "inner_days": 30},
+    "demo": {"start": "2000-01-01", "outer": ["2000-02-09", "2000-02-17", "2000-02-25", "2000-03-04"], "inner_days": 8}
+  },
+  "inner_count": 3,
+  "warmup_hours": 96,
+  "entry": 2,
+  "delay_entry": 3,
+  "purge_hours": 26,
+  "holding_hours": {"1": [2, 4, 8], "4": [12, 24]},
+  "families": {
+    "continuation": ["log1", "log6", "trend", "slope", "position", "relative", "rms"],
+    "reversion": ["deviation", "vwap", "abs1", "position", "rms", "context"],
+    "expansion": ["compression", "range", "position", "relative", "log1", "atr"],
+    "basis": ["log1", "log6", "abs1", "range", "rms", "relative", "basis", "flow"],
+    "context": ["trend", "slope", "context", "rms", "atr", "vwap", "relative"]
+  },
+  "grid": {
+    "lookbacks": [12, 24],
+    "models": {"rule": [0], "ridge": [10, 1000], "boost": [8, 12], "hist": [12, 20]},
+    "depth": 2,
+    "min_leaf": 32,
+    "learning_rate": 0.1,
+    "bins": 63,
+    "margins_bp": [0, 10],
+    "risk_bp": [10, 25],
+    "gross_bp": [5000, 7500],
+    "exits": ["time", "atr"],
+    "size": 5600
+  },
+  "search": {
+    "sampler": "stratified-elite-v1",
+    "batches": [80, 40, 40, 40, 40],
+    "demo_batches": [20, 10, 10],
+    "elite": 10,
+    "max_proposals": 300,
+    "max_attempts": 300,
+    "prune_after": 1,
+    "candidates_per_fold": 240
+  },
+  "comparators": ["cash", "log1", "passive"],
+  "primary_control": "log1",
+  "capital_usdt": 10000,
+  "cost_per_side_bp": {
+    "base": {"fee": 5, "spread": 1, "slippage": 1},
+    "adverse": {"fee": 8, "spread": 2, "slippage": 4},
+    "free": {"fee": 0, "spread": 0, "slippage": 0}
+  },
+  "funding_provision_bp": 2,
+  "proxy_stress_bp": 10,
+  "risk": {
+    "per_asset": "0.20",
+    "gross_cap": 1,
+    "joint_bp": 100,
+    "min_distance_bp": 100,
+    "atr_factor": "1.5",
+    "target_multiple": 2,
+    "friction_bp": 30,
+    "freeze": "0.08",
+    "quantum": "0.00000001",
+    "quote_min": 2000000,
+    "participation": "0.001",
+    "control_risk_bp": 10,
+    "control_gross_bp": 5000
+  },
+  "selection": {
+    "min_trades": 6, "min_days": 3, "max_gain_share": 0.6,
+    "net": 0.7, "stress": 0.3, "reference": 0.5, "dd": 0.25, "turnover_bp": 1,
+    "dispersion": 0.5, "complexity_bp": 0.1, "minimum_score": 0,
+    "positive_mean_base": true, "positive_mean_excess": true
+  },
+  "decision": {"positive_net_each": true, "positive_excess_each": true, "positive_mean_stress": true, "required_folds": 3},
+  "bootstrap": {"days": 2, "draws": 399, "confidence": 0.9, "seed": 280200},
+  "audit_tolerance_usdt": "1e-16",
+  "funded": {"target_pct": 8, "daily_pct": 4, "floor_pct": 92, "days": 5},
+  "calibration": {
+    "scenarios": ["iid", "common", "tails", "volatility", "dependence", "positive", "negative", "partial", "friction"],
+    "nulls": ["iid", "common", "tails", "volatility", "dependence"],
+    "design": "mirror",
+    "seeds": [2903000, 2903001],
+    "diagnostic_seed": 2902999,
+    "common_variance": 0.6,
+    "noise_bp": 35,
+    "strong_bp": 30,
+    "weak_bp": 0.25,
+    "period_hours": 48,
+    "family_confidence": 0.95
+  },
+  "budget": {
+    "spend": 0,
+    "human_hours": 8, "preflight_cpu_s": 7200, "preflight_mib": 1024,
+    "calibration_cpu_s": 43200, "calibration_wall_s": 14400, "calibration_mib": 2048,
+    "download_mib": 2048, "cache_mib": 6144, "reserve_mib": 8192,
+    "output_mib": 4096, "journal_mib": 1536, "compute_s": 28500,
+    "active_s": 28800, "cpu_s": 86400, "compute_cpu_s": 84900,
+    "workers": 4, "threads": 1, "worker_mib": 768, "coordinator_mib": 1024,
+    "free_ram_mib": 1024, "timeout_s": 180, "orphan_s": 30,
+    "presets": {"test": 900, "balanced": 7200, "night": 28800}
+  }
+}

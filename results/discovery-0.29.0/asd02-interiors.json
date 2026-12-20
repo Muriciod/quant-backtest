@@ -1,0 +1,292 @@
+{
+  "all": {
+    "base": {
+      "above_limit": 4,
+      "breach_clock": {
+        "cierre": 46
+      },
+      "concentrated": 0,
+      "count": 7776,
+      "drawdown_ge_8": 42,
+      "first_breach": {
+        "caída": 42,
+        "exposición": 4
+      },
+      "funding_usdt": -6.2943,
+      "low_activity": 2,
+      "mean_drawdown": 0.061929,
+      "mean_turnover": 33.162062,
+      "mean_usdt": {
+        "costs": 232.1344,
+        "gross": 64.6594,
+        "net": -173.7694
+      },
+      "n": 96,
+      "positive": 28,
+      "positive_gross": 47,
+      "worst_exposure": 1.0109516799852714
+    },
+    "by_breach": {
+      "caída": 40,
+      "exposición": 4
+    },
+    "first": {
+      "count": 2,
+      "risk": 40,
+      "score": 6
+    },
+    "n": 48,
+    "overlapping": {
+      "count": 2,
+      "days": 2,
+      "risk": 40,
+      "score": 48
+    },
+    "positive_adverse_mean": 4,
+    "positive_both_windows": 0,
+    "positive_mean": 11,
+    "stress": {
+      "above_limit": 4,
+      "breach_clock": {
+        "cierre": 51,
+        "tras entradas": 2,
+        "tras salidas": 1
+      },
+      "concentrated": 0,
+      "count": 6676,
+      "drawdown_ge_8": 50,
+      "first_breach": {
+        "caída": 50,
+        "exposición": 4
+      },
+      "funding_usdt": -4.8749,
+      "low_activity": 2,
+      "mean_drawdown": 0.067231,
+      "mean_turnover": 27.853152,
+      "mean_usdt": {
+        "costs": 389.9441,
+        "gross": 18.675,
+        "net": -376.1441
+      },
+      "n": 96,
+      "positive": 18,
+      "positive_gross": 46,
+      "worst_exposure": 1.0110879123149172
+    }
+  },
+  "folds": [
+    {
+      "base": {
+        "above_limit": 0,
+        "breach_clock": {
+          "cierre": 20
+        },
+        "concentrated": 0,
+        "count": 3649,
+        "drawdown_ge_8": 20,
+        "first_breach": {
+          "caída": 20
+        },
+        "funding_usdt": -18.8966,
+        "low_activity": 0,
+        "mean_drawdown": 0.071944,
+        "mean_turnover": 47.102049,
+        "mean_usdt": {
+          "costs": 329.7143,
+          "gross": 144.224,
+          "net": -204.3869
+        },
+        "n": 32,
+        "positive": 12,
+        "positive_gross": 20,
+        "worst_exposure": 0.986389986744142
+      },
+      "by_breach": {
+        "caída": 16
+      },
+      "first": {
+        "risk": 16
+      },
+      "n": 16,
+      "overlapping": {
+        "risk": 16,
+        "score": 16
+      },
+      "positive_adverse_mean": 0,
+      "positive_both_windows": 0,
+      "positive_mean": 4,
+      "stress": {
+        "above_limit": 0,
+        "breach_clock": {
+          "cierre": 24
+        },
+        "concentrated": 0,
+        "count": 2897,
+        "drawdown_ge_8": 24,
+        "first_breach": {
+          "caída": 24
+        },
+        "funding_usdt": -14.2346,
+        "low_activity": 0,
+        "mean_drawdown": 0.076661,
+        "mean_turnover": 36.341173,
+        "mean_usdt": {
+          "costs": 508.7765,
+          "gross": 86.1354,
+          "net": -436.8756
+        },
+        "n": 32,
+        "positive": 8,
+        "positive_gross": 20,
+        "worst_exposure": 0.9857136309920054
+      }
+    },
+    {
+      "base": {
+        "above_limit": 2,
+        "breach_clock": {
+          "cierre": 11
+        },
+        "concentrated": 0,
+        "count": 2458,
+        "drawdown_ge_8": 9,
+        "first_breach": {
+          "caída": 9,
+          "exposición": 2
+        },
+        "funding_usdt": -1.0452,
+        "low_activity": 2,
+        "mean_drawdown": 0.053218,
+        "mean_turnover": 31.582454,
+        "mean_usdt": {
+          "costs": 221.0772,
+          "gross": 107.2993,
+          "net": -114.8231
+        },
+        "n": 32,
+        "positive": 5,
+        "positive_gross": 16,
+        "worst_exposure": 1.0010225281277112
+      },
+      "by_breach": {
+        "caída": 10,
+        "exposición": 2
+      },
+      "first": {
+        "count": 2,
+        "risk": 10,
+        "score": 4
+      },
+      "n": 16,
+      "overlapping": {
+        "count": 2,
+        "days": 2,
+        "risk": 10,
+        "score": 16
+      },
+      "positive_adverse_mean": 2,
+      "positive_both_windows": 0,
+      "positive_mean": 4,
+      "stress": {
+        "above_limit": 2,
+        "breach_clock": {
+          "cierre": 12
+        },
+        "concentrated": 0,
+        "count": 2419,
+        "drawdown_ge_8": 10,
+        "first_breach": {
+          "caída": 10,
+          "exposición": 2
+        },
+        "funding_usdt": -1.049,
+        "low_activity": 2,
+        "mean_drawdown": 0.058596,
+        "mean_turnover": 30.459718,
+        "mean_usdt": {
+          "costs": 426.4361,
+          "gross": 136.5527,
+          "net": -290.9324
+        },
+        "n": 32,
+        "positive": 4,
+        "positive_gross": 16,
+        "worst_exposure": 1.0010073118177552
+      }
+    },
+    {
+      "base": {
+        "above_limit": 2,
+        "breach_clock": {
+          "cierre": 15
+        },
+        "concentrated": 0,
+        "count": 1669,
+        "drawdown_ge_8": 13,
+        "first_breach": {
+          "caída": 13,
+          "exposición": 2
+        },
+        "funding_usdt": 1.0589,
+        "low_activity": 0,
+        "mean_drawdown": 0.060626,
+        "mean_turnover": 20.801684,
+        "mean_usdt": {
+          "costs": 145.6118,
+          "gross": -57.5452,
+          "net": -202.0981
+        },
+        "n": 32,
+        "positive": 11,
+        "positive_gross": 11,
+        "worst_exposure": 1.0109516799852714
+      },
+      "by_breach": {
+        "caída": 14,
+        "exposición": 2
+      },
+      "first": {
+        "risk": 14,
+        "score": 2
+      },
+      "n": 16,
+      "overlapping": {
+        "risk": 14,
+        "score": 16
+      },
+      "positive_adverse_mean": 2,
+      "positive_both_windows": 0,
+      "positive_mean": 3,
+      "stress": {
+        "above_limit": 2,
+        "breach_clock": {
+          "cierre": 15,
+          "tras entradas": 2,
+          "tras salidas": 1
+        },
+        "concentrated": 0,
+        "count": 1360,
+        "drawdown_ge_8": 16,
+        "first_breach": {
+          "caída": 16,
+          "exposición": 2
+        },
+        "funding_usdt": 0.659,
+        "low_activity": 0,
+        "mean_drawdown": 0.066435,
+        "mean_turnover": 16.758566,
+        "mean_usdt": {
+          "costs": 234.6199,
+          "gross": -166.6632,
+          "net": -400.6241
+        },
+        "n": 32,
+        "positive": 6,
+        "positive_gross": 10,
+        "worst_exposure": 1.0110879123149172
+      }
+    }
+  ],
+  "scope": "internal",
+  "source": "ASD-02"
+}

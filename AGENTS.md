@@ -28,7 +28,7 @@ La línea principal es **Systematic Day Trading**. La línea complementaria es *
 - Desde 0.20.0 usá el preflight de Windows y el registro de una captura breve RESEARCH antes de pedir autorización para el piloto de 24 horas. Auditá la ventana completa, incluidos los cortes ausentes, y conservá el inventario de hashes fuera de los originales. La cobertura técnica del piloto no cuenta para el calendario L2I-01.
 - Desde 0.21.0 preservá el registro y los resultados de CML-01 (C, económicamente desfavorable). Contá cada evento de BTC una sola vez y conservá los bloques comunes entre destinos. No reutilices 2023–2024 como evidencia independiente ni recalibres esta especificación. L2I-01 sigue pendiente de factibilidad por separado.
 - OI-01 se detuvo en el preflight de 0.22.0 por potencia insuficiente (B). Preservá su registro y su muestra sin etiquetas posteriores. Mantené la distinción entre cantidad abierta y valor monetario, sin inferir liquidaciones, rellenar huecos ni anticipar la publicación.
-- Conservá cada original de mercado y su procedencia fuera de los resultados procesados. Prohibidos el trading real, las credenciales y las conexiones a cuentas financieras. La optimización automatizada y el aprendizaje automático solo están permitidos en los ámbitos explícitos de 0.26.0, 0.27.0 y 0.28.0 que siguen.
+- Conservá cada original de mercado y su procedencia fuera de los resultados procesados. Prohibidos el trading real, las credenciales y las conexiones a cuentas financieras. La optimización automatizada y el aprendizaje automático solo están permitidos en los ámbitos explícitos de 0.26.0 a 0.29.0 que siguen.
 
 ### Alcance específico de Quant Terminal 0.26.0
 
@@ -49,6 +49,13 @@ La línea principal es **Systematic Day Trading**. La línea complementaria es *
 - Respetá la [receta cerrada](quant_terminal/discovery/futures/recipe.json), los presupuestos conjuntos incluidos fallos y reanudaciones, y el intervalo UTC desde 2021 hasta fin de 2022. Excluí cualquier otra fecha real incluso por fuentes mixtas, gráficos y transformaciones. Usá solo fuentes públicas oficiales sin autenticación y conservá originales, diarios y exportaciones fuera de Git y OneDrive. Mantené aislados OI, L2, ASD-01, el agente y el observador.
 - Tras el piloto solo se permiten reproducciones exactas con ID nuevo y ejercicios ficticios. El diagnóstico hipotético de fondeo es posterior y ajeno a la selección. C y el acceso financiero permanecen cerrados. Toda modificación de la búsqueda histórica requiere otro registro y autorización.
 - [ASD-02 quedó cerrada](results/discovery-0.28.0/README.md) sin candidatos, con tres elecciones de efectivo y 51 huellas coincidentes en la réplica. Conservá los dos diarios y todos los descartes. Para QA usá perfiles temporales y solo iniciá ejercicios ficticios. Comprobá la integridad del informe publicado, la receta y el ZIP sin repetir la campaña histórica.
+
+### Excepción específica de Discovery Lab en 0.29.0
+
+- El encargo del 20 de diciembre de 2026 autoriza exclusivamente A/B de [ASD-03](docs/protocolo-asd-03.md). Preservá íntegros ASD-01 y ASD-02. El diagnóstico de ASD-02 se limita a agregados y filas interiores ya registradas. Prohibido volver a evaluar descartes en exteriores.
+- Publicá y verificá en Git [receta](quant_terminal/discovery/adaptive/recipe.json), protocolo y presupuesto antes de simular, dictamen técnico sintético antes de adquirir o analizar originales y manifiesto y cobertura antes del primer ajuste histórico. En desarrollo usá sintéticos. En históricos solo admití la comprobación técnica de entradas, cobertura y variables causales sin generar retornos ni etiquetas. Solo los cinco contratos de 2021–2022 y fuentes públicas enumeradas. Excluí archivos mixtos, todo otro año real, OI, L2 y sus derivados.
+- La primaria histórica queda pendiente de inicio explícito por el titular desde el EXE. Una réplica fiel y reproducciones expresas usan otros diarios y la misma receta, sin sumar evidencia. Sin aumentos de presupuesto, mejoras por métricas exteriores, reapertura de la reserva, servicios, operaciones ni conexiones financieras. C sigue cerrada. Un cambio histórico requiere nuevo registro y permiso del titular.
+- Mantené los originales y las verificaciones privadas fuera de Git y OneDrive. Conservá todos los intentos y cargos acumulados, incluso interrumpidos. QA de escritorio solo con perfiles aislados y campañas ficticias. No publiques bases, preferencias, capturas privadas, binarios ni rutas personales.
 
 ## Política científica desde 0.24.0
 

@@ -22,6 +22,14 @@ Rigen el [registro de máquina](../quant_terminal/discovery/futures/recipe.json)
 
 La autorización termina al cerrar el piloto y la réplica. La aplicación admite reproducir exactamente esa receta en otro diario y ejecutar ejercicios ficticios. Un cambio histórico exige nuevo registro y autorización. La fase C sigue bloqueada, sin conectividad financiera ni transferencia de políticas al agente.
 
+### Extensión específica a ASD-03 · 0.29.0
+
+El 20 de diciembre de 2026 el titular autorizó [ASD-03](protocolo-asd-03.md), exploración adaptativa offline y validación cronológica interna (A/B) de una sola decisión conjunta sobre los cinco perpetuos de 2021–2022. Rige la [receta cerrada](../quant_terminal/discovery/adaptive/recipe.json). En este ámbito se exceptúan la pausa y la exigencia de acreditar novedad, potencia, reserva independiente e inferencia confirmatoria antes de explorar. Sigue siendo obligatorio documentar esas carencias. Una falla de integridad, presupuesto, elegibilidad obligatoria o separación temporal bloquea la evaluación.
+
+Se exige publicar y verificar en orden registro y límites, dictamen sintético y manifiesto con preflight. Durante la implementación solo se habilitan sintéticos y la comprobación histórica técnica sin etiquetas ni retornos nuevos. La primaria requiere una acción expresa del titular en la aplicación. La réplica y las reproducciones posteriores requieren otra acción y diario, sin información independiente. Solo la ventana interior alimenta el muestreo. Se mantiene oculto el resultado exterior hasta el cierre conjunto y el diagnóstico posterior de fondeo no interviene en la elección.
+
+Otra receta, familia, parámetro fuera de rango, calendario o ampliación histórica necesita autorización y registro prospectivos. Se mantienen las restricciones de las campañas archivadas, las exclusiones de 2025 y de todos los años reales ajenos a este intervalo, OI, L2, archivos mixtos y ejecución financiera. La fase C permanece cerrada aun si el resultado pareciere favorable.
+
 ## Puertas en orden
 
 1. **Pregunta y novedad.** Registrar ID, familia, autor, fecha UTC, predicción direccional, mecanismo, contraparte económica, rival y resultado que la refutaría. Comparar por escrito con el catálogo de intentos, incluidas variantes descartadas antes de programar. Si solo cambia signo, umbral, activo, régimen, salida o horizonte tras observar resultados, marcarla como variante dependiente. No promoverla como descubrimiento independiente.
