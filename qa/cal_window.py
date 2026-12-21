@@ -44,6 +44,11 @@ def examples(p,folder,args,case):
     click(p,"calFold","2")
     check(p,folder,"detalle" if case=="both" else "seleccion",True)
     if args.advanced:
+        if case=="interaction":
+            p.select_option("#fpCalAsset","ETH")
+            mixed = p.locator('#calPage tr').filter(has_text="0.32.0 · 18")
+            assert "BTC + cruce EMA en 5 activos" in mixed.inner_text()
+            click(p,"calReset")
         p.locator(".cal-cells details summary").first.press("Enter")
         stages = p.locator(".cal-cells details[open] tbody tr td:first-child").all_text_contents()
         assert stages[:5]==["Patrón","Patrón vigente","Disparador","Activo y lado","Contexto"],stages
@@ -98,6 +103,8 @@ def pilot(p,folder,app,args):
     click(p,"calTab","audit")
     p.wait_for_selector("#calAudit")
     assert "203" in p.inner_text("#calAudit") and "101" in p.inner_text("#calAudit")
+    for scope in ("Solo generalista","Solo especialista","Especialista + cruce generalista"):
+        assert scope in p.inner_text("#calPage")
     check(p,folder,"audit",True)
     p.screenshot(path=folder/"audit.png",animations="disabled",scale="css")
     verify_export(p,app,"audit")

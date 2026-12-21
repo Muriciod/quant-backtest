@@ -7,7 +7,12 @@ const msFlowNames={setup:'Patrón',trigger:'Disparador',side:'Activo y sentido',
 const msCount=n=>num(n,0);
 const msAmount=n=>n==null?'—':num(Number(n));
 const msRatio=n=>n==null?'—':num(n,3)+'×';
-const msName=r=>r?msFamilies[r.family]+' · '+(r.asset==='all'?'5 activos':esc(r.asset))+' · '+r.step+' min':'Efectivo';
+function msName(r){
+  if(!r) return 'Efectivo';
+  const scope=r.asset==='all'?'5 activos':esc(r.asset);
+  const extra=r.meta==='pair'?(r.asset==='all'?' + cruce EMA':' + cruce EMA en 5 activos'):'';
+  return msFamilies[r.family]+' · '+scope+extra+' · '+r.step+' min';
+}
 const msFolder=()=>btn('Abrir carpeta','msFolder','folder','ghost');
 const msFacts=(counts,names={})=>fpFacts(Object.entries(counts||{}).map(([k,v])=>[esc(names[k]||k),msCount(v)]));
 const msFold=()=>msView.report.folds[msView.fold];
@@ -216,7 +221,7 @@ function msSignal(f,t,bars){
   const r=f.rule, current=bars.find(a=>a.at+r.step*60===t.signal);
   if(r.meta!=='pair') return 'Se activó la regla individual.';
   const long=Number(t.qty)>0;
-  if(r.asset!=='all'&&r.asset+'USDT'!==t.asset) return 'Este contrato ingresó por el especialista adicional de cruce EMA8/21.';
+  if(r.asset!=='all'&&r.asset+'USDT'!==t.asset) return 'Este contrato ingresó por la rama generalista de cruce EMA8/21.';
   if(current?.cross!==(long?1:-1)||t.regime!==(long?'alcista':'bajista'))
     return 'Se activó la regla principal sin un cruce adicional alineado.';
   return 'Hubo un cruce EMA8/21 alineado con el contexto. El selector conservó una sola exposición. El diario registra el pronóstico conjunto.';

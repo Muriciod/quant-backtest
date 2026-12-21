@@ -11,7 +11,9 @@ Abrí **QuantTerminal.exe → Discovery Lab → Diagnóstico del investigador �
 
 En **Avanzado → Señal paso a paso**, elegí escenario, par, motor y corte. Filtrá configuraciones por sentido, activo, reloj, familia, modelo, confirmaciones y etapa. **Inspeccionar** muestra la regla y los componentes del puntaje. Los filtros operan sobre el alcance de la regla. Los recuentos de cierres de la fila corresponden a toda su cartera. Las operaciones se desglosan aparte por moneda y dirección. En **Señales y ejecución por lado** desplegá un activo para ver los horarios UTC, aprobaciones, vetos, exposición y un ejemplo de umbral. La muestra detalla la primera ventana interior de la elección o un ejemplo de abstención y el exterior del control causal. En la escala completa la vista individual conserva las primeras 20 reglas y la elegida por corte. El ZIP completo incluye todos los lotes.
 
-Un cero indica que se observó una etapa sin aciertos. *Sin datos* indica que no hay medición para el filtro. *No aplica* indica que la prueba carece de sentido en ese caso, por ejemplo una regla causal para el control oculto. Una tarea incompleta sigue sin dictamen favorable. Si falla la integridad de una fuente se bloquea su lectura.
+Una regla como **BTC + cruce EMA en 5 activos** tiene una primera rama especialista y una segunda generalista. Por eso también aparece al filtrar por ETH. En la auditoría, **Rama principal** cuenta solo la primera y **Alcance conjunto** permite separar a los especialistas puros de los que tienen una segunda rama generalista.
+
+Un cero indica que se observó una etapa sin aciertos. Si los tres cortes eligieron efectivo, los importes y costos son cero. *Sin datos* indica que no hay medición para el filtro. *No aplica* indica que la prueba carece de sentido en ese caso, por ejemplo una regla causal para el control oculto. Una tarea incompleta sigue sin dictamen favorable. Si falla la integridad de una fuente se bloquea su lectura.
 
 ## Auditar los resultados ya guardados
 

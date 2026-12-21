@@ -15,6 +15,7 @@ from zipfile import BadZipFile, ZipFile
 from ..config import digest
 from ..journal import Journal, _check_files, _decode, _safe
 from ..multi import contract as c
+from ..multi.margin import FLOWS
 from ..resources import MIB
 
 KNOWN = "890f5566428cd2b7491389a4839b30537893ab8157d2e5b4c4a1a66548cc6919"
@@ -73,7 +74,8 @@ def _parts(row):
 
 
 def _account(trades, metrics, rule):
-    totals, reasons, sides, last = Counter(), Counter(), Counter(), {}
+    totals = Counter(dict.fromkeys(FLOWS, D(0)))
+    reasons, sides, last = Counter(), Counter(), {}
     maximum = D(0)
     for t in trades:
         asset = t["asset"]

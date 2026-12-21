@@ -18,8 +18,11 @@ from quant_terminal.discovery.workers import initialize
 
 @pytest.fixture(scope="module")
 def sealed(tmp_path_factory):
-    root = tmp_path_factory.mktemp("multi")
-    spec = contract.experiment(dict(source="synthetic", scenario="positive", seed=3050100), "test")
+    return _practice(tmp_path_factory.mktemp("multi"), "positive")
+
+
+def _practice(root, scenario):
+    spec = contract.experiment(dict(source="synthetic", scenario=scenario, seed=3050100), "test")
     log = create(root, spec, dict(physical=4, logical=8, ram=16384, available=12000, free=20000), c=contract)
     data = campaign.assemble(spec)
     log.append("prepared", key="panel", identity=dict(config=spec, recipe=contract.RECIPE_SHA,
@@ -33,6 +36,22 @@ def sealed(tmp_path_factory):
     log.append("report", key="report", detail=report.summary(log, {}))
     log.append("completed", match=None, fingerprint=campaign.fingerprint(log), usage=dict(seconds=60))
     return log, Path(export(log, False)["path"])
+
+
+def test_all_cash_practice_reconciles_zero_amounts_and_exports_them(tmp_path):
+    from quant_terminal.discovery.diagnosis.audit import audit
+    from quant_terminal.discovery.diagnosis.share import export_audit
+    log, _ = _practice(tmp_path/"multi", "iid")
+    data = audit(log.path.parent, log.id)
+    assert data["decision"]["cash"] == 3 and data["totals"]["count"] == 0
+    result = export_audit(tmp_path/"diagnosis", data)
+    amounts = ("gross", "fees", "spread", "slippage", "funding", "liquidation_fee", "net")
+    for name in amounts:
+        assert D(data["totals"][name]) == 0
+        assert all(D(f["costs"][name]) == 0 for f in data["folds"])
+    with ZipFile(result["path"]) as z:
+        assert b"Bruto 0.000000 y neto 0.000000 USDT" in z.read("resumen.md")
+        assert json.loads(z.read("auditoria.json")) == data
 
 
 def test_audit_reconciles_without_reading_prices_or_touching_sources(sealed, monkeypatch):

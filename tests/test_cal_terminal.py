@@ -56,6 +56,15 @@ def test_repair_workflow_and_nine_filters_in_local_page():
         assert "Cal"+field in page
 
 
+def test_mixed_rules_distinguish_primary_asset_from_the_generalist_cross():
+    page = desktop.page(ROOT)
+    for text in ("cruce EMA en 5 activos","Especialista + cruce generalista","Solo especialista",
+                 "Solo generalista","rama generalista de cruce EMA8/21"):
+        assert text in page
+    assert "especialista adicional de cruce" not in page
+    assert "Se eligió una regla por corte entre" not in page
+
+
 def test_bundle_must_supply_both_protocols_and_verified_resources(tmp_path):
     from quant_terminal import build
     files = build.diagnosis_resources()

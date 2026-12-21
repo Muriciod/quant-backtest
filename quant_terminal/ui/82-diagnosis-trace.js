@@ -108,7 +108,7 @@ function calRuleRow(r,v,choice){
     r.metrics.long+' / '+r.metrics.short,r.score==null?'No aplica':fpBp(r.score),
     choice?.ordinal===r.ordinal?'Elegida':r.eligible?'Elegible':r.pruned?'Poda':esc(r.reasons[0]),
     `<details><summary>Inspeccionar</summary><div class="cal-rule">${parts}
-     ${fpFacts([['Contexto',esc(q.context)],['Disparador',esc(q.trigger)],['Rama',esc(q.meta)],
+     ${fpFacts([['Contexto',esc(q.context)],['Disparador',esc(q.trigger)],['Segunda rama',q.meta==='pair'?'Cruce EMA8/21 en 5 activos':'No aplica'],
        ['Umbral bruto',calCount((q.step<60?21:15)+q.threshold)+' pb'],['Horizonte',q.horizon+' barras'],
        ['Perfil',esc(q.profile)],['Oportunidades',calCount(r.metrics.opportunities)],['Días',r.metrics.days],
        ['Mínimo de cierres',r.required??'No aplica'],['Neto base',pc(r.net)],['Adverso',pc(r.stress)]])}

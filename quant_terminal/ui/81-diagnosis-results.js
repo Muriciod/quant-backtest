@@ -125,8 +125,11 @@ function calAuditView(){
   const rows=d.folds.map((f,k)=>[f.inner?.key||'Efectivo',msName(f.rule),
     f.rule?esc(f.rule.model+' · '+f.rule.profile):'No aplica',f.inner?pc(f.inner.net):'No aplica',pc(f.net),pc(f.free),
     (f.sides.long||0)+' / '+(f.sides.short||0),msRatio(f.exposure)]);
-  const groups=['step','scope','confirm','meta'].flatMap(name=>Object.entries(d.groups[name]||{}).map(([value,r])=>[
-    esc(({step:'Minutos',scope:'Alcance',confirm:'Confirmaciones',meta:'Ramas'})[name]+' · '+value),calCount(r.trials),
+  const categories={step:'Minutos',scope:'Rama principal',branches:'Alcance conjunto',confirm:'Confirmaciones',meta:'Ramas'};
+  const names={all:'Generalista',specialist:'Especialista',global:'Solo generalista',local:'Solo especialista',
+    mixed:'Especialista + cruce generalista',pair:'Dos',single:'Una'};
+  const groups=Object.entries(categories).flatMap(([name,label])=>Object.entries(d.groups[name]||{}).map(([value,r])=>[
+    esc(label+' · '+(names[value]||value)),calCount(r.trials),
     calCount(r.eligible),r.trials?pc(r.eligible/r.trials,3):'Sin datos',calCount(r.opportunities),calCount(r.days)]));
   const score=d.folds.map((f,i)=>{
     const a=f.inner,b=a?.parts;
@@ -140,7 +143,7 @@ function calAuditView(){
   calPage('audit',`<section class="panel dl-card" id="calAudit">
     <div class="between wrap"><h2>ASD-05 · ${historical?'Desarrollo histórico reutilizado':'Ejercicio ficticio'}</h2>
       ${tag(cal.auditId?'Diario y ZIP verificados':'Informe publicado','local')}</div>
-    <p>${historical?'Cinco futuros perpetuos de 2021–2022. ':''}Se eligió una regla por corte entre ${calCount(s.done)} ensayos. Se verificaron únicamente resultados existentes.</p>
+    <p>${historical?'Cinco futuros perpetuos de 2021–2022. ':''}Se verificaron ${calCount(s.done)} ensayos ya guardados. Cortes en efectivo · ${calLabel(d.decision.cash,3)}.</p>
     <div class="fp-band">${metric('Neto agregado',msAmount(t.net)+' USDT',msAmount(t.gross)+' USDT brutos',signClass(Number(t.net)))}
       ${metric('Media de tres cuentas',pc(d.decision.mean,3),'10.000 USDT por separado',signClass(d.decision.mean))}
       ${metric('Cierres',calCount(t.count),(t.long||0)+' Long · '+(t.short||0)+' Short')}
