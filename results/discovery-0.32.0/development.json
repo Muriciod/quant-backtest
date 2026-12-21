@@ -1,0 +1,6775 @@
+{
+ "clocks": {
+  "15": {
+   "costs": 0.006004184399512884,
+   "count": 60,
+   "days": 12,
+   "gross": 0.029991004464,
+   "hours": 720.0,
+   "net": 0.023986820064487116,
+   "signals": 60,
+   "stress": 0.017975127457920848
+  },
+  "240": {
+   "costs": 0.004203690576598732,
+   "count": 60,
+   "days": 12,
+   "gross": 0.029996400684,
+   "hours": 720.0,
+   "net": 0.02579271010740127,
+   "signals": 60,
+   "stress": 0.021583858145477492
+  },
+  "60": {
+   "costs": 0.004203690576598732,
+   "count": 60,
+   "days": 12,
+   "gross": 0.029996400684,
+   "hours": 720.0,
+   "net": 0.02579271010740127,
+   "signals": 60,
+   "stress": 0.021583858145477492
+  }
+ },
+ "cohorts": [
+  {
+   "asset": "all",
+   "case": "both",
+   "count": 376,
+   "days": 21,
+   "eligible": true,
+   "hours": 1504.0,
+   "liquidations": 0,
+   "long": 189,
+   "net_bp": 3037.2209744395896,
+   "opportunities": 390,
+   "reasons": [],
+   "score": 2651.219508942949,
+   "short": 187,
+   "stress_bp": 2686.5052508967533,
+   "target": true,
+   "trials": 1
+  },
+  {
+   "asset": "BTC",
+   "case": "both",
+   "count": 78,
+   "days": 21,
+   "eligible": true,
+   "hours": 312.0,
+   "liquidations": 0,
+   "long": 39,
+   "net_bp": 920.6454285571048,
+   "opportunities": 78,
+   "reasons": [],
+   "score": 811.0018180378307,
+   "short": 39,
+   "stress_bp": 824.2692607627033,
+   "target": false,
+   "trials": 1
+  },
+  {
+   "asset": "ETH",
+   "case": "both",
+   "count": 78,
+   "days": 21,
+   "eligible": true,
+   "hours": 312.0,
+   "liquidations": 0,
+   "long": 38,
+   "net_bp": 929.89250138318,
+   "opportunities": 78,
+   "reasons": [],
+   "score": 812.3736074192385,
+   "short": 40,
+   "stress_bp": 832.871015502394,
+   "target": false,
+   "trials": 1
+  },
+  {
+   "asset": "NEAR",
+   "case": "both",
+   "count": 78,
+   "days": 21,
+   "eligible": true,
+   "hours": 312.0,
+   "liquidations": 0,
+   "long": 37,
+   "net_bp": 904.2635974314643,
+   "opportunities": 78,
+   "reasons": [],
+   "score": 781.1228702927104,
+   "short": 41,
+   "stress_bp": 807.6738985993642,
+   "target": false,
+   "trials": 1
+  },
+  {
+   "asset": "AVAX",
+   "case": "both",
+   "count": 78,
+   "days": 21,
+   "eligible": true,
+   "hours": 312.0,
+   "liquidations": 0,
+   "long": 44,
+   "net_bp": 887.374797703444,
+   "opportunities": 78,
+   "reasons": [],
+   "score": 775.0361039527188,
+   "short": 34,
+   "stress_bp": 790.4943026907645,
+   "target": false,
+   "trials": 1
+  },
+  {
+   "asset": "LINK",
+   "case": "both",
+   "count": 78,
+   "days": 21,
+   "eligible": true,
+   "hours": 312.0,
+   "liquidations": 0,
+   "long": 40,
+   "net_bp": 877.9221658150396,
+   "opportunities": 78,
+   "reasons": [],
+   "score": 752.7510251461898,
+   "short": 38,
+   "stress_bp": 780.976356240636,
+   "target": false,
+   "trials": 1
+  },
+  {
+   "asset": "all",
+   "case": "localized",
+   "count": 342,
+   "days": 21,
+   "eligible": true,
+   "hours": 1368.0,
+   "liquidations": 0,
+   "long": 175,
+   "net_bp": 693.1786073896905,
+   "opportunities": 390,
+   "reasons": [],
+   "score": 390.37785842572305,
+   "short": 167,
+   "stress_bp": 405.70383706366937,
+   "target": false,
+   "trials": 1
+  },
+  {
+   "asset": "BTC",
+   "case": "localized",
+   "count": 78,
+   "days": 21,
+   "eligible": false,
+   "hours": 312.0,
+   "liquidations": 0,
+   "long": 39,
+   "net_bp": -83.3636829795237,
+   "opportunities": 78,
+   "reasons": [
+    "neto",
+    "estrés",
+    "consistencia",
+    "score"
+   ],
+   "score": -239.01278393464358,
+   "short": 39,
+   "stress_bp": -173.16767503955225,
+   "target": false,
+   "trials": 1
+  },
+  {
+   "asset": "ETH",
+   "case": "localized",
+   "count": 78,
+   "days": 21,
+   "eligible": false,
+   "hours": 312.0,
+   "liquidations": 0,
+   "long": 38,
+   "net_bp": -81.01040893593265,
+   "opportunities": 78,
+   "reasons": [
+    "neto",
+    "estrés",
+    "consistencia",
+    "score"
+   ],
+   "score": -247.28660983563418,
+   "short": 40,
+   "stress_bp": -170.86871320029306,
+   "target": false,
+   "trials": 1
+  },
+  {
+   "asset": "NEAR",
+   "case": "localized",
+   "count": 78,
+   "days": 21,
+   "eligible": true,
+   "hours": 312.0,
+   "liquidations": 0,
+   "long": 37,
+   "net_bp": 904.2635974314643,
+   "opportunities": 78,
+   "reasons": [],
+   "score": 781.1228702927104,
+   "short": 41,
+   "stress_bp": 807.6738985993642,
+   "target": true,
+   "trials": 1
+  },
+  {
+   "asset": "AVAX",
+   "case": "localized",
+   "count": 78,
+   "days": 21,
+   "eligible": false,
+   "hours": 312.0,
+   "liquidations": 0,
+   "long": 44,
+   "net_bp": -121.7136985196711,
+   "opportunities": 78,
+   "reasons": [
+    "neto",
+    "estrés",
+    "consistencia",
+    "score"
+   ],
+   "score": -286.01763081098983,
+   "short": 34,
+   "stress_bp": -211.16259221451406,
+   "target": false,
+   "trials": 1
+  },
+  {
+   "asset": "LINK",
+   "case": "localized",
+   "count": 78,
+   "days": 21,
+   "eligible": false,
+   "hours": 312.0,
+   "liquidations": 0,
+   "long": 40,
+   "net_bp": -131.21583932863768,
+   "opportunities": 78,
+   "reasons": [
+    "neto",
+    "estrés",
+    "consistencia",
+    "score"
+   ],
+   "score": -315.0642827837978,
+   "short": 38,
+   "stress_bp": -220.5905813121195,
+   "target": false,
+   "trials": 1
+  }
+ ],
+ "components": [
+  {
+   "case": "long",
+   "costs": {
+    "0.31.0": {
+     "cpu": 1.84375,
+     "seconds": 1.8809537999986787
+    },
+    "0.32.0": {
+     "cpu": 3.15625,
+     "seconds": 3.2044180999982927
+    },
+    "coverage": {
+     "cpu": 2.828125,
+     "seconds": 2.9064963000018906
+    },
+    "distinct": {
+     "cpu": 2.40625,
+     "seconds": 2.4527469000022393
+    },
+    "judge": {
+     "cpu": 3.109375,
+     "seconds": 3.1861202999971283
+    },
+    "neighbors": {
+     "cpu": 2.6875,
+     "seconds": 2.753384499999811
+    }
+   },
+   "cpu_s": 16.03125,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 20,
+      "empty": 40,
+      "fits": 57,
+      "hits": 36,
+      "misses": 57,
+      "predictions": 30420,
+      "proposed": 60,
+      "pruned": 0,
+      "simulations": 360,
+      "unique_active": 20
+     },
+     "success": true
+    },
+    "0.32.0": {
+     "agreement": [
+      0.8128205128205128,
+      0.782051282051282,
+      0.791025641025641
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "donchian",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "donchian",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "donchian",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "donchian",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "donchian",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "donchian",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": false,
+     "loss": [
+      "ranking",
+      "ranking",
+      "ranking"
+     ],
+     "matches": 3,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 33,
+      "empty": 14,
+      "fits": 9,
+      "hits": 3,
+      "misses": 9,
+      "predictions": 1755,
+      "proposed": 61,
+      "pruned": 8,
+      "simulations": 330,
+      "unique_active": 40
+     },
+     "success": false
+    },
+    "coverage": {
+     "agreement": [
+      0.8128205128205128,
+      0.782051282051282,
+      0.791025641025641
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "donchian",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "donchian",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "donchian",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "donchian",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "donchian",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "donchian",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": false,
+     "loss": [
+      "ranking",
+      "ranking",
+      "ranking"
+     ],
+     "matches": 3,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 16,
+      "empty": 29,
+      "fits": 33,
+      "hits": 3,
+      "misses": 33,
+      "predictions": 20475,
+      "proposed": 62,
+      "pruned": 8,
+      "simulations": 330,
+      "unique_active": 26
+     },
+     "success": false
+    },
+    "distinct": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 31,
+      "empty": 29,
+      "fits": 57,
+      "hits": 18,
+      "misses": 57,
+      "predictions": 30420,
+      "proposed": 62,
+      "pruned": 0,
+      "simulations": 360,
+      "unique_active": 26
+     },
+     "success": true
+    },
+    "neighbors": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 28,
+      "empty": 31,
+      "fits": 51,
+      "hits": 24,
+      "misses": 51,
+      "predictions": 22230,
+      "proposed": 75,
+      "pruned": 0,
+      "simulations": 360,
+      "unique_active": 23
+     },
+     "success": true
+    }
+   },
+   "frozen": "58cb090119a2cfb07001cabffba2a0525e493df2d1bd23ce26ac04436a584015",
+   "market": 3200001,
+   "oracle": true,
+   "panel": {
+    "240": "72f0bb068c90f200e23127674d8d61ab5097a94be17fbe0ff1298428ad52991f",
+    "60": "ef68f2768a72e0da536b86d8bcb0f69a6f0cea5d2428da6bb87e3932f4f57084"
+   },
+   "peak_mib": 193.98828125,
+   "search": 30401,
+   "viable": true,
+   "wall_s": 16.386516700000357
+  },
+  {
+   "case": "short",
+   "costs": {
+    "0.31.0": {
+     "cpu": 2.546875,
+     "seconds": 2.568439300001046
+    },
+    "0.32.0": {
+     "cpu": 3.15625,
+     "seconds": 3.229366999999911
+    },
+    "coverage": {
+     "cpu": 3.09375,
+     "seconds": 3.1736235999997007
+    },
+    "distinct": {
+     "cpu": 2.6875,
+     "seconds": 2.7546631999975943
+    },
+    "judge": {
+     "cpu": 3.25,
+     "seconds": 3.3571373999984644
+    },
+    "neighbors": {
+     "cpu": 2.625,
+     "seconds": 2.690438899997389
+    }
+   },
+   "cpu_s": 33.390625,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 4,
+       "confirm": [],
+       "context": "any",
+       "exit": "atr",
+       "family": "ema",
+       "horizon": 8,
+       "meta": "single",
+       "model": "ridge",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "roc"
+      }
+     ],
+     "injected": false,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "ranking"
+     ],
+     "matches": 3,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 21,
+      "empty": 39,
+      "fits": 69,
+      "hits": 45,
+      "misses": 69,
+      "predictions": 36270,
+      "proposed": 60,
+      "pruned": 0,
+      "simulations": 360,
+      "unique_active": 21
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 29,
+      "empty": 18,
+      "fits": 9,
+      "hits": 0,
+      "misses": 9,
+      "predictions": 1755,
+      "proposed": 60,
+      "pruned": 8,
+      "simulations": 330,
+      "unique_active": 37
+     },
+     "success": true
+    },
+    "coverage": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 14,
+      "empty": 32,
+      "fits": 36,
+      "hits": 0,
+      "misses": 36,
+      "predictions": 21060,
+      "proposed": 61,
+      "pruned": 8,
+      "simulations": 330,
+      "unique_active": 23
+     },
+     "success": true
+    },
+    "distinct": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 4,
+       "confirm": [],
+       "context": "any",
+       "exit": "atr",
+       "family": "ema",
+       "horizon": 8,
+       "meta": "single",
+       "model": "ridge",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "roc"
+      }
+     ],
+     "injected": false,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "ranking"
+     ],
+     "matches": 3,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 27,
+      "empty": 33,
+      "fits": 69,
+      "hits": 21,
+      "misses": 69,
+      "predictions": 36270,
+      "proposed": 61,
+      "pruned": 0,
+      "simulations": 360,
+      "unique_active": 22
+     },
+     "success": false
+    },
+    "neighbors": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 4,
+       "confirm": [],
+       "context": "any",
+       "exit": "atr",
+       "family": "ema",
+       "horizon": 8,
+       "meta": "single",
+       "model": "ridge",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "roc"
+      }
+     ],
+     "injected": false,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "ranking"
+     ],
+     "matches": 3,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 28,
+      "empty": 32,
+      "fits": 57,
+      "hits": 54,
+      "misses": 57,
+      "predictions": 26910,
+      "proposed": 73,
+      "pruned": 0,
+      "simulations": 360,
+      "unique_active": 25
+     },
+     "success": false
+    }
+   },
+   "frozen": "a21ae4bd69455b2c804ec620d87e4e66cc32aa922a905a0166919353025c0782",
+   "market": 3200002,
+   "oracle": true,
+   "panel": {
+    "240": "da82b1bd67cafeb140077b7cd3c38e79274c94ce147d2674394d55bb88d41240",
+    "60": "44e9da77051d8700e832cd2ac2eae6a484e4b3e317b24a167f12c7c765b45af2"
+   },
+   "peak_mib": 196.12890625,
+   "search": 30402,
+   "viable": true,
+   "wall_s": 34.16472739999881
+  },
+  {
+   "case": "both",
+   "costs": {
+    "0.31.0": {
+     "cpu": 2.0,
+     "seconds": 2.0266310000006342
+    },
+    "0.32.0": {
+     "cpu": 2.53125,
+     "seconds": 2.5441738000008627
+    },
+    "coverage": {
+     "cpu": 2.890625,
+     "seconds": 2.916769100000238
+    },
+    "distinct": {
+     "cpu": 1.875,
+     "seconds": 1.933431900000869
+    },
+    "judge": {
+     "cpu": 1.953125,
+     "seconds": 1.9841266999974323
+    },
+    "neighbors": {
+     "cpu": 1.578125,
+     "seconds": 1.5767937999989954
+    }
+   },
+   "cpu_s": 46.21875,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      0.06153846153846154
+     ],
+     "candidate": false,
+     "cash": 2,
+     "choices": [
+      null,
+      null,
+      {
+       "asset": "BTC",
+       "complexity": 38,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "hist",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 1,
+      "empty": 20,
+      "fits": 60,
+      "hits": 21,
+      "misses": 60,
+      "predictions": 31005,
+      "proposed": 63,
+      "pruned": 3,
+      "simulations": 350,
+      "unique_active": 38
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 21,
+      "empty": 11,
+      "fits": 6,
+      "hits": 0,
+      "misses": 6,
+      "predictions": 1170,
+      "proposed": 60,
+      "pruned": 10,
+      "simulations": 324,
+      "unique_active": 49
+     },
+     "success": true
+    },
+    "coverage": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 6,
+      "empty": 15,
+      "fits": 27,
+      "hits": 3,
+      "misses": 27,
+      "predictions": 17550,
+      "proposed": 60,
+      "pruned": 11,
+      "simulations": 320,
+      "unique_active": 43
+     },
+     "success": true
+    },
+    "distinct": {
+     "agreement": [
+      null,
+      null,
+      0.12307692307692308
+     ],
+     "candidate": false,
+     "cash": 2,
+     "choices": [
+      null,
+      null,
+      {
+       "asset": "AVAX",
+       "complexity": 38,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "hist",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 1,
+      "empty": 20,
+      "fits": 60,
+      "hits": 27,
+      "misses": 60,
+      "predictions": 31005,
+      "proposed": 62,
+      "pruned": 3,
+      "simulations": 350,
+      "unique_active": 38
+     },
+     "success": false
+    },
+    "neighbors": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 25,
+      "fits": 45,
+      "hits": 54,
+      "misses": 45,
+      "predictions": 17550,
+      "proposed": 68,
+      "pruned": 3,
+      "simulations": 350,
+      "unique_active": 30
+     },
+     "success": false
+    }
+   },
+   "frozen": "ba2bd8fe16b4dcd853fadb4c2eae3fb6d2af3f205a12a84660c4366c7c5dc212",
+   "market": 3200003,
+   "oracle": true,
+   "panel": {
+    "240": "7f9551a08c0cb1440b3c65616b775f8b6f530a7cb41f3487151eb266b4dc5653",
+    "60": "25884506e0c1e1415c321b6ca6367e2cba155dc69a0ea3b97bd846df83c02333"
+   },
+   "peak_mib": 196.14453125,
+   "search": 30403,
+   "viable": true,
+   "wall_s": 47.14965400000074
+  },
+  {
+   "case": "localized",
+   "costs": {
+    "0.31.0": {
+     "cpu": 2.203125,
+     "seconds": 2.279612799997267
+    },
+    "0.32.0": {
+     "cpu": 2.859375,
+     "seconds": 2.9113385999989987
+    },
+    "coverage": {
+     "cpu": 2.6875,
+     "seconds": 2.7116515999987314
+    },
+    "distinct": {
+     "cpu": 2.15625,
+     "seconds": 2.169672999996692
+    },
+    "judge": {
+     "cpu": 0.9375,
+     "seconds": 0.944134599998506
+    },
+    "neighbors": {
+     "cpu": 1.75,
+     "seconds": 1.827733399997669
+    }
+   },
+   "cpu_s": 58.8125,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 16,
+      "fits": 63,
+      "hits": 18,
+      "misses": 63,
+      "predictions": 38610,
+      "proposed": 62,
+      "pruned": 3,
+      "simulations": 350,
+      "unique_active": 44
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "NEAR",
+       "complexity": 2,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "NEAR",
+       "complexity": 2,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "NEAR",
+       "complexity": 2,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 9,
+      "empty": 14,
+      "fits": 12,
+      "hits": 0,
+      "misses": 12,
+      "predictions": 4095,
+      "proposed": 60,
+      "pruned": 6,
+      "simulations": 340,
+      "unique_active": 46
+     },
+     "success": true
+    },
+    "coverage": {
+     "agreement": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 3,
+      "empty": 18,
+      "fits": 36,
+      "hits": 3,
+      "misses": 36,
+      "predictions": 22815,
+      "proposed": 61,
+      "pruned": 9,
+      "simulations": 330,
+      "unique_active": 42
+     },
+     "success": false
+    },
+    "distinct": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 15,
+      "fits": 63,
+      "hits": 24,
+      "misses": 63,
+      "predictions": 38610,
+      "proposed": 62,
+      "pruned": 3,
+      "simulations": 350,
+      "unique_active": 44
+     },
+     "success": false
+    },
+    "neighbors": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 17,
+      "fits": 45,
+      "hits": 57,
+      "misses": 45,
+      "predictions": 22815,
+      "proposed": 63,
+      "pruned": 3,
+      "simulations": 350,
+      "unique_active": 34
+     },
+     "success": false
+    }
+   },
+   "frozen": "615e2ca3c2f112166954f68770f4a78f06f79e22f0923013a0e21e53ff856a2e",
+   "market": 3200004,
+   "oracle": true,
+   "panel": {
+    "240": "ecba022f3a2961a6a62a36a94d45fffaa4f58dac50bbd50de130505e66140283",
+    "60": "8060587bb4b631efde0fc1d394824beacea3ff4999533f97c54326cf5e9c1612"
+   },
+   "peak_mib": 196.48046875,
+   "search": 30404,
+   "viable": true,
+   "wall_s": 59.9977386999999
+  },
+  {
+   "case": "interaction",
+   "costs": {
+    "0.31.0": {
+     "cpu": 2.015625,
+     "seconds": 2.02967119999812
+    },
+    "0.32.0": {
+     "cpu": 2.609375,
+     "seconds": 2.639697899998282
+    },
+    "coverage": {
+     "cpu": 2.640625,
+     "seconds": 2.8118746999971336
+    },
+    "distinct": {
+     "cpu": 1.828125,
+     "seconds": 1.889704699999129
+    },
+    "judge": {
+     "cpu": 1.25,
+     "seconds": 1.2908846999998786
+    },
+    "neighbors": {
+     "cpu": 1.578125,
+     "seconds": 1.6596474000034505
+    }
+   },
+   "cpu_s": 70.734375,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 19,
+      "fits": 54,
+      "hits": 15,
+      "misses": 54,
+      "predictions": 29835,
+      "proposed": 62,
+      "pruned": 3,
+      "simulations": 350,
+      "unique_active": 40
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 13,
+      "fits": 9,
+      "hits": 0,
+      "misses": 9,
+      "predictions": 1755,
+      "proposed": 60,
+      "pruned": 11,
+      "simulations": 324,
+      "unique_active": 47
+     },
+     "success": false
+    },
+    "coverage": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 21,
+      "fits": 27,
+      "hits": 0,
+      "misses": 27,
+      "predictions": 15795,
+      "proposed": 60,
+      "pruned": 11,
+      "simulations": 324,
+      "unique_active": 38
+     },
+     "success": false
+    },
+    "distinct": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 18,
+      "fits": 54,
+      "hits": 24,
+      "misses": 54,
+      "predictions": 29835,
+      "proposed": 62,
+      "pruned": 3,
+      "simulations": 350,
+      "unique_active": 39
+     },
+     "success": false
+    },
+    "neighbors": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 17,
+      "fits": 45,
+      "hits": 42,
+      "misses": 45,
+      "predictions": 21060,
+      "proposed": 64,
+      "pruned": 3,
+      "simulations": 350,
+      "unique_active": 34
+     },
+     "success": false
+    }
+   },
+   "frozen": "6cb54798234c0cd37bf6d7b4e50652bdc25bfe3c95fedd4624e40099b2371a90",
+   "market": 3200005,
+   "oracle": true,
+   "panel": {
+    "240": "aa181cae40c0e4bca755c459b6509367985c9c8eadc28784bbb2e76740d4dfe0",
+    "60": "ec2fba27bdf4970f9af0caed994cc1391965b080790d61f7d6cb338cc0f9c5ae"
+   },
+   "peak_mib": 196.48046875,
+   "search": 30405,
+   "viable": true,
+   "wall_s": 72.32148889999735
+  },
+  {
+   "case": "iid",
+   "costs": {
+    "0.31.0": {
+     "cpu": 2.40625,
+     "seconds": 2.479971699998714
+    },
+    "0.32.0": {
+     "cpu": 2.609375,
+     "seconds": 2.6442547000006016
+    },
+    "coverage": {
+     "cpu": 2.734375,
+     "seconds": 2.761247300000832
+    },
+    "distinct": {
+     "cpu": 2.171875,
+     "seconds": 2.213526499999716
+    },
+    "judge": {
+     "cpu": 0.6875,
+     "seconds": 0.7205575999978464
+    },
+    "neighbors": {
+     "cpu": 1.8125,
+     "seconds": 1.8676897999976063
+    }
+   },
+   "cpu_s": 83.15625,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 24,
+      "fits": 63,
+      "hits": 12,
+      "misses": 63,
+      "predictions": 35100,
+      "proposed": 60,
+      "pruned": 3,
+      "simulations": 350,
+      "unique_active": 35
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 14,
+      "fits": 9,
+      "hits": 0,
+      "misses": 9,
+      "predictions": 3510,
+      "proposed": 60,
+      "pruned": 4,
+      "simulations": 348,
+      "unique_active": 45
+     },
+     "success": false
+    },
+    "coverage": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 21,
+      "fits": 33,
+      "hits": 3,
+      "misses": 33,
+      "predictions": 22230,
+      "proposed": 60,
+      "pruned": 5,
+      "simulations": 344,
+      "unique_active": 38
+     },
+     "success": false
+    },
+    "distinct": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 24,
+      "fits": 63,
+      "hits": 21,
+      "misses": 63,
+      "predictions": 35100,
+      "proposed": 60,
+      "pruned": 3,
+      "simulations": 350,
+      "unique_active": 32
+     },
+     "success": false
+    },
+    "neighbors": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 17,
+      "fits": 45,
+      "hits": 36,
+      "misses": 45,
+      "predictions": 19305,
+      "proposed": 63,
+      "pruned": 3,
+      "simulations": 350,
+      "unique_active": 33
+     },
+     "success": false
+    }
+   },
+   "frozen": "6cb54798234c0cd37bf6d7b4e50652bdc25bfe3c95fedd4624e40099b2371a90",
+   "market": 3200006,
+   "oracle": false,
+   "panel": {
+    "240": "5d3d2862ef24bf9744cc6a748fd6a92ca5a4d174b100ae2eee7010d1f8b59495",
+    "60": "e5658e98294e3212fbb7d6997f5c1c9e761ed98424bee714fbe2318eef4e9350"
+   },
+   "peak_mib": 196.58203125,
+   "search": 30406,
+   "viable": null,
+   "wall_s": 85.01112459999786
+  }
+ ],
+ "corrections": [
+  {
+   "case": "friction",
+   "costs": {
+    "0.31.0": {
+     "cpu": 2.078125,
+     "seconds": 2.096362799999042
+    },
+    "0.32.0": {
+     "cpu": 2.78125,
+     "seconds": 2.80872939999972
+    },
+    "judge": {
+     "cpu": 0.296875,
+     "seconds": 0.2967337000009138
+    }
+   },
+   "cpu_s": 5.15625,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 24,
+      "proposed": 63,
+      "pruned": 0,
+      "simulations": 360,
+      "unique_active": 34
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 12,
+      "proposed": 61,
+      "pruned": 0,
+      "simulations": 360,
+      "unique_active": 46
+     },
+     "success": false
+    }
+   },
+   "frozen": "2138e245ed293361354e58e8023e360f3f0fe60d98a85b96de98ee543ebcc1ea",
+   "market": 3210010,
+   "oracle": false,
+   "panel": {
+    "240": "4007c14a7279512c09ef7bb71efd8c87983cd4557e31a2354924ceaa25e85de4",
+    "60": "5a7673410c848e649f79fd8c29ffef0a3750238e730a0949a59bf181a914c91a"
+   },
+   "peak_mib": 192.62890625,
+   "search": 40410,
+   "viable": null,
+   "wall_s": 5.204230700001062
+  },
+  {
+   "case": "gap",
+   "costs": {
+    "0.31.0": {
+     "cpu": 2.1875,
+     "seconds": 2.2363062999975227
+    },
+    "0.32.0": {
+     "cpu": 2.765625,
+     "seconds": 2.807619999999588
+    },
+    "judge": {
+     "cpu": 1.265625,
+     "seconds": 1.3000113999987661
+    }
+   },
+   "cpu_s": 11.375,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      0.03271028037383177,
+      0.02877697841726619
+     ],
+     "candidate": false,
+     "cash": 1,
+     "choices": [
+      null,
+      {
+       "asset": "BTC",
+       "complexity": 38,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "hist",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 31,
+       "confirm": [
+        "discount",
+        "macd",
+        "rsi"
+       ],
+       "context": "market",
+       "exit": "time",
+       "family": "breakout",
+       "horizon": 8,
+       "meta": "pair",
+       "model": "boost",
+       "profile": "cross3",
+       "setup": "breakout",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 5,
+      "empty": 21,
+      "proposed": 60,
+      "pruned": 7,
+      "simulations": 336,
+      "unique_active": 37
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 24,
+      "empty": 6,
+      "proposed": 60,
+      "pruned": 11,
+      "simulations": 322,
+      "unique_active": 53
+     },
+     "success": true
+    }
+   },
+   "frozen": "72c0e2de29ed4a35de2119a2948d3e82880f0e72b21464fe1dd8277519f7c946",
+   "market": 3210014,
+   "oracle": true,
+   "panel": {
+    "240": "a397da39f050d9a6ade3907ed57237776703089c2aee2496eaf9db811e57651d",
+    "60": "e19d151e807bc4be0cf7c216ff4be759bc1388f18374063da91ed3697a2bafa6"
+   },
+   "peak_mib": 194.5625,
+   "search": 40414,
+   "viable": true,
+   "wall_s": 11.55028830000083
+  }
+ ],
+ "leverage": {
+  "cross10": {
+   "exposure": 2.3265260583035174,
+   "gross": "232.274277280",
+   "maintenance": 132.27427728,
+   "margin": 2323.20732135456,
+   "net": "199.59330969413172800",
+   "risk": 99.8779392304
+  },
+  "cross3": {
+   "exposure": 1.4999999999126425,
+   "gross": "149.842642740",
+   "maintenance": 83.04902384,
+   "margin": 4995.7537089516,
+   "net": "128.75979789074627400",
+   "risk": 64.4323363782
+  },
+  "cross5": {
+   "exposure": 1.999999989834187,
+   "gross": "199.720350550",
+   "maintenance": 112.03398518,
+   "margin": 3995.2058924022,
+   "net": "171.61971719965005500",
+   "risk": 85.8797507365
+  },
+  "flat1": {
+   "exposure": 0.7499999999806799,
+   "gross": "74.960640040",
+   "maintenance": 37.48032002,
+   "margin": 7497.5632168008,
+   "net": "64.41368548243600400",
+   "risk": 32.2330752172
+  },
+  "flat10": {
+   "exposure": 0.7499999999806799,
+   "gross": "74.960640040",
+   "maintenance": 37.48032002,
+   "margin": 749.75632168008,
+   "net": "64.41368548243600400",
+   "risk": 32.2330752172
+  },
+  "flat2": {
+   "exposure": 0.7499999999806799,
+   "gross": "74.960640040",
+   "maintenance": 37.48032002,
+   "margin": 3748.7816084004,
+   "net": "64.41368548243600400",
+   "risk": 32.2330752172
+  },
+  "flat3": {
+   "exposure": 0.7499999999806799,
+   "gross": "74.960640040",
+   "maintenance": 37.48032002,
+   "margin": 2499.1877389336,
+   "net": "64.41368548243600400",
+   "risk": 32.2330752172
+  },
+  "flat5": {
+   "exposure": 0.7499999999806799,
+   "gross": "74.960640040",
+   "maintenance": 37.48032002,
+   "margin": 1499.51264336016,
+   "net": "64.41368548243600400",
+   "risk": 32.2330752172
+  },
+  "iso10": {
+   "exposure": 2.3265260583035174,
+   "gross": "232.274277280",
+   "maintenance": 132.27427728,
+   "margin": 2323.20732135456,
+   "net": "199.59330969413172800",
+   "risk": 99.8779392304
+  },
+  "iso3": {
+   "exposure": 1.4999999999126425,
+   "gross": "149.842642740",
+   "maintenance": 83.04902384,
+   "margin": 4995.7537089516,
+   "net": "128.75979789074627400",
+   "risk": 64.4323363782
+  },
+  "iso5": {
+   "exposure": 1.999999989834187,
+   "gross": "199.720350550",
+   "maintenance": 112.03398518,
+   "margin": 3995.2058924022,
+   "net": "171.61971719965005500",
+   "risk": 85.8797507365
+  }
+ },
+ "mirror": [
+  {
+   "cap": "500",
+   "case": "both",
+   "cpu_s": 131.03125,
+   "design": "mirror",
+   "elapsed": {
+    "0.31.0": [
+     [
+      {
+       "cpu": 12.5,
+       "seconds": 12.880037600003561
+      },
+      {
+       "cpu": 14.828125,
+       "seconds": 15.293684500000381
+      }
+     ],
+     [
+      {
+       "cpu": 10.40625,
+       "seconds": 10.471490500000073
+      },
+      {
+       "cpu": 14.4375,
+       "seconds": 14.635408899997856
+      }
+     ],
+     [
+      {
+       "cpu": 11.21875,
+       "seconds": 11.54175849999956
+      },
+      {
+       "cpu": 14.890625,
+       "seconds": 15.249735699999292
+      }
+     ]
+    ],
+    "0.32.0": [
+     [
+      {
+       "cpu": 13.75,
+       "seconds": 14.201571500001592
+      },
+      {
+       "cpu": 18.28125,
+       "seconds": 18.868532100001175
+      }
+     ],
+     [
+      {
+       "cpu": 12.609375,
+       "seconds": 13.081522599997697
+      },
+      {
+       "cpu": 18.21875,
+       "seconds": 18.84210879999955
+      }
+     ],
+     [
+      {
+       "cpu": 12.765625,
+       "seconds": 12.999487400000362
+      },
+      {
+       "cpu": 18.515625,
+       "seconds": 18.943413100001635
+      }
+     ]
+    ]
+   },
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      0.05527426160337553,
+      0.0054288816503800215,
+      null
+     ],
+     "candidate": false,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "BTC",
+       "complexity": 29,
+       "confirm": [],
+       "context": "volatile",
+       "exit": "atr",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "boost",
+       "profile": "iso3",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 10,
+       "trigger": "roc"
+      },
+      {
+       "asset": "all",
+       "complexity": 40,
+       "confirm": [],
+       "context": "market",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "pair",
+       "model": "hist",
+       "profile": "flat5",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "NEAR",
+       "complexity": 6,
+       "confirm": [],
+       "context": "active",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 12,
+       "meta": "pair",
+       "model": "ridge",
+       "profile": "iso10",
+       "setup": "flow",
+       "side": "both",
+       "step": 15,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 1500,
+      "eligible": 201,
+      "proposed": 1508,
+      "pruned": 56
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 5,
+     "mechanism": true,
+     "stats": {
+      "done": 1500,
+      "eligible": 214,
+      "proposed": 1512,
+      "pruned": 56
+     },
+     "success": true
+    }
+   },
+   "frozen": "5a17ccc64c562ffdef57e52be6bb6470264b62bc730861bee3c325de5caf5e65",
+   "instrumentation": {
+    "False": {
+     "cpu": 15.265625,
+     "seconds": 15.749246799998218
+    },
+    "True": {
+     "cpu": 16.515625,
+     "seconds": 16.932528099998308
+    }
+   },
+   "market": 3200020,
+   "oracle": true,
+   "panel": {
+    "15": "93a40da7819ec7fc9ed915015ca01d9b3dd9b3a136b9354a5d852118e906b01f",
+    "240": "bd8ae0b3f33e04b12ffa0037546025427ddd1100efaa9087aefdf9ec5f1957e0",
+    "60": "5002ec5c6c88ead1eabf07dac63f9d6fd4dce39bc7ee9350c889b1fa2b4508d7"
+   },
+   "peak_mib": 492.2578125,
+   "search": 30420,
+   "viable": true,
+   "wall_s": 134.6019856999992
+  }
+ ],
+ "scale": [
+  {
+   "cap": "20",
+   "case": "both",
+   "cpu_s": 15.96875,
+   "design": "demo",
+   "elapsed": {
+    "0.31.0": [
+     [
+      {
+       "cpu": 0.6875,
+       "seconds": 0.7069004000004497
+      },
+      {
+       "cpu": 0.890625,
+       "seconds": 0.9079630999985966
+      },
+      {
+       "cpu": 1.78125,
+       "seconds": 1.8031173999988823
+      },
+      {
+       "cpu": 2.015625,
+       "seconds": 2.048748400000477
+      }
+     ],
+     [
+      {
+       "cpu": 0.578125,
+       "seconds": 0.6114101000021037
+      },
+      {
+       "cpu": 0.828125,
+       "seconds": 0.8608338000012736
+      },
+      {
+       "cpu": 1.671875,
+       "seconds": 1.7135815000001458
+      },
+      {
+       "cpu": 1.828125,
+       "seconds": 1.8879969000008714
+      }
+     ],
+     [
+      {
+       "cpu": 0.546875,
+       "seconds": 0.5476233000008506
+      },
+      {
+       "cpu": 0.875,
+       "seconds": 0.8819302000010794
+      },
+      {
+       "cpu": 1.4375,
+       "seconds": 1.4516270000021905
+      },
+      {
+       "cpu": 1.71875,
+       "seconds": 1.7356015000004845
+      }
+     ]
+    ],
+    "0.32.0": [
+     [
+      {
+       "cpu": 0.6875,
+       "seconds": 0.6998609000002034
+      },
+      {
+       "cpu": 0.890625,
+       "seconds": 0.9088254999987839
+      },
+      {
+       "cpu": 1.921875,
+       "seconds": 1.9662968999982695
+      },
+      {
+       "cpu": 2.6875,
+       "seconds": 2.741249800001242
+      }
+     ],
+     [
+      {
+       "cpu": 0.75,
+       "seconds": 0.7576626000009128
+      },
+      {
+       "cpu": 1.0625,
+       "seconds": 1.0653059000032954
+      },
+      {
+       "cpu": 1.890625,
+       "seconds": 1.9452218000005814
+      },
+      {
+       "cpu": 2.6875,
+       "seconds": 2.767600400002266
+      }
+     ],
+     [
+      {
+       "cpu": 0.625,
+       "seconds": 0.6551227000018116
+      },
+      {
+       "cpu": 0.875,
+       "seconds": 0.916827100001683
+      },
+      {
+       "cpu": 1.671875,
+       "seconds": 1.726856700002827
+      },
+      {
+       "cpu": 2.421875,
+       "seconds": 2.500606500001595
+      }
+     ]
+    ]
+   },
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      0.0945945945945946,
+      null
+     ],
+     "candidate": false,
+     "cash": 2,
+     "choices": [
+      null,
+      {
+       "asset": "NEAR",
+       "complexity": 3,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "ridge",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      null
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 1,
+      "proposed": 60,
+      "pruned": 4
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 23,
+      "proposed": 60,
+      "pruned": 12
+     },
+     "success": true
+    }
+   },
+   "frozen": "5919c9699ee1f8d3676c8d2018bfe0e31bb4aa6940a81c72dda18c564eb2c995",
+   "instrumentation": {
+    "False": {
+     "cpu": 1.234375,
+     "seconds": 1.2402958999991824
+    },
+    "True": {
+     "cpu": 1.375,
+     "seconds": 1.3921659000006912
+    }
+   },
+   "market": 3200020,
+   "oracle": true,
+   "panel": {
+    "15": "8906beeb972e8f3d17bd559afe6ff2e46f8dc30ecf0302dc9b03c7729438e4ed",
+    "240": "1a379a812ec340a19f25613190304fe4367de5573601ecc352a4b00607c90713",
+    "60": "be24cf6279dcc3e6b47e4a21e2f071510e475c111abecebb3aed51880d8b44c4"
+   },
+   "peak_mib": 213.21484375,
+   "search": 30420,
+   "viable": true,
+   "wall_s": 16.32946069999889
+  },
+  {
+   "cap": "60",
+   "case": "both",
+   "cpu_s": 19.0,
+   "design": "demo",
+   "elapsed": {
+    "0.31.0": [
+     [
+      {
+       "cpu": 0.6875,
+       "seconds": 0.7069004000004497
+      },
+      {
+       "cpu": 0.890625,
+       "seconds": 0.9079630999985966
+      },
+      {
+       "cpu": 1.78125,
+       "seconds": 1.8031173999988823
+      },
+      {
+       "cpu": 2.015625,
+       "seconds": 2.048748400000477
+      }
+     ],
+     [
+      {
+       "cpu": 0.578125,
+       "seconds": 0.6114101000021037
+      },
+      {
+       "cpu": 0.828125,
+       "seconds": 0.8608338000012736
+      },
+      {
+       "cpu": 1.671875,
+       "seconds": 1.7135815000001458
+      },
+      {
+       "cpu": 1.828125,
+       "seconds": 1.8879969000008714
+      }
+     ],
+     [
+      {
+       "cpu": 0.546875,
+       "seconds": 0.5476233000008506
+      },
+      {
+       "cpu": 0.875,
+       "seconds": 0.8819302000010794
+      },
+      {
+       "cpu": 1.4375,
+       "seconds": 1.4516270000021905
+      },
+      {
+       "cpu": 1.71875,
+       "seconds": 1.7356015000004845
+      }
+     ]
+    ],
+    "0.32.0": [
+     [
+      {
+       "cpu": 0.6875,
+       "seconds": 0.6998609000002034
+      },
+      {
+       "cpu": 0.890625,
+       "seconds": 0.9088254999987839
+      },
+      {
+       "cpu": 1.921875,
+       "seconds": 1.9662968999982695
+      },
+      {
+       "cpu": 2.6875,
+       "seconds": 2.741249800001242
+      }
+     ],
+     [
+      {
+       "cpu": 0.75,
+       "seconds": 0.7576626000009128
+      },
+      {
+       "cpu": 1.0625,
+       "seconds": 1.0653059000032954
+      },
+      {
+       "cpu": 1.890625,
+       "seconds": 1.9452218000005814
+      },
+      {
+       "cpu": 2.6875,
+       "seconds": 2.767600400002266
+      }
+     ],
+     [
+      {
+       "cpu": 0.625,
+       "seconds": 0.6551227000018116
+      },
+      {
+       "cpu": 0.875,
+       "seconds": 0.916827100001683
+      },
+      {
+       "cpu": 1.671875,
+       "seconds": 1.726856700002827
+      },
+      {
+       "cpu": 2.421875,
+       "seconds": 2.500606500001595
+      }
+     ]
+    ]
+   },
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      0.1076923076923077,
+      null
+     ],
+     "candidate": false,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 7,
+       "confirm": [
+        "rsi",
+        "volume"
+       ],
+       "context": "trend",
+       "exit": "time",
+       "family": "breakout",
+       "horizon": 12,
+       "meta": "pair",
+       "model": "rule",
+       "profile": "cross3",
+       "setup": "breakout",
+       "side": "both",
+       "step": 15,
+       "threshold": 10,
+       "trigger": "retest"
+      },
+      {
+       "asset": "NEAR",
+       "complexity": 3,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "ridge",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 10,
+       "trigger": "now"
+      },
+      {
+       "asset": "NEAR",
+       "complexity": 31,
+       "confirm": [],
+       "context": "market",
+       "exit": "time",
+       "family": "donchian",
+       "horizon": 12,
+       "meta": "pair",
+       "model": "boost",
+       "profile": "iso3",
+       "setup": "donchian",
+       "side": "short",
+       "step": 15,
+       "threshold": 10,
+       "trigger": "roc"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 180,
+      "eligible": 7,
+      "proposed": 181,
+      "pruned": 34
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 180,
+      "eligible": 62,
+      "proposed": 184,
+      "pruned": 42
+     },
+     "success": true
+    }
+   },
+   "frozen": "99f63ba98c6cfe327390c5b6505542f0c24cbd1f42d5d2a08387ff0f14ffc552",
+   "instrumentation": {
+    "False": {
+     "cpu": 1.34375,
+     "seconds": 1.3862105999978667
+    },
+    "True": {
+     "cpu": 1.6875,
+     "seconds": 1.7963253000016266
+    }
+   },
+   "market": 3200020,
+   "oracle": true,
+   "panel": {
+    "15": "8906beeb972e8f3d17bd559afe6ff2e46f8dc30ecf0302dc9b03c7729438e4ed",
+    "240": "1a379a812ec340a19f25613190304fe4367de5573601ecc352a4b00607c90713",
+    "60": "be24cf6279dcc3e6b47e4a21e2f071510e475c111abecebb3aed51880d8b44c4"
+   },
+   "peak_mib": 213.29296875,
+   "search": 30420,
+   "viable": true,
+   "wall_s": 19.512757700002112
+  },
+  {
+   "cap": "cpu",
+   "case": "both",
+   "cpu_s": 21.765625,
+   "design": "demo",
+   "elapsed": {
+    "0.31.0": [
+     [
+      {
+       "cpu": 0.6875,
+       "seconds": 0.7069004000004497
+      },
+      {
+       "cpu": 0.890625,
+       "seconds": 0.9079630999985966
+      },
+      {
+       "cpu": 1.78125,
+       "seconds": 1.8031173999988823
+      },
+      {
+       "cpu": 2.015625,
+       "seconds": 2.048748400000477
+      }
+     ],
+     [
+      {
+       "cpu": 0.578125,
+       "seconds": 0.6114101000021037
+      },
+      {
+       "cpu": 0.828125,
+       "seconds": 0.8608338000012736
+      },
+      {
+       "cpu": 1.671875,
+       "seconds": 1.7135815000001458
+      },
+      {
+       "cpu": 1.828125,
+       "seconds": 1.8879969000008714
+      }
+     ],
+     [
+      {
+       "cpu": 0.546875,
+       "seconds": 0.5476233000008506
+      },
+      {
+       "cpu": 0.875,
+       "seconds": 0.8819302000010794
+      },
+      {
+       "cpu": 1.4375,
+       "seconds": 1.4516270000021905
+      },
+      {
+       "cpu": 1.71875,
+       "seconds": 1.7356015000004845
+      }
+     ]
+    ],
+    "0.32.0": [
+     [
+      {
+       "cpu": 0.6875,
+       "seconds": 0.6998609000002034
+      },
+      {
+       "cpu": 0.890625,
+       "seconds": 0.9088254999987839
+      },
+      {
+       "cpu": 1.921875,
+       "seconds": 1.9662968999982695
+      },
+      {
+       "cpu": 2.6875,
+       "seconds": 2.741249800001242
+      }
+     ],
+     [
+      {
+       "cpu": 0.75,
+       "seconds": 0.7576626000009128
+      },
+      {
+       "cpu": 1.0625,
+       "seconds": 1.0653059000032954
+      },
+      {
+       "cpu": 1.890625,
+       "seconds": 1.9452218000005814
+      },
+      {
+       "cpu": 2.6875,
+       "seconds": 2.767600400002266
+      }
+     ],
+     [
+      {
+       "cpu": 0.625,
+       "seconds": 0.6551227000018116
+      },
+      {
+       "cpu": 0.875,
+       "seconds": 0.916827100001683
+      },
+      {
+       "cpu": 1.671875,
+       "seconds": 1.726856700002827
+      },
+      {
+       "cpu": 2.421875,
+       "seconds": 2.500606500001595
+      }
+     ]
+    ]
+   },
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      0.0945945945945946,
+      null
+     ],
+     "candidate": false,
+     "cash": 2,
+     "choices": [
+      null,
+      {
+       "asset": "NEAR",
+       "complexity": 3,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "ridge",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      null
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 80,
+      "eligible": 1,
+      "proposed": 80,
+      "pruned": 14
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 23,
+      "proposed": 60,
+      "pruned": 12
+     },
+     "success": true
+    }
+   },
+   "frozen": "5919c9699ee1f8d3676c8d2018bfe0e31bb4aa6940a81c72dda18c564eb2c995",
+   "instrumentation": {
+    "False": {
+     "cpu": 1.265625,
+     "seconds": 1.2987855999999738
+    },
+    "True": {
+     "cpu": 1.5,
+     "seconds": 1.5175334000014118
+    }
+   },
+   "market": 3200020,
+   "oracle": true,
+   "panel": {
+    "15": "8906beeb972e8f3d17bd559afe6ff2e46f8dc30ecf0302dc9b03c7729438e4ed",
+    "240": "1a379a812ec340a19f25613190304fe4367de5573601ecc352a4b00607c90713",
+    "60": "be24cf6279dcc3e6b47e4a21e2f071510e475c111abecebb3aed51880d8b44c4"
+   },
+   "peak_mib": 213.48046875,
+   "search": 30420,
+   "viable": true,
+   "wall_s": 22.329685799999424
+  },
+  {
+   "cap": "20",
+   "case": "iid",
+   "cpu_s": 36.65625,
+   "design": "demo",
+   "elapsed": {
+    "0.31.0": [
+     [
+      {
+       "cpu": 0.78125,
+       "seconds": 0.7861177999984648
+      },
+      {
+       "cpu": 1.0,
+       "seconds": 0.9986462999986543
+      },
+      {
+       "cpu": 2.25,
+       "seconds": 2.2617927999999665
+      },
+      {
+       "cpu": 2.390625,
+       "seconds": 2.4363499999999476
+      }
+     ],
+     [
+      {
+       "cpu": 0.765625,
+       "seconds": 0.7770527000029688
+      },
+      {
+       "cpu": 1.015625,
+       "seconds": 1.0271080000020447
+      },
+      {
+       "cpu": 2.28125,
+       "seconds": 2.2976211000022886
+      },
+      {
+       "cpu": 2.390625,
+       "seconds": 2.4026943999997457
+      }
+     ],
+     [
+      {
+       "cpu": 0.671875,
+       "seconds": 0.6705340999978944
+      },
+      {
+       "cpu": 1.015625,
+       "seconds": 1.0307840999994369
+      },
+      {
+       "cpu": 1.734375,
+       "seconds": 1.773565100000269
+      },
+      {
+       "cpu": 2.078125,
+       "seconds": 2.1108131000000867
+      }
+     ]
+    ],
+    "0.32.0": [
+     [
+      {
+       "cpu": 0.8125,
+       "seconds": 0.817537099999754
+      },
+      {
+       "cpu": 0.875,
+       "seconds": 0.9013273000018671
+      },
+      {
+       "cpu": 2.0625,
+       "seconds": 2.1075123000009626
+      },
+      {
+       "cpu": 2.40625,
+       "seconds": 2.4627383000006375
+      }
+     ],
+     [
+      {
+       "cpu": 0.84375,
+       "seconds": 0.8866377999984252
+      },
+      {
+       "cpu": 0.984375,
+       "seconds": 1.0358209000005445
+      },
+      {
+       "cpu": 2.109375,
+       "seconds": 2.1602822999993805
+      },
+      {
+       "cpu": 2.578125,
+       "seconds": 2.625785899999755
+      }
+     ],
+     [
+      {
+       "cpu": 0.90625,
+       "seconds": 0.9258149000015692
+      },
+      {
+       "cpu": 1.078125,
+       "seconds": 1.086252200002491
+      },
+      {
+       "cpu": 1.9375,
+       "seconds": 1.966448400002264
+      },
+      {
+       "cpu": 2.34375,
+       "seconds": 2.408507100000861
+      }
+     ]
+    ]
+   },
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "proposed": 60,
+      "pruned": 2
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "proposed": 60,
+      "pruned": 5
+     },
+     "success": false
+    }
+   },
+   "frozen": "2138e245ed293361354e58e8023e360f3f0fe60d98a85b96de98ee543ebcc1ea",
+   "instrumentation": {
+    "False": {
+     "cpu": 0.265625,
+     "seconds": 0.2891529000007722
+    },
+    "True": {
+     "cpu": 0.4375,
+     "seconds": 0.46613820000129635
+    }
+   },
+   "market": 3200020,
+   "oracle": false,
+   "panel": {
+    "15": "c0539931b86c8c63ab2cc4a5b2e4616bc03c5aaa74448901d1bec46c46921056",
+    "240": "96689f481abdbf7d7e744395a941ec650c7d7929db5d94daee9e56489c92f2d0",
+    "60": "3543d0ce87cc1505288e6e1dd635ae160bad7c1a8eac74e81026edc48fe66ba8"
+   },
+   "peak_mib": 213.7421875,
+   "search": 30420,
+   "viable": null,
+   "wall_s": 37.54640619999918
+  },
+  {
+   "cap": "60",
+   "case": "iid",
+   "cpu_s": 37.4375,
+   "design": "demo",
+   "elapsed": {
+    "0.31.0": [
+     [
+      {
+       "cpu": 0.78125,
+       "seconds": 0.7861177999984648
+      },
+      {
+       "cpu": 1.0,
+       "seconds": 0.9986462999986543
+      },
+      {
+       "cpu": 2.25,
+       "seconds": 2.2617927999999665
+      },
+      {
+       "cpu": 2.390625,
+       "seconds": 2.4363499999999476
+      }
+     ],
+     [
+      {
+       "cpu": 0.765625,
+       "seconds": 0.7770527000029688
+      },
+      {
+       "cpu": 1.015625,
+       "seconds": 1.0271080000020447
+      },
+      {
+       "cpu": 2.28125,
+       "seconds": 2.2976211000022886
+      },
+      {
+       "cpu": 2.390625,
+       "seconds": 2.4026943999997457
+      }
+     ],
+     [
+      {
+       "cpu": 0.671875,
+       "seconds": 0.6705340999978944
+      },
+      {
+       "cpu": 1.015625,
+       "seconds": 1.0307840999994369
+      },
+      {
+       "cpu": 1.734375,
+       "seconds": 1.773565100000269
+      },
+      {
+       "cpu": 2.078125,
+       "seconds": 2.1108131000000867
+      }
+     ]
+    ],
+    "0.32.0": [
+     [
+      {
+       "cpu": 0.8125,
+       "seconds": 0.817537099999754
+      },
+      {
+       "cpu": 0.875,
+       "seconds": 0.9013273000018671
+      },
+      {
+       "cpu": 2.0625,
+       "seconds": 2.1075123000009626
+      },
+      {
+       "cpu": 2.40625,
+       "seconds": 2.4627383000006375
+      }
+     ],
+     [
+      {
+       "cpu": 0.84375,
+       "seconds": 0.8866377999984252
+      },
+      {
+       "cpu": 0.984375,
+       "seconds": 1.0358209000005445
+      },
+      {
+       "cpu": 2.109375,
+       "seconds": 2.1602822999993805
+      },
+      {
+       "cpu": 2.578125,
+       "seconds": 2.625785899999755
+      }
+     ],
+     [
+      {
+       "cpu": 0.90625,
+       "seconds": 0.9258149000015692
+      },
+      {
+       "cpu": 1.078125,
+       "seconds": 1.086252200002491
+      },
+      {
+       "cpu": 1.9375,
+       "seconds": 1.966448400002264
+      },
+      {
+       "cpu": 2.34375,
+       "seconds": 2.408507100000861
+      }
+     ]
+    ]
+   },
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 180,
+      "eligible": 0,
+      "proposed": 184,
+      "pruned": 24
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 180,
+      "eligible": 0,
+      "proposed": 183,
+      "pruned": 26
+     },
+     "success": false
+    }
+   },
+   "frozen": "2138e245ed293361354e58e8023e360f3f0fe60d98a85b96de98ee543ebcc1ea",
+   "instrumentation": {
+    "False": {
+     "cpu": 0.28125,
+     "seconds": 0.3263622000013129
+    },
+    "True": {
+     "cpu": 0.5,
+     "seconds": 0.5087060000005295
+    }
+   },
+   "market": 3200020,
+   "oracle": false,
+   "panel": {
+    "15": "c0539931b86c8c63ab2cc4a5b2e4616bc03c5aaa74448901d1bec46c46921056",
+    "240": "96689f481abdbf7d7e744395a941ec650c7d7929db5d94daee9e56489c92f2d0",
+    "60": "3543d0ce87cc1505288e6e1dd635ae160bad7c1a8eac74e81026edc48fe66ba8"
+   },
+   "peak_mib": 214.1015625,
+   "search": 30420,
+   "viable": null,
+   "wall_s": 38.382184099998994
+  },
+  {
+   "cap": "cpu",
+   "case": "iid",
+   "cpu_s": 38.234375,
+   "design": "demo",
+   "elapsed": {
+    "0.31.0": [
+     [
+      {
+       "cpu": 0.78125,
+       "seconds": 0.7861177999984648
+      },
+      {
+       "cpu": 1.0,
+       "seconds": 0.9986462999986543
+      },
+      {
+       "cpu": 2.25,
+       "seconds": 2.2617927999999665
+      },
+      {
+       "cpu": 2.390625,
+       "seconds": 2.4363499999999476
+      }
+     ],
+     [
+      {
+       "cpu": 0.765625,
+       "seconds": 0.7770527000029688
+      },
+      {
+       "cpu": 1.015625,
+       "seconds": 1.0271080000020447
+      },
+      {
+       "cpu": 2.28125,
+       "seconds": 2.2976211000022886
+      },
+      {
+       "cpu": 2.390625,
+       "seconds": 2.4026943999997457
+      }
+     ],
+     [
+      {
+       "cpu": 0.671875,
+       "seconds": 0.6705340999978944
+      },
+      {
+       "cpu": 1.015625,
+       "seconds": 1.0307840999994369
+      },
+      {
+       "cpu": 1.734375,
+       "seconds": 1.773565100000269
+      },
+      {
+       "cpu": 2.078125,
+       "seconds": 2.1108131000000867
+      }
+     ]
+    ],
+    "0.32.0": [
+     [
+      {
+       "cpu": 0.8125,
+       "seconds": 0.817537099999754
+      },
+      {
+       "cpu": 0.875,
+       "seconds": 0.9013273000018671
+      },
+      {
+       "cpu": 2.0625,
+       "seconds": 2.1075123000009626
+      },
+      {
+       "cpu": 2.40625,
+       "seconds": 2.4627383000006375
+      }
+     ],
+     [
+      {
+       "cpu": 0.84375,
+       "seconds": 0.8866377999984252
+      },
+      {
+       "cpu": 0.984375,
+       "seconds": 1.0358209000005445
+      },
+      {
+       "cpu": 2.109375,
+       "seconds": 2.1602822999993805
+      },
+      {
+       "cpu": 2.578125,
+       "seconds": 2.625785899999755
+      }
+     ],
+     [
+      {
+       "cpu": 0.90625,
+       "seconds": 0.9258149000015692
+      },
+      {
+       "cpu": 1.078125,
+       "seconds": 1.086252200002491
+      },
+      {
+       "cpu": 1.9375,
+       "seconds": 1.966448400002264
+      },
+      {
+       "cpu": 2.34375,
+       "seconds": 2.408507100000861
+      }
+     ]
+    ]
+   },
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "proposed": 60,
+      "pruned": 2
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "proposed": 60,
+      "pruned": 5
+     },
+     "success": false
+    }
+   },
+   "frozen": "2138e245ed293361354e58e8023e360f3f0fe60d98a85b96de98ee543ebcc1ea",
+   "instrumentation": {
+    "False": {
+     "cpu": 0.328125,
+     "seconds": 0.33439979999820935
+    },
+    "True": {
+     "cpu": 0.46875,
+     "seconds": 0.478798199997982
+    }
+   },
+   "market": 3200020,
+   "oracle": false,
+   "panel": {
+    "15": "c0539931b86c8c63ab2cc4a5b2e4616bc03c5aaa74448901d1bec46c46921056",
+    "240": "96689f481abdbf7d7e744395a941ec650c7d7929db5d94daee9e56489c92f2d0",
+    "60": "3543d0ce87cc1505288e6e1dd635ae160bad7c1a8eac74e81026edc48fe66ba8"
+   },
+   "peak_mib": 214.390625,
+   "search": 30420,
+   "viable": null,
+   "wall_s": 39.196181700001034
+  }
+ ],
+ "verification": [
+  {
+   "case": "long",
+   "costs": {
+    "0.31.0": {
+     "cpu": 1.828125,
+     "seconds": 1.890858400001889
+    },
+    "0.32.0": {
+     "cpu": 3.125,
+     "seconds": 3.2210776999963855
+    },
+    "judge": {
+     "cpu": 1.75,
+     "seconds": 1.8094717000021774
+    }
+   },
+   "cpu_s": 6.703125,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 22,
+      "empty": 37,
+      "fits": 51,
+      "hits": 42,
+      "misses": 51,
+      "predictions": 29250,
+      "proposed": 60,
+      "pruned": 0,
+      "simulations": 360,
+      "unique_active": 22
+     },
+     "success": true
+    },
+    "0.32.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 31,
+      "empty": 15,
+      "fits": 6,
+      "hits": 0,
+      "misses": 6,
+      "predictions": 1170,
+      "proposed": 60,
+      "pruned": 7,
+      "simulations": 332,
+      "unique_active": 41
+     },
+     "success": true
+    }
+   },
+   "frozen": "862cd404c7b11f72e634f28c1b3471950f38447d6829ec9e636ffe24210c3cbf",
+   "market": 3210001,
+   "oracle": true,
+   "panel": {
+    "240": "55de0d1b2ed86402c9abab4d61c506529572201a106f6096f53a12b20b6cf846",
+    "60": "8956fd2952f6dde5708a8323560c1dd8cea40c3f47fdfa2bcc893673bf10f225"
+   },
+   "peak_mib": 192.08984375,
+   "search": 40401,
+   "viable": true,
+   "wall_s": 6.923364199999924
+  },
+  {
+   "case": "short",
+   "costs": {
+    "0.31.0": {
+     "cpu": 1.90625,
+     "seconds": 1.991359100000409
+    },
+    "0.32.0": {
+     "cpu": 3.234375,
+     "seconds": 3.3902594999999565
+    },
+    "judge": {
+     "cpu": 1.765625,
+     "seconds": 1.787129799999093
+    }
+   },
+   "cpu_s": 13.609375,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 20,
+      "empty": 40,
+      "fits": 63,
+      "hits": 30,
+      "misses": 63,
+      "predictions": 33345,
+      "proposed": 60,
+      "pruned": 0,
+      "simulations": 360,
+      "unique_active": 19
+     },
+     "success": true
+    },
+    "0.32.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 32,
+      "empty": 16,
+      "fits": 12,
+      "hits": 0,
+      "misses": 12,
+      "predictions": 4095,
+      "proposed": 60,
+      "pruned": 6,
+      "simulations": 336,
+      "unique_active": 40
+     },
+     "success": true
+    }
+   },
+   "frozen": "50b1677781fc930d0d197e7a91b40c1702c7c7249040860e2e26e7d7add0e633",
+   "market": 3210002,
+   "oracle": true,
+   "panel": {
+    "240": "7b23e8a6e8d6a21236f3f2ee76c8e10dde759dbf39f800c2dd9adf760296c97d",
+    "60": "394239d1db7d66f4b2d0731403f1014604973ce4f4f850798db29d3b60d7d7a1"
+   },
+   "peak_mib": 193.984375,
+   "search": 40402,
+   "viable": true,
+   "wall_s": 14.094692499998928
+  },
+  {
+   "case": "both",
+   "costs": {
+    "0.31.0": {
+     "cpu": 2.125,
+     "seconds": 2.1948115000013786
+    },
+    "0.32.0": {
+     "cpu": 2.890625,
+     "seconds": 2.939868099998421
+    },
+    "judge": {
+     "cpu": 1.140625,
+     "seconds": 1.2400241999966966
+    }
+   },
+   "cpu_s": 19.765625,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      0.06748466257668712,
+      0.12307692307692308
+     ],
+     "candidate": false,
+     "cash": 1,
+     "choices": [
+      null,
+      {
+       "asset": "ETH",
+       "complexity": 3,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "ridge",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "AVAX",
+       "complexity": 26,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "boost",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 5,
+      "empty": 20,
+      "fits": 69,
+      "hits": 15,
+      "misses": 69,
+      "predictions": 38025,
+      "proposed": 61,
+      "pruned": 1,
+      "simulations": 358,
+      "unique_active": 40
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 21,
+      "empty": 12,
+      "fits": 6,
+      "hits": 0,
+      "misses": 6,
+      "predictions": 1170,
+      "proposed": 60,
+      "pruned": 10,
+      "simulations": 324,
+      "unique_active": 48
+     },
+     "success": true
+    }
+   },
+   "frozen": "3006929f3b484351a2fdc5b4e73461e6bab4bdb7570f727deb47afb853e7567b",
+   "market": 3210003,
+   "oracle": true,
+   "panel": {
+    "240": "a0e96a6c9c836f62abba3c52ad40533375b73407778c954a4ede32fdd0546e6a",
+    "60": "27472b4ebe472f171267628cff128da4cc584a86fd0908fb62b777d407709ab8"
+   },
+   "peak_mib": 193.984375,
+   "search": 40403,
+   "viable": true,
+   "wall_s": 20.47251210000104
+  },
+  {
+   "case": "localized",
+   "costs": {
+    "0.31.0": {
+     "cpu": 2.265625,
+     "seconds": 2.3809656999983417
+    },
+    "0.32.0": {
+     "cpu": 2.890625,
+     "seconds": 2.9201501999996253
+    },
+    "judge": {
+     "cpu": 0.484375,
+     "seconds": 0.48262959999919985
+    }
+   },
+   "cpu_s": 25.40625,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 25,
+      "fits": 57,
+      "hits": 15,
+      "misses": 57,
+      "predictions": 32175,
+      "proposed": 63,
+      "pruned": 2,
+      "simulations": 354,
+      "unique_active": 34
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "NEAR",
+       "complexity": 2,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "NEAR",
+       "complexity": 2,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "NEAR",
+       "complexity": 2,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 8,
+      "empty": 12,
+      "fits": 6,
+      "hits": 0,
+      "misses": 6,
+      "predictions": 1170,
+      "proposed": 60,
+      "pruned": 5,
+      "simulations": 342,
+      "unique_active": 48
+     },
+     "success": true
+    }
+   },
+   "frozen": "83abe4d38fdb96ab0f0edc2fb86e0b92f49aca84fdf7232c5d0800dbd4a763da",
+   "market": 3210004,
+   "oracle": true,
+   "panel": {
+    "240": "8023403568f4a911d25b14bc59212b920e36a4918f02ead9ab4752550fe5af58",
+    "60": "5492c8e6113c33649eedc8bc1aafbae235139084fdba4131a55293d931bf4bdd"
+   },
+   "peak_mib": 193.984375,
+   "search": 40404,
+   "viable": true,
+   "wall_s": 26.258144999999786
+  },
+  {
+   "case": "interaction",
+   "costs": {
+    "0.31.0": {
+     "cpu": 2.140625,
+     "seconds": 2.1572036999968986
+    },
+    "0.32.0": {
+     "cpu": 2.6875,
+     "seconds": 2.7506385000015143
+    },
+    "judge": {
+     "cpu": 0.703125,
+     "seconds": 0.714534899998398
+    }
+   },
+   "cpu_s": 30.9375,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 17,
+      "fits": 60,
+      "hits": 3,
+      "misses": 60,
+      "predictions": 31005,
+      "proposed": 60,
+      "pruned": 3,
+      "simulations": 350,
+      "unique_active": 41
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 15,
+      "fits": 9,
+      "hits": 0,
+      "misses": 9,
+      "predictions": 3510,
+      "proposed": 60,
+      "pruned": 12,
+      "simulations": 322,
+      "unique_active": 44
+     },
+     "success": false
+    }
+   },
+   "frozen": "2138e245ed293361354e58e8023e360f3f0fe60d98a85b96de98ee543ebcc1ea",
+   "market": 3210005,
+   "oracle": true,
+   "panel": {
+    "240": "99c554050ee2336737a1d53ab3e8e10a743c2de5685f3ca033ea920457c463ff",
+    "60": "eb1cacf1d2ec67eb8deedf05baac67ae13145b9f475e349691dc18d0a117f624"
+   },
+   "peak_mib": 194.25,
+   "search": 40405,
+   "viable": true,
+   "wall_s": 31.882669300000998
+  },
+  {
+   "case": "iid",
+   "costs": {
+    "0.31.0": {
+     "cpu": 2.03125,
+     "seconds": 2.01732610000181
+    },
+    "0.32.0": {
+     "cpu": 2.15625,
+     "seconds": 2.2014878999980283
+    },
+    "judge": {
+     "cpu": 0.265625,
+     "seconds": 0.2605273999979545
+    }
+   },
+   "cpu_s": 35.390625,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 21,
+      "fits": 72,
+      "hits": 0,
+      "misses": 72,
+      "predictions": 36855,
+      "proposed": 61,
+      "pruned": 0,
+      "simulations": 360,
+      "unique_active": 38
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 14,
+      "fits": 9,
+      "hits": 0,
+      "misses": 9,
+      "predictions": 1755,
+      "proposed": 60,
+      "pruned": 3,
+      "simulations": 348,
+      "unique_active": 45
+     },
+     "success": false
+    }
+   },
+   "frozen": "2138e245ed293361354e58e8023e360f3f0fe60d98a85b96de98ee543ebcc1ea",
+   "market": 3210006,
+   "oracle": false,
+   "panel": {
+    "240": "7f15ea098120bd5d97006ae15a77dd75f536545ad6244892196f3c847adaa826",
+    "60": "73e2574c54a584c53e6db401fcf2ea6d2aec7f0d128fc9280bb3c82b1bcb9038"
+   },
+   "peak_mib": 194.25,
+   "search": 40406,
+   "viable": null,
+   "wall_s": 36.363978999997926
+  },
+  {
+   "case": "dependent",
+   "costs": {
+    "0.31.0": {
+     "cpu": 1.65625,
+     "seconds": 1.684409700003016
+    },
+    "0.32.0": {
+     "cpu": 2.296875,
+     "seconds": 2.4177773000010347
+    },
+    "judge": {
+     "cpu": 0.296875,
+     "seconds": 0.29412800000136485
+    }
+   },
+   "cpu_s": 39.640625,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 20,
+      "fits": 54,
+      "hits": 3,
+      "misses": 54,
+      "predictions": 26325,
+      "proposed": 61,
+      "pruned": 3,
+      "simulations": 348,
+      "unique_active": 38
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 12,
+      "fits": 6,
+      "hits": 0,
+      "misses": 6,
+      "predictions": 1170,
+      "proposed": 60,
+      "pruned": 4,
+      "simulations": 346,
+      "unique_active": 48
+     },
+     "success": false
+    }
+   },
+   "frozen": "2138e245ed293361354e58e8023e360f3f0fe60d98a85b96de98ee543ebcc1ea",
+   "market": 3210007,
+   "oracle": false,
+   "panel": {
+    "240": "23dcb7e4e28a951c8dd7f13be188dc8a161870ec4d9c4cc09ba653a17aee2cb8",
+    "60": "7cecc57a2a0ef214bfb67143c38d67cc5b8bbecc5505a2f1121a5ee068e28aaf"
+   },
+   "peak_mib": 194.3984375,
+   "search": 40407,
+   "viable": null,
+   "wall_s": 40.762365300000965
+  },
+  {
+   "case": "tails",
+   "costs": {
+    "0.31.0": {
+     "cpu": 2.046875,
+     "seconds": 2.064358200001152
+    },
+    "0.32.0": {
+     "cpu": 2.515625,
+     "seconds": 2.618107099999179
+    },
+    "judge": {
+     "cpu": 0.34375,
+     "seconds": 0.3492783000001509
+    }
+   },
+   "cpu_s": 44.546875,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 22,
+      "fits": 51,
+      "hits": 27,
+      "misses": 51,
+      "predictions": 29250,
+      "proposed": 63,
+      "pruned": 3,
+      "simulations": 352,
+      "unique_active": 37
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 13,
+      "fits": 9,
+      "hits": 0,
+      "misses": 9,
+      "predictions": 1755,
+      "proposed": 60,
+      "pruned": 4,
+      "simulations": 348,
+      "unique_active": 46
+     },
+     "success": false
+    }
+   },
+   "frozen": "2138e245ed293361354e58e8023e360f3f0fe60d98a85b96de98ee543ebcc1ea",
+   "market": 3210008,
+   "oracle": false,
+   "panel": {
+    "240": "87d87c27e558949b2c28f5a8a61707738a1626d09c8fa4be958a370a41cea6b6",
+    "60": "9a1660a26d50b2f4e7d4e8a256e2c6b8ce3be4ab687b6cf47baedda2fe023ab1"
+   },
+   "peak_mib": 194.3984375,
+   "search": 40408,
+   "viable": null,
+   "wall_s": 45.797916200001055
+  },
+  {
+   "case": "volatility",
+   "costs": {
+    "0.31.0": {
+     "cpu": 2.28125,
+     "seconds": 2.345103499999823
+    },
+    "0.32.0": {
+     "cpu": 1.953125,
+     "seconds": 2.009674900000391
+    },
+    "judge": {
+     "cpu": 0.28125,
+     "seconds": 0.2806345999997575
+    }
+   },
+   "cpu_s": 49.0625,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 24,
+      "fits": 51,
+      "hits": 12,
+      "misses": 51,
+      "predictions": 29250,
+      "proposed": 61,
+      "pruned": 2,
+      "simulations": 354,
+      "unique_active": 35
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 14,
+      "fits": 12,
+      "hits": 0,
+      "misses": 12,
+      "predictions": 4095,
+      "proposed": 60,
+      "pruned": 5,
+      "simulations": 342,
+      "unique_active": 44
+     },
+     "success": false
+    }
+   },
+   "frozen": "2138e245ed293361354e58e8023e360f3f0fe60d98a85b96de98ee543ebcc1ea",
+   "market": 3210009,
+   "oracle": false,
+   "panel": {
+    "240": "50f06841b2f406ec3fb01d181744b800b82a4a7e31b92fee0f03ee29c8d478df",
+    "60": "3544783491de8a153be586b6876c28ba9f9678fb21d92edadc665888ff819393"
+   },
+   "peak_mib": 194.3984375,
+   "search": 40409,
+   "viable": null,
+   "wall_s": 50.43520329999956
+  },
+  {
+   "case": "friction",
+   "costs": {
+    "0.31.0": {
+     "cpu": 1.828125,
+     "seconds": 1.8398394999967422
+    },
+    "0.32.0": {
+     "cpu": 2.625,
+     "seconds": 2.660862699998688
+    },
+    "judge": {
+     "cpu": 0.28125,
+     "seconds": 0.3046850999999151
+    }
+   },
+   "cpu_s": 53.796875,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 24,
+      "fits": 51,
+      "hits": 12,
+      "misses": 51,
+      "predictions": 25740,
+      "proposed": 63,
+      "pruned": 0,
+      "simulations": 360,
+      "unique_active": 34
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 12,
+      "fits": 9,
+      "hits": 0,
+      "misses": 9,
+      "predictions": 1755,
+      "proposed": 61,
+      "pruned": 0,
+      "simulations": 360,
+      "unique_active": 46
+     },
+     "success": false
+    }
+   },
+   "frozen": "2138e245ed293361354e58e8023e360f3f0fe60d98a85b96de98ee543ebcc1ea",
+   "market": 3210010,
+   "oracle": false,
+   "panel": {
+    "240": "692d22ca0ec80bf4e616f4715a60334c1563fab0f9522e9be7a189799f53f951",
+    "60": "6acd7c81873ff46648e93571a412f191116b8d18f98421ea10c6b622a530c2cb"
+   },
+   "peak_mib": 194.3984375,
+   "search": 40410,
+   "viable": null,
+   "wall_s": 55.24241809999876
+  },
+  {
+   "case": "rare",
+   "costs": {
+    "0.31.0": {
+     "cpu": 2.453125,
+     "seconds": 2.611252400001831
+    },
+    "0.32.0": {
+     "cpu": 2.328125,
+     "seconds": 2.4655478999993647
+    },
+    "judge": {
+     "cpu": 0.265625,
+     "seconds": 0.26056559999778983
+    }
+   },
+   "cpu_s": 58.84375,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": false,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 21,
+      "fits": 63,
+      "hits": 18,
+      "misses": 63,
+      "predictions": 31590,
+      "proposed": 62,
+      "pruned": 0,
+      "simulations": 360,
+      "unique_active": 38
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": false,
+     "loss": [
+      "actividad",
+      "actividad",
+      "actividad"
+     ],
+     "matches": 3,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 15,
+      "fits": 6,
+      "hits": 0,
+      "misses": 6,
+      "predictions": 1170,
+      "proposed": 61,
+      "pruned": 2,
+      "simulations": 352,
+      "unique_active": 45
+     },
+     "success": false
+    }
+   },
+   "frozen": "2138e245ed293361354e58e8023e360f3f0fe60d98a85b96de98ee543ebcc1ea",
+   "market": 3210011,
+   "oracle": true,
+   "panel": {
+    "240": "941baaea8c3455ebf85ed03b3ad430e3333d32485047ba49a2b1660e0f70a3c0",
+    "60": "580c9a66b4000341ee706e3b0020b2d94af14a27a8da77132d3ca0afe93e9bf1"
+   },
+   "peak_mib": 194.3984375,
+   "search": 40411,
+   "viable": false,
+   "wall_s": 60.58156909999889
+  },
+  {
+   "case": "weak",
+   "costs": {
+    "0.31.0": {
+     "cpu": 2.171875,
+     "seconds": 2.1889011999992363
+    },
+    "0.32.0": {
+     "cpu": 2.34375,
+     "seconds": 2.392039399997884
+    },
+    "judge": {
+     "cpu": 0.75,
+     "seconds": 0.7426121000025887
+    }
+   },
+   "cpu_s": 64.109375,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": false,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 16,
+      "fits": 57,
+      "hits": 15,
+      "misses": 57,
+      "predictions": 28665,
+      "proposed": 61,
+      "pruned": 3,
+      "simulations": 350,
+      "unique_active": 43
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": false,
+     "loss": [
+      "neto",
+      "neto",
+      "neto"
+     ],
+     "matches": 3,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 12,
+      "fits": 6,
+      "hits": 0,
+      "misses": 6,
+      "predictions": 1170,
+      "proposed": 60,
+      "pruned": 4,
+      "simulations": 348,
+      "unique_active": 48
+     },
+     "success": false
+    }
+   },
+   "frozen": "2138e245ed293361354e58e8023e360f3f0fe60d98a85b96de98ee543ebcc1ea",
+   "market": 3210012,
+   "oracle": false,
+   "panel": {
+    "240": "ff25585840952ec015cf1b83ab42db0c31eb457bd6fc22745bec17fdb7504e59",
+    "60": "b89499f066e3be1b0170a900437e1da8a529bd123fee6c404310e257a4bc7349"
+   },
+   "peak_mib": 194.3984375,
+   "search": 40412,
+   "viable": false,
+   "wall_s": 65.9071417999985
+  },
+  {
+   "case": "decay",
+   "costs": {
+    "0.31.0": {
+     "cpu": 2.078125,
+     "seconds": 2.1298805000005814
+    },
+    "0.32.0": {
+     "cpu": 2.703125,
+     "seconds": 2.6981543000001693
+    },
+    "judge": {
+     "cpu": 1.21875,
+     "seconds": 1.2401117000008526
+    }
+   },
+   "cpu_s": 70.109375,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      0.08108108108108109,
+      0.11538461538461539,
+      null
+     ],
+     "candidate": false,
+     "cash": 1,
+     "choices": [
+      {
+       "asset": "ETH",
+       "complexity": 3,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "ridge",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "BTC",
+       "complexity": 26,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "boost",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      null
+     ],
+     "injected": false,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 3,
+      "empty": 18,
+      "fits": 54,
+      "hits": 21,
+      "misses": 54,
+      "predictions": 28080,
+      "proposed": 61,
+      "pruned": 2,
+      "simulations": 354,
+      "unique_active": 41
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": false,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": false,
+     "loss": [
+      "recuperada en el corte",
+      "exterior · neto",
+      "exterior · neto"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 19,
+      "empty": 15,
+      "fits": 9,
+      "hits": 0,
+      "misses": 9,
+      "predictions": 3510,
+      "proposed": 60,
+      "pruned": 10,
+      "simulations": 324,
+      "unique_active": 44
+     },
+     "success": false
+    }
+   },
+   "frozen": "454ae8ada503e1f129c5ac99b405827317d6af8dfddb8815741d22691024fc1a",
+   "market": 3210013,
+   "oracle": false,
+   "panel": {
+    "240": "a9dc285f753e76bb180d086f524f254b62e6a3ca8d16fa003efd8aa5c8d7d501",
+    "60": "9dcb67e7be42cb2be631962e772b5b96bae2c256cdb7951e6bd971259937480f"
+   },
+   "peak_mib": 194.3984375,
+   "search": 40413,
+   "viable": false,
+   "wall_s": 71.97712110000066
+  },
+  {
+   "case": "gap",
+   "costs": {
+    "0.31.0": {
+     "cpu": 1.546875,
+     "seconds": 1.5490991000006034
+    },
+    "0.32.0": {
+     "cpu": 1.734375,
+     "seconds": 1.8241247000005387
+    },
+    "judge": {
+     "cpu": 1.359375,
+     "seconds": 1.4179268000007141
+    }
+   },
+   "cpu_s": 74.75,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      0.07751937984496124,
+      0.028985507246376812
+     ],
+     "candidate": false,
+     "cash": 1,
+     "choices": [
+      null,
+      {
+       "asset": "all",
+       "complexity": 30,
+       "confirm": [
+        "rsi",
+        "volume"
+       ],
+       "context": "volatile",
+       "exit": "atr",
+       "family": "ema",
+       "horizon": 2,
+       "meta": "single",
+       "model": "boost",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 10,
+       "trigger": "roc"
+      },
+      {
+       "asset": "all",
+       "complexity": 31,
+       "confirm": [
+        "discount",
+        "macd",
+        "rsi"
+       ],
+       "context": "market",
+       "exit": "time",
+       "family": "breakout",
+       "horizon": 8,
+       "meta": "pair",
+       "model": "boost",
+       "profile": "cross3",
+       "setup": "breakout",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 3,
+      "empty": 24,
+      "fits": 54,
+      "hits": 18,
+      "misses": 54,
+      "predictions": 29835,
+      "proposed": 60,
+      "pruned": 14,
+      "simulations": 312,
+      "unique_active": 34
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 20,
+      "empty": 13,
+      "fits": 6,
+      "hits": 0,
+      "misses": 6,
+      "predictions": 1170,
+      "proposed": 60,
+      "pruned": 23,
+      "simulations": 278,
+      "unique_active": 46
+     },
+     "success": true
+    }
+   },
+   "frozen": "40703b14c0d00d4e7f64d6b2e565704e1009ce094e4bcf641eb5b114013a9306",
+   "market": 3210014,
+   "oracle": true,
+   "panel": {
+    "240": "62949c52f8b1577276d00ff55e652c205a12375775585873d72e246b7aef07c5",
+    "60": "3a92aee436435c6adef8813cb61f4769356f89d850ea7091a56c22e82a71dded"
+   },
+   "peak_mib": 194.3984375,
+   "search": 40414,
+   "viable": true,
+   "wall_s": 76.77005319999807
+  },
+  {
+   "case": "stress",
+   "costs": {
+    "0.31.0": {
+     "cpu": 2.453125,
+     "seconds": 2.5225881000005757
+    },
+    "0.32.0": {
+     "cpu": 3.453125,
+     "seconds": 3.6308769999996002
+    },
+    "judge": {
+     "cpu": 1.140625,
+     "seconds": 1.2069899000016449
+    }
+   },
+   "cpu_s": 81.796875,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 18,
+      "fits": 57,
+      "hits": 12,
+      "misses": 57,
+      "predictions": 30420,
+      "proposed": 60,
+      "pruned": 0,
+      "simulations": 360,
+      "unique_active": 39
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 24,
+      "empty": 12,
+      "fits": 6,
+      "hits": 0,
+      "misses": 6,
+      "predictions": 1170,
+      "proposed": 60,
+      "pruned": 0,
+      "simulations": 360,
+      "unique_active": 48
+     },
+     "success": true
+    }
+   },
+   "frozen": "29ad03c60e285a02c981a593fe8480b2329b4d2041af9b45f20f463bc9e93564",
+   "market": 3210015,
+   "oracle": true,
+   "panel": {
+    "240": "f6a3b615e9d4d8eff63ee4e9157b6e348a97570a8e3efba8241e7c3c31a1128f",
+    "60": "5367fac75c6296de40d5252e51754df0f6092360936a891dd7b0f2d15554dc43"
+   },
+   "peak_mib": 194.3984375,
+   "search": 40415,
+   "viable": true,
+   "wall_s": 84.132318699998
+  },
+  {
+   "case": "hidden",
+   "costs": {
+    "0.31.0": {
+     "cpu": 1.9375,
+     "seconds": 1.9504876000028162
+    },
+    "0.32.0": {
+     "cpu": 2.234375,
+     "seconds": 2.261536199999682
+    },
+    "judge": {
+     "cpu": 0.375,
+     "seconds": 0.37666880000324454
+    }
+   },
+   "cpu_s": 86.34375,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 3,
+     "choices": [
+      null,
+      null,
+      null
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 0,
+      "empty": 20,
+      "fits": 57,
+      "hits": 21,
+      "misses": 57,
+      "predictions": 30420,
+      "proposed": 61,
+      "pruned": 4,
+      "simulations": 348,
+      "unique_active": 38
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      null,
+      null,
+      null
+     ],
+     "candidate": false,
+     "cash": 1,
+     "choices": [
+      {
+       "asset": "LINK",
+       "complexity": 2,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "donchian",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "donchian",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      null,
+      {
+       "asset": "BTC",
+       "complexity": 2,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "donchian",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "donchian",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": null,
+     "loss": [
+      "sin regla observable",
+      "sin regla observable",
+      "sin regla observable"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 2,
+      "empty": 16,
+      "fits": 9,
+      "hits": 0,
+      "misses": 9,
+      "predictions": 3510,
+      "proposed": 60,
+      "pruned": 11,
+      "simulations": 320,
+      "unique_active": 42
+     },
+     "success": false
+    }
+   },
+   "frozen": "bc577a8d3d114cf151167eafb5a317bd4f74af96b10eb5dcc01decedc2292fc9",
+   "market": 3210016,
+   "oracle": true,
+   "panel": {
+    "240": "35905b9048f9e680119137fb4dab6e01fec8e98ed001c9c365ebba6741eb2f4c",
+    "60": "cd880a7cc413c5a7340151c009edff7da30e0857f0c3f7906bdab1cc89ee5888"
+   },
+   "peak_mib": 194.3984375,
+   "search": 40416,
+   "viable": null,
+   "wall_s": 88.72320299999774
+  },
+  {
+   "case": "redundant",
+   "costs": {
+    "0.31.0": {
+     "cpu": 2.171875,
+     "seconds": 2.1724401999999827
+    },
+    "0.32.0": {
+     "cpu": 2.765625,
+     "seconds": 2.815013999999792
+    },
+    "judge": {
+     "cpu": 1.21875,
+     "seconds": 1.231617000001279
+    }
+   },
+   "cpu_s": 92.5,
+   "engines": {
+    "0.31.0": {
+     "agreement": [
+      0.07407407407407407,
+      0.38461538461538464,
+      null
+     ],
+     "candidate": false,
+     "cash": 1,
+     "choices": [
+      {
+       "asset": "BTC",
+       "complexity": 3,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "ema",
+       "horizon": 4,
+       "meta": "single",
+       "model": "ridge",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 4,
+       "confirm": [],
+       "context": "any",
+       "exit": "atr",
+       "family": "ema",
+       "horizon": 2,
+       "meta": "single",
+       "model": "ridge",
+       "profile": "flat1",
+       "setup": "ema",
+       "side": "both",
+       "step": 60,
+       "threshold": 10,
+       "trigger": "roc"
+      },
+      null
+     ],
+     "injected": true,
+     "loss": [
+      "propuesta",
+      "propuesta",
+      "propuesta"
+     ],
+     "matches": 0,
+     "mechanism": false,
+     "stats": {
+      "done": 60,
+      "eligible": 3,
+      "empty": 15,
+      "fits": 57,
+      "hits": 21,
+      "misses": 57,
+      "predictions": 32175,
+      "proposed": 62,
+      "pruned": 3,
+      "simulations": 350,
+      "unique_active": 43
+     },
+     "success": false
+    },
+    "0.32.0": {
+     "agreement": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "candidate": true,
+     "cash": 0,
+     "choices": [
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      },
+      {
+       "asset": "all",
+       "complexity": 1,
+       "confirm": [],
+       "context": "any",
+       "exit": "time",
+       "family": "flow",
+       "horizon": 4,
+       "meta": "single",
+       "model": "rule",
+       "profile": "flat1",
+       "setup": "flow",
+       "side": "both",
+       "step": 60,
+       "threshold": 0,
+       "trigger": "now"
+      }
+     ],
+     "injected": true,
+     "loss": [
+      "recuperada en el corte",
+      "recuperada en el corte",
+      "recuperada en el corte"
+     ],
+     "matches": 3,
+     "mechanism": true,
+     "stats": {
+      "done": 60,
+      "eligible": 18,
+      "empty": 13,
+      "fits": 6,
+      "hits": 0,
+      "misses": 6,
+      "predictions": 1170,
+      "proposed": 60,
+      "pruned": 9,
+      "simulations": 328,
+      "unique_active": 47
+     },
+     "success": true
+    }
+   },
+   "frozen": "09a623be32a68978e000c0b1ff940eb5b89336ed38cfdba8989f8757c989886b",
+   "market": 3210017,
+   "oracle": true,
+   "panel": {
+    "240": "7609614608900a6bdfe9e636a3d3d6b904655372f1feda134dff3cd220c056a3",
+    "60": "1603d905b991d6c4e387785a6b565bffa1d7629a0bd711f1a588285680737b26"
+   },
+   "peak_mib": 194.3984375,
+   "search": 40417,
+   "viable": true,
+   "wall_s": 94.94406339999841
+  }
+ ]
+}
