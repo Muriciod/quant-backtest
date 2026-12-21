@@ -1,0 +1,150 @@
+{
+  "id": "CAL-032",
+  "version": "0.32.0",
+  "revision": 1,
+  "comparator": "0.31.0",
+  "comparator_commit": "50814b72ceb1552a7fa48b678c557b2ceae65f73",
+  "variant_commit": "2238b24faddd252f440aca4e878209ddc696e448",
+  "environment": {
+    "python": "3.11.8",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scipy": "1.17.1",
+    "sklearn": "1.8.0",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "assets": [
+    "BTC",
+    "ETH",
+    "NEAR",
+    "AVAX",
+    "LINK"
+  ],
+  "model_seed": 2903,
+  "strong": [
+    "long",
+    "short",
+    "both",
+    "localized",
+    "interaction"
+  ],
+  "nulls": [
+    "iid",
+    "dependent",
+    "tails",
+    "volatility",
+    "friction"
+  ],
+  "diagnostics": [
+    "rare",
+    "weak",
+    "decay",
+    "gap",
+    "stress",
+    "hidden",
+    "redundant"
+  ],
+  "match_ignore": [
+    "profile",
+    "exit",
+    "complexity"
+  ],
+  "success": "three_mechanism_matches_and_original_external_candidate",
+  "limits": {
+    "proposals_per_fold": 80000,
+    "trials_per_fold": 40000,
+    "threads": 1,
+    "max_workers": 2,
+    "reserve_mib": 8192
+  },
+  "tiers": {
+    "reduced": [
+      12,
+      8
+    ],
+    "mirror": [
+      12,
+      8
+    ],
+    "intermediate": [
+      12,
+      8,
+      20,
+      20
+    ],
+    "full": {
+      "first": 400,
+      "size": 100,
+      "extra": 333
+    }
+  },
+  "profiles": {
+    "test": {
+      "law": "verification",
+      "market": 3211000,
+      "research": 13211000,
+      "examples": [
+        "both",
+        "iid",
+        "hidden"
+      ],
+      "seconds": 180,
+      "close": 20,
+      "cpu": 480,
+      "quota": 256
+    },
+    "pilot": {
+      "law": "evaluation",
+      "market": 3220000,
+      "research": 13220000,
+      "rounds": 34,
+      "secondary": 2,
+      "seconds": 1800,
+      "close": 60,
+      "cpu": 3200,
+      "quota": 512
+    },
+    "night": {
+      "law": "evaluation",
+      "market": 3240000,
+      "research": 13240000,
+      "rounds": 200,
+      "secondary": 2,
+      "seconds": 28800,
+      "close": 300,
+      "cpu": 86400,
+      "quota": 4096
+    }
+  },
+  "ladder": {
+    "case": "both",
+    "market": 3250000,
+    "research": 13250000,
+    "after": 1,
+    "tiers": [
+      "mirror",
+      "intermediate",
+      "full"
+    ]
+  },
+  "decision": {
+    "power": 0.8,
+    "false": 0.05,
+    "margin": 0.05,
+    "alpha": 0.05,
+    "bounds": 80,
+    "full_pairs": 2000,
+    "auto_promote": false
+  },
+  "files": {
+    "reference.json": "b40e6566aec2bf732552139ef329f2cedc24f36521b99d497cf5605056ef64db",
+    "__init__.py": "0c9374ed2bebfd1efab29af73a5837100497fc69521774a04e1a5b46651e356a",
+    "engine.py": "7a9a87cb8de3716c08e8cb85fdba54fd1e8a88181c37ae68b05f8ae1d0891915",
+    "trace.py": "37862ab7263e78ab06d80ad96c3f809a9b1a1acf06eb8cc793a1a115297cb29d",
+    "panels.py": "e1f601264a43eb4292ec7c270437f01d372ae597a00f9ece39719d6b413c0833",
+    "experiment.py": "7e801dfbd19d13603583807bd76e54da51d3fae092413e9eb78bc9a5a9441efa",
+    "statistics.py": "58dd067dbf4075ca189102b140b036d081f57eb9d7e4721159a318c35d9041f3"
+  },
+  "protocol_sha256": "032ac0a3f37f0a033d5b021618e863e754b6309db11729417d9d6a5a11ca7abb"
+}

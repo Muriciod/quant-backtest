@@ -73,6 +73,12 @@ Preservá FE07A4AB y sus pérdidas. No reevalúes descartes. Congelá las tres p
 
 Conservá el [dictamen reducido y el plan](results/discovery-0.31.0/README.md) publicados y la [auditoría de ASD-04](docs/auditoria-asd-04.md). Solo 15 min, 1 h y 4 h en históricos. Los 5 min siguen excluidos por marca faltante. Verificá los 600 registros sin calcular etiquetas en QA. Usá perfiles aislados, campañas ficticias y comprobación de ZIP antes de reemplazar una distribución. La calibración adicional tiene su propio avance y no modifica elecciones congeladas.
 
+### CAL-032 · 0.32.0
+
+El encargo del 21 de diciembre de 2026 autoriza [CAL-032](docs/protocolo-cal-032.md) exclusivamente en Discovery Lab. Se permite leer los registros de ASD-05 para reconciliar la primaria finalizada. Sin precios históricos, consultas de retornos de descartes, réplicas, mercados nuevos ni descargas. Conservá los archivos y protocolos de ASD-05, el comparador y sus [huellas](quant_terminal/discovery/diagnosis/reference.json). Fase C, 2025, OI, L2 y toda conexión financiera continúan cerrados.
+
+Publicá y verificá la [receta](quant_terminal/discovery/diagnosis/recipe.json), protocolo, comparación y lanzador antes de abrir una sola vez el piloto ficticio de 354 pares. La comprobación breve es de verificación y puede repetirse. El plan nocturno reservado de 2.017 pares requiere acción independiente del titular en el EXE. No iniciarlo en QA. Toda reanudación conserva diario, paneles, orden y gastos. Preservá resultados adversos, incompletos e inválidos. Sin promociones automáticas. QA con perfiles aislados y campañas breves ficticias fuera de Git y OneDrive. Verificá los ZIP antes de sustituir una distribución.
+
 ## Política científica desde 0.24.0
 
 Aplicá en orden la [política de investigación](docs/research-policy.md) a preguntas nuevas. La excepción A/B anterior solo alcanza al laboratorio. Las restricciones anteriores y cualquier condición más estricta siguen vigentes para la confirmación y para todo otro estudio. No reabras protocolos, reservas ni decisiones históricas.
