@@ -34,6 +34,18 @@ def test_two_owners_cannot_write_or_bypass_preflight(client):
     assert not client.history()
 
 
+def test_portable_pilot_offers_only_public_examples_and_summary(client):
+    summary = client.request("pilot",{})
+    assert not summary["full"] and len(summary["examples"])==17
+    assert client.request("example",{"index":0})["control"]["causal"]["viable"]
+    assert client.request("share",{"full":False})["result_hash"]==summary["result_hash"]
+    for action,payload in (("share",{"full":True}),("example",{"index":354}),("example",{"index":True}),
+                           ("example",{"index":-1}),("pilot",{"id":".."})):
+        with pytest.raises(ValueError):
+            client.request(action,payload)
+    assert not client.history()
+
+
 def test_even_packaged_night_requires_explicit_acceptance_and_unique_journal(client,monkeypatch):
     monkeypatch.setattr(sys,"frozen",True,raising=False)
     spec = c.experiment({}, "night")
@@ -120,6 +132,10 @@ def test_real_workers_resume_and_verify_choices_and_fingerprint(tmp_path,monkeyp
     sample = run()
     assert sample["retries"] >= 1 and sample["decisions"] == 3
     assert len(sample["hash"]) == 64
+    from quant_terminal.discovery.diagnosis.runtime import Diagnosis
+    from test_cal_share import check_session
+    app = Diagnosis(base.default_profile())
+    check_session(app,app.history()[0]["id"])
 
 
 def test_pilot_cannot_open_twice_even_after_an_interruption(client,monkeypatch):
@@ -141,3 +157,15 @@ def test_pilot_cannot_open_twice_even_after_an_interruption(client,monkeypatch):
     next_token, same_id = cal_pilot.reserve(app,"a"*40,True)
     assert token!=next_token and sid==same_id
     assert len(client.history())==1
+
+
+def test_night_eta_does_not_mix_101100_and_reduced_campaign_times():
+    from quant_terminal.discovery.diagnosis.runtime import estimate
+    assert estimate("test",40,2,3,[])==20
+    assert estimate("night",15,4,2017,[]) is None
+    full = dict(kind="supplement_done",receipt={"tier":"full"},usage={"seconds":3500})
+    assert estimate("night",3501,20,2017,[full]) is None
+    events = [full]+[dict(kind="supplement_done",receipt={"tier":"reduced"},usage={"seconds":3500+i*4})
+                    for i in range(1,11)]
+    assert estimate("night",3540,30,2017,events)==4*(2017-30)
+    assert estimate("night",3540,2017,2017,events) is None

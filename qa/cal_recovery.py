@@ -39,7 +39,8 @@ def run():
             a = until(client,sid,lambda r:r["state"]=="paused")
             assert a["progress"]["search"][0] < 360 and a["attempts"]>0
             client.request("resume",dict(id=sid))
-            until(client,sid,lambda r:r["state"]=="running" and r["attempts"]>a["attempts"])
+            until(client,sid,lambda r:r["state"]=="running" and r["attempts"]>a["attempts"]
+                  and r["attempts"]>r["progress"]["search"][0])
             owner = base._last(client._load(sid),"running")
             process = psutil.Process(owner["pid"])
             assert process.create_time()==owner["birth"] and process.cmdline()[-3:-1]==["--cal-worker",sid]
@@ -56,7 +57,8 @@ def run():
         assert result["progress"]["calibration"]==[3,3] and result["progress"]["search"]==[360,360]
         assert result["progress"]["report"]==[1,1]
         log = client._load(sid,True)
-        assert runner.verify(log)==client.request("report",dict(id=sid))
+        report = client.request("report",dict(id=sid))
+        assert all(report[k]==v for k,v in runner.verify(log).items())
         results.append((runner.records(log),last["result_hash"]))
         stats.append(dict(workers=last["budget"]["workers"],attempts=last["attempts"],
                           bytes=last["bytes"],usage=last["usage"]))

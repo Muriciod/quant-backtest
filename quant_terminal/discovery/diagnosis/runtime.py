@@ -1,10 +1,29 @@
 """Puente local para CAL-032. El piloto de publicación no es una opción de la UI."""
 from contextlib import closing
+import os
 import sys
+from threading import Lock
 
 from ..alpha import runtime as base
-from ..journal import acquire
-from . import contract as c
+from ..journal import acquire, location
+from . import contract as c, share
+
+
+def estimate(preset,seconds,pairs,total,events):
+    if not 0<pairs<total:
+        return None
+    if preset!="night":
+        return round(seconds*(total-pairs)/pairs)
+    # Tras la escalera solo restan pares pequeños. No extrapolar su coste desde el espejo.
+    count = 0
+    for e in reversed(events):
+        if e["kind"]=="supplement_done":
+            if e["receipt"]["tier"]=="full":
+                if count>=10:
+                    return round((seconds-e["usage"]["seconds"])*(total-pairs)/count)
+                break
+            count += 1
+    return None
 
 
 def snapshot(log):
@@ -29,8 +48,8 @@ def snapshot(log):
     progress = dict(prepare=[prepared,total],search=[done,budget["trials"]],
                     calibration=[pairs,total],report=[int("diagnostics" in log.slots),1])
     eta = None
-    if state in base.ACTIVE and 0<pairs<total and config["preset"]!="night":
-        eta = round(usage["seconds"]*(total-pairs)/pairs)
+    if state in base.ACTIVE:
+        eta = estimate(config["preset"],usage["seconds"],pairs,total,log.events)
     error = last.get("error","")
     if state=="interrupted" and not error:
         error = "Se interrumpió el proceso. Se conservan lotes, orden y consumos."
@@ -51,6 +70,25 @@ class Diagnosis(base.Alpha):
     def __init__(self,profile):
         super().__init__(profile)
         self.root = profile/"diagnosis"
+        self._writing = Lock()
+        self.transfer = dict(state="idle")
+        self.audited = None
+
+    def _output(self,phase,operation):
+        if not self._writing.acquire(blocking=False):
+            raise ValueError("Ya hay una verificación o exportación en curso.")
+        def notify(done,total):
+            self.transfer = dict(state="running",phase=phase,done=done,total=total)
+        try:
+            notify(0,1)
+            result = operation(notify)
+            self.transfer = self.transfer | dict(state="completed",done=self.transfer["total"])
+            return result
+        except Exception:
+            self.transfer = self.transfer | dict(state="failed")
+            raise
+        finally:
+            self._writing.release()
 
     def _launch(self,sid,token):
         base.launch(sid,token,"--cal-worker")
@@ -86,6 +124,26 @@ class Diagnosis(base.Alpha):
         return super()._start(action,p)
 
     def request(self,action,p):
+        if action=="transfer" and p=={}:
+            return self.transfer
+        if action=="folder" and p=={}:
+            os.startfile(str(location(self.root)))
+            return True
+        if action=="pilot" and p=={}:
+            return share.pilot_summary(self.profile)
+        if action=="example" and type(p) is dict and p.keys()=={"index"}:
+            return share.sample(self.profile,p["index"])
+        if action=="share" and type(p) is dict and p.keys()=={"full"} and type(p["full"]) is bool:
+            return self._output("export",lambda notify:share.export_pilot(self.profile,self.root,p["full"],notify))
+        if action=="audit" and (p=={} or type(p) is dict and p.keys()=={"id"}):
+            from .audit import audit
+            self.audited = None
+            self.audited = self._output("audit",lambda notify:
+                audit(self.profile/"multi",p["id"],notify) if p else share.archive())
+            return self.audited
+        if (action=="archive" and type(p) is dict and p.keys()=={"hash"} and self.audited
+                and self.audited["result_hash"]==p["hash"]):
+            return self._output("export",lambda notify:share.export_audit(self.root,self.audited))
         if action=="options" and p=={}:
             c.read_recipe()
             return dict(version=c.RECIPE["version"],recipe=c.RECIPE_SHA,protocol=c.PROTOCOL,
@@ -94,10 +152,10 @@ class Diagnosis(base.Alpha):
 
     def _result(self,log,action,p):
         if action=="report" and p.keys()=={"id"}:
-            return log.detail("diagnostics")
+            return share.report(share.package(self._load(log.id,verify=True)))
         if action=="inspect" and p.keys()=={"id","index"} and type(p["index"]) is int:
             return log.detail("p"+str(p["index"]))
         raise ValueError("Consulta de diagnóstico no disponible.")
 
     def _export(self,log,full):
-        raise ValueError("La exportación requiere un informe verificado.")
+        return self._output("export",lambda notify:share.export_session(log,full,notify))
