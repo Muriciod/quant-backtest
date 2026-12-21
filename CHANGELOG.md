@@ -2,6 +2,8 @@
 
 ## 0.32.0 · Alpha Discovery Engine Repair
 
+[Implementación verificada en `main`](https://github.com/Muriciod/quant-backtest/commit/40c2469c8a5d83150ce17fc27f783fca4ea19117) · `40c2469c8a5d83150ce17fc27f783fca4ea19117` · 1.526 pruebas aprobadas, 97 más que en 0.31.0.
+
 - [Diagnóstico del investigador](docs/guia-cal-032.md) en Discovery Lab. Auditoría, comparación de motores, trazas por etapa y lado, comprobación breve, reserva nocturna manual y ZIP verificables. Conserva los diarios y distribuciones anteriores.
 - [ASD-05](docs/auditoria-asd-05.md) cerró sin candidatura, con 203 cierres y −4,394 % medio por cuenta. La conciliación de solo lectura no abrió precios ni repitió ensayos históricos.
 - [CAL-032](docs/validacion-cal-032.md) comparó la referencia y una variante con cobertura inicial por familia y diversificación de padres. Recuperaciones 59/170 y 105/170. Falsos 0/170 en ambos, sin acreditar el 5 % por escenario. Dictamen desfavorable por Long e interacción. La calibración nocturna sigue pendiente de inicio expreso en el EXE.

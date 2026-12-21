@@ -2,6 +2,8 @@
 
 21 de diciembre de 2026 UTC · Windows 11 x64 · [Guía de uso](guia-cal-032.md) · [Evidencia pública](../results/discovery-0.32.0/README.md)
 
+[Implementación publicada y verificada en `main`](https://github.com/Muriciod/quant-backtest/commit/40c2469c8a5d83150ce17fc27f783fca4ea19117) · `40c2469c8a5d83150ce17fc27f783fca4ea19117`. Este registro posterior identifica la revisión del código entregado. El EXE, el portable y los archivos privados permanecen en el equipo del titular.
+
 **Estado técnico implementado y verificado.** La distribución local abre con doble clic, audita los resultados guardados, ejecuta comprobaciones sintéticas y muestra dónde se pierde una señal conocida. El piloto acotado terminó una vez. La calibración prolongada requiere inicio y confirmación del titular en el EXE.
 
 **Estado científico desfavorable.** No recomiendo otra exploración histórica con este buscador. En el piloto la variante recuperó más mecanismos en total, pero falló todas las interacciones y retrocedió en ambas tendencias. Sigue sin acreditarse el máximo de falsas candidaturas. El protocolo no permite promover un resultado reducido a investigación histórica, fase C, agente o trading.
