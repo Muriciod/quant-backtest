@@ -2,7 +2,7 @@
 
 ## 0.31.0 · Multi-Strategy Alpha Discovery
 
-1.429 pruebas aprobadas, 91 más que en 0.30.0. [Informe de entrega y QA de Windows](docs/informe-0.31.0.md).
+[Implementación verificada en `main`](https://github.com/Muriciod/quant-backtest/commit/9b5c41036607b759d0152a4ba7b0ba203ede6315) · `9b5c41036607b759d0152a4ba7b0ba203ede6315` · 1.429 pruebas aprobadas, 91 más que en 0.30.0. [Informe de entrega y QA de Windows](docs/informe-0.31.0.md).
 
 - [ASD-05](docs/protocolo-asd-05.md) incorpora un [compositor de doce familias](docs/strategy-composer.md), especialistas por activo y sentido, selección causal con abstención y [margen aislado y cruzado](docs/futures-margin-engine.md) con niveles de hasta 10×. El informe conserva cuentas independientes, trazabilidad de operaciones, controles, desglose y dos ZIP.
 - [Deep Research](docs/multi-strategy-user-guide.md) con objetivo nocturno de 101.100 ensayos para dos trabajadores, reanudación, verificación y avance separado de la calibración. [Cobertura](docs/data-eligibility-asd-05.md) de 600 registros en cinco perpetuos de 2021–2022. Se habilitan 15 min, 1 h y 4 h. Los 5 min quedan fuera por una marca ausente.

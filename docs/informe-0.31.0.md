@@ -44,6 +44,8 @@ Ambos recorridos de 60 ensayos ficticios coincidieron en la huella `9799989aa5e5
 
 ## Distribución y trazabilidad
 
+Implementación publicada y verificada en la rama main de GitHub el 21 de diciembre de 2026 UTC, [`9b5c41036607b759d0152a4ba7b0ba203ede6315`](https://github.com/Muriciod/quant-backtest/commit/9b5c41036607b759d0152a4ba7b0ba203ede6315).
+
 Se verificaron por SHA-256 y CRC los ZIP anteriores de 0.25.0 a 0.30.0 y se preservaron todas las distribuciones. La carpeta anterior de 1.045 archivos coincidía con su ZIP. El nuevo ZIP `dist/QuantTerminal-0.31.0-windows-x64.zip` mide 73.135.840 bytes y su SHA-256 es `da1275fd13b13a1303cdfd06f4f1e12b1a742a027d434bb96b50b139128fc3dc`. Sus 1.055 archivos coincidieron byte a byte con la carpeta instalada. Versión 0.31.0 comprobada en Windows y en la interfaz. No se distribuyen binarios, diarios, preferencias ni originales en Git.
 
 Se publicaron en main el [registro previo](https://github.com/Muriciod/quant-backtest/commit/0b71c46b6a7f11c64d1f0c93e6e8c8c0445808f1), la [adenda previa](https://github.com/Muriciod/quant-backtest/commit/06f046759cb1e8cba5f85a1fe2a239fd1c0ad028) y el [manifiesto, plan y diagnóstico](https://github.com/Muriciod/quant-backtest/commit/23fd2303bb6f55d932e85fcc448564f976b82955). Ver [evidencia reproducible](../results/discovery-0.31.0/README.md) y [compilación](quant-terminal-build.md).
