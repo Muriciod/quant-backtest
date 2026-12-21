@@ -1,0 +1,70 @@
+{
+  "commit": "50814b72ceb1552a7fa48b678c557b2ceae65f73",
+  "version": "0.31.0",
+  "seed": 3050100,
+  "design": "demo",
+  "batches": [
+    12,
+    8
+  ],
+  "files": {
+    "quant_terminal/discovery/adaptive/contract.py": "56017cee899642a2943b23389ef257779a6696c73c6eb71e72f1c54aa4569a47",
+    "quant_terminal/discovery/adaptive/panel.py": "2e8ffe009238940622937fe24af2ea0d497f5e640cd10ae8d4c4121ce56a58d8",
+    "quant_terminal/discovery/adaptive/recipe.json": "95130b62c42582fd52d85920eacdd96ff1daeaaade9e4dd0177b34861751ac1d",
+    "quant_terminal/discovery/adaptive/search.py": "056f63e28558095269c0bb097f5fbeafbd4c4b857be90c8186e1bf3820b9113d",
+    "quant_terminal/discovery/alpha/calibration.json": "0bff61ac22869245c50f79c7a4027ac28b065ca12dfd9540b15fd686d5ef810d",
+    "quant_terminal/discovery/alpha/calibration.py": "4bbd0be00f349b45c88541cefbe426bddab18e9cc07004328a629351be69ad4f",
+    "quant_terminal/discovery/alpha/contract.py": "d13b6ba35f23704eb7c8fbee70f2b3fd26edc0c3f68150b1c70febfbe4809725",
+    "quant_terminal/discovery/alpha/recipe.json": "2d4abc4ea3892b87ab1a61f4e1a0fefb448ea332bac95dfb7db28d2ccd200125",
+    "quant_terminal/discovery/config.py": "f9aa88fe55e02af856889d0e0f31bcf21771ffa94ab9fdea5fdea9070b436880",
+    "quant_terminal/discovery/futures/contract.py": "24255f792bdd1dac301cc5f8af8c3fc830e8933ec90ae667f01505735c33204f",
+    "quant_terminal/discovery/futures/recipe.json": "9ad7bab41c8035cff05be5862595345da6c501a6fef727e6523bb9333d7ec4e9",
+    "quant_terminal/discovery/multi/__init__.py": "e43b49645592cdedc5b2056b4cfc5f4bb67de483a45168d8550f001cbb69b1dc",
+    "quant_terminal/discovery/multi/calibration.py": "14b0c68a4f9643e05d421f6a3e7f9599bb2f954404ea3a61b089920a367aa205",
+    "quant_terminal/discovery/multi/campaign.py": "18cf6bb09c2d13fbe9d53afefd39e6e108b09846437fae8ffffe3116f8b85e4a",
+    "quant_terminal/discovery/multi/composer.py": "ffc0ee93a2e34cdd3ea18e1dbc9b7271148eaa09985636dbc9f3f0cdddb79eec",
+    "quant_terminal/discovery/multi/contract.py": "960f183df9a7b2f14624dba14bdc03ebcf622629979a2c55300fa20396ccad7a",
+    "quant_terminal/discovery/multi/data.py": "928f3291703ee15e391dceac58f4468f4848edbc73809dfc737f2b6cfd0206ab",
+    "quant_terminal/discovery/multi/export.py": "9b787341fddaa8ee542a8d5ea699dab482b4e509a905ae6c5a3673f2d6f26f09",
+    "quant_terminal/discovery/multi/features.py": "0722364d9bd995fae71f4290ab54085f61de43bc2645f1cc621b22a33ffa03ab",
+    "quant_terminal/discovery/multi/grammar.json": "90ff2f1eee0c19a3389c153fdcd58dc8286bb861042872412fe05534eb46a3d5",
+    "quant_terminal/discovery/multi/margin.json": "46b0dfb1e6c51fd939a54edce25c4d5c2e294bce66e48f8ea6d89cfc661a3d38",
+    "quant_terminal/discovery/multi/margin.py": "a40b45e1ccc00d1b3a0fc78860aec2ca676af87f732d759766244697f184347a",
+    "quant_terminal/discovery/multi/recipe.json": "d168d1f0de5eb4185725a437dfe19f172d8ec499d5b6282032e686d7aa07cb15",
+    "quant_terminal/discovery/multi/report.py": "9121ab137b63122805c12c894442af8a1c499cca3a2d8d731fb9a23fe7387109",
+    "quant_terminal/discovery/multi/runner.py": "e8722ea7646b643dc778993b46359e3b9243c807b198f579be07edc45c8d7da2",
+    "quant_terminal/discovery/multi/runtime.py": "07d9373b0cb88f74df25de7a1210276bf668e97d3835693a5cd25d17c4307673",
+    "quant_terminal/discovery/multi/search.py": "c16d99aa8ac9311e77a9242d569be0a65de98acfdf7276c96e760ad4c82be3b0",
+    "quant_terminal/discovery/multi/synthetic.py": "d4b10871c2eb4a592fe313f4626776a5eb7afeebeff4f16cd28bf5815b3b8368",
+    "quant_terminal/discovery/workers.py": "652d96af1d489761f55a72d33ece3e0e673c42abd00e5a18c1f8f5939041b4cc",
+    "src/quant_backtest/bootstrap.py": "75ec907e77f822848909c16e1d422c60ed848137fdc7a8431d925b3c438ae918",
+    "src/quant_backtest/execution.py": "4b8ae7f02977d0adb72765bee30b9a30303e18bcf207c165c32ca359a9793d94",
+    "src/quant_backtest/perpetual.py": "3688464dd40465660c153856bc95895883f982c700758ff8737a8ca665fd6c81"
+  },
+  "fixtures": {
+    "positive": {
+      "interior": [
+        "652fb68adcbf796202652029a96b1f18fa682e7cc9e17e821c93494ecfdcd18c",
+        "5f08e886eaa52025adc097a1d2c773c93cf7ecd5ae388526d0eb6a833d8e2b1a",
+        "63e8c07374d693f7b751f2f897b965fcdabcc9a150c954c85770e43acc6f929b"
+      ],
+      "exterior": "83aaf3be4b8fad5a9d46ba8e829155565cfb73faac8587699b2155d66bcb5e45"
+    },
+    "both": {
+      "interior": [
+        "2c153491b74bc0a719a80a81818e8d551227420f620385b68a6a415558bd420b",
+        "563a6719ab339151ab2becb10e52d6b859456c735541bb11d3ef41f72fd60fc7",
+        "1a5887d49db0de892142bc93537742bbeee317d1e6d928a8f91071d290b2a3c1"
+      ],
+      "exterior": "adc9ad8e5a4783dd3941f36aa6b991d343d789e0e62e165829f4b2d9590cd1c0"
+    },
+    "partial": {
+      "interior": [
+        "119a2bbd1b55305eeaa1e6f7c1f6136b747a04de6829ff499eceab0b423d6eeb",
+        "ca1d57b6274517fc4040b3ade3053f6c0d18a3715dffb50351653edf24bb4d06",
+        "47c3f830da569ce1d324e526420be81c9050ae11cb1742a12293032266d28bfa"
+      ],
+      "exterior": "5b09aabda71eb96aa373c3173b6d67fcedd4af591a44eda6287099afdc259a84"
+    }
+  }
+}
