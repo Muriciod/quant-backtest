@@ -20,7 +20,7 @@ from ..status import usage_of
 from . import campaign, contract as c
 
 
-def create(root,spec,hw,parent=None):
+def create(root,spec,hw,parent=None,*,c=c):
     meta = dict(schema=1,protocol=c.PROTOCOL,version=c.RECIPE["version"],recipe=c.RECIPE_SHA,
                 config=spec,hardware=hw,budget=c.limits(hw,spec,scale=parent.meta["budget"]["scale"] if parent else None),
                 signature=digest(spec),
@@ -34,7 +34,7 @@ def diagnostic():
     return evidence()["aggregate"]["adaptive"]
 
 
-def _check(log):
+def _check(log,c=c):
     meta = log.meta
     spec = c.experiment(meta["config"],meta["config"]["preset"])
     if (meta["schema"]!=1 or meta["recipe"]!=c.RECIPE_SHA or meta["protocol"]!=c.PROTOCOL
@@ -118,11 +118,11 @@ def snapshot(log):
     return item
 
 
-def launch(sid,token):
+def launch(sid,token,flag="--alpha-worker"):
     args = [sys.executable]
     if not getattr(sys,"frozen",False):
         args.extend(["-m","quant_terminal"])
-    subprocess.Popen([*args,"--alpha-worker",sid,token],close_fds=True,
+    subprocess.Popen([*args,flag,sid,token],close_fds=True,
                      env=os.environ|{"PYINSTALLER_RESET_ENVIRONMENT":"1"},
                      stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
                      creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
@@ -138,6 +138,21 @@ RESERVED = "Primaria ya reservada. Abrí el historial del perfil original para c
 
 
 class Alpha:
+    contract = c
+    source = "asd04"
+    snapshot = staticmethod(snapshot)
+
+    def _preflight(self):
+        from .inputs import preflight
+        return preflight()
+
+    def _launch(self,sid,token):
+        launch(sid,token)
+
+    def _run(self,log,start):
+        from .runner import Runner
+        return Runner(log,start).run()
+
     def __init__(self,profile):
         self.profile = profile
         self.root = profile/"alpha"
@@ -165,7 +180,7 @@ class Alpha:
                             digest([log.head,event])!=head):
                         raise ValueError("Cambio de secuencia en el diario.")
                     log._record(event,head)
-        _check(log)
+        _check(log,self.contract)
         self._cached = log
         return log
 
@@ -173,12 +188,13 @@ class Alpha:
         items = []
         for sid in ids(self.root):
             try:
-                items.append(snapshot(self._load(sid)))
+                items.append(self.snapshot(self._load(sid)))
             except (ValueError,KeyError,TypeError,OSError,sqlite3.Error,RecursionError):
                 items.append(dict(id=sid,state="corrupt",created="",error="No se pudo verificar el diario."))
         return sorted(items,key=lambda r:r["created"],reverse=True)
 
     def check(self,config,budget):
+        c = self.contract
         c.read_recipe()
         if type(budget) is not dict or budget.keys()!={"preset"}:
             raise ValueError("Elegí una duración.")
@@ -186,16 +202,16 @@ class Alpha:
         hw = hardware(location(self.root))
         b = c.limits(hw,spec)
         proof = None
-        if spec["source"]=="asd04":
+        if spec["source"]==self.source:
             if _safe(location(self.shared)/"primary.ref").exists():
                 raise ValueError(RESERVED)
-            from .inputs import preflight
-            proof = preflight()
+            proof = self._preflight()
         return dict(config=spec,budget=b,hardware=hw,proof=proof,trials=b["trials"],
                     projection=c.projection(b))
 
     def _start(self,action,p):
         start,cpu = monotonic(),process_time()
+        c = self.contract
         c.read_recipe()
         hw = hardware(location(self.root))
         with ExitStack() as owner:
@@ -210,7 +226,7 @@ class Alpha:
                     raise ValueError("Falta el perfil.")
                 spec = c.experiment(p["config"],opts.get("preset"))
                 _accept(opts,spec["preset"])
-                if ("trials" in opts or spec["source"]=="asd04") and (
+                if ("trials" in opts or spec["source"]==self.source) and (
                         type(opts.get("trials")) is not int or opts["trials"]!=c.limits(hw,spec)["trials"]):
                     raise ValueError("Cambió la capacidad del equipo. Volvé a comprobar el plan antes de iniciar.")
             else:
@@ -226,7 +242,7 @@ class Alpha:
             resume = action=="resume"
             b = c.limits(hw,spec,log.path.stat().st_size//MIB if resume else 0,
                          scale=log.meta["budget"]["scale"] if action!="start" else None)
-            real = spec["source"]=="asd04"
+            real = spec["source"]==self.source
             if real:
                 if not getattr(sys,"frozen",False):
                     raise ValueError("El titular debe iniciar la investigación histórica desde el EXE.")
@@ -236,16 +252,15 @@ class Alpha:
                 reserved = ref.read_text(encoding="ascii") if ref.exists() else None
                 if (reserved and (not resume or reserved!=log.id)
                         or not reserved and resume and len(log.events)>1
-                        or not resume and any(r["state"]=="corrupt" or r.get("config",{}).get("source")=="asd04"
+                        or not resume and any(r["state"]=="corrupt" or r.get("config",{}).get("source")==self.source
                            and bool(r["parent"])==bool(replica) for r in history)):
                     raise ValueError(RESERVED)
                 if replica and _safe(self.shared/"primary.ref").read_text(encoding="ascii")!=(
                         parent.id if parent else log.meta["parent"]):
                     raise ValueError(RESERVED)
-                from .inputs import preflight
-                preflight()
+                self._preflight()
             if not resume:
-                log = create(self.root,spec,hw,parent)
+                log = create(self.root,spec,hw,parent,c=c)
             if len(log.events)==1:
                 _commands(log)
             if real and not reserved:
@@ -268,11 +283,11 @@ class Alpha:
             token = uuid4().hex
             if transition(log,"queued",token=token,limits=b,hardware=hw,usage=usage)=="queued":
                 try:
-                    launch(log.id,token)
+                    self._launch(log.id,token)
                 except OSError as exc:
                     transition(log,"interrupted",usage=usage,error="No se inició el proceso local.")
                     raise ValueError("Revisá la instalación y reanudá la investigación.") from exc
-            return snapshot(log)
+            return self.snapshot(log)
 
 
     def request(self,action,p):
@@ -302,24 +317,30 @@ class Alpha:
             os.startfile(str(location(self.root)))
             return dict(path=str(self.root))
         if action in ("verify","status") and p.keys()=={"id"}:
-            return snapshot(log)
+            return self.snapshot(log)
         if action in ("pause","cancel") and p.keys()=={"id"}:
             if state(log) in ACTIVE:
                 command(log,_last(log,"queued")["token"],action)
-                return snapshot(log)
+                return self.snapshot(log)
             if action=="cancel":
                 with closing(acquire(self.profile)):
                     log = self._load(log.id,verify=True)
                     if state(log) in ("paused","interrupted"):
                         log.append("cancelled",usage=prior(log),error="Detenida por el titular.")
-                        return snapshot(log)
+                        return self.snapshot(log)
             raise ValueError("La sesión no está activa.")
         if state(log)!="completed":
             raise ValueError("Los resultados exteriores siguen cerrados hasta terminar la investigación.")
         if action=="export" and p.keys()=={"id","full"} and type(p["full"]) is bool:
-            from .export import export
             with closing(acquire(self.profile)):
-                return export(self._load(log.id,verify=True),p["full"])
+                return self._export(self._load(log.id,verify=True),p["full"])
+        return self._result(log,action,p)
+
+    def _export(self,log,full):
+        from .export import export
+        return export(log,full)
+
+    def _result(self,log,action,p):
         from .report import request
         return request(log,action,p)
 
@@ -342,12 +363,11 @@ def coordinate(app,sid,token):
         delay = _age(e)-(monotonic()-start)
         if e["kind"]!="queued" or e["token"]!=token or not -1<=delay<60:
             return 2
-        if log.meta["config"]["source"]=="asd04":
+        if log.meta["config"]["source"]==app.source:
             if not getattr(sys,"frozen",False):
                 return 2
             owner.enter_context(closing(acquire(app.shared)))
             name = "replica.ref" if log.meta["parent"] else "primary.ref"
             if _safe(app.shared/name).read_text(encoding="ascii")!=sid:
                 return 2
-        from .runner import Runner
-        return Runner(log,start-max(0,delay)).run()
+        return app._run(log,start-max(0,delay))

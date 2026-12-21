@@ -15,6 +15,7 @@ from .monitor import Monitor
 from .agent.runtime import AgentRuntime
 from .discovery.adaptive.runtime import Night
 from .discovery.alpha.runtime import Alpha
+from .discovery.multi.runtime import Multi
 from .discovery.runtime import DiscoveryRuntime
 from .discovery.journal import Limit
 
@@ -30,6 +31,8 @@ HEAVY = {"market", "latest", "datasets", "verify", "book", "footprint", "simulat
          "discovery_verify", "discovery_export", "discovery_detail", "discovery_history",
          "discovery_window", "discovery_decisions", "discovery_decision", "discovery_funded", "discovery_study",
          "night_check", "night_verify", "night_export", "night_history", "night_report", "night_repeat",
+         "multi_check", "multi_verify", "multi_history", "multi_start", "multi_resume", "multi_repeat",
+         "multi_export", "multi_report", "multi_trade", "multi_trials",
          "alpha_check", "alpha_start", "alpha_verify", "alpha_export", "alpha_history", "alpha_report",
          "alpha_repeat", "alpha_resume", "alpha_window", "alpha_decision", "alpha_decisions", "alpha_funded", "alpha_trials",
          "night_resume", "night_samples", "night_window", "night_decision", "night_decisions", "night_funded"}
@@ -88,6 +91,7 @@ class Terminal:
         self.discovery = DiscoveryRuntime(config.parent / "discovery")
         self.night = Night(self.discovery.root)
         self.alpha = Alpha(self.discovery.root)
+        self.multi = Multi(self.discovery.root)
         self._lock = RLock()
         self._workers = BoundedSemaphore(2)
         self._closed = False
@@ -164,6 +168,8 @@ class Terminal:
             return self.night.request(action[6:], p)
         if action.startswith("alpha_"):
             return self.alpha.request(action[6:], p)
+        if action.startswith("multi_"):
+            return self.multi.request(action[6:], p)
         with self._lock:
             paths = self.defaults | self.directories
             if action == "save":

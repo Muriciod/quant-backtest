@@ -3,6 +3,12 @@ if __name__ == "__main__":
 
     freeze_support()
     import sys
+    if sys.argv[1:2] == ["--multi-worker"]:
+        if len(sys.argv) != 4:
+            raise SystemExit(2)
+        from quant_terminal.discovery.alpha.runtime import coordinate, default_profile
+        from quant_terminal.discovery.multi.runtime import Multi
+        raise SystemExit(coordinate(Multi(default_profile()), *sys.argv[2:]))
     if sys.argv[1:2] == ["--alpha-worker"]:
         if len(sys.argv) != 4:
             raise SystemExit(2)

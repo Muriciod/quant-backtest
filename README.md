@@ -2,11 +2,17 @@
 
 Quant Backtest es mi laboratorio para investigar estrategias de criptomonedas. Su motor de Python prueba reglas de compra y venta con datos históricos de precio y volumen. En cada momento usa la información que ya estaba disponible, simula los costos de operar y genera reportes que permiten repetir y revisar cada prueba.
 
+## Quant Terminal 0.31.0 · Multi-Strategy Alpha Discovery
+
+Abrí `dist\QuantTerminal\QuantTerminal.exe` y elegí **Discovery Lab → Multi-Strategy Alpha Discovery → Histórica exploratoria ASD-05 → Deep Research nocturno · 8 h**. Cuando aparezcan los 600 registros verificados, revisá los recursos y pulsá **Iniciar Deep Research**. Reservá 12 GiB libres y mantené el equipo encendido y sin suspensión. Podés pausar o cerrar la ventana y seguir. En **Historial ASD-05** se recupera el diario.
+
+**La primaria está pendiente del titular.** El plan fija 101.100 ensayos con dos trabajadores o 50.400 con uno. El laboratorio combina reglas, indicadores y estructura de precios con especialistas y controles generalistas, riesgo conjunto y margen simulado hasta 10×. Usa cinco perpetuos de 2021–2022 en 15 min, 1 h y 4 h. Los 5 min quedan restringidos a ejercicios sintéticos. La calibración reducida omitió ambas señales localizadas. Una candidatura sería exploratoria.
+
+[Guía](docs/multi-strategy-user-guide.md) · [Informe](docs/informe-0.31.0.md) · [Protocolo](docs/protocolo-asd-05.md) · [Compositor](docs/strategy-composer.md) · [Margen](docs/futures-margin-engine.md) · [Evidencia](results/discovery-0.31.0/README.md)
+
 ## Quant Terminal 0.30.0 · Alpha Discovery V2
 
-Abrí `dist\QuantTerminal\QuantTerminal.exe` y elegí **Discovery Lab → Alpha Discovery V2 → Investigación histórica exploratoria ASD-04 → Deep Research nocturno · 8 h**. Esperá los 360 registros verificados, revisá el presupuesto y pulsá **Iniciar Deep Research**. Mantené el equipo encendido y sin suspensión. Podés cerrar la ventana y seguir, o pausar y recuperar desde Historial V2.
-
-**La primaria está pendiente del titular.** Con cuatro trabajadores el plan de ocho horas comprende 108.000 ensayos, con techo global de 120.000 intentos incluidos reintentos. Reservá 12 GiB libres, incluidos 8 GiB de margen. No se conectan cuentas ni se descargan datos. La calibración reducida de 18 campañas ficticias es inconclusa para ese tamaño. Una estrategia perdedora queda fuera aunque supere una referencia peor. El resultado puede ser efectivo en todos los cortes.
+Se conserva en `dist\QuantTerminal-0.30.0\QuantTerminal.exe`. La [auditoría posterior](docs/auditoria-asd-04.md) de la primaria ejecutada por el titular verificó 108.000 ensayos y 1.046 cierres exteriores. El promedio por cuenta fue −2,28 % y no hubo candidaturas.
 
 [Guía de uso](docs/alpha-discovery-v2-user-guide.md) · [Informe](docs/informe-0.30.0.md) · [Protocolo](docs/protocolo-asd-04.md) · [Validación](docs/alpha-discovery-v2-validation.md) · [Evidencia](results/discovery-0.30.0/README.md)
 
@@ -46,4 +52,4 @@ python -m venv .venv
 
 ## Qué tengo proyectado
 
-Quiero verificar la aplicación en más equipos Windows y mejorar la medición de falsos descubrimientos con experimentos sintéticos. En históricos se admiten la primaria de [ASD-04](docs/protocolo-asd-04.md), su réplica y las reproducciones autorizadas de [ASD-03](docs/protocolo-asd-03.md), [ASD-01](docs/protocolo-asd-01.md) y [ASD-02](docs/protocolo-asd-02.md). Se mantiene la pausa de las demás líneas, la reserva de todo 2025 y el bloqueo de operaciones reales. [Hoja de ruta](ROADMAP.md) · [Documentación técnica y reproducción de estudios](TECHNICAL_GUIDE.md)
+La prioridad es evaluar el procedimiento de ASD-05 y medir su sensibilidad en sintéticos. La primaria y su única réplica requieren inicios independientes del titular. Conservo las investigaciones anteriores y sus condiciones de reproducción. Se mantienen la pausa de otras líneas, la reserva de todo 2025 y el bloqueo de operaciones reales. [Hoja de ruta](ROADMAP.md) · [Documentación técnica y reproducción de estudios](TECHNICAL_GUIDE.md)

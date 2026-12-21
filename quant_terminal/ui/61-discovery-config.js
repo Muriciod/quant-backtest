@@ -80,6 +80,7 @@ function dlResources(c,b) {
 function dlConfigure() {
   const c=dl.cfg,b=dl.budget;
   dlShow('config',`${dlHeading('Elegí el mercado para investigar con capital ficticio.',dlMarkets('spot')+dlHow()+dlHistoryButton())}
+    ${multiEntry()}
     ${alphaEntry()}
     <form id="dlConfig" class="dl-layout">
       <section class="panel dl-card dl-controls">${dlUniverse(c)}</section>

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.31.0 · Multi-Strategy Alpha Discovery
+
+1.429 pruebas aprobadas, 91 más que en 0.30.0. [Informe de entrega y QA de Windows](docs/informe-0.31.0.md).
+
+- [ASD-05](docs/protocolo-asd-05.md) incorpora un [compositor de doce familias](docs/strategy-composer.md), especialistas por activo y sentido, selección causal con abstención y [margen aislado y cruzado](docs/futures-margin-engine.md) con niveles de hasta 10×. El informe conserva cuentas independientes, trazabilidad de operaciones, controles, desglose y dos ZIP.
+- [Deep Research](docs/multi-strategy-user-guide.md) con objetivo nocturno de 101.100 ensayos para dos trabajadores, reanudación, verificación y avance separado de la calibración. [Cobertura](docs/data-eligibility-asd-05.md) de 600 registros en cinco perpetuos de 2021–2022. Se habilitan 15 min, 1 h y 4 h. Los 5 min quedan fuera por una marca ausente.
+- [ASD-04](docs/auditoria-asd-04.md) terminó sin candidatos y con media de −2,28 %. La [calibración reducida de ASD-05](docs/specialist-calibration.md) dio 0/2 detecciones localizadas, igual que el comparador emparejado. Se conserva el resultado. La primaria histórica queda pendiente del titular. C, reserva de 2025, OI, L2 y operaciones reales siguen cerrados.
+
 ## 0.30.0 · Alpha Discovery V2
 
 [Implementación verificada en `main`](https://github.com/Muriciod/quant-backtest/commit/67e01fa99aa1057e704b090e257d7beb9cb31bd1) · `67e01fa99aa1057e704b090e257d7beb9cb31bd1` · 1.338 pruebas aprobadas, 61 más que la base.

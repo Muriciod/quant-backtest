@@ -168,6 +168,8 @@ def plan(log,spec,charges,prefix=""):
 
 
 def fingerprint(log):
+    if "diagnostics" in log.slots and "panel" not in log.slots:
+        return digest({k:e["sha"] for k,e in log.slots.items() if e["kind"]=="supplement_done"})
     return digest({k:e.get("sha") or digest(e["rule"]) for k,e in log.slots.items()
                    if e["kind"] in ("finished","proposed","selected")})
 

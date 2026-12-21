@@ -14,7 +14,7 @@ from .library import archive
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "quant_terminal"
 ASSETS = ROOT / "build" / "terminal-assets"
-VERSION = "0.30.0"
+VERSION = "0.31.0"
 
 
 def version_info():
@@ -119,6 +119,13 @@ def check_alpha(bundle):
         c.verified(bundle/"_internal/results/discovery-0.30.0"/(name+".json"),expected)
 
 
+def check_multi(bundle):
+    from .discovery.multi import contract as c
+    for folder,files in (("quant_terminal/discovery/multi",c.HASHES),("results/discovery-0.31.0",c.EVIDENCE)):
+        for name,expected in files.items():
+            c.verified(bundle/"_internal"/folder/(name+".json"),expected)
+
+
 def package(destination):
     bundle = destination / "QuantTerminal"
     check_bundle(bundle)
@@ -128,6 +135,7 @@ def package(destination):
     resources.extend(p.relative_to(ROOT).as_posix() for p in (HERE/"ui").glob("6*-discovery*"))
     resources.extend(p.relative_to(ROOT).as_posix() for p in (HERE/"ui").glob("7*-night*"))
     resources.extend(p.relative_to(ROOT).as_posix() for p in (HERE/"ui").glob("7*-alpha*"))
+    resources.extend(p.relative_to(ROOT).as_posix() for p in (HERE/"ui").glob("7*-multi*"))
     for resource in resources:
         if not any(p.is_file() and p.stat().st_size for p in (bundle/"_internal").glob(resource)):
             raise ValueError(f"Quant Terminal requiere {resource}.")
@@ -135,11 +143,11 @@ def package(destination):
         "Quant Terminal " + VERSION + " · Windows x64\n\n"
         "1. Extraé la carpeta completa. Dejá el ejecutable junto a la carpeta _internal.\n"
         "2. Abrí QuantTerminal.exe con doble clic. Requiere WebView2 Runtime y .NET Framework 4.6.2 o posterior.\n"
-        "3. En Discovery Lab elegí Alpha Discovery V2 > Investigación histórica exploratoria ASD-04.\n"
+        "3. En Discovery Lab elegí Multi-Strategy Alpha Discovery > Histórica exploratoria ASD-05.\n"
         "   Elegí Deep Research nocturno (8 h). Revisá el objetivo y la cuota con 8 GiB libres de reserva.\n"
         "   Con los datos verificados, Iniciar Deep Research reserva la primaria. Solo iniciá una vez.\n"
         "   Para practicar, cambiá a Demostración sintética > Prueba rápida (15 min).\n"
-        "   Historial ASD-03 conserva los diarios de Investigación nocturna de la versión anterior.\n"
+        "   Los historiales de Alpha Discovery V2 e Investigación nocturna conservan ASD-04 y ASD-03.\n"
         "4. Dejá la PC encendida y sin suspensión. Podés elegir Cerrar ventana y seguir.\n"
         "   Abrí de nuevo el mismo EXE y usá Historial. Pausar conserva el avance. Detener es definitivo.\n"
         "   El informe local y los originales son privados. Revisá informe.md antes de compartirlo.\n"
@@ -148,8 +156,9 @@ def package(destination):
         "7. Configuración incluye la guía. F1 abre el glosario. Funciona sin instalar Python ni usar Internet.\n"
         "8. Solo para replicar ASD-01 se necesitan los CSV originales de contado de BTC y ETH de 2022.\n"
         "   Si ya los tenés, elegí la raíz de Quant Backtest en Datos > Localizar carpetas.\n\n"
-        "9. Los históricos ASD-04, ASD-03 y ASD-02 requieren los originales y el manifiesto de ASD-02\n"
+        "9. Los históricos ASD-05, ASD-04, ASD-03 y ASD-02 requieren los originales y el manifiesto de ASD-02\n"
         "   en QuantBacktest\\ASD-02\\data dentro de tu carpeta de usuario. La aplicación no los descarga.\n"
+        "   ASD-05 también necesita la carpeta QuantBacktest/ASD-05/data de tu perfil.\n"
         "   El informe de ASD-02 y las simulaciones ficticias funcionan sin esos archivos.\n\n"
         "Los experimentos son exploratorios. Pueden terminar sin candidatos. No habilitan el agente.\n"
         "El inicio es local. La conexión pública solo se activa al confirmar una demo breve del monitor.\n"
@@ -182,6 +191,7 @@ def main():
     check_futures(destination/"QuantTerminal")
     check_adaptive(destination/"QuantTerminal")
     check_alpha(destination/"QuantTerminal")
+    check_multi(destination/"QuantTerminal")
     package(destination)
 
 

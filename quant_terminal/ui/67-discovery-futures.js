@@ -53,6 +53,7 @@ function fpSetup(){
     `data-value="${k}" aria-pressed="${fp.assets.includes(k)}"`)).join('');
   dlShow('fpSetup',`${dlHeading('Investigación local con contratos perpetuos y capital ficticio.',dlMarkets('futures')+fpHelp()+dlHistoryButton())}
     <div id="fpSetup" class="stack">
+    ${multiEntry()}
     ${alphaEntry()}
     ${nightEntry()}
     <h2>ASD-02 · Predicciones a cuatro horas</h2>

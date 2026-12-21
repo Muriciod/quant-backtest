@@ -1,0 +1,21 @@
+#multiReport .seg { flex-wrap:wrap; }
+#multiReport .dl-tabs { gap:10px; }
+#multiReport .dl-facts b { overflow-wrap:anywhere; }
+#multiReport details { padding:12px 16px; background:var(--sub); border-radius:8px; }
+#multiReport summary { cursor:pointer; }
+#multiReport pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+#msIndex { width:6.5rem; }
+#msChart { height:clamp(320px,44vh,580px); cursor:crosshair; touch-action:none; }
+#msTrades .ms-bar { min-height:3lh; color:var(--body); font-variant-numeric:tabular-nums; line-height:1.6; }
+#msTrades .ms-key span { display:flex; align-items:center; gap:6px; }
+#msTrades .ms-key span:nth-child(n+3)::before { content:""; width:18px; border-bottom:solid 2px currentColor; }
+#msTrades .ms-key span:nth-child(n+5)::before { border-bottom-style:dashed; }
+#msTrades .ms-key span:nth-child(1),#msTrades .ms-key span:nth-child(4) { color:var(--blue); }
+#msTrades .ms-key span:nth-child(2),#msTrades .ms-key span:nth-child(3) { color:var(--amber); }
+#msTrades .ms-key span:nth-child(5) { color:var(--sell); }
+#msTrades .ms-key span:nth-child(6) { color:var(--buy); }
+#msTrades .ms-key span:last-child { color:var(--violet); }
+@media(max-width:1100px) {
+  #multiReport .dl-layout { grid-template-columns:minmax(0,1fr); }
+  #multiReport :is(th,td) { padding-inline:8px; }
+}

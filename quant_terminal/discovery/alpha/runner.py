@@ -46,6 +46,7 @@ class Stopped(Exception):
 
 
 class Runner(Supervisor):
+    engine = campaign
     phase = "prepare"
 
     def _monitor(self):
@@ -72,6 +73,7 @@ class Runner(Supervisor):
             self.beat = monotonic()
 
     def _campaign(self,spec,prefix,versions):
+        campaign = self.engine
         log = self.log
         self.phase = "prepare"
         self.pulse()

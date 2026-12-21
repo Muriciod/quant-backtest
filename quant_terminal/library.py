@@ -39,6 +39,7 @@ PAUSES = {
 
 # Solo documentos publicados hasta 0.24.0 y guías locales revisadas.
 ANNEXES = {
+    "multi-strategy-user-guide",
     "guia-investigacion-nocturna", "alpha-discovery-v2-user-guide",
     "aclaraciones-0.15.0", "activos-0.12.0", "addenda-carry-0.13.0", "almacenamiento-0.20.0",
     "calidad-0.15.0", "calidad-temporal-0.20.0", "continuidad-0.20.0", "datos-0.7.0",

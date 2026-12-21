@@ -71,6 +71,8 @@ El titular autoriza el 21 de diciembre de 2026 exclusivamente A/B de [ASD-05](do
 
 Preservá FE07A4AB y sus pérdidas. No reevalúes descartes. Congelá las tres políticas antes de los exteriores. Respetá las cuotas de sesión, los perfiles de QA aislados, los originales y diarios privados fuera de Git y OneDrive. No cambies energía ni servicios. Verificá los ZIP antes de reemplazar una distribución y preservá versiones anteriores.
 
+Conservá el [dictamen reducido y el plan](results/discovery-0.31.0/README.md) publicados y la [auditoría de ASD-04](docs/auditoria-asd-04.md). Solo 15 min, 1 h y 4 h en históricos. Los 5 min siguen excluidos por marca faltante. Verificá los 600 registros sin calcular etiquetas en QA. Usá perfiles aislados, campañas ficticias y comprobación de ZIP antes de reemplazar una distribución. La calibración adicional tiene su propio avance y no modifica elecciones congeladas.
+
 ## Política científica desde 0.24.0
 
 Aplicá en orden la [política de investigación](docs/research-policy.md) a preguntas nuevas. La excepción A/B anterior solo alcanza al laboratorio. Las restricciones anteriores y cualquier condición más estricta siguen vigentes para la confirmación y para todo otro estudio. No reabras protocolos, reservas ni decisiones históricas.

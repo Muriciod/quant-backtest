@@ -177,11 +177,17 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 - [ASD-04](docs/protocolo-asd-04.md) queda lista para el inicio del titular. Revisar integridad, actividad, controles, riesgos y abstenciones del procedimiento completo. Una eventual réplica exige otro ID y la misma receta. Sin selección por exteriores ni acceso a la reserva.
 - La [calibración](results/discovery-0.30.0/calibration.md) solo alcanza al diagnóstico reducido. Para caracterizar el perfil profundo hacen falta campañas de igual tamaño y un presupuesto independiente. Una candidatura permitiría proponer un registro posterior sobre datos genuinamente independientes.
 
+## 0.31.0 · Multi-Strategy Alpha Discovery
+
+- La [auditoría de ASD-04](docs/auditoria-asd-04.md) preserva el cierre desfavorable de la primaria. [ASD-05](docs/protocolo-asd-05.md) prioriza combinaciones causales en perpetuos, controles simples, especialistas y una cuenta común con riesgo limitado.
+- Primaria del titular pendiente. Revisar las tres decisiones, el efectivo, las pérdidas, las exclusiones, las liquidaciones y las ablaciones. El [diagnóstico reducido](docs/specialist-calibration.md) no demuestra que se detecte mejor una señal localizada. Cuantificar sensibilidad y errores a escala comparable requiere otro presupuesto.
+- Después del informe evaluar si hay fundamento para una validación independiente, una simulación prospectiva con cotizaciones públicas o un estudio de fondeo con reglas fechadas. Cada paso requiere protocolo y autorización propios. Kalshi queda pospuesto.
+
 ## Hitos condicionales, sin implementación ni autorización de ejecución
 
 | Versión | Línea | Condición previa |
 |---|---|---|
-| 0.31.0 | Prediction Market Research | Estudiar factibilidad de fuentes, costos, reglas de resolución y alcance permitido |
+| Pospuesto | Prediction Market Research | Estudiar factibilidad de fuentes, costos, reglas de resolución y alcance permitido |
 | 0.32.0 | AI Market Analyst | Investigación contextual separada del buscador y del agente |
 | 0.33.0 | Live Paper Trading | Autorización específica, candidato elegible y protocolo prospectivo aprobado |
 | 0.34.0 | Prop Firm Simulator | Reglas verificadas y candidatos que justifiquen evaluarlas |

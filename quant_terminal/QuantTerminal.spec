@@ -16,6 +16,11 @@ files += [(app / "discovery/alpha" / name, "quant_terminal/discovery/alpha")
 files += [(root / "results/discovery-0.30.0" / name, "results/discovery-0.30.0")
           for name in ("eligibility.json", "calibration.json")]
 
+files += [(app / "discovery/multi" / name, "quant_terminal/discovery/multi")
+          for name in ("recipe.json", "grammar.json", "margin.json")]
+files += [(root / "results/discovery-0.31.0" / name, "results/discovery-0.31.0")
+          for name in ("eligibility.json", "calibration.json", "benchmark.json", "plan.json")]
+
 a = Analysis(
     [str(app / "__main__.py")],
     pathex=[str(root), str(root / "src")],

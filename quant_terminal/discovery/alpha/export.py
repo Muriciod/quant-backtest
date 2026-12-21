@@ -129,7 +129,7 @@ def _suffix(path):
         return file_digest(f,"sha256").hexdigest()[:24]+".zip"
 
 
-def export(log,full):
+def export(log,full,*,write=_write):
     if type(full) is not bool or log.events[-1]["kind"]!="completed":
         raise ValueError("Solo se exportan campañas terminadas.")
     folder = log.path.parent
@@ -148,7 +148,7 @@ def export(log,full):
         with partial.open("xb") as stream:
             try:
                 with ZipFile(_Bounded(stream,folder,allowance),"w",ZIP_DEFLATED,compresslevel=6) as archive:
-                    _write(log,archive,full)
+                    write(log,archive,full)
                 stream.close()
                 output = folder/(prefix+_suffix(partial))
                 partial.rename(output)

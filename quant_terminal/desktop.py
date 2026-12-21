@@ -37,7 +37,7 @@ def _protect(window):
 def night_exit(app,payload,study="night"):
     if type(payload) is not dict or payload.keys()!={"id","mode"} or payload["mode"] not in ("continue","pause","cancel"):
         raise ValueError("Elegí cómo cerrar la investigación.")
-    owner = app.alpha if study=="alpha" else app.night
+    owner = app.multi if study=="multi" else app.alpha if study=="alpha" else app.night
     active = owner.request("status",{})
     if not active.get("id") or active["id"]!=payload["id"]:
         raise ValueError("Cambió la campaña activa. Volvé a comprobar su estado.")
@@ -72,7 +72,7 @@ def run(terminal=None):
         if action=="night_minimize" and payload=={}:
             window.minimize()
             return dict(ok=True,data=True)
-        if action in ("night_exit","alpha_exit"):
+        if action in ("night_exit","alpha_exit","multi_exit"):
             try:
                 approved = night_exit(app,payload,action.split("_")[0])
             except (ValueError,OSError):
@@ -83,7 +83,7 @@ def run(terminal=None):
 
     def closing():
         nonlocal approved
-        for study in ("alpha","night"):
+        for study in ("multi","alpha","night"):
             current = app.call(study+"_status",{}).get("data",{}).get("id")
             if current and current!=approved:
                 # FormClosing bloquea el hilo de WebView2. Mostrar las opciones al devolver el control.
