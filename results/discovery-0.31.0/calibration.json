@@ -1,0 +1,7047 @@
+{
+  "protocol": "0b71c46b6a7f11c64d1f0c93e6e8c8c0445808f1",
+  "hashes": {
+    "recipe": "d168d1f0de5eb4185725a437dfe19f172d8ec499d5b6282032e686d7aa07cb15",
+    "grammar": "90ff2f1eee0c19a3389c153fdcd58dc8286bb861042872412fe05534eb46a3d5",
+    "margin": "46b0dfb1e6c51fd939a54edce25c4d5c2e294bce66e48f8ea6d89cfc661a3d38"
+  },
+  "versions": {
+    "python": "3.11.8",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scipy": "1.17.1",
+    "sklearn": "1.8.0",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "workers": 1,
+  "threads": 1,
+  "trials_per_fold": 20,
+  "runs": [
+    {
+      "seed": 3050200,
+      "scenario": "iid",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 21,
+          "signature": "028b738c9ec2811601b27493c1ec3320f8c0f5a6c52fa49833aea7acc0f91602",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "neto": 17,
+            "estrés": 18,
+            "consistencia": 17,
+            "score": 19,
+            "actividad": 9,
+            "días": 9,
+            "concentración": 11
+          },
+          "funnel": {
+            "setup": 28113,
+            "trigger": 23141,
+            "side": 6468,
+            "context": 6230,
+            "confirm": 6171,
+            "model": 6126,
+            "costs": 6091,
+            "selected": 6146,
+            "secondary": 58,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "2161cc32714e5c0251439de893cf0c7019f6c811cb7c7fb63e319f61b8884d2e",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "neto": 20,
+            "estrés": 20,
+            "consistencia": 20,
+            "score": 20,
+            "concentración": 11,
+            "actividad": 9,
+            "días": 7
+          },
+          "funnel": {
+            "setup": 29900,
+            "trigger": 25928,
+            "side": 8671,
+            "context": 6153,
+            "confirm": 6102,
+            "model": 6048,
+            "costs": 5963,
+            "selected": 6030,
+            "secondary": 70,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "98b8a28a4369312244f21e99c4741020231e1bd1ce3dce804f99249e6073c84f",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 19,
+            "estrés": 19,
+            "consistencia": 20,
+            "score": 20,
+            "concentración": 13,
+            "actividad": 11,
+            "días": 10
+          },
+          "funnel": {
+            "setup": 29892,
+            "trigger": 25034,
+            "side": 6828,
+            "context": 6687,
+            "confirm": 5643,
+            "model": 5443,
+            "costs": 5158,
+            "selected": 5208,
+            "secondary": 50,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 6,
+        "fits": 57,
+        "predictions": 30420,
+        "misses": 57,
+        "simulations": 372
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": false,
+      "legacy_cash": 3,
+      "legacy_chosen": [
+        null,
+        null,
+        null
+      ],
+      "legacy_simulations": 282,
+      "inputs": {
+        "BTCUSDT": "88d2b6ccb4b46dc44a85287fe7db802e308e5f0bdad873dbc81425769026a435",
+        "ETHUSDT": "29fca183b6c6cf5dae16903b795b27c96247db9979f82a7c1f26266330203ec3",
+        "NEARUSDT": "026e143371a5f1af811a681296f5afbcfea695e9bfed2bab7e98587079705d7a",
+        "AVAXUSDT": "d6c69e5dd5d7e0c8c190b6801dcb375c9ee7a1132974c47a91aa66eb4fb272fb",
+        "LINKUSDT": "aa870eb23de36ca339ae369eb2d4c72762cb6e64983b888de24ca83c7c863f68"
+      },
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": false,
+      "oracle_net": [
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050200,
+      "scenario": "common",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 21,
+          "signature": "bde73643d105e1d1806387962a097d9dfded4fcb8f01379bb497d084e48900fa",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 19,
+            "estrés": 19,
+            "consistencia": 19,
+            "score": 19,
+            "actividad": 11,
+            "días": 11,
+            "concentración": 11
+          },
+          "funnel": {
+            "setup": 26569,
+            "trigger": 21559,
+            "side": 4889,
+            "context": 4646,
+            "confirm": 4581,
+            "model": 4534,
+            "costs": 4528,
+            "selected": 4555,
+            "secondary": 33,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "ad262668db50e68194168e1c2c3d7cb6ecdc779b2c867b8cc1058a35ce1dfc7e",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 16,
+            "estrés": 19,
+            "consistencia": 18,
+            "score": 19,
+            "concentración": 9,
+            "actividad": 8,
+            "días": 8
+          },
+          "funnel": {
+            "setup": 28318,
+            "trigger": 24370,
+            "side": 6980,
+            "context": 4612,
+            "confirm": 4538,
+            "model": 4453,
+            "costs": 4408,
+            "selected": 4473,
+            "secondary": 70,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "6d55ab808a3c65ffb08928e205d0e5dbf582395f9f56c548fa9d4e7abc3cd235",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 16,
+            "estrés": 18,
+            "consistencia": 19,
+            "score": 20,
+            "concentración": 12,
+            "actividad": 12,
+            "días": 11
+          },
+          "funnel": {
+            "setup": 29832,
+            "trigger": 24965,
+            "side": 6789,
+            "context": 6661,
+            "confirm": 5639,
+            "model": 5380,
+            "costs": 5169,
+            "selected": 5213,
+            "secondary": 44,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 6,
+        "fits": 57,
+        "predictions": 30420,
+        "misses": 57,
+        "simulations": 364
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": false,
+      "legacy_cash": 3,
+      "legacy_chosen": [
+        null,
+        null,
+        null
+      ],
+      "legacy_simulations": 290,
+      "inputs": {
+        "BTCUSDT": "ecade80510a48c4970d6c49060f7c2e47caeff2b1611639e9c021a427636a2a5",
+        "ETHUSDT": "514c013ecc4139d495f2353c2f4ade56f528e96b4a4670e2c832af0f9ae54db8",
+        "NEARUSDT": "c2ba89583b03e3752693ef76eeb37d5ef3fc6a6e4bbf384f41a6be6d64a9ec0a",
+        "AVAXUSDT": "fe03b05d4252017d5fc542550d3f4d8c9b7461192b719a8416e575b2247538f1",
+        "LINKUSDT": "9df0b62547f639a184abfb8161e2ae470272cd90af055dfd6618455233ba1920"
+      },
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": false,
+      "oracle_net": [
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050200,
+      "scenario": "tails",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 21,
+          "signature": "534e727238840302cf3094bd2b35540d2241bbd73ba01932d6819da9e1da73a2",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 17,
+            "estrés": 18,
+            "consistencia": 19,
+            "score": 19,
+            "actividad": 11,
+            "días": 11,
+            "concentración": 11
+          },
+          "funnel": {
+            "setup": 26470,
+            "trigger": 21586,
+            "side": 4895,
+            "context": 4640,
+            "confirm": 4590,
+            "model": 4542,
+            "costs": 4529,
+            "selected": 4541,
+            "secondary": 15,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "c9dc1c2d21ecea234f6d4bbc95587e190efd63b78bd4d05d7ccd022abe4f9fad",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 19,
+            "estrés": 19,
+            "consistencia": 19,
+            "score": 20,
+            "actividad": 11,
+            "concentración": 11,
+            "días": 9
+          },
+          "funnel": {
+            "setup": 29846,
+            "trigger": 25871,
+            "side": 8573,
+            "context": 6142,
+            "confirm": 6124,
+            "model": 5993,
+            "costs": 5949,
+            "selected": 5984,
+            "secondary": 36,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "dbd7e6aef0b1157530c460c7f41175fb815113fb2953d688a73574feea0b939a",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 15,
+            "estrés": 16,
+            "consistencia": 17,
+            "score": 17,
+            "actividad": 12,
+            "concentración": 13,
+            "días": 11
+          },
+          "funnel": {
+            "setup": 29112,
+            "trigger": 24285,
+            "side": 6040,
+            "context": 5894,
+            "confirm": 4859,
+            "model": 4558,
+            "costs": 4410,
+            "selected": 4436,
+            "secondary": 26,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 6,
+        "fits": 57,
+        "predictions": 30420,
+        "misses": 57,
+        "simulations": 366
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": false,
+      "legacy_cash": 3,
+      "legacy_chosen": [
+        null,
+        null,
+        null
+      ],
+      "legacy_simulations": 266,
+      "inputs": {
+        "BTCUSDT": "85839ffa77a5c71abc395e6678d3eec43b8dcc4a8e61d4c951257cbd960e069a",
+        "ETHUSDT": "fd1257cfee89988bee28fbd64fadbd1abb0a6e9500717206a1d54dec34089d6a",
+        "NEARUSDT": "8eb882299ec077b5857eebad7f9126669a5ee02816c87765a4916b87724d0b95",
+        "AVAXUSDT": "1d6715f78151d1e30646cee53e403b742f8d6379af9a42eb1df6cef4ec57314c",
+        "LINKUSDT": "8af13b6175edb11bcbde7ac7a57386de3ea0e8169475d8aed7b2dc106b7e6099"
+      },
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": false,
+      "oracle_net": [
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050200,
+      "scenario": "dependence",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 21,
+          "signature": "d2ca7c0c2ce4a69b0328ad2c10a3d7bfeaeb75c652870d86d91b017320573579",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "estrés": 19,
+            "score": 19,
+            "neto": 18,
+            "consistencia": 18,
+            "actividad": 11,
+            "días": 11,
+            "concentración": 11
+          },
+          "funnel": {
+            "setup": 26614,
+            "trigger": 21552,
+            "side": 4853,
+            "context": 4629,
+            "confirm": 4564,
+            "model": 4534,
+            "costs": 4528,
+            "selected": 4551,
+            "secondary": 27,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "5c46d630106374cccbfdddd74126202c9949e9c29380d5f84da962ed7b0ff024",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 19,
+            "estrés": 19,
+            "consistencia": 18,
+            "score": 19,
+            "concentración": 11,
+            "actividad": 9,
+            "días": 7
+          },
+          "funnel": {
+            "setup": 29125,
+            "trigger": 25111,
+            "side": 7754,
+            "context": 5341,
+            "confirm": 5268,
+            "model": 5236,
+            "costs": 5176,
+            "selected": 5241,
+            "secondary": 68,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "35c1b86bb34264ed49ccfac7269489fbd2c68f217cd950335de6d913abf8273b",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 17,
+            "estrés": 18,
+            "consistencia": 19,
+            "score": 19,
+            "concentración": 12,
+            "actividad": 10,
+            "días": 9
+          },
+          "funnel": {
+            "setup": 28253,
+            "trigger": 23458,
+            "side": 5255,
+            "context": 5105,
+            "confirm": 4086,
+            "model": 3895,
+            "costs": 3681,
+            "selected": 3735,
+            "secondary": 54,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 6,
+        "fits": 57,
+        "predictions": 30420,
+        "misses": 57,
+        "simulations": 362
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": false,
+      "legacy_cash": 3,
+      "legacy_chosen": [
+        null,
+        null,
+        null
+      ],
+      "legacy_simulations": 290,
+      "inputs": {
+        "BTCUSDT": "6fceeee5606e943c6014b094264182fd5964c2b215d00cf4fd16377fa2166698",
+        "ETHUSDT": "567f7b466b20f261f954f0d6f653b2a37e7dbb2dc16d399818892c87847c440f",
+        "NEARUSDT": "73aae95174f520d973d9a633d4b19e346adc124b4786425f2d13627660cfbd0b",
+        "AVAXUSDT": "a446849b6416b01223ba98c122e2ddf8c714a921e8c937d3c0b6483112b90247",
+        "LINKUSDT": "7ecbc814c5ef4c9da0492ed0830d8e197e59b3fb702466a1e7ee02f01fa4d6a0"
+      },
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": false,
+      "oracle_net": [
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050200,
+      "scenario": "friction",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 21,
+          "signature": "e3f6f53c47f6b5ded80d340cadcae42d5188129aa679cd384cd2841dae34ea70",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 17,
+            "estrés": 17,
+            "consistencia": 17,
+            "score": 18,
+            "actividad": 11,
+            "días": 10,
+            "concentración": 11
+          },
+          "funnel": {
+            "setup": 27411,
+            "trigger": 22353,
+            "side": 5676,
+            "context": 5438,
+            "confirm": 5369,
+            "model": 5333,
+            "costs": 5319,
+            "selected": 5348,
+            "secondary": 31,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "994ebbc9664732ad03e9baa665c2b0992c10a5d383b14b89ee98edcaee60bb13",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 18,
+            "estrés": 18,
+            "consistencia": 17,
+            "score": 19,
+            "concentración": 11,
+            "actividad": 10,
+            "días": 9
+          },
+          "funnel": {
+            "setup": 28368,
+            "trigger": 24357,
+            "side": 7061,
+            "context": 4584,
+            "confirm": 4541,
+            "model": 4459,
+            "costs": 4391,
+            "selected": 4429,
+            "secondary": 40,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "43992d2aa7b7387b8dbcbcc324e05f9bce4959f3d3130849ce934cfb65ab23be",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 17,
+            "estrés": 19,
+            "consistencia": 18,
+            "score": 19,
+            "concentración": 13,
+            "actividad": 11,
+            "días": 10
+          },
+          "funnel": {
+            "setup": 29149,
+            "trigger": 24303,
+            "side": 6065,
+            "context": 5901,
+            "confirm": 4866,
+            "model": 4626,
+            "costs": 4506,
+            "selected": 4546,
+            "secondary": 40,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 6,
+        "fits": 57,
+        "predictions": 30420,
+        "misses": 57,
+        "simulations": 364
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": false,
+      "legacy_cash": 3,
+      "legacy_chosen": [
+        null,
+        null,
+        null
+      ],
+      "legacy_simulations": 306,
+      "inputs": {
+        "BTCUSDT": "2b440dec8680567f76db033a240b4cc24fa1cdea92b420cc7e5dadff0e26e02a",
+        "ETHUSDT": "166e46d0375062e058b0486ef2cde8f83565439631ce1817c6923c0609c7e1ea",
+        "NEARUSDT": "86dd306a4ffccd78ab02cd2f4eb69e5774a8cd23079626ed5463ae6c9af80473",
+        "AVAXUSDT": "6d55db6375a9d5bc62adecd9ea2e6f4c4d3c77d83cdd91eca2d693edd9eb2cc4",
+        "LINKUSDT": "6df662398c2c6baca5ed75d5b5337d60277703d2900955fe77f27ab0ddf83339"
+      },
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": false,
+      "oracle_net": [
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050200,
+      "scenario": "positive",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 21,
+          "signature": "c3e2c480952f40b2a8726790a4c24a777781fff371e25f6847cc6fa0716f79c7",
+          "target": null,
+          "proposed": 20,
+          "eligible": 3,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 11,
+            "score": 17,
+            "consistencia": 9,
+            "actividad": 8,
+            "días": 8,
+            "concentración": 8,
+            "neto": 8
+          },
+          "funnel": {
+            "setup": 26537,
+            "trigger": 20839,
+            "side": 6040,
+            "context": 5817,
+            "confirm": 5754,
+            "model": 5750,
+            "costs": 5744,
+            "selected": 5796,
+            "secondary": 52,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "23d14233f5d2221b29219bcb4752c63e3403941ff16e3b668362be32ca45e23b",
+          "target": null,
+          "proposed": 20,
+          "eligible": 1,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 13,
+            "score": 19,
+            "actividad": 10,
+            "días": 9,
+            "concentración": 11,
+            "neto": 10,
+            "consistencia": 10
+          },
+          "funnel": {
+            "setup": 28335,
+            "trigger": 23981,
+            "side": 8383,
+            "context": 5736,
+            "confirm": 5730,
+            "model": 5682,
+            "costs": 5593,
+            "selected": 5650,
+            "secondary": 64,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "c9827bc7d6387bb7bb6ad08c385a438a66ed41e504627dce0838d23aec485191",
+          "target": null,
+          "proposed": 20,
+          "eligible": 3,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "riesgo": 1,
+            "estrés": 16,
+            "score": 17,
+            "neto": 13,
+            "consistencia": 14,
+            "actividad": 9,
+            "días": 9,
+            "concentración": 10
+          },
+          "funnel": {
+            "setup": 30098,
+            "trigger": 24946,
+            "side": 6860,
+            "context": 6680,
+            "confirm": 5660,
+            "model": 5558,
+            "costs": 5498,
+            "selected": 5588,
+            "secondary": 90,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 6,
+        "fits": 63,
+        "predictions": 35100,
+        "misses": 63,
+        "simulations": 380
+      },
+      "candidate": false,
+      "economic": true,
+      "mean": 0.015395129475262488,
+      "adverse": 0.007904655945152798,
+      "cash": 0,
+      "failed": [
+        [
+          "días"
+        ],
+        [],
+        [
+          "actividad",
+          "días"
+        ]
+      ],
+      "legacy": true,
+      "legacy_cash": 0,
+      "legacy_chosen": [
+        25129,
+        4450,
+        10049
+      ],
+      "legacy_simulations": 368,
+      "inputs": {
+        "BTCUSDT": "4b13a9e50151c02cd452884e15163deaf7b401c97497f27d9a4c78e14bae52f3",
+        "ETHUSDT": "e25c0537b1ce20a2345b91c72eceaea43e4ee28751c2e69732eed7d0e83bc772",
+        "NEARUSDT": "e7225c52c8753cb3d2eb83107164e35620d8dc0b26bcf31b7f01003aed7b415e",
+        "AVAXUSDT": "7a0748d5d750e9e8f4ba6d823d8fe20aa018c09c43b94fbdafb7c6b518a5b4a2",
+        "LINKUSDT": "fd4a75f897694518a67e2b79cdbb0d68fd6d75340c8a20ee6c26f6f8d224e338"
+      },
+      "chosen": [
+        {
+          "family": "expansion",
+          "setup": "expansion",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "bos",
+          "confirm": [],
+          "complexity": 31,
+          "asset": "AVAX",
+          "side": "long",
+          "meta": "pair",
+          "context": "active",
+          "model": "boost",
+          "profile": "cross10",
+          "threshold": 0,
+          "exit": "time"
+        },
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "now",
+          "confirm": [],
+          "complexity": 4,
+          "asset": "BTC",
+          "side": "both",
+          "meta": "pair",
+          "context": "any",
+          "model": "rule",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "time"
+        },
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "cross",
+          "confirm": [
+            "discount",
+            "rsi"
+          ],
+          "complexity": 8,
+          "asset": "all",
+          "side": "both",
+          "meta": "pair",
+          "context": "market",
+          "model": "ridge",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "time"
+        }
+      ],
+      "favorable": 1,
+      "oracle": true,
+      "oracle_net": [
+        {
+          "base": 0.07194180685526326,
+          "adverse": 0.05739414709441433
+        },
+        {
+          "base": 0.10464082049241209,
+          "adverse": 0.08963813513257614
+        },
+        {
+          "base": 0.10275011369048115,
+          "adverse": 0.08777038924128598
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050200,
+      "scenario": "negative",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 21,
+          "signature": "5c9ca2dc1db5290309a874eea5b4e42791b5140b2ba80f962b99b5c01b0b5aaf",
+          "target": null,
+          "proposed": 20,
+          "eligible": 2,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 17,
+            "score": 18,
+            "neto": 11,
+            "consistencia": 13,
+            "actividad": 10,
+            "días": 10,
+            "concentración": 10
+          },
+          "funnel": {
+            "setup": 28387,
+            "trigger": 23098,
+            "side": 6347,
+            "context": 6173,
+            "confirm": 6113,
+            "model": 6113,
+            "costs": 6113,
+            "selected": 6141,
+            "secondary": 35,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "7716cd67954168b84615ab64a8a960effad670dd0c5285fe83ba3245ea81fec9",
+          "target": null,
+          "proposed": 20,
+          "eligible": 4,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 12,
+            "score": 15,
+            "actividad": 8,
+            "días": 7,
+            "concentración": 8,
+            "neto": 7,
+            "consistencia": 7
+          },
+          "funnel": {
+            "setup": 30180,
+            "trigger": 25822,
+            "side": 8449,
+            "context": 6167,
+            "confirm": 6072,
+            "model": 6059,
+            "costs": 6050,
+            "selected": 6167,
+            "secondary": 128,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "28e8a9faca919ce4dbadaa0369bdae1786135046f72e4ed176f9e3df70a83b22",
+          "target": null,
+          "proposed": 20,
+          "eligible": 4,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 13,
+            "score": 15,
+            "actividad": 10,
+            "concentración": 11,
+            "neto": 10,
+            "consistencia": 10,
+            "días": 8
+          },
+          "funnel": {
+            "setup": 28231,
+            "trigger": 22629,
+            "side": 6268,
+            "context": 6195,
+            "confirm": 5212,
+            "model": 5054,
+            "costs": 5007,
+            "selected": 5065,
+            "secondary": 58,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 6,
+        "fits": 59,
+        "predictions": 31980,
+        "misses": 59,
+        "simulations": 380
+      },
+      "candidate": false,
+      "economic": true,
+      "mean": 0.02308909941438564,
+      "adverse": 0.020214538532481837,
+      "cash": 0,
+      "failed": [
+        [
+          "actividad",
+          "días"
+        ],
+        [
+          "actividad",
+          "días"
+        ],
+        []
+      ],
+      "legacy": true,
+      "legacy_cash": 0,
+      "legacy_chosen": [
+        25129,
+        14301,
+        9003
+      ],
+      "legacy_simulations": 366,
+      "inputs": {
+        "BTCUSDT": "7e921d322d0831a8853dfc2e76f2856cc1d6caa9affcbcb028f98576ca007a71",
+        "ETHUSDT": "63d6319a9bcfd68c943e90e49c6207151aa2a6e557f0109e184d812a19505df5",
+        "NEARUSDT": "4632004421837d9446a2d4436cd30a0faee9706c63cfeb254077f491155caa06",
+        "AVAXUSDT": "6c065e427accdc91d6797d6c78a98bd5b4e13ed4599048050c3199b39bff859e",
+        "LINKUSDT": "63f311147acc3f6ffc19972137df21360559eaa331f0451df85bf6281870e0bc"
+      },
+      "chosen": [
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 8,
+          "trigger": "cross",
+          "confirm": [
+            "rsi"
+          ],
+          "complexity": 29,
+          "asset": "all",
+          "side": "both",
+          "meta": "single",
+          "context": "trend",
+          "model": "boost",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "atr"
+        },
+        {
+          "family": "block",
+          "setup": "block",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "retest",
+          "confirm": [
+            "rsi",
+            "slope",
+            "volume"
+          ],
+          "complexity": 10,
+          "asset": "ETH",
+          "side": "short",
+          "meta": "pair",
+          "context": "volatile",
+          "model": "rule",
+          "profile": "cross5",
+          "threshold": 0,
+          "exit": "time"
+        },
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "cross",
+          "confirm": [
+            "discount",
+            "rsi"
+          ],
+          "complexity": 8,
+          "asset": "all",
+          "side": "both",
+          "meta": "pair",
+          "context": "market",
+          "model": "ridge",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "time"
+        }
+      ],
+      "favorable": 1,
+      "oracle": true,
+      "oracle_net": [
+        {
+          "base": 0.12354955845460483,
+          "adverse": 0.10847759443969153
+        },
+        {
+          "base": 0.10561630000037095,
+          "adverse": 0.09088261259738215
+        },
+        {
+          "base": 0.10430307859563602,
+          "adverse": 0.08952710579933484
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050200,
+      "scenario": "partial",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 21,
+          "signature": "d6c06af2bc96a53f834fd7e3bde22fa5d286dbc65ddca8447d11956fceb9105c",
+          "target": "BTC",
+          "proposed": 4,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 3,
+            "score": 3,
+            "actividad": 1,
+            "días": 1,
+            "concentración": 2,
+            "neto": 2,
+            "consistencia": 2
+          },
+          "funnel": {
+            "setup": 5443,
+            "trigger": 5301,
+            "side": 1053,
+            "context": 1053,
+            "confirm": 1052,
+            "model": 984,
+            "costs": 979,
+            "selected": 986,
+            "secondary": 19,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "6153f91c2c93daf4e29133f8deba8d7ecb440f725fed4716d0123cdb57e5be2f",
+          "target": "BTC",
+          "proposed": 4,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 4,
+            "score": 4,
+            "actividad": 2,
+            "días": 2,
+            "concentración": 2,
+            "neto": 3,
+            "consistencia": 3
+          },
+          "funnel": {
+            "setup": 5432,
+            "trigger": 4731,
+            "side": 936,
+            "context": 936,
+            "confirm": 936,
+            "model": 936,
+            "costs": 936,
+            "selected": 936,
+            "secondary": 0,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "3a0813ce75c66d04462ce247e0180b789d648eb6d37480553c8a54a0a37779e9",
+          "target": "BTC",
+          "proposed": 4,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "score": 4,
+            "actividad": 3,
+            "días": 3,
+            "concentración": 3,
+            "neto": 3,
+            "estrés": 3,
+            "consistencia": 3
+          },
+          "funnel": {
+            "setup": 5447,
+            "trigger": 4737,
+            "side": 936,
+            "context": 936,
+            "confirm": 468,
+            "model": 468,
+            "costs": 468,
+            "selected": 468,
+            "secondary": 0,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 6,
+        "fits": 57,
+        "predictions": 30420,
+        "misses": 57,
+        "simulations": 364
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": false,
+      "legacy_cash": 1,
+      "legacy_chosen": [
+        null,
+        6388,
+        6913
+      ],
+      "legacy_simulations": 324,
+      "inputs": {
+        "BTCUSDT": "fec73e098bb643cadae05248f2b161003502206dffd45106298c60e9325ae05c",
+        "ETHUSDT": "48ddde506a5bda8b8c55df279cd33c8f1c8a004861a152dc9b564718f7b38b26",
+        "NEARUSDT": "ee68e42013528f3d773584c8dfd1b8b42588d2a2b058ae493aa0f843191c0dac",
+        "AVAXUSDT": "7ed81321b0a293cb8f574342c546ac33ae76be4556291f3a70d9af107bb0bdb9",
+        "LINKUSDT": "274c363026347b3a8e9c93ed8fac3dd2fa5cd3aca4037ac995a09e1efe9c9e4f"
+      },
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": true,
+      "oracle_net": [
+        {
+          "base": 0.034893451341255856,
+          "adverse": 0.03070684410441136
+        },
+        {
+          "base": 0.04080577779256052,
+          "adverse": 0.036498466689232324
+        },
+        {
+          "base": 0.033256155314184625,
+          "adverse": 0.029142395676423818
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050200,
+      "scenario": "break",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 21,
+          "signature": "9210d870db128a3dc33d972283690414705aaf18da97c302941ae77edc8e8616",
+          "target": null,
+          "proposed": 20,
+          "eligible": 2,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 16,
+            "score": 18,
+            "neto": 9,
+            "consistencia": 11,
+            "actividad": 8,
+            "días": 8,
+            "concentración": 8
+          },
+          "funnel": {
+            "setup": 26519,
+            "trigger": 20786,
+            "side": 6052,
+            "context": 5837,
+            "confirm": 5760,
+            "model": 5732,
+            "costs": 5732,
+            "selected": 5810,
+            "secondary": 78,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "cc27de29d283d69279e9b871766109baab578e2b6eb6884219aa59210ee7d609",
+          "target": null,
+          "proposed": 20,
+          "eligible": 1,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 18,
+            "score": 19,
+            "neto": 10,
+            "consistencia": 13,
+            "actividad": 9,
+            "días": 9,
+            "concentración": 10
+          },
+          "funnel": {
+            "setup": 30098,
+            "trigger": 25840,
+            "side": 8781,
+            "context": 6165,
+            "confirm": 6161,
+            "model": 6090,
+            "costs": 6028,
+            "selected": 6088,
+            "secondary": 68,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "6203a158327454872df8328137b5ab8d9fc7b4da19e689f699dfdbc8094a96e1",
+          "target": null,
+          "proposed": 20,
+          "eligible": 2,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 14,
+            "estrés": 18,
+            "consistencia": 15,
+            "score": 18,
+            "actividad": 9,
+            "días": 9,
+            "concentración": 9
+          },
+          "funnel": {
+            "setup": 30012,
+            "trigger": 25034,
+            "side": 6858,
+            "context": 6683,
+            "confirm": 5648,
+            "model": 5454,
+            "costs": 5413,
+            "selected": 5491,
+            "secondary": 78,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 6,
+        "fits": 59,
+        "predictions": 31980,
+        "misses": 59,
+        "simulations": 380
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": -0.004442244981519164,
+      "adverse": -0.009276249028730504,
+      "cash": 0,
+      "failed": [
+        [
+          "actividad",
+          "días"
+        ],
+        [
+          "neto"
+        ],
+        [
+          "actividad",
+          "días",
+          "concentración",
+          "neto"
+        ]
+      ],
+      "legacy": false,
+      "legacy_cash": 0,
+      "legacy_chosen": [
+        38521,
+        4450,
+        10049
+      ],
+      "legacy_simulations": 368,
+      "inputs": {
+        "BTCUSDT": "114da25a525c93238e19edb3fdc7ba49f94c52aed3e7c5405761d0a789aea232",
+        "ETHUSDT": "04fd52e4bf37a9583704db7d252ec31f15921828094552e9b8c5a3f85369db38",
+        "NEARUSDT": "8b1246993a3fee3a90fed1236f15ae30792cfee7a1e897df57b1c246f2ed3b99",
+        "AVAXUSDT": "824527a635e018242b07ea715039291c9219ba36142739bf226e2f92eae58fc4",
+        "LINKUSDT": "e526a6917b7b9efeb725b5f6d4997f350708191034012bf2ea087915282130ef"
+      },
+      "chosen": [
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 8,
+          "trigger": "cross",
+          "confirm": [
+            "rsi"
+          ],
+          "complexity": 29,
+          "asset": "all",
+          "side": "both",
+          "meta": "single",
+          "context": "trend",
+          "model": "boost",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "atr"
+        },
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "roc",
+          "confirm": [],
+          "complexity": 3,
+          "asset": "BTC",
+          "side": "both",
+          "meta": "single",
+          "context": "any",
+          "model": "rule",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "time"
+        },
+        {
+          "family": "expansion",
+          "setup": "expansion",
+          "step": 60,
+          "horizon": 8,
+          "trigger": "now",
+          "confirm": [
+            "discount",
+            "slope"
+          ],
+          "complexity": 9,
+          "asset": "AVAX",
+          "side": "long",
+          "meta": "pair",
+          "context": "active",
+          "model": "rule",
+          "profile": "cross10",
+          "threshold": 10,
+          "exit": "atr"
+        }
+      ],
+      "favorable": 0,
+      "oracle": false,
+      "oracle_net": [
+        {
+          "base": 0.11076299051962003,
+          "adverse": 0.09568039395241176
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050200,
+      "scenario": "both",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 21,
+          "signature": "ad1cb8a296ee808f2860018541e61d0a91677e4cc1aefb3da14a1427cc0601e9",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 19,
+            "score": 20,
+            "neto": 13,
+            "consistencia": 15,
+            "actividad": 11,
+            "concentración": 11,
+            "días": 7
+          },
+          "funnel": {
+            "setup": 28142,
+            "trigger": 23018,
+            "side": 6434,
+            "context": 6221,
+            "confirm": 6148,
+            "model": 6121,
+            "costs": 6113,
+            "selected": 6146,
+            "secondary": 33,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "13e55c6326cd84dceaeea0817948669ae31cbb62c637ef0c9652d0a90f30db2d",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "neto": 16,
+            "estrés": 18,
+            "consistencia": 14,
+            "score": 20,
+            "actividad": 10,
+            "días": 9,
+            "concentración": 10
+          },
+          "funnel": {
+            "setup": 29885,
+            "trigger": 25838,
+            "side": 8675,
+            "context": 6161,
+            "confirm": 6123,
+            "model": 6074,
+            "costs": 6003,
+            "selected": 6022,
+            "secondary": 24,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "4e3c13f065cb830e13133db0479a4d96761b1dea110e6b5df9181be61e452548",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "neto": 14,
+            "estrés": 17,
+            "score": 19,
+            "consistencia": 14,
+            "actividad": 12,
+            "días": 12,
+            "concentración": 12
+          },
+          "funnel": {
+            "setup": 29920,
+            "trigger": 25007,
+            "side": 6806,
+            "context": 6647,
+            "confirm": 5648,
+            "model": 5480,
+            "costs": 5379,
+            "selected": 5395,
+            "secondary": 16,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 6,
+        "fits": 58,
+        "predictions": 31200,
+        "misses": 58,
+        "simulations": 376
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": null,
+      "legacy_cash": null,
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": true,
+      "oracle_net": [
+        {
+          "base": 0.09718590032256495,
+          "adverse": 0.08233808348967205
+        },
+        {
+          "base": 0.11149610379980072,
+          "adverse": 0.09644073727059312
+        },
+        {
+          "base": 0.11221408317084289,
+          "adverse": 0.09720755922525175
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050200,
+      "scenario": "rare",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 21,
+          "signature": "54bb429b030fefd5803bda488b3fdccfba01613056e03b024df999187900479e",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 16,
+            "estrés": 17,
+            "consistencia": 16,
+            "score": 19,
+            "actividad": 8,
+            "concentración": 11,
+            "días": 7
+          },
+          "funnel": {
+            "setup": 27409,
+            "trigger": 22375,
+            "side": 5731,
+            "context": 5486,
+            "confirm": 5397,
+            "model": 5383,
+            "costs": 5351,
+            "selected": 5427,
+            "secondary": 81,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "13cf5bf302af0cacce8580566694d1bda2add54450a0a64555460647971ac891",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 17,
+            "estrés": 19,
+            "consistencia": 16,
+            "score": 19,
+            "actividad": 9,
+            "días": 9,
+            "concentración": 10
+          },
+          "funnel": {
+            "setup": 28377,
+            "trigger": 24334,
+            "side": 7023,
+            "context": 4554,
+            "confirm": 4507,
+            "model": 4450,
+            "costs": 4383,
+            "selected": 4424,
+            "secondary": 46,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "42e02b4def7acc5a6afed85f3ce1df5acc59e5decda057fd585e9bd91faef9ba",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 13,
+            "estrés": 16,
+            "consistencia": 16,
+            "score": 18,
+            "concentración": 12,
+            "actividad": 10,
+            "días": 10
+          },
+          "funnel": {
+            "setup": 29174,
+            "trigger": 24243,
+            "side": 6046,
+            "context": 5911,
+            "confirm": 4865,
+            "model": 4622,
+            "costs": 4495,
+            "selected": 4543,
+            "secondary": 48,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 6,
+        "fits": 57,
+        "predictions": 30420,
+        "misses": 57,
+        "simulations": 364
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": null,
+      "legacy_cash": null,
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": true,
+      "oracle_net": [
+        {
+          "base": 0.052653456931443486,
+          "adverse": 0.04823238574410941
+        },
+        {
+          "base": 0.0317521836233216,
+          "adverse": 0.02742126919169577
+        },
+        {
+          "base": 0.031662277248952576,
+          "adverse": 0.027332471022956904
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050200,
+      "scenario": "interaction",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 21,
+          "signature": "349d3787380023f1245dc2143e9134bce64ed398aa61ab31e14816e0bd1dbe6a",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 12,
+            "score": 16,
+            "actividad": 11,
+            "días": 9,
+            "concentración": 11,
+            "neto": 6,
+            "consistencia": 9
+          },
+          "funnel": {
+            "setup": 28257,
+            "trigger": 23036,
+            "side": 6446,
+            "context": 6246,
+            "confirm": 6167,
+            "model": 6129,
+            "costs": 6107,
+            "selected": 6144,
+            "secondary": 39,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "d98959b1211b28eea1ac8f869ec1621ba47dd204ebfd8570e02468f26c773579",
+          "target": null,
+          "proposed": 20,
+          "eligible": 1,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 16,
+            "score": 18,
+            "consistencia": 10,
+            "actividad": 10,
+            "días": 9,
+            "concentración": 10,
+            "neto": 7
+          },
+          "funnel": {
+            "setup": 29979,
+            "trigger": 25852,
+            "side": 8597,
+            "context": 6184,
+            "confirm": 6135,
+            "model": 6079,
+            "costs": 6007,
+            "selected": 6044,
+            "secondary": 40,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "b297a2b83fdb9657f4c4286cd5d633d4a898fc19c1462e953cc29300549030ee",
+          "target": null,
+          "proposed": 20,
+          "eligible": 1,
+          "selected": true,
+          "pruned": 1,
+          "rejected": {
+            "score": 18,
+            "estrés": 13,
+            "consistencia": 9,
+            "actividad": 12,
+            "concentración": 12,
+            "días": 10,
+            "neto": 8,
+            "riesgo": 1
+          },
+          "funnel": {
+            "setup": 27013,
+            "trigger": 21902,
+            "side": 7434,
+            "context": 7348,
+            "confirm": 6746,
+            "model": 6574,
+            "costs": 6494,
+            "selected": 6524,
+            "secondary": 30,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 9,
+        "fits": 58,
+        "predictions": 31200,
+        "misses": 58,
+        "simulations": 376
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0043898705622480005,
+      "adverse": -0.0007911707354841362,
+      "cash": 1,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [],
+        [
+          "neto"
+        ]
+      ],
+      "legacy": null,
+      "legacy_cash": null,
+      "chosen": [
+        null,
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "now",
+          "confirm": [],
+          "complexity": 41,
+          "asset": "all",
+          "side": "both",
+          "meta": "pair",
+          "context": "active",
+          "model": "hist",
+          "profile": "flat1",
+          "threshold": 10,
+          "exit": "tight"
+        },
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "now",
+          "confirm": [],
+          "complexity": 2,
+          "asset": "ETH",
+          "side": "both",
+          "meta": "single",
+          "context": "any",
+          "model": "rule",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "time"
+        }
+      ],
+      "favorable": 1,
+      "oracle": true,
+      "oracle_net": [
+        {
+          "base": 0.11026430159459186,
+          "adverse": 0.0953214063988311
+        },
+        {
+          "base": 0.09626432721261642,
+          "adverse": 0.08145916956879509
+        },
+        {
+          "base": 0.1175163487785946,
+          "adverse": 0.10241461620221019
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050200,
+      "scenario": "redundant",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 21,
+          "signature": "8da8590d012e33fa186326d942b75ff44f79d50dea60e978bb6bc2606cfd7056",
+          "target": null,
+          "proposed": 20,
+          "eligible": 3,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 10,
+            "score": 16,
+            "consistencia": 8,
+            "actividad": 8,
+            "días": 8,
+            "concentración": 8,
+            "neto": 7
+          },
+          "funnel": {
+            "setup": 26537,
+            "trigger": 20838,
+            "side": 6043,
+            "context": 5820,
+            "confirm": 5757,
+            "model": 5751,
+            "costs": 5739,
+            "selected": 5791,
+            "secondary": 52,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "979baf5fd9668f43d57b71f8006766ec2b0a2e02d0e670bf86ea6b1903255343",
+          "target": null,
+          "proposed": 20,
+          "eligible": 1,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 13,
+            "score": 19,
+            "actividad": 10,
+            "días": 9,
+            "concentración": 11,
+            "neto": 10,
+            "consistencia": 10
+          },
+          "funnel": {
+            "setup": 28335,
+            "trigger": 23982,
+            "side": 8384,
+            "context": 5792,
+            "confirm": 5786,
+            "model": 5707,
+            "costs": 5615,
+            "selected": 5669,
+            "secondary": 64,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "e40b86c6d3311df82cf356ea5c6581a1d473e581980faefd62a53f2b846401c8",
+          "target": null,
+          "proposed": 20,
+          "eligible": 3,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "riesgo": 1,
+            "estrés": 16,
+            "score": 17,
+            "neto": 13,
+            "consistencia": 14,
+            "actividad": 9,
+            "días": 9,
+            "concentración": 10
+          },
+          "funnel": {
+            "setup": 30098,
+            "trigger": 24956,
+            "side": 6860,
+            "context": 6680,
+            "confirm": 5660,
+            "model": 5555,
+            "costs": 5498,
+            "selected": 5588,
+            "secondary": 90,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 6,
+        "fits": 63,
+        "predictions": 35100,
+        "misses": 63,
+        "simulations": 380
+      },
+      "candidate": false,
+      "economic": true,
+      "mean": 0.015395129475262488,
+      "adverse": 0.007904655945152798,
+      "cash": 0,
+      "failed": [
+        [
+          "días"
+        ],
+        [],
+        [
+          "actividad",
+          "días"
+        ]
+      ],
+      "legacy": null,
+      "legacy_cash": null,
+      "chosen": [
+        {
+          "family": "expansion",
+          "setup": "expansion",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "bos",
+          "confirm": [],
+          "complexity": 31,
+          "asset": "AVAX",
+          "side": "long",
+          "meta": "pair",
+          "context": "active",
+          "model": "boost",
+          "profile": "cross10",
+          "threshold": 0,
+          "exit": "time"
+        },
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "now",
+          "confirm": [],
+          "complexity": 4,
+          "asset": "BTC",
+          "side": "both",
+          "meta": "pair",
+          "context": "any",
+          "model": "rule",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "time"
+        },
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "cross",
+          "confirm": [
+            "discount",
+            "rsi"
+          ],
+          "complexity": 8,
+          "asset": "all",
+          "side": "both",
+          "meta": "pair",
+          "context": "market",
+          "model": "ridge",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "time"
+        }
+      ],
+      "favorable": 1,
+      "oracle": true,
+      "oracle_net": [
+        {
+          "base": 0.07194180685526326,
+          "adverse": 0.05739414709441433
+        },
+        {
+          "base": 0.10464082049241209,
+          "adverse": 0.08963813513257614
+        },
+        {
+          "base": 0.10275011369048115,
+          "adverse": 0.08777038924128598
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050200,
+      "scenario": "decay",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 21,
+          "signature": "76bcc415d2eab857a858a16aa9ad06615bdf14a6ed2c6741b026b92f66863d03",
+          "target": null,
+          "proposed": 20,
+          "eligible": 4,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 15,
+            "score": 16,
+            "neto": 8,
+            "consistencia": 8,
+            "actividad": 7,
+            "días": 7,
+            "concentración": 7
+          },
+          "funnel": {
+            "setup": 28304,
+            "trigger": 23154,
+            "side": 6515,
+            "context": 6290,
+            "confirm": 6222,
+            "model": 6222,
+            "costs": 6222,
+            "selected": 6304,
+            "secondary": 87,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "942acda53d3fae8c39f562eba68dd35b8f1a482289e403e34ef6998e6a270e20",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 17,
+            "estrés": 20,
+            "consistencia": 16,
+            "score": 20,
+            "actividad": 9,
+            "días": 9,
+            "concentración": 10
+          },
+          "funnel": {
+            "setup": 29984,
+            "trigger": 25873,
+            "side": 8682,
+            "context": 6168,
+            "confirm": 6135,
+            "model": 6096,
+            "costs": 6019,
+            "selected": 6082,
+            "secondary": 74,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "f719faf7f2dba39d2eb5789b77416fa1ded1288fdc67aaecb540876350478c39",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 15,
+            "estrés": 15,
+            "consistencia": 17,
+            "score": 19,
+            "concentración": 11,
+            "actividad": 10,
+            "días": 9
+          },
+          "funnel": {
+            "setup": 29136,
+            "trigger": 24289,
+            "side": 6036,
+            "context": 5867,
+            "confirm": 4863,
+            "model": 4660,
+            "costs": 4583,
+            "selected": 4641,
+            "secondary": 58,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 6,
+        "fits": 59,
+        "predictions": 31980,
+        "misses": 59,
+        "simulations": 376
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0013553489992720903,
+      "adverse": 0.0006048703795381255,
+      "cash": 2,
+      "failed": [
+        [
+          "actividad",
+          "días",
+          "concentración"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": null,
+      "legacy_cash": null,
+      "chosen": [
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 8,
+          "trigger": "cross",
+          "confirm": [
+            "rsi"
+          ],
+          "complexity": 29,
+          "asset": "all",
+          "side": "both",
+          "meta": "single",
+          "context": "trend",
+          "model": "boost",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "atr"
+        },
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": false,
+      "oracle_net": [
+        {
+          "base": 0.024998078373068753,
+          "adverse": 0.011097606924975719
+        },
+        {
+          "base": 0.003481767001876928,
+          "adverse": -0.009081821864750914
+        },
+        {
+          "base": 0.003700562199732204,
+          "adverse": 0.0005389400297908589
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050200,
+      "scenario": "small",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 21,
+          "signature": "179db40da0c524c535ed6e648d369fe95225c4c66026cbf58164b8eb6563fbf9",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 17,
+            "estrés": 17,
+            "consistencia": 17,
+            "score": 19,
+            "actividad": 11,
+            "días": 11,
+            "concentración": 11
+          },
+          "funnel": {
+            "setup": 27360,
+            "trigger": 22345,
+            "side": 5704,
+            "context": 5455,
+            "confirm": 5355,
+            "model": 5322,
+            "costs": 5308,
+            "selected": 5336,
+            "secondary": 31,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "8065d02fec51edf99190fbc3b74449c0c9df39f60d422784643c488556b202c1",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 18,
+            "estrés": 18,
+            "consistencia": 18,
+            "score": 19,
+            "concentración": 11,
+            "actividad": 9,
+            "días": 7
+          },
+          "funnel": {
+            "setup": 28288,
+            "trigger": 24382,
+            "side": 7096,
+            "context": 4619,
+            "confirm": 4558,
+            "model": 4485,
+            "costs": 4402,
+            "selected": 4462,
+            "secondary": 62,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "44cd8a077626a560ea8ba4bbe6ff5282131a776e6537fbef964cf8f6a6d7cecb",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 18,
+            "estrés": 19,
+            "consistencia": 17,
+            "score": 19,
+            "concentración": 13,
+            "actividad": 11,
+            "días": 10
+          },
+          "funnel": {
+            "setup": 28253,
+            "trigger": 23440,
+            "side": 5273,
+            "context": 5125,
+            "confirm": 4076,
+            "model": 3877,
+            "costs": 3633,
+            "selected": 3677,
+            "secondary": 44,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 6,
+        "fits": 57,
+        "predictions": 30420,
+        "misses": 57,
+        "simulations": 362
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": null,
+      "legacy_cash": null,
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": false,
+      "oracle_net": [
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050200,
+      "scenario": "stress",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 21,
+          "signature": "e224db45e8bc2f63a6f8f237915adf1591fb9e6e446bc5c5f965790f65301b55",
+          "target": null,
+          "proposed": 20,
+          "eligible": 3,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 15,
+            "score": 17,
+            "consistencia": 9,
+            "neto": 8,
+            "actividad": 7,
+            "días": 7,
+            "concentración": 7
+          },
+          "funnel": {
+            "setup": 28353,
+            "trigger": 23093,
+            "side": 6515,
+            "context": 6295,
+            "confirm": 6224,
+            "model": 6224,
+            "costs": 6224,
+            "selected": 6301,
+            "secondary": 84,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "977e4fe068388e6868eb76382d58e482b9cdb013a781942d91811b6f3ad88122",
+          "target": null,
+          "proposed": 20,
+          "eligible": 1,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 15,
+            "score": 19,
+            "consistencia": 10,
+            "actividad": 10,
+            "días": 9,
+            "concentración": 10,
+            "neto": 9
+          },
+          "funnel": {
+            "setup": 30107,
+            "trigger": 25825,
+            "side": 10151,
+            "context": 5970,
+            "confirm": 5967,
+            "model": 5868,
+            "costs": 5734,
+            "selected": 5801,
+            "secondary": 78,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "4f6833a61892c9aea85a88f9abc745f75ee1eb3c838491574e72fdb2b95e35ff",
+          "target": null,
+          "proposed": 20,
+          "eligible": 2,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 16,
+            "score": 18,
+            "consistencia": 11,
+            "actividad": 9,
+            "días": 9,
+            "concentración": 10,
+            "neto": 10
+          },
+          "funnel": {
+            "setup": 30083,
+            "trigger": 24938,
+            "side": 6847,
+            "context": 6671,
+            "confirm": 5658,
+            "model": 5526,
+            "costs": 5473,
+            "selected": 5533,
+            "secondary": 60,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 9,
+        "fits": 60,
+        "predictions": 32175,
+        "misses": 60,
+        "simulations": 380
+      },
+      "candidate": true,
+      "economic": true,
+      "mean": 0.006820296894301165,
+      "adverse": 0.005485926264601982,
+      "cash": 0,
+      "failed": [
+        [],
+        [],
+        []
+      ],
+      "legacy": null,
+      "legacy_cash": null,
+      "chosen": [
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 240,
+          "horizon": 3,
+          "trigger": "now",
+          "confirm": [
+            "rsi"
+          ],
+          "complexity": 28,
+          "asset": "BTC",
+          "side": "long",
+          "meta": "single",
+          "context": "any",
+          "model": "boost",
+          "profile": "flat2",
+          "threshold": 0,
+          "exit": "time"
+        },
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "now",
+          "confirm": [],
+          "complexity": 4,
+          "asset": "BTC",
+          "side": "both",
+          "meta": "pair",
+          "context": "any",
+          "model": "rule",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "time"
+        },
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "cross",
+          "confirm": [
+            "discount",
+            "rsi"
+          ],
+          "complexity": 8,
+          "asset": "all",
+          "side": "both",
+          "meta": "pair",
+          "context": "market",
+          "model": "ridge",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "time"
+        }
+      ],
+      "favorable": 3,
+      "oracle": true,
+      "oracle_net": [
+        {
+          "base": 0.01924049299758853,
+          "adverse": 0.01694352762377282
+        },
+        {
+          "base": 0.014085812648191703,
+          "adverse": 0.011803056786297002
+        },
+        {
+          "base": 0.016655275186828574,
+          "adverse": 0.014319585010651162
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": true
+      }
+    },
+    {
+      "seed": 3050200,
+      "scenario": "gap",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 21,
+          "signature": "d5c7aa48e29418c5d32465793ab1c22fb0b82a122cf826f7c84fe738b3b45200",
+          "target": null,
+          "proposed": 20,
+          "eligible": 1,
+          "selected": true,
+          "pruned": 4,
+          "rejected": {
+            "riesgo": 4,
+            "neto": 14,
+            "estrés": 14,
+            "consistencia": 15,
+            "score": 14,
+            "concentración": 11,
+            "actividad": 10,
+            "días": 10
+          },
+          "funnel": {
+            "setup": 24401,
+            "trigger": 16927,
+            "side": 4605,
+            "context": 4381,
+            "confirm": 4282,
+            "model": 4281,
+            "costs": 4281,
+            "selected": 4290,
+            "secondary": 43,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "dbfa011668951e500c7debf15b520bf5c6afa72319d3b3e3a4b0da2e2c6cc86e",
+          "target": null,
+          "proposed": 20,
+          "eligible": 1,
+          "selected": true,
+          "pruned": 3,
+          "rejected": {
+            "riesgo": 3,
+            "score": 16,
+            "actividad": 7,
+            "días": 7,
+            "concentración": 10,
+            "neto": 10,
+            "estrés": 12,
+            "consistencia": 10
+          },
+          "funnel": {
+            "setup": 25411,
+            "trigger": 21132,
+            "side": 5144,
+            "context": 4364,
+            "confirm": 4149,
+            "model": 4132,
+            "costs": 4132,
+            "selected": 4247,
+            "secondary": 123,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "ffcf98e7aff33a85e85e7081ff073065557783e4a62e417c70b49b78435c4fe9",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 2,
+          "rejected": {
+            "riesgo": 3,
+            "score": 18,
+            "estrés": 11,
+            "concentración": 12,
+            "actividad": 9,
+            "días": 8,
+            "consistencia": 10,
+            "neto": 9
+          },
+          "funnel": {
+            "setup": 26945,
+            "trigger": 20066,
+            "side": 4486,
+            "context": 4395,
+            "confirm": 3762,
+            "model": 3596,
+            "costs": 3576,
+            "selected": 3669,
+            "secondary": 93,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 12,
+        "fits": 56,
+        "predictions": 29640,
+        "misses": 56,
+        "simulations": 348
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": -0.0019714683580413887,
+      "adverse": -0.009615773964325666,
+      "cash": 1,
+      "failed": [
+        [],
+        [
+          "riesgo",
+          "concentración",
+          "neto"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": null,
+      "legacy_cash": null,
+      "chosen": [
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "now",
+          "confirm": [],
+          "complexity": 2,
+          "asset": "NEAR",
+          "side": "both",
+          "meta": "single",
+          "context": "any",
+          "model": "rule",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "time"
+        },
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "now",
+          "confirm": [],
+          "complexity": 2,
+          "asset": "NEAR",
+          "side": "both",
+          "meta": "single",
+          "context": "any",
+          "model": "rule",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "time"
+        },
+        null
+      ],
+      "favorable": 1,
+      "oracle": false,
+      "oracle_net": [
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050201,
+      "scenario": "iid",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "fa036cd71355331bab4f5b9177d5e23c2ac24fae1886f588a1c12c72fcad2e70",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 15,
+            "estrés": 17,
+            "consistencia": 16,
+            "score": 19,
+            "actividad": 9,
+            "días": 7,
+            "concentración": 10
+          },
+          "funnel": {
+            "setup": 29146,
+            "trigger": 28351,
+            "side": 8492,
+            "context": 8260,
+            "confirm": 5809,
+            "model": 5802,
+            "costs": 5789,
+            "selected": 5810,
+            "secondary": 21,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "147ede0ac54d535c65a313f8dac4aec0ffe8e8eed70ab7b591b46abfb9169229",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 14,
+            "estrés": 17,
+            "consistencia": 14,
+            "score": 19,
+            "actividad": 12,
+            "días": 9,
+            "concentración": 12
+          },
+          "funnel": {
+            "setup": 28393,
+            "trigger": 24662,
+            "side": 6720,
+            "context": 5869,
+            "confirm": 4061,
+            "model": 4061,
+            "costs": 4061,
+            "selected": 4088,
+            "secondary": 27,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "9847c2f2f4130dc4efb9cea3c30f4021a214466400025d6d65233c122b710ab6",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "neto": 18,
+            "estrés": 19,
+            "consistencia": 16,
+            "score": 20,
+            "actividad": 9,
+            "días": 8,
+            "concentración": 9
+          },
+          "funnel": {
+            "setup": 29910,
+            "trigger": 24493,
+            "side": 6697,
+            "context": 6505,
+            "confirm": 6411,
+            "model": 6407,
+            "costs": 6396,
+            "selected": 6445,
+            "secondary": 52,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 18,
+        "fits": 43,
+        "predictions": 23010,
+        "misses": 43,
+        "simulations": 368
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": false,
+      "legacy_cash": 3,
+      "legacy_chosen": [
+        null,
+        null,
+        null
+      ],
+      "legacy_simulations": 238,
+      "inputs": {
+        "BTCUSDT": "6c70a80d74c06647c14b30b1f318d943ac58aeba677fc775acae284b9fe1e1ab",
+        "ETHUSDT": "32dbf44e4f2d83d05a7751f7024b334e7065b03751cef54fd0e437565bf05639",
+        "NEARUSDT": "24d538b81c8bb8425d63e548e356ba4e3984821c562401b49f9e4f76b04064b7",
+        "AVAXUSDT": "f072eaa33a591f7ba50578da4a4cd206a6f320d68d012329456d8804b884651a",
+        "LINKUSDT": "b7b7c9ed8bb3e4c110b0927ab7b64d0020c42ff1dbbed99d5a2e1bfc28727051"
+      },
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": false,
+      "oracle_net": [
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050201,
+      "scenario": "common",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "da8f84911860c44730628a04149ced5347ede0028e9661e39ff6f8b0cd96636a",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 19,
+            "estrés": 19,
+            "consistencia": 20,
+            "score": 20,
+            "actividad": 9,
+            "días": 9,
+            "concentración": 10
+          },
+          "funnel": {
+            "setup": 29884,
+            "trigger": 29081,
+            "side": 9233,
+            "context": 8996,
+            "confirm": 6591,
+            "model": 6574,
+            "costs": 6565,
+            "selected": 6587,
+            "secondary": 22,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "df648532751b96477f64c295208cfaebd58ec67d437362ecb9c56fe49580a9e8",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 19,
+            "estrés": 19,
+            "consistencia": 17,
+            "score": 19,
+            "actividad": 11,
+            "días": 10,
+            "concentración": 12
+          },
+          "funnel": {
+            "setup": 29084,
+            "trigger": 25384,
+            "side": 7436,
+            "context": 6491,
+            "confirm": 4841,
+            "model": 4838,
+            "costs": 4838,
+            "selected": 4874,
+            "secondary": 36,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "c89e93a603b7f25ad95d5eeef90f046d0170507e57a81e709358d5d606a31f08",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 19,
+            "estrés": 19,
+            "consistencia": 19,
+            "score": 19,
+            "concentración": 10,
+            "actividad": 9,
+            "días": 8
+          },
+          "funnel": {
+            "setup": 28236,
+            "trigger": 22770,
+            "side": 5087,
+            "context": 4909,
+            "confirm": 4838,
+            "model": 4833,
+            "costs": 4833,
+            "selected": 4891,
+            "secondary": 61,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 18,
+        "fits": 42,
+        "predictions": 22230,
+        "misses": 42,
+        "simulations": 366
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": false,
+      "legacy_cash": 3,
+      "legacy_chosen": [
+        null,
+        null,
+        null
+      ],
+      "legacy_simulations": 242,
+      "inputs": {
+        "BTCUSDT": "33a8657a6d3e44b71886bb8fce51d3194dd61b9b129d66608d2ff7870a8c3d9a",
+        "ETHUSDT": "daeb724b72cf5c7c894c4e0b4a45549bcd77e63864cf05ddfb6b7039b3e95e83",
+        "NEARUSDT": "8061e88c44cabbe3024456fc163d68c45759059256c3836b21fa04587414f257",
+        "AVAXUSDT": "0d19e8a0b8369c2405954e13cc460172d6073115923a35412e5870277e8dd71b",
+        "LINKUSDT": "e474a8ad1bbd47c02a5f3e1a2a9a478ebe882f5864fef54d90b45e60aa8ab398"
+      },
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": false,
+      "oracle_net": [
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050201,
+      "scenario": "tails",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "3978f5489988510f0c95acaecbb5bc45e2a6617caa4474da9e9296d13517eafb",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "neto": 17,
+            "estrés": 20,
+            "consistencia": 20,
+            "score": 20,
+            "actividad": 10,
+            "días": 9,
+            "concentración": 10
+          },
+          "funnel": {
+            "setup": 29885,
+            "trigger": 29130,
+            "side": 9211,
+            "context": 8993,
+            "confirm": 6570,
+            "model": 6565,
+            "costs": 6560,
+            "selected": 6577,
+            "secondary": 17,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "f9d3850468a982a227b69846a711891a8892df66a14057b13cd2e4d16c6142c8",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 17,
+            "estrés": 18,
+            "consistencia": 18,
+            "score": 20,
+            "actividad": 12,
+            "días": 11,
+            "concentración": 12
+          },
+          "funnel": {
+            "setup": 29907,
+            "trigger": 26216,
+            "side": 8313,
+            "context": 7332,
+            "confirm": 5617,
+            "model": 5617,
+            "costs": 5617,
+            "selected": 5642,
+            "secondary": 25,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "b3af1ea75159eef8f9389fa3997c759b843ded2a4263def76c8744a07b83b99f",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 18,
+            "estrés": 19,
+            "consistencia": 18,
+            "score": 19,
+            "actividad": 10,
+            "concentración": 10,
+            "días": 8
+          },
+          "funnel": {
+            "setup": 29097,
+            "trigger": 23646,
+            "side": 5912,
+            "context": 5712,
+            "confirm": 5641,
+            "model": 5639,
+            "costs": 5634,
+            "selected": 5667,
+            "secondary": 36,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 18,
+        "fits": 42,
+        "predictions": 22230,
+        "misses": 42,
+        "simulations": 370
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": false,
+      "legacy_cash": 3,
+      "legacy_chosen": [
+        null,
+        null,
+        null
+      ],
+      "legacy_simulations": 226,
+      "inputs": {
+        "BTCUSDT": "ecaaf046401f910a1dc4037bab2c97381da952f6117d335b9ec9a61e7924111b",
+        "ETHUSDT": "8a964ba2516095d742f68d9c7fbb3ec9f8ef364ab57cf9227360e1b2930d7d42",
+        "NEARUSDT": "76ad1d7f73b34d17d42e8788047f88260ee9819fc457592406c0b8ac1e52681a",
+        "AVAXUSDT": "9018890314ce7024b7843c5fbe20b0ceb2e375af57ab241bd62b0ed54a119b89",
+        "LINKUSDT": "d24c022ec1697c588eefe894abbb2f4181236e2bd1dca28b2a7c790ee6e2767f"
+      },
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": false,
+      "oracle_net": [
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050201,
+      "scenario": "dependence",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "aa7c4d44ef0af7270a5ecdae7a3e7cceaebb5efd683a68c260405299365e2a7d",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 19,
+            "estrés": 19,
+            "consistencia": 18,
+            "score": 19,
+            "actividad": 9,
+            "días": 9,
+            "concentración": 10
+          },
+          "funnel": {
+            "setup": 28260,
+            "trigger": 27515,
+            "side": 7673,
+            "context": 7479,
+            "confirm": 5028,
+            "model": 5004,
+            "costs": 5000,
+            "selected": 5029,
+            "secondary": 29,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "f4d23a8033b4a7ff07eedf6525ffb141b79aaa40b6e3c7d84698081f4a881571",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 20,
+            "estrés": 20,
+            "consistencia": 20,
+            "score": 20,
+            "actividad": 12,
+            "días": 11,
+            "concentración": 12
+          },
+          "funnel": {
+            "setup": 29809,
+            "trigger": 26161,
+            "side": 8267,
+            "context": 7246,
+            "confirm": 5619,
+            "model": 5617,
+            "costs": 5617,
+            "selected": 5643,
+            "secondary": 26,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "fdd9647fd4ba7c9b0c12c7dad40863ea5d3bc1b28024c4f4fb7804745225ce14",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 19,
+            "estrés": 19,
+            "consistencia": 19,
+            "score": 19,
+            "concentración": 10,
+            "actividad": 9,
+            "días": 9
+          },
+          "funnel": {
+            "setup": 28992,
+            "trigger": 23523,
+            "side": 5913,
+            "context": 5695,
+            "confirm": 5628,
+            "model": 5626,
+            "costs": 5624,
+            "selected": 5662,
+            "secondary": 42,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 18,
+        "fits": 42,
+        "predictions": 22230,
+        "misses": 42,
+        "simulations": 366
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": false,
+      "legacy_cash": 3,
+      "legacy_chosen": [
+        null,
+        null,
+        null
+      ],
+      "legacy_simulations": 242,
+      "inputs": {
+        "BTCUSDT": "a6534639087deccc20594e1f314bde1cb67fa1e0fea928a7ffd30d52fb217fcb",
+        "ETHUSDT": "4da798127e1a6043d9b41b9eb6b81d60bce0e3ca5c233293e0f71ead71209f11",
+        "NEARUSDT": "9b8b0d591b709f8e53babcfa3156e42c707ebaab5abf159db8bbe3e0bb0fc842",
+        "AVAXUSDT": "e98abeb94224c3a9cfd58c503688c28b2943a8b43e91566b65c2bd4a91420f8b",
+        "LINKUSDT": "3e9000d72d988a6611635375bed13f875daf8ba66865cfe1bc9a6060d2b10e6e"
+      },
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": false,
+      "oracle_net": [
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050201,
+      "scenario": "friction",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "5b28d75cef5090c385b4e4715519c6fe24ef2ec5de109df9dededb6c94d1a4d3",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 16,
+            "estrés": 17,
+            "consistencia": 19,
+            "score": 19,
+            "actividad": 10,
+            "días": 8,
+            "concentración": 10
+          },
+          "funnel": {
+            "setup": 28312,
+            "trigger": 27493,
+            "side": 7671,
+            "context": 7440,
+            "confirm": 5043,
+            "model": 5029,
+            "costs": 5014,
+            "selected": 5033,
+            "secondary": 19,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "88c013d80dab2cf9ae49c302abd9d4b4368a229dce76e518255b98666e462761",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 17,
+            "estrés": 19,
+            "consistencia": 19,
+            "score": 19,
+            "actividad": 12,
+            "días": 11,
+            "concentración": 12
+          },
+          "funnel": {
+            "setup": 29071,
+            "trigger": 25414,
+            "side": 7502,
+            "context": 6479,
+            "confirm": 4837,
+            "model": 4836,
+            "costs": 4836,
+            "selected": 4863,
+            "secondary": 27,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "b9a75116e91f991cb6d0e420fa8cdc501c1335cdfe8034dd0a0751816acea44d",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 19,
+            "estrés": 19,
+            "consistencia": 19,
+            "score": 19,
+            "concentración": 10,
+            "actividad": 9,
+            "días": 9
+          },
+          "funnel": {
+            "setup": 28284,
+            "trigger": 22797,
+            "side": 5195,
+            "context": 4915,
+            "confirm": 4833,
+            "model": 4832,
+            "costs": 4830,
+            "selected": 4873,
+            "secondary": 46,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 18,
+        "fits": 42,
+        "predictions": 22230,
+        "misses": 42,
+        "simulations": 362
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": false,
+      "legacy_cash": 3,
+      "legacy_chosen": [
+        null,
+        null,
+        null
+      ],
+      "legacy_simulations": 242,
+      "inputs": {
+        "BTCUSDT": "2824d21bef965b5ef749b561197ee01dae18e7e88cc13b5da49b04c17dff76a9",
+        "ETHUSDT": "e11340e66edfb4f7344026d446611b564e90376476bd4f98258e8fc07dd624a9",
+        "NEARUSDT": "13c00a7827d558d25a4dab696c13e8f0fe480700163d9804bfa2a9db4d5983d0",
+        "AVAXUSDT": "68bc567792642d267e1b1532377e6d04b2f9ce479acd61c45bcb6e0087c5fa79",
+        "LINKUSDT": "71a9b12c72b0699007653adb1a837d097e534e3d516237978bb44613194a9a72"
+      },
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": false,
+      "oracle_net": [
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050201,
+      "scenario": "positive",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "39b6465ec40a58edf826d9a7666d2f3f9df0fceda4a4a6672a400521e6a62e38",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 14,
+            "score": 19,
+            "consistencia": 11,
+            "neto": 10,
+            "actividad": 9,
+            "días": 9,
+            "concentración": 9
+          },
+          "funnel": {
+            "setup": 30130,
+            "trigger": 29200,
+            "side": 9447,
+            "context": 9027,
+            "confirm": 6580,
+            "model": 6579,
+            "costs": 6575,
+            "selected": 6610,
+            "secondary": 35,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "45f361c05aecab7824631fd69b6cf729cafeacebd47643aea80d864c0e5d7a22",
+          "target": null,
+          "proposed": 20,
+          "eligible": 1,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "riesgo": 1,
+            "estrés": 17,
+            "score": 19,
+            "neto": 15,
+            "consistencia": 14,
+            "actividad": 11,
+            "días": 11,
+            "concentración": 11
+          },
+          "funnel": {
+            "setup": 30123,
+            "trigger": 26318,
+            "side": 8425,
+            "context": 7995,
+            "confirm": 5616,
+            "model": 5616,
+            "costs": 5616,
+            "selected": 5653,
+            "secondary": 37,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "a5fa22993c5cc964b0e9acd286cd49c8763af3c11dffe8f4e8a6116e222a3a35",
+          "target": null,
+          "proposed": 20,
+          "eligible": 2,
+          "selected": true,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "estrés": 14,
+            "score": 17,
+            "neto": 9,
+            "consistencia": 9,
+            "actividad": 9,
+            "días": 8,
+            "concentración": 9
+          },
+          "funnel": {
+            "setup": 29380,
+            "trigger": 24094,
+            "side": 5990,
+            "context": 5757,
+            "confirm": 5652,
+            "model": 5652,
+            "costs": 5652,
+            "selected": 5711,
+            "secondary": 64,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 18,
+        "fits": 44,
+        "predictions": 23790,
+        "misses": 44,
+        "simulations": 378
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.02250935253035906,
+      "adverse": 0.016211093118904982,
+      "cash": 1,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "actividad",
+          "días"
+        ],
+        []
+      ],
+      "legacy": true,
+      "legacy_cash": 0,
+      "legacy_chosen": [
+        35834,
+        7760,
+        32728
+      ],
+      "legacy_simulations": 328,
+      "inputs": {
+        "BTCUSDT": "89fecf65605e4b9649b0ed1a58b6cca4c0ad8b846c01a880a31ba78a3d8a91a4",
+        "ETHUSDT": "afbd350b8c8d48614a6bd98f9a858954826b919e40262a9e1246405eba2c50aa",
+        "NEARUSDT": "abe2423fd2ea23cd7dbbc19fa23095748fcaa2ed88d07cade0c83ecf5c6f9981",
+        "AVAXUSDT": "75b294ddf365c5686f8d0c7ce2acb3805ee2800c7abb5fdfd33d2a539db00e67",
+        "LINKUSDT": "432f0f03c10f49f6df0570ea9864d9b333da61e3a8c263482ce4d1dbf3541e5b"
+      },
+      "chosen": [
+        null,
+        {
+          "family": "expansion",
+          "setup": "expansion",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "bos",
+          "confirm": [],
+          "complexity": 8,
+          "asset": "AVAX",
+          "side": "long",
+          "meta": "pair",
+          "context": "trend",
+          "model": "ridge",
+          "profile": "cross10",
+          "threshold": 10,
+          "exit": "time"
+        },
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "now",
+          "confirm": [],
+          "complexity": 4,
+          "asset": "NEAR",
+          "side": "both",
+          "meta": "pair",
+          "context": "any",
+          "model": "rule",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "time"
+        }
+      ],
+      "favorable": 1,
+      "oracle": true,
+      "oracle_net": [
+        {
+          "base": 0.14391520349454823,
+          "adverse": 0.12838160816435126
+        },
+        {
+          "base": 0.12870079172522922,
+          "adverse": 0.1133707617216311
+        },
+        {
+          "base": 0.11196643025323597,
+          "adverse": 0.09685827545527413
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050201,
+      "scenario": "negative",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "597bad95d212cc4a85fd0b92fb4ccf9ba88650d45739be6543e15b0399b2fd7c",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 12,
+            "estrés": 16,
+            "consistencia": 17,
+            "score": 19,
+            "actividad": 9,
+            "días": 9,
+            "concentración": 9
+          },
+          "funnel": {
+            "setup": 28535,
+            "trigger": 27599,
+            "side": 7516,
+            "context": 7462,
+            "confirm": 5017,
+            "model": 5003,
+            "costs": 4994,
+            "selected": 5028,
+            "secondary": 34,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "76a7061ea28f70853b4261c1d5c582d4957fdbb8b461f10e30f3e9b066b4c186",
+          "target": null,
+          "proposed": 20,
+          "eligible": 2,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "score": 18,
+            "estrés": 14,
+            "actividad": 10,
+            "días": 10,
+            "concentración": 10,
+            "neto": 10,
+            "consistencia": 10
+          },
+          "funnel": {
+            "setup": 30187,
+            "trigger": 26397,
+            "side": 8375,
+            "context": 8075,
+            "confirm": 5620,
+            "model": 5616,
+            "costs": 5616,
+            "selected": 5668,
+            "secondary": 52,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "faabd3de481bb1ee999f994b75f6e5e91c8ef021515da78bcbad2ed338607a3a",
+          "target": null,
+          "proposed": 20,
+          "eligible": 4,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "score": 16,
+            "estrés": 13,
+            "actividad": 9,
+            "días": 9,
+            "concentración": 9,
+            "neto": 9,
+            "consistencia": 9
+          },
+          "funnel": {
+            "setup": 28309,
+            "trigger": 23171,
+            "side": 6174,
+            "context": 6016,
+            "confirm": 5958,
+            "model": 5957,
+            "costs": 5957,
+            "selected": 5999,
+            "secondary": 42,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 21,
+        "fits": 44,
+        "predictions": 23790,
+        "misses": 44,
+        "simulations": 380
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.011400601315179844,
+      "adverse": 0.009514638398015017,
+      "cash": 1,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "actividad",
+          "días"
+        ],
+        [
+          "actividad",
+          "días"
+        ]
+      ],
+      "legacy": true,
+      "legacy_cash": 0,
+      "legacy_chosen": [
+        35815,
+        16113,
+        34792
+      ],
+      "legacy_simulations": 340,
+      "inputs": {
+        "BTCUSDT": "1e1246a65855dcc02ca5065d4682b0fc155dd39952703003d0b2028bb43ef01a",
+        "ETHUSDT": "f04c0848f31ec27063eb472f4c66b2c1f68399ca29c0e81c201e06124d4f9388",
+        "NEARUSDT": "36a77aa413e1dfbb75b543dac55bbf9d9856e275441025df260532300d631762",
+        "AVAXUSDT": "6d186a146f7abe901845e60f12469c5a08d25ba5beadbd5a98fb365c8ee00790",
+        "LINKUSDT": "b5a38f7e0921ec53ea003e2a378cbe11fdee593c67b707d8d90ffbaeabfdac64"
+      },
+      "chosen": [
+        null,
+        {
+          "family": "block",
+          "setup": "block",
+          "step": 60,
+          "horizon": 8,
+          "trigger": "now",
+          "confirm": [
+            "discount",
+            "equal",
+            "slope"
+          ],
+          "complexity": 10,
+          "asset": "ETH",
+          "side": "short",
+          "meta": "pair",
+          "context": "market",
+          "model": "rule",
+          "profile": "cross5",
+          "threshold": 0,
+          "exit": "atr"
+        },
+        {
+          "family": "vwap",
+          "setup": "vwap",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "choch",
+          "confirm": [
+            "discount",
+            "equal",
+            "rsi"
+          ],
+          "complexity": 11,
+          "asset": "ETH",
+          "side": "short",
+          "meta": "pair",
+          "context": "active",
+          "model": "rule",
+          "profile": "flat3",
+          "threshold": 0,
+          "exit": "atr"
+        }
+      ],
+      "favorable": 0,
+      "oracle": true,
+      "oracle_net": [
+        {
+          "base": 0.11687720354381947,
+          "adverse": 0.10187383141139462
+        },
+        {
+          "base": 0.09991722671544546,
+          "adverse": 0.08512533199783108
+        },
+        {
+          "base": 0.0778675545717142,
+          "adverse": 0.06342353263879023
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050201,
+      "scenario": "partial",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "95a404ddbb572500f5424a6710dc80227b7f54a390f221e08d7294f2f7817360",
+          "target": "ETH",
+          "proposed": 4,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 3,
+            "score": 4,
+            "actividad": 2,
+            "días": 2,
+            "concentración": 2,
+            "neto": 2,
+            "consistencia": 2
+          },
+          "funnel": {
+            "setup": 7020,
+            "trigger": 7020,
+            "side": 1293,
+            "context": 936,
+            "confirm": 936,
+            "model": 936,
+            "costs": 936,
+            "selected": 936,
+            "secondary": 0,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "717be8620873cca3c04bac3e8df2711a9864e89ec9772188585d1f35b3bbb52f",
+          "target": "ETH",
+          "proposed": 4,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "score": 4,
+            "actividad": 2,
+            "días": 2,
+            "concentración": 1,
+            "neto": 1,
+            "estrés": 1,
+            "consistencia": 2
+          },
+          "funnel": {
+            "setup": 7020,
+            "trigger": 5121,
+            "side": 1004,
+            "context": 1004,
+            "confirm": 936,
+            "model": 936,
+            "costs": 936,
+            "selected": 950,
+            "secondary": 14,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "4c009ead643b8d7b4d36e5bfba4112deb33886d428e32062985f449ea5fd5172",
+          "target": "ETH",
+          "proposed": 4,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "score": 4,
+            "actividad": 2,
+            "días": 2,
+            "concentración": 2,
+            "neto": 1,
+            "estrés": 1,
+            "consistencia": 1
+          },
+          "funnel": {
+            "setup": 7020,
+            "trigger": 4680,
+            "side": 936,
+            "context": 936,
+            "confirm": 936,
+            "model": 936,
+            "costs": 936,
+            "selected": 959,
+            "secondary": 28,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 18,
+        "fits": 42,
+        "predictions": 22230,
+        "misses": 42,
+        "simulations": 378
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": false,
+      "legacy_cash": 2,
+      "legacy_chosen": [
+        27958,
+        null,
+        null
+      ],
+      "legacy_simulations": 286,
+      "inputs": {
+        "BTCUSDT": "b9d20c35d7330186ecd5aa1ee245a6aaa01f20831e031f6878cd47ade69b6386",
+        "ETHUSDT": "ca102b0725f9266f55736f17a2f05e234a131d82ccdf9b1df72f0877808c0957",
+        "NEARUSDT": "dec7c34408964f2b92e801a881019e0d7fc720dd48d91558902ac93de6dd21a7",
+        "AVAXUSDT": "96a53cf0f8220be4d7e55f167094fe6571a9d60172cf11e22a53bc3ba0989fcb",
+        "LINKUSDT": "73fcf8a92efee02e93769c98bcdf92cc15bab3651161cd3307b56544441d2be1"
+      },
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": true,
+      "oracle_net": [
+        {
+          "base": 0.042049289646600825,
+          "adverse": 0.0379934582931571
+        },
+        {
+          "base": 0.03251854963013719,
+          "adverse": 0.028187648099252553
+        },
+        {
+          "base": 0.027885291447486166,
+          "adverse": 0.02366736558704855
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050201,
+      "scenario": "break",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "91f4ec7b27ff81a485f6733dca0b1a054472594df3f5f373b215b59f33d1f33f",
+          "target": null,
+          "proposed": 20,
+          "eligible": 1,
+          "selected": true,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "estrés": 13,
+            "score": 16,
+            "consistencia": 10,
+            "actividad": 9,
+            "días": 9,
+            "concentración": 9,
+            "neto": 6
+          },
+          "funnel": {
+            "setup": 28584,
+            "trigger": 27612,
+            "side": 7917,
+            "context": 7463,
+            "confirm": 5011,
+            "model": 5011,
+            "costs": 5002,
+            "selected": 5039,
+            "secondary": 37,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "bdee957e2b29d17ab9f1557b127ad31541ba20b0720d7e5d99563827ffbca404",
+          "target": null,
+          "proposed": 20,
+          "eligible": 2,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 18,
+            "score": 18,
+            "actividad": 12,
+            "días": 12,
+            "concentración": 12,
+            "neto": 12,
+            "consistencia": 12
+          },
+          "funnel": {
+            "setup": 30145,
+            "trigger": 24473,
+            "side": 8066,
+            "context": 7740,
+            "confirm": 5148,
+            "model": 5148,
+            "costs": 5148,
+            "selected": 5183,
+            "secondary": 35,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "a2e33f26328142f75d37127ee7ce8a7bebae6e39bf668ce346e7e8f8ccdd2477",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "riesgo": 1,
+            "estrés": 14,
+            "score": 20,
+            "consistencia": 13,
+            "neto": 11,
+            "actividad": 9,
+            "días": 8,
+            "concentración": 9
+          },
+          "funnel": {
+            "setup": 30042,
+            "trigger": 24705,
+            "side": 6745,
+            "context": 6508,
+            "confirm": 6419,
+            "model": 6419,
+            "costs": 6419,
+            "selected": 6467,
+            "secondary": 53,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 21,
+        "fits": 43,
+        "predictions": 23010,
+        "misses": 43,
+        "simulations": 376
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": -0.0006186011168167,
+      "adverse": -0.003027121645329204,
+      "cash": 1,
+      "failed": [
+        [],
+        [
+          "actividad",
+          "días",
+          "concentración",
+          "neto"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": false,
+      "legacy_cash": 0,
+      "legacy_chosen": [
+        35834,
+        7760,
+        9995
+      ],
+      "legacy_simulations": 332,
+      "inputs": {
+        "BTCUSDT": "d753f45899cb52c4d6531dfa3e04b363f8e3d44507255ac9432b460d43ce0ffc",
+        "ETHUSDT": "b74ff508d3fcb4aae1cec30ea5d1c5167618203a31fbe4345fb8a208910694ae",
+        "NEARUSDT": "ce3d3f1106e5363871b9e5db144caec86eb8fad88b1c62b7f3420ca2b82bd380",
+        "AVAXUSDT": "df181a29254ba4e1e04c8503276f0372bfa992059d73769e82bc56539e1e3a9d",
+        "LINKUSDT": "ee0ad814ea84c2d461af1d2ea886811adc4696c5c105ac344e05eb4b26994e58"
+      },
+      "chosen": [
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 8,
+          "trigger": "now",
+          "confirm": [],
+          "complexity": 2,
+          "asset": "NEAR",
+          "side": "both",
+          "meta": "single",
+          "context": "any",
+          "model": "rule",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "time"
+        },
+        {
+          "family": "expansion",
+          "setup": "expansion",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "bos",
+          "confirm": [],
+          "complexity": 8,
+          "asset": "AVAX",
+          "side": "long",
+          "meta": "pair",
+          "context": "trend",
+          "model": "ridge",
+          "profile": "cross10",
+          "threshold": 10,
+          "exit": "time"
+        },
+        null
+      ],
+      "favorable": 1,
+      "oracle": false,
+      "oracle_net": [
+        {
+          "base": 0.08929352761983612,
+          "adverse": 0.07449873956948906
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050201,
+      "scenario": "both",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "a63f8531bde8e91b82556a999590e43da3de5f3739109e0892d5eb880e59c91f",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 16,
+            "score": 19,
+            "neto": 10,
+            "consistencia": 11,
+            "actividad": 10,
+            "días": 9,
+            "concentración": 10
+          },
+          "funnel": {
+            "setup": 29862,
+            "trigger": 29068,
+            "side": 9236,
+            "context": 9042,
+            "confirm": 6590,
+            "model": 6582,
+            "costs": 6571,
+            "selected": 6575,
+            "secondary": 4,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "0d3c6b7d6499b9d3d26549d81f042559716caee5b97080cb30154b6b25a4f298",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 16,
+            "score": 19,
+            "actividad": 12,
+            "días": 12,
+            "concentración": 12,
+            "neto": 11,
+            "consistencia": 11
+          },
+          "funnel": {
+            "setup": 29876,
+            "trigger": 24205,
+            "side": 7923,
+            "context": 6754,
+            "confirm": 5625,
+            "model": 5618,
+            "costs": 5618,
+            "selected": 5635,
+            "secondary": 17,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "93d7045330a84fce52775feb945b691212cc02ede3f7fb4558afdab21975a6f8",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 17,
+            "score": 20,
+            "actividad": 11,
+            "días": 10,
+            "concentración": 11,
+            "neto": 11,
+            "consistencia": 11
+          },
+          "funnel": {
+            "setup": 29884,
+            "trigger": 22124,
+            "side": 6257,
+            "context": 6018,
+            "confirm": 5954,
+            "model": 5954,
+            "costs": 5954,
+            "selected": 5964,
+            "secondary": 10,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 24,
+        "fits": 42,
+        "predictions": 22230,
+        "misses": 42,
+        "simulations": 378
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": null,
+      "legacy_cash": null,
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": true,
+      "oracle_net": [
+        {
+          "base": 0.10501075631930368,
+          "adverse": 0.09007716913632231
+        },
+        {
+          "base": 0.12574547817411516,
+          "adverse": 0.11051972196936369
+        },
+        {
+          "base": 0.12799574922041274,
+          "adverse": 0.11271376435666852
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": true
+      }
+    },
+    {
+      "seed": 3050201,
+      "scenario": "rare",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "49be9d1f9536838e97b7d08af5248d9a54c3a6b3b539cdd71da21c1732dbf4ef",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "neto": 14,
+            "estrés": 17,
+            "consistencia": 16,
+            "score": 20,
+            "actividad": 9,
+            "días": 8,
+            "concentración": 10
+          },
+          "funnel": {
+            "setup": 29957,
+            "trigger": 29167,
+            "side": 9347,
+            "context": 9014,
+            "confirm": 6593,
+            "model": 6590,
+            "costs": 6573,
+            "selected": 6600,
+            "secondary": 27,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "858f4d9d76957ba825f81870a096a58de0821d379947e5ad99bab9fc5fe197db",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "neto": 17,
+            "estrés": 19,
+            "consistencia": 16,
+            "score": 20,
+            "actividad": 11,
+            "días": 11,
+            "concentración": 12
+          },
+          "funnel": {
+            "setup": 29960,
+            "trigger": 26209,
+            "side": 8284,
+            "context": 7312,
+            "confirm": 5616,
+            "model": 5616,
+            "costs": 5616,
+            "selected": 5642,
+            "secondary": 26,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "7dce6254e26945fddfa0a4d287bd2cf5a4f42da22bf723e92ab93be554856b68",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "neto": 19,
+            "estrés": 19,
+            "consistencia": 18,
+            "score": 19,
+            "concentración": 10,
+            "actividad": 9,
+            "días": 9
+          },
+          "funnel": {
+            "setup": 29908,
+            "trigger": 24413,
+            "side": 6710,
+            "context": 6480,
+            "confirm": 6410,
+            "model": 6410,
+            "costs": 6410,
+            "selected": 6449,
+            "secondary": 44,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 18,
+        "fits": 42,
+        "predictions": 22230,
+        "misses": 42,
+        "simulations": 372
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": null,
+      "legacy_cash": null,
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": true,
+      "oracle_net": [
+        {
+          "base": 0.02962140936078851,
+          "adverse": 0.02529808963711618
+        },
+        {
+          "base": 0.021880367202442907,
+          "adverse": 0.01759309240030231
+        },
+        {
+          "base": 0.018872685429933717,
+          "adverse": 0.014594120502275309
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050201,
+      "scenario": "interaction",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "80c1447bd690c63a62f08c9a9918d9a4031742cb6fc64e8e542a4a0c42caaabf",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 18,
+            "score": 20,
+            "neto": 13,
+            "consistencia": 11,
+            "actividad": 10,
+            "días": 8,
+            "concentración": 10
+          },
+          "funnel": {
+            "setup": 29925,
+            "trigger": 29102,
+            "side": 9228,
+            "context": 9043,
+            "confirm": 6597,
+            "model": 6578,
+            "costs": 6572,
+            "selected": 6587,
+            "secondary": 15,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "fb7df7b1ff1118aba05a03fe763b980040ec9f392c9a2e10896d4dcd1e58ad9f",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "score": 19,
+            "estrés": 14,
+            "neto": 11,
+            "consistencia": 11,
+            "actividad": 12,
+            "días": 12,
+            "concentración": 12
+          },
+          "funnel": {
+            "setup": 29953,
+            "trigger": 26339,
+            "side": 8393,
+            "context": 7527,
+            "confirm": 5617,
+            "model": 5617,
+            "costs": 5617,
+            "selected": 5638,
+            "secondary": 21,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "8e2066547b91793f8a71e044768d224ef79151b16b2e127cfd7d5e858790fa52",
+          "target": null,
+          "proposed": 20,
+          "eligible": 1,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "score": 19,
+            "estrés": 12,
+            "actividad": 10,
+            "concentración": 10,
+            "consistencia": 10,
+            "días": 9,
+            "neto": 9
+          },
+          "funnel": {
+            "setup": 29972,
+            "trigger": 24611,
+            "side": 6703,
+            "context": 6492,
+            "confirm": 6431,
+            "model": 6431,
+            "costs": 6430,
+            "selected": 6457,
+            "secondary": 29,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 18,
+        "fits": 42,
+        "predictions": 22230,
+        "misses": 42,
+        "simulations": 378
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.00250629713936957,
+      "adverse": -0.0005572516173714941,
+      "cash": 2,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        []
+      ],
+      "legacy": null,
+      "legacy_cash": null,
+      "chosen": [
+        null,
+        null,
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "roc",
+          "confirm": [],
+          "complexity": 3,
+          "asset": "NEAR",
+          "side": "both",
+          "meta": "single",
+          "context": "any",
+          "model": "rule",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "time"
+        }
+      ],
+      "favorable": 1,
+      "oracle": true,
+      "oracle_net": [
+        {
+          "base": 0.11321668839487684,
+          "adverse": 0.0981812962835214
+        },
+        {
+          "base": 0.11160189733903252,
+          "adverse": 0.09658079117092667
+        },
+        {
+          "base": 0.1310801452901294,
+          "adverse": 0.11582108743624615
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": true
+      }
+    },
+    {
+      "seed": 3050201,
+      "scenario": "redundant",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "334c3eedbf355c335d0f43f38dcfe2dd29877a9206db323e4b8c4b22f5dbf149",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 15,
+            "score": 19,
+            "consistencia": 12,
+            "neto": 11,
+            "actividad": 9,
+            "días": 9,
+            "concentración": 9
+          },
+          "funnel": {
+            "setup": 30130,
+            "trigger": 29202,
+            "side": 9444,
+            "context": 9022,
+            "confirm": 6575,
+            "model": 6573,
+            "costs": 6570,
+            "selected": 6605,
+            "secondary": 35,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "17c7567e0917168d98e60469af98bfacd6f0a238fed6ff85136999ebc537e0b5",
+          "target": null,
+          "proposed": 20,
+          "eligible": 1,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "riesgo": 1,
+            "estrés": 17,
+            "score": 19,
+            "neto": 15,
+            "consistencia": 14,
+            "actividad": 11,
+            "días": 11,
+            "concentración": 11
+          },
+          "funnel": {
+            "setup": 30123,
+            "trigger": 26312,
+            "side": 8422,
+            "context": 7992,
+            "confirm": 5616,
+            "model": 5616,
+            "costs": 5616,
+            "selected": 5653,
+            "secondary": 37,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "690656d47eb88f0b6cee516a90a497be11e13e065fc7d272902515f6c47de906",
+          "target": null,
+          "proposed": 20,
+          "eligible": 2,
+          "selected": true,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "estrés": 15,
+            "score": 17,
+            "neto": 10,
+            "consistencia": 10,
+            "actividad": 9,
+            "días": 8,
+            "concentración": 9
+          },
+          "funnel": {
+            "setup": 29380,
+            "trigger": 24094,
+            "side": 5990,
+            "context": 5752,
+            "confirm": 5651,
+            "model": 5651,
+            "costs": 5651,
+            "selected": 5710,
+            "secondary": 64,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 18,
+        "fits": 44,
+        "predictions": 23790,
+        "misses": 44,
+        "simulations": 378
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.02250935253035906,
+      "adverse": 0.016211093118904982,
+      "cash": 1,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "actividad",
+          "días"
+        ],
+        []
+      ],
+      "legacy": null,
+      "legacy_cash": null,
+      "chosen": [
+        null,
+        {
+          "family": "expansion",
+          "setup": "expansion",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "bos",
+          "confirm": [],
+          "complexity": 8,
+          "asset": "AVAX",
+          "side": "long",
+          "meta": "pair",
+          "context": "trend",
+          "model": "ridge",
+          "profile": "cross10",
+          "threshold": 10,
+          "exit": "time"
+        },
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "now",
+          "confirm": [],
+          "complexity": 4,
+          "asset": "NEAR",
+          "side": "both",
+          "meta": "pair",
+          "context": "any",
+          "model": "rule",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "time"
+        }
+      ],
+      "favorable": 1,
+      "oracle": true,
+      "oracle_net": [
+        {
+          "base": 0.14391520349454823,
+          "adverse": 0.12838160816435126
+        },
+        {
+          "base": 0.12870079172522922,
+          "adverse": 0.1133707617216311
+        },
+        {
+          "base": 0.11196643025323597,
+          "adverse": 0.09685827545527413
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050201,
+      "scenario": "decay",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "cdbbada0509cf87d159fe950091250a8da2a4d6890ee0c28ce1ee941efc739d8",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "estrés": 17,
+            "consistencia": 17,
+            "score": 18,
+            "neto": 15,
+            "actividad": 9,
+            "días": 7,
+            "concentración": 9
+          },
+          "funnel": {
+            "setup": 28446,
+            "trigger": 27619,
+            "side": 7852,
+            "context": 7473,
+            "confirm": 5037,
+            "model": 5036,
+            "costs": 5029,
+            "selected": 5062,
+            "secondary": 33,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "1574b75d329c66471ea82d3ac0817ba943163f3a2732121b52210e96cd65299d",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "neto": 17,
+            "estrés": 20,
+            "consistencia": 19,
+            "score": 20,
+            "actividad": 11,
+            "días": 11,
+            "concentración": 12
+          },
+          "funnel": {
+            "setup": 30050,
+            "trigger": 26308,
+            "side": 8395,
+            "context": 7805,
+            "confirm": 5616,
+            "model": 5616,
+            "costs": 5616,
+            "selected": 5642,
+            "secondary": 26,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "0dcf2980ff5c9cbfb600d488a0ae42cdc5bcfadcf608c29d3848a562d9f92c86",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 16,
+            "estrés": 20,
+            "consistencia": 19,
+            "score": 20,
+            "concentración": 10,
+            "actividad": 9,
+            "días": 8
+          },
+          "funnel": {
+            "setup": 29970,
+            "trigger": 24584,
+            "side": 6743,
+            "context": 6508,
+            "confirm": 6425,
+            "model": 6425,
+            "costs": 6425,
+            "selected": 6467,
+            "secondary": 46,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 18,
+        "fits": 42,
+        "predictions": 22230,
+        "misses": 42,
+        "simulations": 370
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": null,
+      "legacy_cash": null,
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": false,
+      "oracle_net": [
+        {
+          "base": 0.007726820088391406,
+          "adverse": -0.0059366236790440625
+        },
+        {
+          "base": 0.026457772357164594,
+          "adverse": 0.013591930968455413
+        },
+        {
+          "base": 0.0032190815224630628,
+          "adverse": 6.482722552969471e-05
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050201,
+      "scenario": "small",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "c573aa5e9c97442f5202b8ebf42e6f47203b1037a146f795e7822700a729471f",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 16,
+            "estrés": 17,
+            "consistencia": 19,
+            "score": 19,
+            "actividad": 10,
+            "días": 7,
+            "concentración": 10
+          },
+          "funnel": {
+            "setup": 29068,
+            "trigger": 28325,
+            "side": 8448,
+            "context": 8236,
+            "confirm": 5822,
+            "model": 5814,
+            "costs": 5804,
+            "selected": 5826,
+            "secondary": 22,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "9c4a285e8eddb40ad15ba6e44948fbc588e929c322f54523fa3141a6d556df9e",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 1,
+          "rejected": {
+            "riesgo": 1,
+            "neto": 18,
+            "estrés": 19,
+            "consistencia": 18,
+            "score": 19,
+            "actividad": 12,
+            "días": 10,
+            "concentración": 12
+          },
+          "funnel": {
+            "setup": 28304,
+            "trigger": 24625,
+            "side": 6695,
+            "context": 5679,
+            "confirm": 4059,
+            "model": 4057,
+            "costs": 4056,
+            "selected": 4084,
+            "secondary": 28,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "b9da56730cc2c05eda5ba2dc32535a2f0162d21ccd18297012ca61139263e6ff",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "neto": 20,
+            "estrés": 20,
+            "consistencia": 20,
+            "score": 20,
+            "actividad": 8,
+            "días": 8,
+            "concentración": 9
+          },
+          "funnel": {
+            "setup": 29935,
+            "trigger": 24554,
+            "side": 6693,
+            "context": 6500,
+            "confirm": 6415,
+            "model": 6413,
+            "costs": 6411,
+            "selected": 6483,
+            "secondary": 80,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 18,
+        "fits": 42,
+        "predictions": 22230,
+        "misses": 42,
+        "simulations": 366
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": null,
+      "legacy_cash": null,
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": false,
+      "oracle_net": [
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050201,
+      "scenario": "stress",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "74b5efed10f1108617e78103003b5f4d1a6260d14ed14f72b7e3f9d7048ecb7a",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 16,
+            "score": 18,
+            "neto": 10,
+            "consistencia": 10,
+            "actividad": 10,
+            "días": 8,
+            "concentración": 10
+          },
+          "funnel": {
+            "setup": 28327,
+            "trigger": 26921,
+            "side": 9004,
+            "context": 8580,
+            "confirm": 6134,
+            "model": 6134,
+            "costs": 6117,
+            "selected": 6148,
+            "secondary": 31,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "65ab937949c45408e3a55020042fa0d6641ca54ce9d4318cee84e169f5ef2f1e",
+          "target": null,
+          "proposed": 20,
+          "eligible": 1,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 18,
+            "score": 19,
+            "consistencia": 13,
+            "neto": 12,
+            "actividad": 11,
+            "días": 11,
+            "concentración": 11
+          },
+          "funnel": {
+            "setup": 30139,
+            "trigger": 26335,
+            "side": 8459,
+            "context": 8074,
+            "confirm": 5616,
+            "model": 5616,
+            "costs": 5616,
+            "selected": 5643,
+            "secondary": 27,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "584320dd6238c45d45c8d6696401c8106b2df00ecd36cfa147783a990c34565f",
+          "target": null,
+          "proposed": 20,
+          "eligible": 1,
+          "selected": true,
+          "pruned": 0,
+          "rejected": {
+            "estrés": 15,
+            "score": 19,
+            "neto": 10,
+            "consistencia": 11,
+            "actividad": 9,
+            "días": 8,
+            "concentración": 9
+          },
+          "funnel": {
+            "setup": 28308,
+            "trigger": 23059,
+            "side": 6399,
+            "context": 6063,
+            "confirm": 5970,
+            "model": 5970,
+            "costs": 5970,
+            "selected": 6018,
+            "secondary": 48,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 21,
+        "fits": 46,
+        "predictions": 25350,
+        "misses": 46,
+        "simulations": 378
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0004469958339529578,
+      "adverse": -0.00012239729993519322,
+      "cash": 1,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "actividad",
+          "días"
+        ],
+        []
+      ],
+      "legacy": null,
+      "legacy_cash": null,
+      "chosen": [
+        null,
+        {
+          "family": "expansion",
+          "setup": "expansion",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "bos",
+          "confirm": [],
+          "complexity": 8,
+          "asset": "AVAX",
+          "side": "long",
+          "meta": "pair",
+          "context": "trend",
+          "model": "ridge",
+          "profile": "cross10",
+          "threshold": 10,
+          "exit": "time"
+        },
+        {
+          "family": "ema",
+          "setup": "ema",
+          "step": 60,
+          "horizon": 4,
+          "trigger": "now",
+          "confirm": [],
+          "complexity": 2,
+          "asset": "AVAX",
+          "side": "both",
+          "meta": "single",
+          "context": "any",
+          "model": "rule",
+          "profile": "flat1",
+          "threshold": 0,
+          "exit": "time"
+        }
+      ],
+      "favorable": 1,
+      "oracle": true,
+      "oracle_net": [
+        {
+          "base": 0.016053797306315818,
+          "adverse": 0.013656719428528726
+        },
+        {
+          "base": 0.013949766874105271,
+          "adverse": 0.01166738929013141
+        },
+        {
+          "base": 0.018042184900418742,
+          "adverse": 0.015752814295509995
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    },
+    {
+      "seed": 3050201,
+      "scenario": "gap",
+      "diagnostics": [
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "86096c1fbb247abde26d125792d356158161502831c44fd320e0276b4c6fa916",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 4,
+          "rejected": {
+            "riesgo": 6,
+            "neto": 12,
+            "estrés": 12,
+            "consistencia": 13,
+            "score": 14,
+            "actividad": 9,
+            "días": 9,
+            "concentración": 11
+          },
+          "funnel": {
+            "setup": 22341,
+            "trigger": 21601,
+            "side": 6397,
+            "context": 6298,
+            "confirm": 3804,
+            "model": 3771,
+            "costs": 3771,
+            "selected": 3815,
+            "secondary": 44,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "51055ca901796d192ee8dffe7ac25a5b381791e9cd40e35a28585dd2b78f8b91",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 3,
+          "rejected": {
+            "riesgo": 3,
+            "neto": 12,
+            "estrés": 13,
+            "consistencia": 13,
+            "score": 17,
+            "actividad": 11,
+            "días": 11,
+            "concentración": 12
+          },
+          "funnel": {
+            "setup": 24512,
+            "trigger": 19956,
+            "side": 5627,
+            "context": 5343,
+            "confirm": 3126,
+            "model": 3121,
+            "costs": 3121,
+            "selected": 3187,
+            "secondary": 66,
+            "opposed": 0
+          },
+          "liquidations": 0
+        },
+        {
+          "trials": 20,
+          "proposals": 20,
+          "signature": "70e2807af2956efed2e2ce5d4cdcb418d9f787d39fbc862d10ecfcb3c9041bfb",
+          "target": null,
+          "proposed": 20,
+          "eligible": 0,
+          "selected": false,
+          "pruned": 3,
+          "rejected": {
+            "riesgo": 9,
+            "neto": 16,
+            "estrés": 16,
+            "consistencia": 15,
+            "score": 17,
+            "concentración": 10,
+            "actividad": 8,
+            "días": 8
+          },
+          "funnel": {
+            "setup": 25375,
+            "trigger": 19925,
+            "side": 4456,
+            "context": 4308,
+            "confirm": 4220,
+            "model": 4218,
+            "costs": 4218,
+            "selected": 4316,
+            "secondary": 104,
+            "opposed": 0
+          },
+          "liquidations": 0
+        }
+      ],
+      "stats": {
+        "hits": 21,
+        "fits": 42,
+        "predictions": 22230,
+        "misses": 42,
+        "simulations": 340
+      },
+      "candidate": false,
+      "economic": false,
+      "mean": 0.0,
+      "adverse": 0.0,
+      "cash": 3,
+      "failed": [
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ],
+        [
+          "efectivo"
+        ]
+      ],
+      "legacy": null,
+      "legacy_cash": null,
+      "chosen": [
+        null,
+        null,
+        null
+      ],
+      "favorable": 0,
+      "oracle": false,
+      "oracle_net": [
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        },
+        {
+          "base": 0.0,
+          "adverse": 0.0
+        }
+      ],
+      "liquidations": 0,
+      "arms": {
+        "generalist": false,
+        "simple": false,
+        "flat1": false,
+        "raw": false
+      }
+    }
+  ],
+  "status": "completed",
+  "verdict": "reduced",
+  "aggregate": {
+    "iid": {
+      "n": 2,
+      "candidates": 0,
+      "cash": 6,
+      "liquidations": 0,
+      "legacy_n": 2,
+      "legacy": 0,
+      "legacy_cash": 6,
+      "oracle": 0,
+      "arms": {
+        "generalist": 0,
+        "simple": 0,
+        "flat1": 0,
+        "raw": 0
+      },
+      "favorable": 0,
+      "paired_wins": 0,
+      "paired_losses": 0,
+      "diagnostics": {
+        "proposed": 120,
+        "eligible": 0,
+        "selected": 0,
+        "pruned": 2,
+        "liquidations": 0
+      },
+      "rejected": {
+        "neto": 103,
+        "estrés": 110,
+        "consistencia": 103,
+        "score": 117,
+        "actividad": 59,
+        "días": 50,
+        "concentración": 66,
+        "riesgo": 3
+      },
+      "funnel": {
+        "setup": 175354,
+        "trigger": 151609,
+        "side": 43876,
+        "context": 39704,
+        "confirm": 34197,
+        "model": 33887,
+        "costs": 33458,
+        "selected": 33727,
+        "secondary": 278,
+        "opposed": 0
+      },
+      "interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "upper95": 0.7763932022500009,
+      "legacy_interval": [
+        0.0,
+        0.841886116991607
+      ]
+    },
+    "common": {
+      "n": 2,
+      "candidates": 0,
+      "cash": 6,
+      "liquidations": 0,
+      "legacy_n": 2,
+      "legacy": 0,
+      "legacy_cash": 6,
+      "oracle": 0,
+      "arms": {
+        "generalist": 0,
+        "simple": 0,
+        "flat1": 0,
+        "raw": 0
+      },
+      "favorable": 0,
+      "paired_wins": 0,
+      "paired_losses": 0,
+      "diagnostics": {
+        "proposed": 120,
+        "eligible": 0,
+        "selected": 0,
+        "pruned": 4,
+        "liquidations": 0
+      },
+      "rejected": {
+        "riesgo": 6,
+        "neto": 108,
+        "estrés": 113,
+        "consistencia": 112,
+        "score": 116,
+        "actividad": 60,
+        "días": 57,
+        "concentración": 64
+      },
+      "funnel": {
+        "setup": 171923,
+        "trigger": 148129,
+        "side": 40414,
+        "context": 36315,
+        "confirm": 31028,
+        "model": 30612,
+        "costs": 30341,
+        "selected": 30593,
+        "secondary": 266,
+        "opposed": 0
+      },
+      "interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "upper95": 0.7763932022500009,
+      "legacy_interval": [
+        0.0,
+        0.841886116991607
+      ]
+    },
+    "tails": {
+      "n": 2,
+      "candidates": 0,
+      "cash": 6,
+      "liquidations": 0,
+      "legacy_n": 2,
+      "legacy": 0,
+      "legacy_cash": 6,
+      "oracle": 0,
+      "arms": {
+        "generalist": 0,
+        "simple": 0,
+        "flat1": 0,
+        "raw": 0
+      },
+      "favorable": 0,
+      "paired_wins": 0,
+      "paired_losses": 0,
+      "diagnostics": {
+        "proposed": 120,
+        "eligible": 0,
+        "selected": 0,
+        "pruned": 3,
+        "liquidations": 0
+      },
+      "rejected": {
+        "riesgo": 5,
+        "neto": 103,
+        "estrés": 110,
+        "consistencia": 111,
+        "score": 115,
+        "actividad": 66,
+        "días": 59,
+        "concentración": 67
+      },
+      "funnel": {
+        "setup": 174317,
+        "trigger": 150734,
+        "side": 42944,
+        "context": 38713,
+        "confirm": 33401,
+        "model": 32914,
+        "costs": 32699,
+        "selected": 32847,
+        "secondary": 155,
+        "opposed": 0
+      },
+      "interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "upper95": 0.7763932022500009,
+      "legacy_interval": [
+        0.0,
+        0.841886116991607
+      ]
+    },
+    "dependence": {
+      "n": 2,
+      "candidates": 0,
+      "cash": 6,
+      "liquidations": 0,
+      "legacy_n": 2,
+      "legacy": 0,
+      "legacy_cash": 6,
+      "oracle": 0,
+      "arms": {
+        "generalist": 0,
+        "simple": 0,
+        "flat1": 0,
+        "raw": 0
+      },
+      "favorable": 0,
+      "paired_wins": 0,
+      "paired_losses": 0,
+      "diagnostics": {
+        "proposed": 120,
+        "eligible": 0,
+        "selected": 0,
+        "pruned": 5,
+        "liquidations": 0
+      },
+      "rejected": {
+        "riesgo": 6,
+        "estrés": 114,
+        "score": 115,
+        "neto": 112,
+        "consistencia": 112,
+        "actividad": 60,
+        "días": 56,
+        "concentración": 66
+      },
+      "funnel": {
+        "setup": 171053,
+        "trigger": 147320,
+        "side": 39715,
+        "context": 35495,
+        "confirm": 30193,
+        "model": 29912,
+        "costs": 29626,
+        "selected": 29861,
+        "secondary": 246,
+        "opposed": 0
+      },
+      "interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "upper95": 0.7763932022500009,
+      "legacy_interval": [
+        0.0,
+        0.841886116991607
+      ]
+    },
+    "friction": {
+      "n": 2,
+      "candidates": 0,
+      "cash": 6,
+      "liquidations": 0,
+      "legacy_n": 2,
+      "legacy": 0,
+      "legacy_cash": 6,
+      "oracle": 0,
+      "arms": {
+        "generalist": 0,
+        "simple": 0,
+        "flat1": 0,
+        "raw": 0
+      },
+      "favorable": 0,
+      "paired_wins": 0,
+      "paired_losses": 0,
+      "diagnostics": {
+        "proposed": 120,
+        "eligible": 0,
+        "selected": 0,
+        "pruned": 6,
+        "liquidations": 0
+      },
+      "rejected": {
+        "riesgo": 6,
+        "neto": 104,
+        "estrés": 109,
+        "consistencia": 109,
+        "score": 113,
+        "actividad": 63,
+        "días": 57,
+        "concentración": 67
+      },
+      "funnel": {
+        "setup": 170595,
+        "trigger": 146717,
+        "side": 39170,
+        "context": 34757,
+        "confirm": 29489,
+        "model": 29115,
+        "costs": 28896,
+        "selected": 29092,
+        "secondary": 203,
+        "opposed": 0
+      },
+      "interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "upper95": 0.7763932022500009,
+      "legacy_interval": [
+        0.0,
+        0.841886116991607
+      ]
+    },
+    "positive": {
+      "n": 2,
+      "candidates": 0,
+      "cash": 1,
+      "liquidations": 0,
+      "legacy_n": 2,
+      "legacy": 2,
+      "legacy_cash": 0,
+      "oracle": 2,
+      "arms": {
+        "generalist": 0,
+        "simple": 0,
+        "flat1": 0,
+        "raw": 0
+      },
+      "favorable": 2,
+      "paired_wins": 0,
+      "paired_losses": 2,
+      "diagnostics": {
+        "proposed": 120,
+        "eligible": 10,
+        "selected": 5,
+        "pruned": 1,
+        "liquidations": 0
+      },
+      "rejected": {
+        "estrés": 85,
+        "score": 108,
+        "consistencia": 67,
+        "actividad": 56,
+        "días": 54,
+        "concentración": 58,
+        "neto": 65,
+        "riesgo": 3
+      },
+      "funnel": {
+        "setup": 174603,
+        "trigger": 149378,
+        "side": 45145,
+        "context": 41012,
+        "confirm": 34992,
+        "model": 34837,
+        "costs": 34678,
+        "selected": 35008,
+        "secondary": 342,
+        "opposed": 0
+      },
+      "interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "upper95": 0.7763932022500009,
+      "legacy_interval": [
+        0.15811388300839305,
+        1.0
+      ]
+    },
+    "negative": {
+      "n": 2,
+      "candidates": 0,
+      "cash": 1,
+      "liquidations": 0,
+      "legacy_n": 2,
+      "legacy": 2,
+      "legacy_cash": 0,
+      "oracle": 2,
+      "arms": {
+        "generalist": 0,
+        "simple": 0,
+        "flat1": 0,
+        "raw": 0
+      },
+      "favorable": 1,
+      "paired_wins": 0,
+      "paired_losses": 2,
+      "diagnostics": {
+        "proposed": 120,
+        "eligible": 16,
+        "selected": 5,
+        "pruned": 1,
+        "liquidations": 0
+      },
+      "rejected": {
+        "estrés": 85,
+        "score": 101,
+        "neto": 59,
+        "consistencia": 66,
+        "actividad": 56,
+        "días": 53,
+        "concentración": 57,
+        "riesgo": 1
+      },
+      "funnel": {
+        "setup": 173829,
+        "trigger": 148716,
+        "side": 43129,
+        "context": 40088,
+        "confirm": 33992,
+        "model": 33802,
+        "costs": 33737,
+        "selected": 34068,
+        "secondary": 349,
+        "opposed": 0
+      },
+      "interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "upper95": 0.7763932022500009,
+      "legacy_interval": [
+        0.15811388300839305,
+        1.0
+      ]
+    },
+    "partial": {
+      "n": 2,
+      "candidates": 0,
+      "cash": 6,
+      "liquidations": 0,
+      "legacy_n": 2,
+      "legacy": 0,
+      "legacy_cash": 3,
+      "oracle": 2,
+      "arms": {
+        "generalist": 0,
+        "simple": 0,
+        "flat1": 0,
+        "raw": 0
+      },
+      "favorable": 0,
+      "paired_wins": 0,
+      "paired_losses": 0,
+      "diagnostics": {
+        "proposed": 24,
+        "eligible": 0,
+        "selected": 0,
+        "pruned": 0,
+        "liquidations": 0
+      },
+      "rejected": {
+        "estrés": 15,
+        "score": 23,
+        "actividad": 12,
+        "días": 12,
+        "concentración": 12,
+        "neto": 12,
+        "consistencia": 13
+      },
+      "funnel": {
+        "setup": 37382,
+        "trigger": 31590,
+        "side": 6158,
+        "context": 5801,
+        "confirm": 5264,
+        "model": 5196,
+        "costs": 5191,
+        "selected": 5235,
+        "secondary": 61,
+        "opposed": 0
+      },
+      "interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "upper95": 0.7763932022500009,
+      "legacy_interval": [
+        0.0,
+        0.841886116991607
+      ]
+    },
+    "break": {
+      "n": 2,
+      "candidates": 0,
+      "cash": 1,
+      "liquidations": 0,
+      "legacy_n": 2,
+      "legacy": 0,
+      "legacy_cash": 0,
+      "oracle": 0,
+      "arms": {
+        "generalist": 0,
+        "simple": 0,
+        "flat1": 0,
+        "raw": 0
+      },
+      "favorable": 1,
+      "paired_wins": 0,
+      "paired_losses": 0,
+      "diagnostics": {
+        "proposed": 120,
+        "eligible": 8,
+        "selected": 5,
+        "pruned": 1,
+        "liquidations": 0
+      },
+      "rejected": {
+        "estrés": 97,
+        "score": 109,
+        "neto": 62,
+        "consistencia": 74,
+        "actividad": 56,
+        "días": 55,
+        "concentración": 57,
+        "riesgo": 3
+      },
+      "funnel": {
+        "setup": 175400,
+        "trigger": 148450,
+        "side": 44419,
+        "context": 40396,
+        "confirm": 34147,
+        "model": 33854,
+        "costs": 33742,
+        "selected": 34078,
+        "secondary": 349,
+        "opposed": 0
+      },
+      "interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "upper95": 0.7763932022500009,
+      "legacy_interval": [
+        0.0,
+        0.841886116991607
+      ]
+    },
+    "both": {
+      "n": 2,
+      "candidates": 0,
+      "cash": 6,
+      "liquidations": 0,
+      "legacy_n": 0,
+      "legacy": 0,
+      "legacy_cash": 0,
+      "oracle": 2,
+      "arms": {
+        "generalist": 0,
+        "simple": 0,
+        "flat1": 0,
+        "raw": 1
+      },
+      "favorable": 0,
+      "paired_wins": 0,
+      "paired_losses": 0,
+      "diagnostics": {
+        "proposed": 120,
+        "eligible": 0,
+        "selected": 0,
+        "pruned": 0,
+        "liquidations": 0
+      },
+      "rejected": {
+        "estrés": 103,
+        "score": 117,
+        "neto": 75,
+        "consistencia": 76,
+        "actividad": 66,
+        "concentración": 66,
+        "días": 59
+      },
+      "funnel": {
+        "setup": 177569,
+        "trigger": 149260,
+        "side": 45331,
+        "context": 40843,
+        "confirm": 36088,
+        "model": 35829,
+        "costs": 35638,
+        "selected": 35737,
+        "secondary": 104,
+        "opposed": 0
+      },
+      "interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "upper95": 0.7763932022500009
+    },
+    "rare": {
+      "n": 2,
+      "candidates": 0,
+      "cash": 6,
+      "liquidations": 0,
+      "legacy_n": 0,
+      "legacy": 0,
+      "legacy_cash": 0,
+      "oracle": 2,
+      "arms": {
+        "generalist": 0,
+        "simple": 0,
+        "flat1": 0,
+        "raw": 0
+      },
+      "favorable": 0,
+      "paired_wins": 0,
+      "paired_losses": 0,
+      "diagnostics": {
+        "proposed": 120,
+        "eligible": 0,
+        "selected": 0,
+        "pruned": 3,
+        "liquidations": 0
+      },
+      "rejected": {
+        "riesgo": 3,
+        "neto": 96,
+        "estrés": 107,
+        "consistencia": 98,
+        "score": 115,
+        "actividad": 56,
+        "concentración": 65,
+        "días": 54
+      },
+      "funnel": {
+        "setup": 174785,
+        "trigger": 150741,
+        "side": 43141,
+        "context": 38757,
+        "confirm": 33388,
+        "model": 33071,
+        "costs": 32828,
+        "selected": 33085,
+        "secondary": 272,
+        "opposed": 0
+      },
+      "interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "upper95": 0.7763932022500009
+    },
+    "interaction": {
+      "n": 2,
+      "candidates": 0,
+      "cash": 3,
+      "liquidations": 0,
+      "legacy_n": 0,
+      "legacy": 0,
+      "legacy_cash": 0,
+      "oracle": 2,
+      "arms": {
+        "generalist": 0,
+        "simple": 0,
+        "flat1": 0,
+        "raw": 1
+      },
+      "favorable": 2,
+      "paired_wins": 0,
+      "paired_losses": 0,
+      "diagnostics": {
+        "proposed": 120,
+        "eligible": 3,
+        "selected": 3,
+        "pruned": 1,
+        "liquidations": 0
+      },
+      "rejected": {
+        "estrés": 85,
+        "score": 110,
+        "actividad": 65,
+        "días": 57,
+        "concentración": 65,
+        "neto": 54,
+        "consistencia": 60,
+        "riesgo": 1
+      },
+      "funnel": {
+        "setup": 175099,
+        "trigger": 150842,
+        "side": 46801,
+        "context": 42840,
+        "confirm": 37693,
+        "model": 37408,
+        "costs": 37227,
+        "selected": 37394,
+        "secondary": 174,
+        "opposed": 0
+      },
+      "interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "upper95": 0.7763932022500009
+    },
+    "redundant": {
+      "n": 2,
+      "candidates": 0,
+      "cash": 1,
+      "liquidations": 0,
+      "legacy_n": 0,
+      "legacy": 0,
+      "legacy_cash": 0,
+      "oracle": 2,
+      "arms": {
+        "generalist": 0,
+        "simple": 0,
+        "flat1": 0,
+        "raw": 0
+      },
+      "favorable": 2,
+      "paired_wins": 0,
+      "paired_losses": 0,
+      "diagnostics": {
+        "proposed": 120,
+        "eligible": 10,
+        "selected": 5,
+        "pruned": 1,
+        "liquidations": 0
+      },
+      "rejected": {
+        "estrés": 86,
+        "score": 107,
+        "consistencia": 68,
+        "actividad": 56,
+        "días": 54,
+        "concentración": 58,
+        "neto": 66,
+        "riesgo": 3
+      },
+      "funnel": {
+        "setup": 174603,
+        "trigger": 149384,
+        "side": 45143,
+        "context": 41058,
+        "confirm": 35045,
+        "model": 34853,
+        "costs": 34689,
+        "selected": 35016,
+        "secondary": 342,
+        "opposed": 0
+      },
+      "interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "upper95": 0.7763932022500009
+    },
+    "decay": {
+      "n": 2,
+      "candidates": 0,
+      "cash": 5,
+      "liquidations": 0,
+      "legacy_n": 0,
+      "legacy": 0,
+      "legacy_cash": 0,
+      "oracle": 0,
+      "arms": {
+        "generalist": 0,
+        "simple": 0,
+        "flat1": 0,
+        "raw": 0
+      },
+      "favorable": 0,
+      "paired_wins": 0,
+      "paired_losses": 0,
+      "diagnostics": {
+        "proposed": 120,
+        "eligible": 4,
+        "selected": 1,
+        "pruned": 2,
+        "liquidations": 0
+      },
+      "rejected": {
+        "estrés": 107,
+        "score": 113,
+        "neto": 88,
+        "consistencia": 96,
+        "actividad": 55,
+        "días": 51,
+        "concentración": 59,
+        "riesgo": 4
+      },
+      "funnel": {
+        "setup": 175890,
+        "trigger": 151827,
+        "side": 44223,
+        "context": 40111,
+        "confirm": 34298,
+        "model": 34055,
+        "costs": 33894,
+        "selected": 34198,
+        "secondary": 324,
+        "opposed": 0
+      },
+      "interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "upper95": 0.7763932022500009
+    },
+    "small": {
+      "n": 2,
+      "candidates": 0,
+      "cash": 6,
+      "liquidations": 0,
+      "legacy_n": 0,
+      "legacy": 0,
+      "legacy_cash": 0,
+      "oracle": 0,
+      "arms": {
+        "generalist": 0,
+        "simple": 0,
+        "flat1": 0,
+        "raw": 0
+      },
+      "favorable": 0,
+      "paired_wins": 0,
+      "paired_losses": 0,
+      "diagnostics": {
+        "proposed": 120,
+        "eligible": 0,
+        "selected": 0,
+        "pruned": 5,
+        "liquidations": 0
+      },
+      "rejected": {
+        "riesgo": 5,
+        "neto": 107,
+        "estrés": 110,
+        "consistencia": 109,
+        "score": 115,
+        "actividad": 61,
+        "días": 53,
+        "concentración": 66
+      },
+      "funnel": {
+        "setup": 171208,
+        "trigger": 147671,
+        "side": 39909,
+        "context": 35614,
+        "confirm": 30285,
+        "model": 29968,
+        "costs": 29614,
+        "selected": 29868,
+        "secondary": 267,
+        "opposed": 0
+      },
+      "interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "upper95": 0.7763932022500009
+    },
+    "stress": {
+      "n": 2,
+      "candidates": 1,
+      "cash": 1,
+      "liquidations": 0,
+      "legacy_n": 0,
+      "legacy": 0,
+      "legacy_cash": 0,
+      "oracle": 2,
+      "arms": {
+        "generalist": 0,
+        "simple": 0,
+        "flat1": 0,
+        "raw": 1
+      },
+      "favorable": 4,
+      "paired_wins": 0,
+      "paired_losses": 0,
+      "diagnostics": {
+        "proposed": 120,
+        "eligible": 8,
+        "selected": 5,
+        "pruned": 0,
+        "liquidations": 0
+      },
+      "rejected": {
+        "estrés": 95,
+        "score": 110,
+        "consistencia": 64,
+        "neto": 59,
+        "actividad": 56,
+        "días": 52,
+        "concentración": 57
+      },
+      "funnel": {
+        "setup": 175317,
+        "trigger": 150171,
+        "side": 47375,
+        "context": 41653,
+        "confirm": 35569,
+        "model": 35338,
+        "costs": 35134,
+        "selected": 35444,
+        "secondary": 328,
+        "opposed": 0
+      },
+      "interval": [
+        0.01257911709367899,
+        0.987420882906321
+      ],
+      "upper95": 0.9746794344808963
+    },
+    "gap": {
+      "n": 2,
+      "candidates": 0,
+      "cash": 4,
+      "liquidations": 0,
+      "legacy_n": 0,
+      "legacy": 0,
+      "legacy_cash": 0,
+      "oracle": 0,
+      "arms": {
+        "generalist": 0,
+        "simple": 0,
+        "flat1": 0,
+        "raw": 0
+      },
+      "favorable": 1,
+      "paired_wins": 0,
+      "paired_losses": 0,
+      "diagnostics": {
+        "proposed": 120,
+        "eligible": 2,
+        "selected": 2,
+        "pruned": 19,
+        "liquidations": 0
+      },
+      "rejected": {
+        "riesgo": 28,
+        "neto": 73,
+        "estrés": 78,
+        "consistencia": 76,
+        "score": 96,
+        "concentración": 66,
+        "actividad": 54,
+        "días": 53
+      },
+      "funnel": {
+        "setup": 148985,
+        "trigger": 119607,
+        "side": 30715,
+        "context": 29089,
+        "confirm": 23343,
+        "model": 23119,
+        "costs": 23099,
+        "selected": 23524,
+        "secondary": 473,
+        "opposed": 0
+      },
+      "interval": [
+        0.0,
+        0.841886116991607
+      ],
+      "upper95": 0.7763932022500009
+    }
+  },
+  "active_s": 181.84299999999348,
+  "cpu_s": 178.53125,
+  "peak_bytes": 243515392
+}

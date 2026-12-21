@@ -35,6 +35,10 @@ Cada entrada admite el mínimo entre riesgo de 25 pb de E, remanente de 100 pb c
 
 Conservar el criterio del [perfil ASD-02](../quant_terminal/discovery/futures/funded.py), evaluado sobre la propia resolución. Piso de 9.200 y pérdida diaria máxima de 400 desde el patrimonio al cierre del día UTC anterior, incluida la igualdad. Comprobar antes del objetivo de 10.800 al cierre UTC con al menos cinco días con fills. Registrar primera infracción observada. Una posible infracción intravela sin prueba suficiente vuelve indeterminado un aparente cumplimiento. Efectivo queda pendiente. Ninguna empresa identificada, probabilidad estimada ni influencia sobre el score.
 
+## Adenda técnica de cobertura del 21 de diciembre de 2026 UTC
+
+El preflight de 15 min encontró seis barras por activo sin transacciones. Si la barra de señal ya cerrada carece de volumen, su cuota de participación vale cero. Si falta negociación en la barra de un fill hipotético, esa ausencia se conoce recién al cierre. En ese instante el motor registra el evento y clasifica la operación como indeterminada, conserva el cálculo hipotético para conciliarlo e impide acreditar esa ejecución o aceptar la política. No reescribe una decisión de apertura con datos posteriores. La calibración horaria publicada usa volúmenes ficticios positivos.
+
 ## Fuentes y límites
 
 Consulta del 21 de diciembre de 2026 UTC. Se tomaron de Binance los conceptos de [margen y tramos](https://www.binance.com/en/support/faq/detail/360033162192?hl=en), [patrimonio y disponibilidad](https://www.binance.com/en-BH/support/faq/detail/5d62f8be18d24544b5b6156094c16bf7), [garantías aisladas y cruzadas](https://www.binance.com/en/support/faq/detail/b3c689c1f50a44cabb3a84e663b81d93?hl=en), [marca, financiación y gastos](https://www.binance.com/en-NG/blog/futures/5845477141003990750) y [protocolo de liquidación](https://www.binance.com/en/support/faq/detail/360033525271). La simulación omite liquidación parcial, fondo de seguros, autoapalancamiento de contraparte y reconstrucción de libro. No extrapolar a ejecución real.

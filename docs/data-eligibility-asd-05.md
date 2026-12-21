@@ -35,3 +35,27 @@ Antes de continuar se registra una recuperación limitada a faltantes, con el mi
 3. Contrastar valores comunes de OHLC y, en negociación, de volumen, actividad y compras. Rechazar discrepancias, filas ajenas, días que sigan incompletos y archivos corruptos. Usar solo velas nativas observadas. Sin aproximaciones ni relleno de precios.
 
 Hasta 256 KiB por ZIP diario o respuesta REST, 4 KiB por comprobante y tres intentos por objeto. Máximo 256 días por tipo, símbolo y fecha combinados en cada escala, sumando hasta 387 MiB por escala con reintentos. El tope de red de 4 GiB y la reserva de 8 GiB siguen siendo vinculantes. No se habilitan ajustes de calendario ni sustituciones después del cierre técnico.
+
+## Resultado técnico del 21 de diciembre de 2026, 04:41 UTC
+
+Tras [publicar la adenda](https://github.com/Muriciod/quant-backtest/commit/06f046759cb1e8cba5f85a1fe2a239fd1c0ad028), el [preparador](../research/sources_0310.py) verificó la cobertura. El [manifiesto de elegibilidad](../results/discovery-0.31.0/eligibility.json) tiene SHA-256 `e48ccfc43c81f335370924af289737e853197ff4d735b30662422a0c7e6212f4`. El [inventario de las 749 respuestas](../results/discovery-0.31.0/inventory.csv) incluye las huellas recalculadas y el momento local de recepción en UTC, también para los originales rechazados. Ambos registros omiten las series de precios. La comprobación no creó etiquetas ni resultados económicos.
+
+**Se excluyen 5 minutos en la primaria y su reproducción.** Los cinco ZIP diarios de marca de BTCUSDT subsanaron el primer faltante. En cambio, la marca de ETHUSDT del 12 de julio de 2022 a las 13:15 UTC falta en el [ZIP mensual](https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/5m/ETHUSDT-5m-2022-07.zip) (8.927 de 8.928), en el [diario](https://data.binance.vision/data/futures/um/daily/markPriceKlines/ETHUSDT/5m/ETHUSDT-5m-2022-07-12.zip) y en [REST del día](https://fapi.binance.com/fapi/v1/markPriceKlines?symbol=ETHUSDT&interval=5m&startTime=1657584000000&endTime=1657670399999&limit=288) (287 de 288 en ambos). La cobertura conjunta era imposible. Se detuvo la escala al primer rechazo, tras 85 registros mensuales aceptados en orden, sin completar adquisiciones innecesarias ni sustituir el dato. Se conserva el mecanismo de 5m para ejercicios ficticios.
+
+Cada celda indica barras de negociación y marca para el intervalo UTC completo de 2021 y 2022, o pagos de financiación. En 15m se comprobaron 240 ZIP mensuales, 33 ZIP diarios adicionales y sus 273 comprobantes. Se completaron 14 celdas mensuales con días nativos. Las resoluciones de 15m y 1h son originales independientes de Binance. Los bloques de 4h se formaron desde las horas aprobadas.
+
+| Perpetuo | 5m | 15m | 1h | 4h | Financiación |
+|---|---|---:|---:|---:|---:|
+| BTCUSDT | Excluido por cobertura común | 70.080 / 70.080 | 17.520 / 17.520 | 4.380 / 4.380 | 2.190 |
+| ETHUSDT | Marca incompleta | 70.080 / 70.080 | 17.520 / 17.520 | 4.380 / 4.380 | 2.190 |
+| NEARUSDT | No adquirido tras la parada | 70.080 / 70.080 | 17.520 / 17.520 | 4.380 / 4.380 | 2.190 |
+| AVAXUSDT | No adquirido tras la parada | 70.080 / 70.080 | 17.520 / 17.520 | 4.380 / 4.380 | 2.190 |
+| LINKUSDT | No adquirido tras la parada | 70.080 / 70.080 | 17.520 / 17.520 | 4.380 / 4.380 | 2.190 |
+
+Cada contrato tiene seis velas de 15m sin negociación. Las aperturas afectadas en UTC son el 2 de marzo de 2021 a las 01:15, 01:30 y 01:45, el 1 de mayo de 2022 a las 22:30 y el 28 de mayo de 2022 a las 16:45 y 17:00. Los ceros son del proveedor. La existencia de una vela no acredita que una orden hubiera podido ejecutarse.
+
+Como comprobación adicional se compararon los 87.600 bloques de cuatro velas de 15m con las horas de ASD-02. Coinciden todos los cierres de marca y negociación, y todos los extremos de negociación. Con umbral absoluto de 10⁻⁷ unidades difieren dos aperturas de contrato, un volumen base, un volumen de compra, 2.932 volúmenes cotizados y, en marca, 25 aperturas, 18 máximos y 14 mínimos. La diferencia máxima en apertura de marca fue 248,15819225 USDT. Los relojes están alineados. El archivo horario y el subhorario no reconstruyen exactamente la misma trayectoria intravela. Se respeta cada original y su resolución, sin corregir una frecuencia a partir de la otra. Es una limitación adicional de toda comparación de fills y liquidaciones.
+
+Desde R1 se recibieron **55.111.235 bytes** de cuerpos HTTP, de los que 24.944.186 son elegibles y 30.167.049 quedaron excluidos. El diario cargó preventivamente 709.058.560 bytes y el espacio libre final fue de 55.372.607.488 bytes. Se preservaron originales y comprobantes en `%USERPROFILE%/QuantBacktest/ASD-05/data`, además de la fuente anterior `%USERPROFILE%/QuantBacktest/ASD-02/data`. El módulo de la aplicación solo lee los elementos del manifiesto aprobado.
+
+Para repetir sin red la validación técnica, con el entorno del proyecto, ejecutar `python -c "from quant_terminal.discovery.multi import data; print(data.preflight()); data.load()"`. La comprobación de los 600 registros mensuales por tipo tomó 5,95 s y la carga completa con validación otros 11,37 s en una medición local (16,91 s de CPU en conjunto y pico de 216.383.488 bytes de memoria residente). Es una observación de lectura, independiente del benchmark de la investigación.

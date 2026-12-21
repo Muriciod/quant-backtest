@@ -1,0 +1,23 @@
+{
+  "versions": {
+    "python": "3.11.8",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scipy": "1.17.1",
+    "sklearn": "1.8.0",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "workers": 2,
+  "recipe": "d168d1f0de5eb4185725a437dfe19f172d8ec499d5b6282032e686d7aa07cb15",
+  "minutes": [
+    15,
+    60,
+    240
+  ],
+  "batches": {
+    "balanced": 84,
+    "night": 337,
+    "intensive": 395
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "config": {
+    "source": "synthetic",
+    "preset": "balanced",
+    "design": "mirror",
+    "scenario": "common",
+    "seed": 3050001,
+    "quota": 4,
+    "benchmark": true
+  },
+  "versions": {
+    "python": "3.11.8",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scipy": "1.17.1",
+    "sklearn": "1.8.0",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "usage": {
+    "cpu": 43.875,
+    "seconds": 29.859000000011292,
+    "peak": 1779.0625,
+    "ram": 0,
+    "free": 52806,
+    "available": 9853,
+    "age": 0.1870000000053551
+  },
+  "workers": 2,
+  "stats": {
+    "assets": {
+      "AVAX": 26,
+      "BTC": 30,
+      "ETH": 23,
+      "LINK": 28,
+      "NEAR": 27,
+      "all": 46
+    },
+    "audit_dispatches": 3,
+    "done": 180,
+    "eligible": 0,
+    "external_dispatches": 3,
+    "families": {
+      "block": 12,
+      "breakout": 11,
+      "donchian": 11,
+      "ema": 63,
+      "expansion": 8,
+      "flow": 9,
+      "fvg": 12,
+      "pullback": 9,
+      "reversion": 10,
+      "rsi": 11,
+      "sweep": 12,
+      "vwap": 12
+    },
+    "fits": 231,
+    "hits": 78,
+    "internal_dispatches": 180,
+    "misses": 231,
+    "models": {
+      "boost": 40,
+      "hist": 31,
+      "ridge": 32,
+      "rule": 77
+    },
+    "predictions": 3006180,
+    "profiles": {
+      "cross10": 17,
+      "cross3": 13,
+      "cross5": 16,
+      "flat1": 32,
+      "flat10": 13,
+      "flat2": 17,
+      "flat3": 16,
+      "flat5": 14,
+      "iso10": 16,
+      "iso3": 13,
+      "iso5": 13
+    },
+    "proposed": 180,
+    "pruned": 51,
+    "sides": {
+      "both": 92,
+      "long": 47,
+      "short": 41
+    },
+    "signatures": 91,
+    "simulations": 904,
+    "steps": {
+      "15": 38,
+      "240": 39,
+      "5": 23,
+      "60": 80
+    },
+    "unique": 148,
+    "veto": {
+      "actividad": 94,
+      "concentración": 99,
+      "consistencia": 128,
+      "días": 91,
+      "estrés": 129,
+      "neto": 126,
+      "riesgo": 51,
+      "score": 129
+    }
+  },
+  "bytes": 1097728,
+  "payload": 259160,
+  "cost": {
+    "60": {
+      "n": 80,
+      "wall": 16.951999999946565,
+      "cpu": 13.9375
+    },
+    "15": {
+      "n": 38,
+      "wall": 5.87699999997858,
+      "cpu": 5.375
+    },
+    "240": {
+      "n": 39,
+      "wall": 3.2800000000424916,
+      "cpu": 2.609375
+    },
+    "5": {
+      "n": 23,
+      "wall": 3.8580000000074506,
+      "cpu": 3.578125
+    }
+  }
+}
