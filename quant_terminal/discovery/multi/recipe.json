@@ -1,0 +1,125 @@
+{
+  "id": "ASD-05",
+  "version": "0.31.0",
+  "registered_utc": "2026-12-21",
+  "seed": 3050001,
+  "parent": "2d4abc4ea3892b87ab1a61f4e1a0fefb448ea332bac95dfb7db28d2ccd200125",
+  "designs": [
+    "history",
+    "mirror",
+    "demo"
+  ],
+  "definitions": [
+    "grammar.json",
+    "margin.json"
+  ],
+  "budget": {
+    "workers": 4,
+    "threads": 1,
+    "timeout_s": 300,
+    "attempts": 120000,
+    "proposals": 240000,
+    "reserve_mib": 8192,
+    "download_mib": 4096,
+    "cache_mib": 8192,
+    "output_mib": 4096,
+    "maximum_mib": 65536,
+    "spend": 0
+  },
+  "profiles": {
+    "test": {
+      "seconds": 900,
+      "cpu": 2700,
+      "close": 120
+    },
+    "balanced": {
+      "seconds": 7200,
+      "cpu": 21600,
+      "close": 900
+    },
+    "night": {
+      "seconds": 28800,
+      "cpu": 86400,
+      "close": 3600
+    },
+    "intensive": {
+      "seconds": 86400,
+      "cpu": 259200,
+      "close": 10800
+    }
+  },
+  "planning": {
+    "benchmark": [
+      40,
+      20
+    ],
+    "demo": [
+      12,
+      8
+    ],
+    "batch": 100,
+    "first_batches": 4,
+    "max_per_fold": 39500,
+    "factor": 1.5,
+    "elite": 10
+  },
+  "selection": {
+    "min_trades": 15,
+    "min_days": 6,
+    "share": 0.01,
+    "min_positive": 2,
+    "concentration": 0.8,
+    "max_dd": 0.08,
+    "dd": 0.25,
+    "dispersion": 0.5,
+    "complexity": 0.1,
+    "outer_trades": 12,
+    "outer_days": 6
+  },
+  "bootstrap": {
+    "days": [
+      2,
+      5,
+      10,
+      20
+    ],
+    "draws": 399,
+    "seed": 305400,
+    "percentiles": [
+      5,
+      95
+    ]
+  },
+  "calibration": {
+    "scenarios": [
+      "iid",
+      "common",
+      "tails",
+      "dependence",
+      "friction",
+      "positive",
+      "negative",
+      "partial",
+      "break",
+      "both",
+      "rare",
+      "interaction",
+      "redundant",
+      "decay",
+      "small",
+      "stress",
+      "gap"
+    ],
+    "development": [
+      3050100
+    ],
+    "evaluation": [
+      3050200,
+      3050201
+    ],
+    "formal": 3051000,
+    "rounds": 200,
+    "supplement": 3055000,
+    "confidence": 0.95
+  }
+}

@@ -28,7 +28,7 @@ La línea principal es **Systematic Day Trading**. La línea complementaria es *
 - Desde 0.20.0 usá el preflight de Windows y el registro de una captura breve RESEARCH antes de pedir autorización para el piloto de 24 horas. Auditá la ventana completa, incluidos los cortes ausentes, y conservá el inventario de hashes fuera de los originales. La cobertura técnica del piloto no cuenta para el calendario L2I-01.
 - Desde 0.21.0 preservá el registro y los resultados de CML-01 (C, económicamente desfavorable). Contá cada evento de BTC una sola vez y conservá los bloques comunes entre destinos. No reutilices 2023–2024 como evidencia independiente ni recalibres esta especificación. L2I-01 sigue pendiente de factibilidad por separado.
 - OI-01 se detuvo en el preflight de 0.22.0 por potencia insuficiente (B). Preservá su registro y su muestra sin etiquetas posteriores. Mantené la distinción entre cantidad abierta y valor monetario, sin inferir liquidaciones, rellenar huecos ni anticipar la publicación.
-- Conservá cada original de mercado y su procedencia fuera de los resultados procesados. Prohibidos el trading real, las credenciales y las conexiones a cuentas financieras. La optimización automatizada y el aprendizaje automático solo están permitidos en los ámbitos explícitos de 0.26.0 a 0.30.0 que siguen.
+- Conservá cada original de mercado y su procedencia fuera de los resultados procesados. Prohibidos el trading real, las credenciales y las conexiones a cuentas financieras. La optimización automatizada y el aprendizaje automático solo están permitidos en los ámbitos explícitos de 0.26.0 a 0.31.0 que siguen.
 
 ### Alcance específico de Quant Terminal 0.26.0
 
@@ -64,6 +64,12 @@ La línea principal es **Systematic Day Trading**. La línea complementaria es *
 - Registrá el diagnóstico antes de obtener resultados. Publicá y verificá el protocolo, la receta dimensionada, la integridad sintética y el manifiesto antes de habilitar el inicio histórico. Solo los cinco perpetuos de 2021–2022, 1 h y 4 h. Mantené cerrados otros años, fuentes mixtas, OI, L2, confirmación, cuentas y operaciones.
 - La primaria de ocho horas y la única réplica opcional requieren clics independientes del titular en el EXE. Intensivo exige receta y confirmación separadas. Nunca los inicies en QA. Máximo global de 120.000 intentos y 240.000 propuestas, contando interrupciones. Conservá cada cargo y cada resultado. Las tres elecciones preceden a la evaluación exterior. No reabras la búsqueda tras ella.
 - Respetá diarios privados, exportaciones y cachés fuera de Git y OneDrive. Antes de reemplazar una distribución comprobá los ZIP y preservá las versiones anteriores. Perfiles de QA aislados y ficticios, sin servicios ni cambios del sistema.
+
+### Extensión específica a ASD-05 · 0.31.0
+
+El titular autoriza el 21 de diciembre de 2026 exclusivamente A/B de [ASD-05](docs/protocolo-asd-05.md) en Discovery Lab. La dispensa de pausa, novedad, potencia y reserva independiente solo permite exploración dependiente. Se exige registro previo publicado de métodos, datos y límites, seguido de integridad sintética y dimensionamiento publicados antes de la primaria. Solo cinco perpetuos USDⓈ-M de 2021–2022. En desarrollo únicamente sintéticos y verificación técnica sin nuevas evaluaciones económicas históricas. Se admiten hasta 4 GiB de descargas públicas de velas y marcas registradas y 8 GiB adicionales de datos y cachés. Sin gastos. Preservar todas las investigaciones anteriores. La primaria y una reproducción exacta requieren inicios expresos separados del titular en el EXE. Máximo 120.000 despachos y 240.000 propuestas por campaña sin reiniciar consumos tras interrupciones. C, otros años incluida la reserva de 2025, OI, L2, cuentas, servicios y operaciones permanecen cerrados.
+
+Preservá FE07A4AB y sus pérdidas. No reevalúes descartes. Congelá las tres políticas antes de los exteriores. Respetá las cuotas de sesión, los perfiles de QA aislados, los originales y diarios privados fuera de Git y OneDrive. No cambies energía ni servicios. Verificá los ZIP antes de reemplazar una distribución y preservá versiones anteriores.
 
 ## Política científica desde 0.24.0
 
