@@ -46,11 +46,12 @@ actions.nightClose=()=>nightCloseDialog();
 
 async function nightCloseDialog(study='night'){
   try{
-    const v2=study==='alpha', multi=study==='multi', s=await (multi?multiApi:v2?alphaApi:nightApi)('status');
+    const v2=study==='alpha', multi=study==='multi', cal=study==='cal';
+    const s=await (cal?calApi:multi?multiApi:v2?alphaApi:nightApi)('status');
     if(!nightBusy(s)) {toast('El investigador ya se detuvo. Podés cerrar la ventana.');return;}
     const choice=(label,key,glyph,cls='')=>btn(label,study+'Exit',glyph,cls,`data-value="${key}" data-id="${s.id}"`);
     dialog('Investigación en curso',`<div class="stack">
-      <p>${multi?'ASD-05':v2?'ASD-04':'ASD-03'} · #${dlName(s)} · ${s.done} de ${s.total} ensayos interiores.</p>
+      <p>${cal?'CAL-032':multi?'ASD-05':v2?'ASD-04':'ASD-03'} · #${dlName(s)} · ${cal?s.progress.search.join(' de '):s.done+' de '+s.total} ensayos interiores.</p>
       ${choice('Cerrar ventana y seguir','continue','moon','primary')}
       <small>El investigador sigue en esta PC. Dejala encendida y sin suspensión. Abrí la terminal de nuevo para ver el estado.</small>
       ${choice('Pausar y salir','pause','pause')}

@@ -117,6 +117,18 @@ def test_risk_and_exposure_are_independent_of_nominal_multiplier():
     assert all(r["exposure"] <= 3 for r in rows.values())
 
 
+def test_liquidity_changes_exposure_at_each_multiplier_without_raising_risk():
+    from qa.cal_development import leverage
+    deep, thin = leverage(), leverage(quote=800_000)
+    # 10 pb de 800.000 a 100,02 por unidad, truncados a ocho decimales.
+    size = D("7.99840031")
+    expected = 5*size*(D("100.9798")-D("100.02")-D(".0005")*D("200.9998"))
+    for name, row in thin.items():
+        assert D(row["net"]) == expected
+        assert 0.399 < row["exposure"] < 0.401 < deep[name]["exposure"]
+        assert 0 < row["risk"] < deep[name]["risk"] <= 100
+
+
 def test_matched_generalist_and_specialist_keep_same_signal_horizon_and_count_positions():
     from qa.cal_development import cohorts
     rows = cohorts()

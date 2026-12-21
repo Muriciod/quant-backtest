@@ -2,11 +2,19 @@
 
 Quant Backtest es mi laboratorio para investigar estrategias de criptomonedas. Su motor de Python prueba reglas de compra y venta con datos históricos de precio y volumen. En cada momento usa la información que ya estaba disponible, simula los costos de operar y genera reportes que permiten repetir y revisar cada prueba.
 
+## Quant Terminal 0.32.0 · Alpha Discovery Engine Repair
+
+Abrí `dist\QuantTerminal\QuantTerminal.exe` con doble clic y elegí **Discovery Lab → Diagnóstico del investigador → Abrir diagnóstico**. El piloto ya está incluido. **Seguir una señal** muestra dónde se perdió. **Nueva comprobación** permite una prueba breve repetible o una calibración nocturna independiente de hasta ocho horas con confirmación. **Exportar ZIP compacto** deja un resumen para compartir. Funciona localmente, sin API ni Python instalado.
+
+**Dictamen científico desfavorable.** En 170 campañas fuertes emparejadas de 60 ensayos por motor, la recuperación fue 59/170 en 0.31 y 105/170 en 0.32. El cambio de +27,06 puntos porcentuales tiene un intervalo descriptivo del 95 % de −2,87 a +48,38. Retrocedieron Long y Short. Ambos motores fallaron las 34 interacciones. Ninguno produjo falsos en 170 nulos, con precisión insuficiente para acreditar 5 % por escenario. Sin promoción histórica, confirmatoria ni operativa.
+
+[Guía](docs/guia-cal-032.md) · [Entrega y aceptación](docs/informe-0.32.0.md) · [Causas](docs/diagnostico-cal-032.md) · [Protocolo](docs/protocolo-cal-032.md) · [Estadística](docs/validacion-cal-032.md) · [Evidencia](results/discovery-0.32.0/README.md) · [Compilación](docs/quant-terminal-build.md)
+
 ## Quant Terminal 0.31.0 · Multi-Strategy Alpha Discovery
 
-Abrí `dist\QuantTerminal\QuantTerminal.exe` y elegí **Discovery Lab → Multi-Strategy Alpha Discovery → Histórica exploratoria ASD-05 → Deep Research nocturno · 8 h**. Cuando aparezcan los 600 registros verificados, revisá los recursos y pulsá **Iniciar Deep Research**. Reservá 12 GiB libres y mantené el equipo encendido y sin suspensión. Podés pausar o cerrar la ventana y seguir. En **Historial ASD-05** se recupera el diario.
+La primaria de ASD-05 terminó sin candidatura. En **Discovery Lab → Historial ASD-05 → Auditar** se verifican el diario y el informe ya guardados. La [conciliación independiente](docs/auditoria-asd-05.md) obtuvo 203 cierres, −1.318,10 USDT netos y −4,394 % de media sobre tres cuentas separadas. Los tres cortes también perdieron sin costos.
 
-**La primaria está pendiente del titular.** El plan fija 101.100 ensayos con dos trabajadores o 50.400 con uno. El laboratorio combina reglas, indicadores y estructura de precios con especialistas y controles generalistas, riesgo conjunto y margen simulado hasta 10×. Usa cinco perpetuos de 2021–2022 en 15 min, 1 h y 4 h. Los 5 min quedan restringidos a ejercicios sintéticos. La calibración reducida omitió ambas señales localizadas. Una candidatura sería exploratoria.
+La primaria evaluó 101.100 ensayos con dos trabajadores. El laboratorio combina reglas, indicadores y estructura de precios con especialistas y controles generalistas, riesgo conjunto y margen simulado hasta 10×. Usó cinco perpetuos de 2021–2022 en 15 min, 1 h y 4 h. Los 5 min quedan restringidos a ejercicios sintéticos.
 
 [Guía](docs/multi-strategy-user-guide.md) · [Informe](docs/informe-0.31.0.md) · [Protocolo](docs/protocolo-asd-05.md) · [Compositor](docs/strategy-composer.md) · [Margen](docs/futures-margin-engine.md) · [Evidencia](results/discovery-0.31.0/README.md)
 

@@ -16,7 +16,7 @@ const alphaUsage=s=>{
     ${meter('Memoria de trabajo',u.ram,b.ram,alphaSize)}
     ${meter('Diario',s.bytes,b.storage*2**20,bytes)}
     ${fpFacts([['Pico de memoria',alphaSize(u.peak)],['Libre al medir',u.free?alphaSize(u.free):'Midiendo…'],
-      ['Tope con ZIP',alphaSize(b.output)],['Trabajadores',b.workers+' × 1 hilo'],['Perfil',alphaPresets[b.preset]]])}</div>`;
+      ['Tope con ZIP',alphaSize(b.output)],['Trabajadores',b.workers+' × 1 hilo'],['Perfil',s.config?.source==='cal032'?calModes[b.preset]:alphaPresets[b.preset]]])}</div>`;
 };
 async function alphaHistory(){
   dl.run=null;

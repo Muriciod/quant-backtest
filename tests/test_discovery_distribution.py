@@ -43,12 +43,17 @@ def test_package_requires_discovery_and_native_extensions(tmp_path_factory, monk
         build.package(tmp_path)
     for source in (build.HERE/"ui").glob("7*-multi*"):
         (root/source.relative_to(build.ROOT)).write_bytes(b"QA")
+    with pytest.raises(ValueError, match="diagnosis"):
+        build.package(tmp_path)
+    for source in (build.HERE/"ui").glob("8*-diagnosis*"):
+        (root/source.relative_to(build.ROOT)).write_bytes(b"QA")
     build.package(tmp_path)
     with ZipFile(next(tmp_path.glob("*.zip"))) as z:
         readme = z.read("QuantTerminal/LEEME.txt").decode("utf8")
         assert "Discovery Lab" in readme and "Investigación nocturna" in readme
         assert "Alpha Discovery V2" in readme and "Iniciar Deep Research" in readme
         assert "Multi-Strategy Alpha Discovery" in readme and "ASD-05" in readme
+        assert "Diagnóstico del investigador" in readme and "CAL-032" in readme
 
 
 @pytest.mark.parametrize("name", ["QuantTerminal/../otro.exe", "otra.exe", "QuantTerminal/./otro.exe",

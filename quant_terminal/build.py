@@ -14,7 +14,7 @@ from .library import archive
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "quant_terminal"
 ASSETS = ROOT / "build" / "terminal-assets"
-VERSION = "0.31.0"
+VERSION = "0.32.0"
 
 
 def version_info():
@@ -56,6 +56,9 @@ def notices():
 
 
 def prepare():
+    from .discovery.diagnosis import share
+    share.archive()
+    share.published()
     ASSETS.mkdir(exist_ok=True, parents=True)
     raw = archive(ROOT)
     (ASSETS / "library.json").write_text(json.dumps(raw, ensure_ascii=False, allow_nan=False), encoding="utf8")
@@ -126,6 +129,24 @@ def check_multi(bundle):
             c.verified(bundle/"_internal"/folder/(name+".json"),expected)
 
 
+def diagnosis_resources():
+    from .discovery.diagnosis import contract as c, REFERENCE_SHA, share
+    return {"quant_terminal/discovery/diagnosis/recipe.json":c.RECIPE_SHA,
+            "quant_terminal/discovery/diagnosis/reference.json":REFERENCE_SHA,
+            "docs/protocolo-cal-032.md":c.PROTOCOL,
+            "docs/protocolo-asd-05.md":share.ASD_PROTOCOL_SHA,
+            "results/discovery-0.32.0/audit.json":share.AUDIT_SHA,
+            "results/discovery-0.32.0/pilot.json":share.PILOT_SHA,
+            "results/discovery-0.32.0/examples.json":share.EXAMPLES_SHA}
+
+
+def check_diagnosis(bundle):
+    for name,expected in diagnosis_resources().items():
+        path = bundle/"_internal"/name
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=expected:
+            raise ValueError(f"Falta o cambió el recurso CAL-032 {path.name}.")
+
+
 def package(destination):
     bundle = destination / "QuantTerminal"
     check_bundle(bundle)
@@ -136,6 +157,7 @@ def package(destination):
     resources.extend(p.relative_to(ROOT).as_posix() for p in (HERE/"ui").glob("7*-night*"))
     resources.extend(p.relative_to(ROOT).as_posix() for p in (HERE/"ui").glob("7*-alpha*"))
     resources.extend(p.relative_to(ROOT).as_posix() for p in (HERE/"ui").glob("7*-multi*"))
+    resources.extend(p.relative_to(ROOT).as_posix() for p in (HERE/"ui").glob("8*-diagnosis*"))
     for resource in resources:
         if not any(p.is_file() and p.stat().st_size for p in (bundle/"_internal").glob(resource)):
             raise ValueError(f"Quant Terminal requiere {resource}.")
@@ -143,10 +165,11 @@ def package(destination):
         "Quant Terminal " + VERSION + " · Windows x64\n\n"
         "1. Extraé la carpeta completa. Dejá el ejecutable junto a la carpeta _internal.\n"
         "2. Abrí QuantTerminal.exe con doble clic. Requiere WebView2 Runtime y .NET Framework 4.6.2 o posterior.\n"
-        "3. En Discovery Lab elegí Multi-Strategy Alpha Discovery > Histórica exploratoria ASD-05.\n"
-        "   Elegí Deep Research nocturno (8 h). Revisá el objetivo y la cuota con 8 GiB libres de reserva.\n"
-        "   Con los datos verificados, Iniciar Deep Research reserva la primaria. Solo iniciá una vez.\n"
-        "   Para practicar, cambiá a Demostración sintética > Prueba rápida (15 min).\n"
+        "3. En Discovery Lab > Diagnóstico del investigador elegí Abrir diagnóstico para ver CAL-032.\n"
+        "   Seguir una señal explica el descarte. Exportar ZIP compacto genera el informe para compartir.\n"
+        "   Nueva comprobación ofrece una prueba ficticia breve o una reserva nocturna única de hasta 8 h.\n"
+        "   Historial ASD-05 > Auditar lee resultados anteriores de Multi-Strategy Alpha Discovery.\n"
+        "   Iniciar Deep Research pertenece a otra campaña y no es necesario para auditar.\n"
         "   Los historiales de Alpha Discovery V2 e Investigación nocturna conservan ASD-04 y ASD-03.\n"
         "4. Dejá la PC encendida y sin suspensión. Podés elegir Cerrar ventana y seguir.\n"
         "   Abrí de nuevo el mismo EXE y usá Historial. Pausar conserva el avance. Detener es definitivo.\n"
@@ -192,6 +215,7 @@ def main():
     check_adaptive(destination/"QuantTerminal")
     check_alpha(destination/"QuantTerminal")
     check_multi(destination/"QuantTerminal")
+    check_diagnosis(destination/"QuantTerminal")
     package(destination)
 
 

@@ -1,4 +1,25 @@
-# Arquitectura de Discovery Lab · 0.29.0
+# Arquitectura de Discovery Lab · 0.32.0
+
+## Diagnóstico del investigador · CAL-032
+
+[Guía](guia-cal-032.md) · [Registro](protocolo-cal-032.md) · [Diseño y comparación de modos](diagnostico-cal-032.md) · [Validación](validacion-cal-032.md)
+
+Las acciones `cal_*` del [puente](../quant_terminal/service.py) solo reciben identificadores, índices y límites. El [coordinador](../quant_terminal/discovery/diagnosis/runtime.py) admite `test` y `night`. El piloto publicado tiene una ruta de lectura separada. Ninguna ruta de diagnóstico acepta productos, archivos, series, fuentes o semillas suministradas por la interfaz. Las vistas comparten preferencias y navegación de Discovery Lab y mantienen independientes los historiales.
+
+| Tramo | Responsabilidad y límite de confianza |
+|---|---|
+| [Auditoría](../quant_terminal/discovery/diagnosis/audit.py) | Abre la vista SQLite de ASD-05 en solo lectura. Contrasta integridad, eventos, informe final, ZIP, selección y contabilidad independiente. No llama al preflight ni al simulador. Un fallo bloquea la lectura. El agregado incluido en el portable está rotulado aparte |
+| [Contrato](../quant_terminal/discovery/diagnosis/contract.py) | Comprueba versión, receta, protocolo y los 32 archivos de referencia más la implementación registrada. Los fuentes se comprueban antes de empaquetar. La copia congelada vuelve a comprobar los recursos externos. El perfil decide el orden de paneles y los presupuestos. Los límites del equipo se releen antes de comenzar y al reanudar |
+| [Generación](../quant_terminal/discovery/diagnosis/panels.py) | El coordinador crea un mercado y una clave de corrección separada. Cada tarea recibe una copia del prefijo visible, calendario, índice de corte, versión, semilla de propuestas y lotes. La clave, el nombre de escenario y el mercado futuro no cruzan el canal |
+| [Búsqueda](../quant_terminal/discovery/diagnosis/engine.py) | El comparador usa ASD-05 congelado. Solo la variante cambia las propuestas y la diversidad de padres. Cada corte y motor tiene su propio panel y caché. La elección conserva score, orden por complejidad y ordinal, margen, riesgo, costos y alternativa de efectivo |
+| [Coordinación](../quant_terminal/discovery/diagnosis/runner.py) | El único escritor registra el panel `mN`, el cargo previo por lote y las filas `bN-brazo-corte-lote`. Sella las seis elecciones en `fN` antes de corregir. Al reanudar compara las propuestas y recupera los lotes terminados. Conserva los cargos sin respuesta aunque repita el cálculo. CPU y caché quedan fuera de la huella |
+| [Corrección](../quant_terminal/discovery/diagnosis/experiment.py) | Calcula después el oráculo, el control causal y la inserción sin privilegio de ranking. Contrasta los resultados autónomos y reconstruye la [traza](../quant_terminal/discovery/diagnosis/trace.py). Guarda `pN` con métricas y muestras, sin conservar una matriz de todas las velas por regla |
+| [Decisión](../quant_terminal/discovery/diagnosis/statistics.py) | Reconciliación de lotes, sellos y recibos. Los intervalos usan campañas emparejadas. `diagnostics` contiene el resultado. El hash final es la huella canónica del mapa de claves `pN` a sus hashes de detalle. Cambiar trabajadores o el orden de llegada no cambia la muestra |
+| [Salida](../quant_terminal/discovery/diagnosis/share.py) | Revalida el resultado antes del informe y comprueba manifiesto y SHA-256 de los miembros del ZIP antes de ofrecerlo. El compacto tiene todos los recibos tabulados y ejemplos. El completo incorpora lotes, controles y cargos. El piloto requiere el diario original verificado para datos adicionales |
+
+El supervisor local ejecuta `--cal-worker` con el mismo binario. Usa la exclusión de propietario de Discovery Lab y una reserva nocturna por perfil. Los estados de pausa e interrupción conservan el diario. Agotamiento, cancelación y fallo nunca habilitan un dictamen favorable. Para cerrar la ventana se consulta primero el último evento en modo lectura. Si el trabajo puede estar activo se pide el estado al supervisor antes de ofrecer seguir, pausar o cancelar. Al salir se liberan las copias en memoria sin eliminar archivos ni detener un trabajo que deba continuar.
+
+Las versiones [0.31](protocolo-asd-05.md) y [0.30](protocolo-asd-04.md) mantienen sus propios supervisores, protocolos, diarios y contratos. Las rutas anteriores siguen separadas del diagnóstico.
 
 ## Investigación nocturna · 0.29.0
 

@@ -39,6 +39,7 @@ PAUSES = {
 
 # Solo documentos publicados hasta 0.24.0 y guías locales revisadas.
 ANNEXES = {
+    "guia-cal-032", "protocolo-cal-032", "auditoria-asd-05", "diagnostico-cal-032", "validacion-cal-032",
     "multi-strategy-user-guide",
     "guia-investigacion-nocturna", "alpha-discovery-v2-user-guide",
     "aclaraciones-0.15.0", "activos-0.12.0", "addenda-carry-0.13.0", "almacenamiento-0.20.0",

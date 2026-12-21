@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.32.0 · Alpha Discovery Engine Repair
+
+- [Diagnóstico del investigador](docs/guia-cal-032.md) en Discovery Lab. Auditoría, comparación de motores, trazas por etapa y lado, comprobación breve, reserva nocturna manual y ZIP verificables. Conserva los diarios y distribuciones anteriores.
+- [ASD-05](docs/auditoria-asd-05.md) cerró sin candidatura, con 203 cierres y −4,394 % medio por cuenta. La conciliación de solo lectura no abrió precios ni repitió ensayos históricos.
+- [CAL-032](docs/validacion-cal-032.md) comparó la referencia y una variante con cobertura inicial por familia y diversificación de padres. Recuperaciones 59/170 y 105/170. Falsos 0/170 en ambos, sin acreditar el 5 % por escenario. Dictamen desfavorable por Long e interacción. La calibración nocturna sigue pendiente de inicio expreso en el EXE.
+- [Informe de entrega y aceptación](docs/informe-0.32.0.md) · [Protocolo](docs/protocolo-cal-032.md) · [Evidencia](results/discovery-0.32.0/README.md).
+
 ## 0.31.0 · Multi-Strategy Alpha Discovery
 
 [Implementación verificada en `main`](https://github.com/Muriciod/quant-backtest/commit/9b5c41036607b759d0152a4ba7b0ba203ede6315) · `9b5c41036607b759d0152a4ba7b0ba203ede6315` · 1.429 pruebas aprobadas, 91 más que en 0.30.0. [Informe de entrega y QA de Windows](docs/informe-0.31.0.md).

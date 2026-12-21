@@ -151,14 +151,16 @@ async function multiHistory(){
   dlShow('multiHistory',loading('Consultando diarios privados…'));
   const serial=dl.serial,{items}=await multiApi('history');
   if(serial!==dl.serial) return;
-  const rows=items.map(s=>!s.config?[dlName(s),'—',esc(s.error),'—',dlBadge(s.state),'—']:
+  const rows=items.map(s=>!s.config?[dlName(s),'—',esc(s.error),'—',dlBadge(s.state),'—','Bloqueado']:
     [btn('#'+dlName(s),'multiReview','right','text',`data-value="${s.id}"`),when(Date.parse(s.created)),
     (s.parent?'Réplica · ':'')+multiModes[s.config.source]+`<small>${alphaPresets[s.budget.preset]}</small>`,
     s.total?num(s.done,0)+' / '+num(s.total,0):s.supplement_done+' diagnósticos',dlBadge(s.state),
-    s.state==='completed'&&!s.parent&&!items.some(i=>i.parent===s.id)?btn('Reproducir','multiRepeat','restart','text',`data-value="${s.id}"`):'—']);
+    s.state==='completed'&&!s.parent&&!items.some(i=>i.parent===s.id)?btn('Reproducir','multiRepeat','restart','text',`data-value="${s.id}"`):'—',
+    s.state==='completed'&&s.config.source!=='calibration'?calAuditButton(s.id):'No aplica']);
   dlShow('multiHistory',heading('Historial ASD-05','Abrí un diario para recuperar una pausa o revisar los resultados.',
     alphaBack()+btn('Actualizar','multiHistory','restart')+btn('Nuevo plan','multiSetup','moon','primary'))+
-    `<section class="panel" id="multiHistory">${rows.length?fpTable('Campañas locales',['Diario','Inicio','Modalidad','Avance','Estado','Réplica'],rows):note('Todavía no hay campañas ASD-05.','info')}</section>`);
+    `<section class="panel" id="multiHistory">${rows.length?fpTable('Campañas locales',['Diario','Inicio','Modalidad','Avance','Estado','Réplica','Solo lectura'],rows):note('Todavía no hay campañas ASD-05.','info')}</section>`+
+    calEntry());
 }
 async function multiOpen(id){
   dlShow('multiRun',loading('Leyendo el diario…'));

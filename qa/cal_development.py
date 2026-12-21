@@ -46,8 +46,8 @@ def clocks():
     return result
 
 
-def leverage():
-    f, pred = _constant(12, 9_000_000)
+def leverage(quote=9_000_000):
+    f, pred = _constant(12, quote)
     pred[0] = 1
     f["open"][6] = f["high"][6] = 101.
     out = {}

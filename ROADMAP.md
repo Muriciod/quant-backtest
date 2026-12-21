@@ -180,15 +180,21 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 ## 0.31.0 · Multi-Strategy Alpha Discovery
 
 - La [auditoría de ASD-04](docs/auditoria-asd-04.md) preserva el cierre desfavorable de la primaria. [ASD-05](docs/protocolo-asd-05.md) prioriza combinaciones causales en perpetuos, controles simples, especialistas y una cuenta común con riesgo limitado.
-- Primaria del titular pendiente. Revisar las tres decisiones, el efectivo, las pérdidas, las exclusiones, las liquidaciones y las ablaciones. El [diagnóstico reducido](docs/specialist-calibration.md) no demuestra que se detecte mejor una señal localizada. Cuantificar sensibilidad y errores a escala comparable requiere otro presupuesto.
+- [Primaria auditada](docs/auditoria-asd-05.md). Tres pérdidas, 203 cierres, una liquidación de ETH y ninguna candidatura. Preservar los resultados, descartes y la [calibración previa](docs/specialist-calibration.md).
 - Después del informe evaluar si hay fundamento para una validación independiente, una simulación prospectiva con cotizaciones públicas o un estudio de fondeo con reglas fechadas. Cada paso requiere protocolo y autorización propios. Kalshi queda pospuesto.
+
+## 0.32.0 · Alpha Discovery Engine Repair
+
+- [CAL-032](docs/validacion-cal-032.md) terminó con dictamen desfavorable. Mejoró el recuento de señales bidireccionales y localizadas. La propuesta de interacciones y la regresión de tendencias impiden recomendar otra exploración histórica.
+- Conservar la variante, los seis cierres de selección por par y el piloto. La [noche del titular](docs/guia-cal-032.md) mide precisión en 200 campañas por escenario y contrasta tres presupuestos en un único mercado común. No sustituye los 2.000 pares a escala completa.
+- Antes de cambiar la búsqueda, exigir otra hipótesis, protocolo y reserva independiente. Distinguir ampliar combinaciones observables de alterar el ranking por resultados ya conocidos. No relajar costos ni restricciones para recuperar los aciertos perdidos.
 
 ## Hitos condicionales, sin implementación ni autorización de ejecución
 
 | Versión | Línea | Condición previa |
 |---|---|---|
 | Pospuesto | Prediction Market Research | Estudiar factibilidad de fuentes, costos, reglas de resolución y alcance permitido |
-| 0.32.0 | AI Market Analyst | Investigación contextual separada del buscador y del agente |
+| Sin versión asignada | AI Market Analyst | Investigación contextual separada del buscador y del agente |
 | 0.33.0 | Live Paper Trading | Autorización específica, candidato elegible y protocolo prospectivo aprobado |
 | 0.34.0 | Prop Firm Simulator | Reglas verificadas y candidatos que justifiquen evaluarlas |
 

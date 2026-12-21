@@ -33,6 +33,8 @@ HEAVY = {"market", "latest", "datasets", "verify", "book", "footprint", "simulat
          "night_check", "night_verify", "night_export", "night_history", "night_report", "night_repeat",
          "multi_check", "multi_verify", "multi_history", "multi_start", "multi_resume", "multi_repeat",
          "multi_export", "multi_report", "multi_trade", "multi_trials",
+         "cal_check", "cal_start", "cal_resume", "cal_audit", "cal_verify", "cal_history",
+         "cal_report", "cal_inspect", "cal_export", "cal_archive", "cal_pilot", "cal_example", "cal_share",
          "alpha_check", "alpha_start", "alpha_verify", "alpha_export", "alpha_history", "alpha_report",
          "alpha_repeat", "alpha_resume", "alpha_window", "alpha_decision", "alpha_decisions", "alpha_funded", "alpha_trials",
          "night_resume", "night_samples", "night_window", "night_decision", "night_decisions", "night_funded"}
@@ -92,6 +94,7 @@ class Terminal:
         self.night = Night(self.discovery.root)
         self.alpha = Alpha(self.discovery.root)
         self.multi = Multi(self.discovery.root)
+        self._cal = None
         self._lock = RLock()
         self._workers = BoundedSemaphore(2)
         self._closed = False
@@ -161,6 +164,14 @@ class Terminal:
                 result["warning"] = "Se completó la simulación pero no se pudo guardar en el historial."
             return result | {"recent": self.recent}
 
+    @property
+    def cal(self):
+        with self._lock:
+            if self._cal is None:
+                from .discovery.diagnosis.runtime import Diagnosis
+                self._cal = Diagnosis(self.discovery.root)
+            return self._cal
+
     def _dispatch(self, action, p):
         if action.startswith("agent_"):
             return self.agent.request(action[6:], p)
@@ -170,6 +181,8 @@ class Terminal:
             return self.alpha.request(action[6:], p)
         if action.startswith("multi_"):
             return self.multi.request(action[6:], p)
+        if action.startswith("cal_"):
+            return self.cal.request(action[4:], p)
         with self._lock:
             paths = self.defaults | self.directories
             if action == "save":
@@ -258,3 +271,8 @@ class Terminal:
         self.discovery.close()
         self.agent.close()
         self.monitor.close()
+        # Liberar los eventos antes de que WebView2 y Python.NET desmonten la ventana.
+        for runtime in (self.multi,self.alpha,self._cal):
+            if runtime is not None:
+                with runtime._lock:
+                    runtime._cached = None

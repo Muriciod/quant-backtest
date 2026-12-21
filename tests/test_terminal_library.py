@@ -33,7 +33,11 @@ def test_library_covers_all_versions_and_original_decisions():
 def test_offline_package_is_limited_to_reviewed_material_and_explains_pauses():
     raw = archive(ROOT)
     files = raw["documents"]
-    assert len(files) == 81
+    assert len(files) == 86
+    assert {"guia-cal-032.md","protocolo-cal-032.md","auditoria-asd-05.md",
+            "diagnostico-cal-032.md","validacion-cal-032.md"} <= files.keys()
+    assert 'data-doc="guia-cal-032.md"' in files["quant-terminal-user-guide.md"]["body"]
+    assert 'data-doc="validacion-cal-032.md"' in files["guia-cal-032.md"]["body"]
     assert "Iniciar Deep Research" in files["multi-strategy-user-guide.md"]["body"]
     assert 'data-doc="multi-strategy-user-guide.md"' in files["quant-terminal-user-guide.md"]["body"]
     assert "Iniciar Deep Research" in files["alpha-discovery-v2-user-guide.md"]["body"]

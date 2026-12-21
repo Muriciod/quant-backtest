@@ -37,13 +37,40 @@ def _protect(window):
 def night_exit(app,payload,study="night"):
     if type(payload) is not dict or payload.keys()!={"id","mode"} or payload["mode"] not in ("continue","pause","cancel"):
         raise ValueError("Elegí cómo cerrar la investigación.")
-    owner = app.multi if study=="multi" else app.alpha if study=="alpha" else app.night
+    if study not in ("cal","multi","alpha","night"):
+        raise ValueError("Investigación desconocida.")
+    owner = getattr(app,study)
     active = owner.request("status",{})
     if not active.get("id") or active["id"]!=payload["id"]:
         raise ValueError("Cambió la campaña activa. Volvé a comprobar su estado.")
     if payload["mode"]!="continue":
         owner.request(payload["mode"],dict(id=active["id"]))
     return active["id"]
+
+
+def closing_study(app,study):
+    """Evitar cargar diarios finalizados enteros en el hilo de cierre de Windows."""
+    from contextlib import closing
+    import json
+    import sqlite3
+    from .discovery.journal import ids, _check_files
+    from .discovery.status import INACTIVE
+
+    root = app.discovery.root/("diagnosis" if study=="cal" else study)
+    try:
+        for sid in ids(root):
+            path = root/(sid+".sqlite3")
+            _check_files(path)
+            with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True,timeout=.2)) as db:
+                db.execute("PRAGMA trusted_schema=OFF")
+                last = db.execute("SELECT event FROM events ORDER BY seq DESC LIMIT 1").fetchone()
+            if not last or json.loads(last[0])["kind"] not in INACTIVE:
+                break
+        else:
+            return None
+    except (sqlite3.Error,ValueError,OSError,KeyError,TypeError,RecursionError):
+        pass
+    return app.call(study+"_status",{}).get("data",{}).get("id")
 
 
 def run(terminal=None):
@@ -72,7 +99,7 @@ def run(terminal=None):
         if action=="night_minimize" and payload=={}:
             window.minimize()
             return dict(ok=True,data=True)
-        if action in ("night_exit","alpha_exit","multi_exit"):
+        if action in ("night_exit","alpha_exit","multi_exit","cal_exit"):
             try:
                 approved = night_exit(app,payload,action.split("_")[0])
             except (ValueError,OSError):
@@ -83,8 +110,8 @@ def run(terminal=None):
 
     def closing():
         nonlocal approved
-        for study in ("multi","alpha","night"):
-            current = app.call(study+"_status",{}).get("data",{}).get("id")
+        for study in ("cal","multi","alpha","night"):
+            current = closing_study(app,study)
             if current and current!=approved:
                 # FormClosing bloquea el hilo de WebView2. Mostrar las opciones al devolver el control.
                 Thread(target=window.run_js,args=(f"nightCloseDialog('{study}')",),daemon=True).start()

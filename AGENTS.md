@@ -28,7 +28,7 @@ La línea principal es **Systematic Day Trading**. La línea complementaria es *
 - Desde 0.20.0 usá el preflight de Windows y el registro de una captura breve RESEARCH antes de pedir autorización para el piloto de 24 horas. Auditá la ventana completa, incluidos los cortes ausentes, y conservá el inventario de hashes fuera de los originales. La cobertura técnica del piloto no cuenta para el calendario L2I-01.
 - Desde 0.21.0 preservá el registro y los resultados de CML-01 (C, económicamente desfavorable). Contá cada evento de BTC una sola vez y conservá los bloques comunes entre destinos. No reutilices 2023–2024 como evidencia independiente ni recalibres esta especificación. L2I-01 sigue pendiente de factibilidad por separado.
 - OI-01 se detuvo en el preflight de 0.22.0 por potencia insuficiente (B). Preservá su registro y su muestra sin etiquetas posteriores. Mantené la distinción entre cantidad abierta y valor monetario, sin inferir liquidaciones, rellenar huecos ni anticipar la publicación.
-- Conservá cada original de mercado y su procedencia fuera de los resultados procesados. Prohibidos el trading real, las credenciales y las conexiones a cuentas financieras. La optimización automatizada y el aprendizaje automático solo están permitidos en los ámbitos explícitos de 0.26.0 a 0.31.0 que siguen.
+- Conservá cada original de mercado y su procedencia fuera de los resultados procesados. Prohibidos el trading real, las credenciales y las conexiones a cuentas financieras. La optimización automatizada y el aprendizaje automático solo están permitidos en los ámbitos explícitos de 0.26.0 a 0.32.0 que siguen.
 
 ### Alcance específico de Quant Terminal 0.26.0
 
@@ -78,6 +78,8 @@ Conservá el [dictamen reducido y el plan](results/discovery-0.31.0/README.md) p
 El encargo del 21 de diciembre de 2026 autoriza [CAL-032](docs/protocolo-cal-032.md) exclusivamente en Discovery Lab. Se permite leer los registros de ASD-05 para reconciliar la primaria finalizada. Sin precios históricos, consultas de retornos de descartes, réplicas, mercados nuevos ni descargas. Conservá los archivos y protocolos de ASD-05, el comparador y sus [huellas](quant_terminal/discovery/diagnosis/reference.json). Fase C, 2025, OI, L2 y toda conexión financiera continúan cerrados.
 
 Publicá y verificá la [receta](quant_terminal/discovery/diagnosis/recipe.json), protocolo, comparación y lanzador antes de abrir una sola vez el piloto ficticio de 354 pares. La comprobación breve es de verificación y puede repetirse. El plan nocturno reservado de 2.017 pares requiere acción independiente del titular en el EXE. No iniciarlo en QA. Toda reanudación conserva diario, paneles, orden y gastos. Preservá resultados adversos, incompletos e inválidos. Sin promociones automáticas. QA con perfiles aislados y campañas breves ficticias fuera de Git y OneDrive. Verificá los ZIP antes de sustituir una distribución.
+
+La [primaria ASD-05](docs/auditoria-asd-05.md) está cerrada sin candidatos, con pérdidas en los tres cortes. El [piloto CAL-032](docs/validacion-cal-032.md) consumió los 354 pares registrados y fue desfavorable. No volver a abrirlo ni recalibrar por sus resultados. Verificar los recibos y ejemplos de [la publicación](results/discovery-0.32.0/README.md) sin regenerar paneles reservados. La interfaz de Historial verifica resultados guardados sin tocar originales.
 
 ## Política científica desde 0.24.0
 

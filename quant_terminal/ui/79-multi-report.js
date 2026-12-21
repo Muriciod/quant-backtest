@@ -3,7 +3,7 @@ const msView={};
 const msFamilies={ema:'EMA8 / EMA21',rsi:'RSI',vwap:'Precio medio',donchian:'Donchian',pullback:'Retroceso',
   sweep:'Barrido',breakout:'Ruptura',fvg:'FVG',block:'Order block',reversion:'Reversión',expansion:'Expansión',flow:'Flujo y marca'};
 const msFlowNames={setup:'Patrón',trigger:'Disparador',side:'Activo y sentido',context:'Contexto',confirm:'Confirmaciones',
-  model:'Predicción alineada',costs:'Umbral de costos',secondary:'Especialista adicional',opposed:'Conflictos',selected:'Enviadas al simulador'};
+  model:'Predicción alineada',costs:'Umbral de costos',secondary:'Segunda rama',opposed:'Conflictos',selected:'Enviadas al simulador'};
 const msCount=n=>num(n,0);
 const msAmount=n=>n==null?'—':num(Number(n));
 const msRatio=n=>n==null?'—':num(n,3)+'×';
@@ -36,7 +36,7 @@ function msRender(){
   const cut=s.decision&&tab!=='evidence';
   dlShow('multiReport',`<section class="stack" id="multiReport">
     ${heading(title,'ASD-05 · '+origin+' · #'+dlName(s),
-      btn('Historial','multiHistory','clock')+btn('Nuevo plan','multiSetup','plus')+
+      btn('Historial','multiHistory','clock')+(s.decision?calAuditButton(s.id):'')+btn('Nuevo plan','multiSetup','plus')+
       btn('Exportar informe ZIP','msExport','download','primary','id="msExport" data-value="report"'))}
     ${s.match==null?'':note(s.match?'Las huellas coinciden con el original.':'La réplica difiere del original. Conservá ambos diarios.','info',s.match?'':'warn')}
     ${s.decision?`<div class="between wrap dl-tabs">${choices(tabs,tab,'msTab','Secciones del informe','tabs')}</div>`:''}

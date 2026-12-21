@@ -13,9 +13,13 @@ Si ya tenés la carpeta del proyecto, podés abrir directamente `dist\QuantTermi
 
 ## Investigar en Discovery Lab
 
+### Diagnóstico del investigador en 0.32.0
+
+Elegí **Abrir diagnóstico** para ver el piloto sintético CAL-032. Con **Seguir una señal** podés comparar la propuesta, los filtros y la elección de cada versión. En **Historial → Historial ASD-05 → Auditar** se leen los resultados guardados. Consultá la [guía del diagnóstico](guia-cal-032.md) para preparar una prueba breve, entender la reserva nocturna y compartir el ZIP compacto.
+
 ### Multi-Strategy Alpha Discovery en 0.31.0
 
-Abrí **Discovery Lab → Multi-Strategy Alpha Discovery**. Para practicar elegí **Demostración sintética**. Para la primaria del titular seguí la [guía de ASD-05](multi-strategy-user-guide.md). Comprobá la modalidad, los 600 registros y el plan antes de pulsar **Iniciar Deep Research**. La entrega conserva los historiales de las versiones anteriores.
+Abrí **Discovery Lab → Multi-Strategy Alpha Discovery**. Para practicar elegí **Demostración sintética**. La primaria del titular ya terminó. Para consultar el diseño original leé la [guía de ASD-05](multi-strategy-user-guide.md). La entrega conserva los historiales de las versiones anteriores.
 
 ### Alpha Discovery V2 en 0.30.0
 
