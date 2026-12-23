@@ -188,7 +188,7 @@ function install(value) {
 }
 async function save(patch) {
   install(await api('save',patch));
-  if (view) chromeUI();
+  if (view) syncBarPreferences();
 }
 function navigate(to, extra={}) {
   if (!pages[to]) return;

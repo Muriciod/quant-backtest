@@ -73,15 +73,40 @@ def tour(p,root,missing):
         p.locator("dialog [data-do=close]").last.press("Enter")
     assert not ids(root)
     screen(p,"inicio",True)
-    click(p,"theme")
-    click(p,"mode","advanced")
+    # Mover el foco antes de que termine el guardado reproduce el uso rápido del teclado.
+    p.evaluate("""()=>{
+        document.querySelector('#bar [data-do=theme]').click()
+        document.querySelector('#bar [data-do=mode][data-value=advanced]').focus()
+    }""")
+    p.wait_for_selector("html[data-theme=light] #bar [data-do=theme][aria-label='Tema oscuro']")
+    assert p.locator('#bar [data-value=advanced]:focus').count() == 1, "El cambio de tema robó el foco al modo"
+    p.keyboard.press("Enter")
     p.wait_for_selector("html[data-mode=advanced] .rl-launch")
-    p.wait_for_function("document.querySelector('html').dataset.theme==='light'")
     screen(p,"claro",True)
+    choices = '[data-do=rlPick][aria-pressed=true]'
+    def selected():
+        return p.locator(choices).evaluate_all("xs=>xs.map(x=>x.dataset.group+'='+x.dataset.value)")
+    click(p,"rlPick","NEAR")
+    click(p,"rlPick","15")
+    before = selected()
     tab(p,"cli")
     p.wait_for_selector("#rlConsent")
-    assert p.is_disabled("#rlConsent")
+    p.wait_for_function("!document.querySelector('.rl-body').textContent.includes('Verificando compatibilidad local')", timeout=90000)
+    assert p.is_disabled("#rlConsent") and p.is_disabled("[data-do=rlConnect]")
+    if missing:
+        assert "No se encontró Codex CLI" in p.inner_text(".rl-body")
+    print("Diagnóstico",p.locator(".rl-summary").first.inner_text().splitlines(),flush=True)
     screen(p,"codex",True)
+    p.select_option("#rlPreset","balanced")
+    click(p,"rlApply")
+    p.wait_for_selector(".rl-launch")
+    assert selected()==before and p.input_value('[data-setting=preset]')=="balanced"
+    assert "Gasto adicional cero" in p.inner_text(".rl-launch")
+    click(p,"rlChoose","local")
+    assert selected()==before and p.input_value('[data-setting=preset]')=="local"
+    click(p,"rlPick","NEAR")
+    click(p,"rlPick","15")
+    assert not ids(root)
     tab(p,"science")
     p.wait_for_selector("[data-do=rlDevelopment]")
     assert p.locator(".rl tbody tr").count()==18

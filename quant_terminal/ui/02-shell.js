@@ -24,7 +24,7 @@ const glossary = {
   'OBI':'Desequilibrio del libro. Compara las cantidades de compra y venta visibles a 10 puntos básicos. Va de −1 a +1 y requiere cobertura en ambos lados.',
   'Spread':'Distancia entre la mejor compra y la mejor venta. Se expresa aquí en puntos básicos respecto del precio medio.',
   'Punto básico':'Un punto básico (pb) equivale a 0,01 %. Por ejemplo, 10 pb son 0,10 %.',
-  'Backtesting':'Reproduce reglas sobre una secuencia de precios ya conocida para estudiar qué habría sucedido. En esta aplicación solo usa ejemplos sintéticos.',
+  'Backtesting':'Reproduce reglas sobre una secuencia de precios ya conocida para estudiar qué habría sucedido. La sección Backtesting usa ejemplos sintéticos. Research Lab también permite probar reglas en históricos de futuros.',
   'Equity':'Valor del capital simulado en cada momento. Incluye el efectivo y la posición abierta valorada al precio de la simulación.',
   'PnL':'Ganancia o pérdida de la simulación. El resultado bruto precede a los costos. El neto ya descuenta comisiones y deslizamiento.',
   'Drawdown':'Caída del capital simulado desde el máximo alcanzado hasta ese momento. Una caída máxima mayor implica un descenso más profundo.',
@@ -76,6 +76,15 @@ actions.mode = async (b,mode)=>{
   await save({mode});
   navigate(view,{resume:true});
 };
+function syncBarPreferences() {
+  // Mantener los botones durante un guardado asíncrono conserva el foco del teclado.
+  const button = $('#bar [data-do=theme]');
+  const dark = prefs.theme==='dark';
+  button.title = dark?'Tema claro':'Tema oscuro';
+  button.setAttribute('aria-label',button.title);
+  button.innerHTML = icon(dark?'sun':'moon');
+  $$('#bar [data-do=mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===prefs.mode));
+}
 function chromeUI() {
   const item = key=>`<button class="nav-item" aria-label="${names[key]}" title="${names[key]}" data-go="${key}" ${view===key?'aria-current="page"':''}>${icon(key,20)}<span>${names[key]}</span></button>`;
   $('#sidebar').innerHTML = `<button class="brand" aria-label="Quant Terminal · Inicio" data-go="home">${logo}<span>Quant <b>Terminal</b></span></button>
@@ -88,13 +97,13 @@ function chromeUI() {
       <button type="button" data-go="live" id="service" class="service" title="Estado de la conexión pública">${icon('screen',18)}<span id="serviceLabel">Modo local</span></button>
       <small>Quant Backtest · ${esc(state.version)}</small>
     </div>`;
-  const theme = prefs.theme==='dark';
   $('#bar').innerHTML = `<span class="breadcrumb">${names[view]}</span>
     <button type="button" class="find" data-do="find" title="Buscar · Ctrl+K" aria-label="Buscar en Quant Terminal">${icon('search',16)}<span>Buscar</span><kbd>Ctrl K</kbd></button>
     <span class="spacer"></span><div hidden id="nightBadge"></div><div hidden class="row" id="aiBadge"></div>
     ${choices({simple:'Simple',advanced:'Avanzado'},prefs.mode,'mode','Nivel de experiencia')}
-    <div class="vline"></div>${ibtn(theme?'Tema claro':'Tema oscuro','theme',theme?'sun':'moon')}
+    <div class="vline"></div>${ibtn('Cambiar tema','theme','')}
     ${btn('<span>Ayuda</span>','glossary','help','ghost help','aria-label="Abrir glosario" title="Glosario · F1"')}`;
+  syncBarPreferences();
   updateService(view==='agent'&&ai.mode==='observer'&&ai.data?.rows?ai.data:activeStatus);
   aiBadge();
   nightBadge();
