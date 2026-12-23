@@ -2,6 +2,8 @@
 
 ## 0.33.0 · Autonomous AI Research Lab
 
+[Implementación verificada en `main`](https://github.com/Muriciod/quant-backtest/commit/1df7f19b148bfcca9abb353663c8be0ded73aaf7) · `1df7f19b148bfcca9abb353663c8be0ded73aaf7` · 1.748 pruebas aprobadas, 222 más que en 0.32.0. [Informe de entrega](docs/informe-0.33.0.md) y [evidencia](results/discovery-0.33.0/README.md).
+
 - [Research Lab](docs/guia-asd-06.md) para investigaciones A/B de desarrollo real o ficticio. Contrato v1 y editor por bloques, catorce plantillas, ficha privada pendiente, comparaciones y filtros de entrada por modelo y régimen. Publicación previa del [protocolo](docs/protocolo-asd-06.md) en eedd650.
 - [Cobertura verificada](docs/preflight-asd-06.md) para los cinco perpetuos de 2021–2024, con segmentos discontinuos, seis temporalidades y exclusiones locales. Los cargos de QA no abrieron el exterior. Las [ocho integraciones](docs/qa-asd-06.md) fueron negativas.
 - Cuenta simulada con margen, apalancamiento, liquidación aproximada, funding, salidas parciales y riesgo. Conservación de propuestas, controles y cargos, selección congelada, panel, explorador y exportaciones verificadas. El [canal automático de Codex](docs/codex-cli-033.md) permanece inactivo en la instalación revisada.

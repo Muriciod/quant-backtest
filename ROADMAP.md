@@ -193,7 +193,7 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 
 - [ASD-06](docs/protocolo-asd-06.md) habilita la exploración local de cinco perpetuos. La [prueba de integración](docs/qa-asd-06.md) no produce evidencia de rentabilidad. La investigación nocturna completa queda para el inicio personal desde el EXE.
 - Conservar sin cambios la [noche CAL-032](docs/auditoria-cal-032.md) y [CAL-033](docs/validacion-cal-033.md). El acceso directo a pares recuperó la interacción conocida en un panel. Faltan replicación independiente y precisión para certificar la decisión. Validar nuevas hipótesis sobre interacciones desconocidas solo tras otro registro.
-- Tras el informe, separar los controles de desarrollo de las decisiones congeladas. Estudiar la factibilidad de una muestra independiente y una eventual evaluación prospectiva en 2027 solo con autorización. Sin usar 2025 o 2026. Mantener la integración automática con IA cerrada hasta demostrar aislamiento y resolver el mecanismo de gasto.
+- Al recibir el ZIP compacto de la primera noche, verificar sus huellas y conciliar cargos, controles compartidos, cancelaciones, decisiones congeladas y pérdidas con los criterios del [informe de entrega](docs/informe-0.33.0.md). No repetir descartes ni usar el exterior para ajustar otra regla. Estudiar la factibilidad de una muestra independiente y una eventual evaluación prospectiva en 2027 solo con autorización. Sin usar 2025 o 2026. Mantener la integración automática con IA cerrada hasta demostrar aislamiento y resolver el mecanismo de gasto.
 
 ## Hitos condicionales, sin implementación ni autorización de ejecución
 

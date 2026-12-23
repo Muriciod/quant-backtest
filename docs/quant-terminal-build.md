@@ -78,9 +78,12 @@ New-Item -ItemType Directory -Path $qa | Out-Null
 $exe = Join-Path $qa 'QuantTerminal\QuantTerminal.exe'
 & $py -m qa.lab_window --exe $exe
 & $py -m qa.lab_window --exe $exe --missing
+& $py -m qa.lab_recovery --exe $exe
 ```
 
 `qa.lab_window` abre Research Lab con `--research` en un perfil aislado. Con históricos solo revisa el cuadro de confirmación. Con `--missing` comprueba la ausencia de Codex y de archivos de mercado en el perfil de prueba. El flujo de trabajo que sí inicia es ficticio. El segundo arranque verifica la reanudación, las exportaciones y el gráfico navegable por teclado. Las capturas y comprobaciones de resolución y escala quedan bajo `%LOCALAPPDATA%\QuantBacktest\qa-033`.
+
+`qa.lab_recovery` interrumpe solo la instancia ficticia del perfil de prueba. Verifica que los cargos persistan, que las claves terminadas no se dupliquen y que el cierre normal guarde la pausa y deje de ejecutar los procesos. La escala de 100 %, 125 % y 150 % se prueba en el WebView2 del ejecutable mediante el ajuste de la superficie de visualización. No se cambia el escalado de Windows. El [informe de aceptación de 0.33.0](informe-0.33.0.md) incluye las huellas y los límites de estas pruebas.
 
 `qa.cal_history --exe RUTA` es una comprobación adicional y privada del titular. Requiere el diario y ZIP originales de la primaria, lee sus huellas y prueba **Auditar** sobre copias verificadas temporales. Las capturas del recorrido ficticio quedan en el perfil local. `qa.cal_publication` reconstruye únicamente los agregados del piloto cerrado, sin volver a abrir la reserva. No ejecutar una calibración reservada para probar el empaquetado. Los recorridos históricos de versiones anteriores se documentan a continuación como referencia.
 
