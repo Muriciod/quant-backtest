@@ -1,0 +1,1787 @@
+{
+  "study": "ASD-06",
+  "protocol": "eedd650",
+  "files": {
+    "BTC-2021-15.npz": {
+      "sha256": "65f4f656bf9499831fdba690d26fe38221a0a236f2a3027c9fb294661bfbfa46",
+      "bytes": 2103066,
+      "rows": 35040,
+      "inactive": 3
+    },
+    "BTC-2021-5.npz": {
+      "sha256": "966587dc0aae8bc7d61409c0cb8cc66ff42d8c3fd382a714738df8de06956b82",
+      "bytes": 6046618,
+      "rows": 105120,
+      "inactive": 11
+    },
+    "BTC-2021-1.npz": {
+      "sha256": "7cf24992b5e0893a44b5872dbd27657901d190be591dbfdb20fd3f7dd741b3a6",
+      "bytes": 28618041,
+      "rows": 525600,
+      "inactive": 59
+    },
+    "BTC-2022-15.npz": {
+      "sha256": "00a6ac72b4e49f998a8857cb5cfdfb95b25074721385dbf74f8db0faee8ae9d0",
+      "bytes": 1937922,
+      "rows": 35040,
+      "inactive": 3
+    },
+    "BTC-2022-5.npz": {
+      "sha256": "e1c96ecffd669f7447e6a1e6adc67524d0baf8328e5dd0c61b87c151b69f7ffd",
+      "bytes": 5537796,
+      "rows": 105120,
+      "inactive": 12
+    },
+    "BTC-2022-1.npz": {
+      "sha256": "bf2ce2ae7d2b867322ca46f50a59f4b0d18f054b831607f58007b56c4e56a182",
+      "bytes": 25971801,
+      "rows": 525600,
+      "inactive": 64
+    },
+    "BTC-2023-15.npz": {
+      "sha256": "134644b451319f6645ec40872544407afbd3e1cd0ebc94e99a1546821db2f0a7",
+      "bytes": 1882711,
+      "rows": 35039,
+      "inactive": 5
+    },
+    "BTC-2023-5.npz": {
+      "sha256": "f2eeba5b0663625b1cbed027ca4e9053af938162f62f7bbf7191a25f195efaf6",
+      "bytes": 5379267,
+      "rows": 105115,
+      "inactive": 22
+    },
+    "BTC-2023-1.npz": {
+      "sha256": "fa43c2fe966ddcb362e296573fa10504e090207c1d264fc91ac8ed258d2ad590",
+      "bytes": 25119718,
+      "rows": 525600,
+      "inactive": 118
+    },
+    "BTC-2024-15.npz": {
+      "sha256": "8684d2a531cc2413f4b477684e8382c994ceef66706aea7e3f6461d75613d131",
+      "bytes": 1940937,
+      "rows": 35136,
+      "inactive": 4
+    },
+    "BTC-2024-5.npz": {
+      "sha256": "ba06adbfc5c1da96d3c98676b6a38372fb15f8eefafe7ffb87a7568efd15507c",
+      "bytes": 5545879,
+      "rows": 105408,
+      "inactive": 16
+    },
+    "BTC-2024-1.npz": {
+      "sha256": "0daf253feaf8d4e8dfaa85949f33250a01dd264f8f15b206acf8e653a27a82c2",
+      "bytes": 26070533,
+      "rows": 527038,
+      "inactive": 89
+    },
+    "ETH-2021-15.npz": {
+      "sha256": "cc20343971bb01d7f95e12d2bd50a3ac9d72e11daf0e36792aabdb457c683e57",
+      "bytes": 2018006,
+      "rows": 35040,
+      "inactive": 3
+    },
+    "ETH-2021-5.npz": {
+      "sha256": "ae50e308bd9044679d27009dcb25f6c1f80fdac76eb1237d666701e5aa24426e",
+      "bytes": 5786741,
+      "rows": 105120,
+      "inactive": 11
+    },
+    "ETH-2021-1.npz": {
+      "sha256": "4c88531452a2dc3d273f0039c837f8c7e758fe4c3ab4a709cdd258c4b8b724b9",
+      "bytes": 27432805,
+      "rows": 525600,
+      "inactive": 59
+    },
+    "ETH-2022-15.npz": {
+      "sha256": "016dae52ec5c734bbe003550b05e57bc22453f31c27e2fbd7495a3819396d939",
+      "bytes": 1976337,
+      "rows": 35040,
+      "inactive": 3
+    },
+    "ETH-2022-5.npz": {
+      "sha256": "016aed76ced03488b684d08d62b74924b0de95c1578a7ee51f971577ef982ec1",
+      "bytes": 5651078,
+      "rows": 105119,
+      "inactive": 12
+    },
+    "ETH-2022-1.npz": {
+      "sha256": "625b581f9c5176e6ac3a3fcf7d628e2b75f8e6fec86590528c2c38f2f9c0f4c8",
+      "bytes": 26629717,
+      "rows": 525589,
+      "inactive": 64
+    },
+    "ETH-2023-15.npz": {
+      "sha256": "94405b2d8b3500aba021c8def3eeb5bd812b14a5b81840f541a269c2e5eb991b",
+      "bytes": 1913328,
+      "rows": 35039,
+      "inactive": 0
+    },
+    "ETH-2023-5.npz": {
+      "sha256": "b9ab17388497927f135070f5a2e54f2ff36ea82277961ff0cfae54b80327c198",
+      "bytes": 5464507,
+      "rows": 105115,
+      "inactive": 3
+    },
+    "ETH-2023-1.npz": {
+      "sha256": "e096994523094c018e76349f890946810b84c0ca5a490f1f5fb79c23e98a3b29",
+      "bytes": 25632007,
+      "rows": 525600,
+      "inactive": 22
+    },
+    "ETH-2024-15.npz": {
+      "sha256": "199592f0be6fa94ee23951ae77019d9af6dddad2fc4ecc528259e2b489b0f130",
+      "bytes": 1931834,
+      "rows": 35136,
+      "inactive": 4
+    },
+    "ETH-2024-5.npz": {
+      "sha256": "2dadc302bcad95507cfb78834fa68f252c959674f16baa2cb5e2ceb5df4ab96f",
+      "bytes": 5531989,
+      "rows": 105408,
+      "inactive": 16
+    },
+    "ETH-2024-1.npz": {
+      "sha256": "cecdf5b5a8c7407ad53a81e9023a98ba2304ea506b5bf6cc046c4eeef1bf05e2",
+      "bytes": 26127931,
+      "rows": 527038,
+      "inactive": 89
+    },
+    "NEAR-2021-15.npz": {
+      "sha256": "81850def468180fa0b444b7973c058c87aad8b94b432995c59091a0826853950",
+      "bytes": 1950670,
+      "rows": 35040,
+      "inactive": 3
+    },
+    "NEAR-2021-5.npz": {
+      "sha256": "6256168a521e0acfbb4227ba50cafdc4341faf7a5f73b32f326735668320e5df",
+      "bytes": 5544585,
+      "rows": 105120,
+      "inactive": 11
+    },
+    "NEAR-2021-1.npz": {
+      "sha256": "a8f88fab448b2701878df06ef0fbbb92db5c00b549239a82dc0d0c9215bfe1b9",
+      "bytes": 25773956,
+      "rows": 525600,
+      "inactive": 73
+    },
+    "NEAR-2022-15.npz": {
+      "sha256": "ab566ad55798d647548b9caf3760db7a0a4c2cca1312e3776db4c69d0f03162b",
+      "bytes": 1748657,
+      "rows": 35040,
+      "inactive": 3
+    },
+    "NEAR-2022-5.npz": {
+      "sha256": "1c0f9714a50f0cc0f8b623c3a758d92ad05c8968f81f74dfdaac3049f6717c5c",
+      "bytes": 4861607,
+      "rows": 105120,
+      "inactive": 12
+    },
+    "NEAR-2022-1.npz": {
+      "sha256": "a61f342dde5c499b15d5f6278cafa0e70b39ca49fff435626117c6838f4d8910",
+      "bytes": 22114459,
+      "rows": 525593,
+      "inactive": 66
+    },
+    "NEAR-2023-15.npz": {
+      "sha256": "688d2fe9a31600c9e8c2fba740d42e22cbc1026cdc8533cfeeb9cf44e7c97308",
+      "bytes": 1619264,
+      "rows": 35039,
+      "inactive": 0
+    },
+    "NEAR-2023-5.npz": {
+      "sha256": "b8a266b1f264b1402dad0d12524cd462a436a71536957d48b305414bd125164c",
+      "bytes": 4498240,
+      "rows": 105115,
+      "inactive": 3
+    },
+    "NEAR-2023-1.npz": {
+      "sha256": "415a39e7fa275c9fa04180432c35594b562598a4a108394c0aa602e3340b6ef0",
+      "bytes": 20343589,
+      "rows": 525600,
+      "inactive": 320
+    },
+    "NEAR-2024-15.npz": {
+      "sha256": "ab4db7c9f0472096ce61040de01bb2b7e090776bde46c287afdd157ac5b3dbd4",
+      "bytes": 1723004,
+      "rows": 35136,
+      "inactive": 4
+    },
+    "NEAR-2024-5.npz": {
+      "sha256": "0cb974880ae73aec75516bccdc6098f4bdcf3ea78c380db02fdd9023e8302a00",
+      "bytes": 4822839,
+      "rows": 105408,
+      "inactive": 16
+    },
+    "NEAR-2024-1.npz": {
+      "sha256": "1c8fd035345ee4cbd2e7daca4ec85815810d3d790676eb8015cb5357f58e391b",
+      "bytes": 21905348,
+      "rows": 527038,
+      "inactive": 89
+    },
+    "AVAX-2021-15.npz": {
+      "sha256": "a9fa2b3c22d00befc6dc9067c72bc06e2149b6293bca6d1a9f23c12e9ee6b1c5",
+      "bytes": 1951958,
+      "rows": 35040,
+      "inactive": 3
+    },
+    "AVAX-2021-5.npz": {
+      "sha256": "2fb29f64615f7d25d0864f6ced7d9a1672bea051f7fef31559618848d369f6d9",
+      "bytes": 5539702,
+      "rows": 105120,
+      "inactive": 11
+    },
+    "AVAX-2021-1.npz": {
+      "sha256": "e5b9b280e7cc122dbce8d7662887d77e4a7b188c2b0a69d451395794921c472a",
+      "bytes": 25740335,
+      "rows": 525600,
+      "inactive": 64
+    },
+    "AVAX-2022-15.npz": {
+      "sha256": "7204546192c75643f38ec69efe95ee94102165500f9000ec8db4e061036fcaa7",
+      "bytes": 1690130,
+      "rows": 35040,
+      "inactive": 3
+    },
+    "AVAX-2022-5.npz": {
+      "sha256": "9c9428f63e78803e7e896af8d41403db855d369d5e85d3a74a8ff45fcc835bd6",
+      "bytes": 4690192,
+      "rows": 105120,
+      "inactive": 12
+    },
+    "AVAX-2022-1.npz": {
+      "sha256": "7d2541aaa0c368838214405a6fd5af601526284e6c9915d6ce524572f96de436",
+      "bytes": 21111643,
+      "rows": 525595,
+      "inactive": 66
+    },
+    "AVAX-2023-15.npz": {
+      "sha256": "ec1c9e0d3bc12e455c5fcdf85d4970590f400ef2a6c6ab674abb77d64ef22fb8",
+      "bytes": 1772541,
+      "rows": 35039,
+      "inactive": 0
+    },
+    "AVAX-2023-5.npz": {
+      "sha256": "fec040e2daa6f66c0b8cc826f0336c794bd10cad79948183e852f7c57f4a0410",
+      "bytes": 4961062,
+      "rows": 105115,
+      "inactive": 3
+    },
+    "AVAX-2023-1.npz": {
+      "sha256": "bb4c3ea5fe2681351fb9ea7f8b5ceae553271a38a8076703e78d323f8a6e52e1",
+      "bytes": 22554769,
+      "rows": 525600,
+      "inactive": 30
+    },
+    "AVAX-2024-15.npz": {
+      "sha256": "ae6f8809a0c7bf0e6c7a23460059e74c11bf1e9b7aee4fcb2b2810e763ae870f",
+      "bytes": 1822710,
+      "rows": 35136,
+      "inactive": 4
+    },
+    "AVAX-2024-5.npz": {
+      "sha256": "39d05123714a25fcff943ac854ccd0173e0b9eb5ad84e3c9fdcd8530e7ebeb5d",
+      "bytes": 5170739,
+      "rows": 105408,
+      "inactive": 16
+    },
+    "AVAX-2024-1.npz": {
+      "sha256": "43a5b00bcde22248bc4c1729a9453405cc48f529857118a182c92849f2e1e61d",
+      "bytes": 23822028,
+      "rows": 527038,
+      "inactive": 89
+    },
+    "LINK-2021-15.npz": {
+      "sha256": "64a21b7a7873e9d82c05e3cf53e1962b17d944362ad054d395bb037f05d1d865",
+      "bytes": 1981825,
+      "rows": 35040,
+      "inactive": 3
+    },
+    "LINK-2021-5.npz": {
+      "sha256": "651d0c5d85a575456433d3d5f2d1fdfc05558de7e7872f36a2c082df42869663",
+      "bytes": 5686394,
+      "rows": 105120,
+      "inactive": 11
+    },
+    "LINK-2021-1.npz": {
+      "sha256": "a1f7bf091d94bfc41ec350c807ac00baba858e2e702cc16d10e0acc5139602a7",
+      "bytes": 26685848,
+      "rows": 525600,
+      "inactive": 59
+    },
+    "LINK-2022-15.npz": {
+      "sha256": "0bd33b83c5e08051e792bde5cb6f749dd11391c14b3866a6b3384cfcd2cf45f9",
+      "bytes": 1864460,
+      "rows": 35040,
+      "inactive": 3
+    },
+    "LINK-2022-5.npz": {
+      "sha256": "57de6cd1de42b6751e0a0942ce5365c574ea96f8a912474829d8489c2c0acec2",
+      "bytes": 5297292,
+      "rows": 105120,
+      "inactive": 12
+    },
+    "LINK-2022-1.npz": {
+      "sha256": "f2c9426eeebcd38c7fa04496910835124c71edbf54a05626f6f1102c18926201",
+      "bytes": 24510941,
+      "rows": 525594,
+      "inactive": 64
+    },
+    "LINK-2023-15.npz": {
+      "sha256": "4970c21a0d9ed28cb355bf6cae12fb656135ad24cb8db14f2a379bc74c56d243",
+      "bytes": 1803175,
+      "rows": 35039,
+      "inactive": 0
+    },
+    "LINK-2023-5.npz": {
+      "sha256": "a1c5923628f6ae932f1d51cc3ed78b2a449f390a566c3e79d2364eb85f2894eb",
+      "bytes": 5090326,
+      "rows": 105115,
+      "inactive": 3
+    },
+    "LINK-2023-1.npz": {
+      "sha256": "2b001a2dabbdfa2867542e101a86236ff8aac6004af2a8d248c516cdd3d09242",
+      "bytes": 23480216,
+      "rows": 525600,
+      "inactive": 24
+    },
+    "LINK-2024-15.npz": {
+      "sha256": "4dd8e55a8edbf230cbf2636978d7b737f7c2077550505f883804f62cbb075356",
+      "bytes": 1901001,
+      "rows": 35136,
+      "inactive": 4
+    },
+    "LINK-2024-5.npz": {
+      "sha256": "e074c4bdb8c6ba86ec8d2c260d3443ce875a0931478094331a355dee440641ad",
+      "bytes": 5417323,
+      "rows": 105408,
+      "inactive": 16
+    },
+    "LINK-2024-1.npz": {
+      "sha256": "28a7e236545b526547dd36ba14b312cb26ea6403ce7a00dbca79eb295aa8c3b0",
+      "bytes": 25039157,
+      "rows": 527038,
+      "inactive": 89
+    }
+  },
+  "grids": [
+    {
+      "asset": "BTC",
+      "step": 1,
+      "rows": 2103838,
+      "missing": 2
+    },
+    {
+      "asset": "BTC",
+      "step": 5,
+      "rows": 420763,
+      "missing": 5
+    },
+    {
+      "asset": "BTC",
+      "step": 15,
+      "rows": 140255,
+      "missing": 1
+    },
+    {
+      "asset": "BTC",
+      "step": 60,
+      "rows": 35063,
+      "missing": 1
+    },
+    {
+      "asset": "BTC",
+      "step": 240,
+      "rows": 8765,
+      "missing": 1
+    },
+    {
+      "asset": "BTC",
+      "step": 1440,
+      "rows": 1460,
+      "missing": 1
+    },
+    {
+      "asset": "ETH",
+      "step": 1,
+      "rows": 2103827,
+      "missing": 13
+    },
+    {
+      "asset": "ETH",
+      "step": 5,
+      "rows": 420762,
+      "missing": 6
+    },
+    {
+      "asset": "ETH",
+      "step": 15,
+      "rows": 140255,
+      "missing": 1
+    },
+    {
+      "asset": "ETH",
+      "step": 60,
+      "rows": 35063,
+      "missing": 1
+    },
+    {
+      "asset": "ETH",
+      "step": 240,
+      "rows": 8765,
+      "missing": 1
+    },
+    {
+      "asset": "ETH",
+      "step": 1440,
+      "rows": 1460,
+      "missing": 1
+    },
+    {
+      "asset": "NEAR",
+      "step": 1,
+      "rows": 2103831,
+      "missing": 9
+    },
+    {
+      "asset": "NEAR",
+      "step": 5,
+      "rows": 420763,
+      "missing": 5
+    },
+    {
+      "asset": "NEAR",
+      "step": 15,
+      "rows": 140255,
+      "missing": 1
+    },
+    {
+      "asset": "NEAR",
+      "step": 60,
+      "rows": 35063,
+      "missing": 1
+    },
+    {
+      "asset": "NEAR",
+      "step": 240,
+      "rows": 8765,
+      "missing": 1
+    },
+    {
+      "asset": "NEAR",
+      "step": 1440,
+      "rows": 1460,
+      "missing": 1
+    },
+    {
+      "asset": "AVAX",
+      "step": 1,
+      "rows": 2103833,
+      "missing": 7
+    },
+    {
+      "asset": "AVAX",
+      "step": 5,
+      "rows": 420763,
+      "missing": 5
+    },
+    {
+      "asset": "AVAX",
+      "step": 15,
+      "rows": 140255,
+      "missing": 1
+    },
+    {
+      "asset": "AVAX",
+      "step": 60,
+      "rows": 35063,
+      "missing": 1
+    },
+    {
+      "asset": "AVAX",
+      "step": 240,
+      "rows": 8765,
+      "missing": 1
+    },
+    {
+      "asset": "AVAX",
+      "step": 1440,
+      "rows": 1460,
+      "missing": 1
+    },
+    {
+      "asset": "LINK",
+      "step": 1,
+      "rows": 2103832,
+      "missing": 8
+    },
+    {
+      "asset": "LINK",
+      "step": 5,
+      "rows": 420763,
+      "missing": 5
+    },
+    {
+      "asset": "LINK",
+      "step": 15,
+      "rows": 140255,
+      "missing": 1
+    },
+    {
+      "asset": "LINK",
+      "step": 60,
+      "rows": 35063,
+      "missing": 1
+    },
+    {
+      "asset": "LINK",
+      "step": 240,
+      "rows": 8765,
+      "missing": 1
+    },
+    {
+      "asset": "LINK",
+      "step": 1440,
+      "rows": 1460,
+      "missing": 1
+    }
+  ],
+  "gaps": [
+    {
+      "file": "markPriceKlines-BTCUSDT-15m-2021-07.zip",
+      "day": 1,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-15m-2021-07.zip",
+      "day": 24,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-15m-2021-07.zip",
+      "day": 25,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-15m-2021-07.zip",
+      "day": 26,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-15m-2021-07.zip",
+      "day": 27,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-5m-2021-07.zip",
+      "day": 1,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-5m-2021-07.zip",
+      "day": 24,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-5m-2021-07.zip",
+      "day": 25,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-5m-2021-07.zip",
+      "day": 26,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-5m-2021-07.zip",
+      "day": 27,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-1m-2021-07.zip",
+      "day": 1,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-1m-2021-07.zip",
+      "day": 24,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-1m-2021-07.zip",
+      "day": 25,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-1m-2021-07.zip",
+      "day": 26,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-1m-2021-07.zip",
+      "day": 27,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-BTCUSDT-1h-2022-04.zip",
+      "day": 27,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-BTCUSDT-1h-2022-07.zip",
+      "day": 24,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-BTCUSDT-1h-2022-07.zip",
+      "day": 25,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-BTCUSDT-1h-2022-07.zip",
+      "day": 27,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-BTCUSDT-1h-2022-07.zip",
+      "day": 28,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-BTCUSDT-1h-2022-07.zip",
+      "day": 30,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-BTCUSDT-1h-2022-07.zip",
+      "day": 31,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-BTCUSDT-1h-2022-10.zip",
+      "day": 2,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-15m-2022-07.zip",
+      "day": 31,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-15m-2022-10.zip",
+      "day": 2,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-5m-2022-07.zip",
+      "day": 31,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-5m-2022-10.zip",
+      "day": 2,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-1m-2022-07.zip",
+      "day": 31,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-1m-2022-10.zip",
+      "day": 2,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-BTCUSDT-1h-2023-02.zip",
+      "day": 13,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-BTCUSDT-1h-2023-02.zip",
+      "day": 24,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-BTCUSDT-1h-2023-04.zip",
+      "day": 7,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-BTCUSDT-1h-2023-04.zip",
+      "day": 8,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-15m-2023-02.zip",
+      "day": 24,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-15m-2023-11.zip",
+      "day": 10,
+      "recovered": 0,
+      "missing": [
+        1699587900000
+      ]
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-5m-2023-02.zip",
+      "day": 24,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-5m-2023-11.zip",
+      "day": 10,
+      "recovered": 0,
+      "missing": [
+        1699587600000,
+        1699587900000,
+        1699588200000,
+        1699588500000,
+        1699588800000
+      ]
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-1m-2023-02.zip",
+      "day": 24,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-BTCUSDT-1m-2024-08.zip",
+      "day": 12,
+      "recovered": 0,
+      "missing": [
+        1723456920000,
+        1723456980000
+      ]
+    },
+    {
+      "file": "indexPriceKlines-ETHUSDT-1h-2022-07.zip",
+      "day": 31,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-ETHUSDT-1h-2022-10.zip",
+      "day": 2,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-ETHUSDT-15m-2022-10.zip",
+      "day": 2,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-ETHUSDT-5m-2022-07.zip",
+      "day": 12,
+      "recovered": 0,
+      "missing": [
+        1657631700000
+      ]
+    },
+    {
+      "file": "markPriceKlines-ETHUSDT-5m-2022-10.zip",
+      "day": 2,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-ETHUSDT-1m-2022-07.zip",
+      "day": 12,
+      "recovered": 0,
+      "missing": [
+        1657630620000,
+        1657631220000,
+        1657631700000,
+        1657631760000,
+        1657631820000,
+        1657631880000,
+        1657631940000,
+        1657632000000,
+        1657632060000,
+        1657633920000
+      ]
+    },
+    {
+      "file": "markPriceKlines-ETHUSDT-1m-2022-07.zip",
+      "day": 13,
+      "recovered": 0,
+      "missing": [
+        1657695540000
+      ]
+    },
+    {
+      "file": "markPriceKlines-ETHUSDT-1m-2022-10.zip",
+      "day": 2,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-ETHUSDT-1h-2023-02.zip",
+      "day": 24,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-ETHUSDT-15m-2023-02.zip",
+      "day": 24,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-ETHUSDT-15m-2023-11.zip",
+      "day": 10,
+      "recovered": 0,
+      "missing": [
+        1699587900000
+      ]
+    },
+    {
+      "file": "markPriceKlines-ETHUSDT-5m-2023-02.zip",
+      "day": 24,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-ETHUSDT-5m-2023-11.zip",
+      "day": 10,
+      "recovered": 0,
+      "missing": [
+        1699587600000,
+        1699587900000,
+        1699588200000,
+        1699588500000,
+        1699588800000
+      ]
+    },
+    {
+      "file": "markPriceKlines-ETHUSDT-1m-2023-02.zip",
+      "day": 24,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-ETHUSDT-1m-2024-08.zip",
+      "day": 12,
+      "recovered": 0,
+      "missing": [
+        1723456920000,
+        1723456980000
+      ]
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-15m-2021-07.zip",
+      "day": 1,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-15m-2021-07.zip",
+      "day": 24,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-15m-2021-07.zip",
+      "day": 25,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-15m-2021-07.zip",
+      "day": 26,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-15m-2021-07.zip",
+      "day": 27,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-5m-2021-07.zip",
+      "day": 1,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-5m-2021-07.zip",
+      "day": 24,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-5m-2021-07.zip",
+      "day": 25,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-5m-2021-07.zip",
+      "day": 26,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-5m-2021-07.zip",
+      "day": 27,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-1m-2021-07.zip",
+      "day": 1,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-1m-2021-07.zip",
+      "day": 24,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-1m-2021-07.zip",
+      "day": 25,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-1m-2021-07.zip",
+      "day": 26,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-1m-2021-07.zip",
+      "day": 27,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-NEARUSDT-1h-2022-07.zip",
+      "day": 31,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-NEARUSDT-1h-2022-10.zip",
+      "day": 2,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "klines-NEARUSDT-15m-2022-02.zip",
+      "day": 26,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "klines-NEARUSDT-15m-2022-02.zip",
+      "day": 27,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "klines-NEARUSDT-15m-2022-02.zip",
+      "day": 28,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "klines-NEARUSDT-15m-2022-04.zip",
+      "day": 1,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "klines-NEARUSDT-15m-2022-04.zip",
+      "day": 2,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-15m-2022-10.zip",
+      "day": 2,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "klines-NEARUSDT-5m-2022-02.zip",
+      "day": 26,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "klines-NEARUSDT-5m-2022-02.zip",
+      "day": 27,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "klines-NEARUSDT-5m-2022-02.zip",
+      "day": 28,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "klines-NEARUSDT-5m-2022-04.zip",
+      "day": 1,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "klines-NEARUSDT-5m-2022-04.zip",
+      "day": 2,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-5m-2022-10.zip",
+      "day": 2,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "klines-NEARUSDT-1m-2022-02.zip",
+      "day": 26,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "klines-NEARUSDT-1m-2022-02.zip",
+      "day": 27,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "klines-NEARUSDT-1m-2022-02.zip",
+      "day": 28,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "klines-NEARUSDT-1m-2022-04.zip",
+      "day": 1,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "klines-NEARUSDT-1m-2022-04.zip",
+      "day": 2,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-1m-2022-07.zip",
+      "day": 12,
+      "recovered": 0,
+      "missing": [
+        1657630620000,
+        1657631760000,
+        1657631820000,
+        1657631880000,
+        1657631940000,
+        1657632000000,
+        1657632060000
+      ]
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-1m-2022-10.zip",
+      "day": 2,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-NEARUSDT-1h-2023-02.zip",
+      "day": 24,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-15m-2023-02.zip",
+      "day": 24,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-15m-2023-11.zip",
+      "day": 10,
+      "recovered": 0,
+      "missing": [
+        1699587900000
+      ]
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-5m-2023-02.zip",
+      "day": 24,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-5m-2023-11.zip",
+      "day": 10,
+      "recovered": 0,
+      "missing": [
+        1699587600000,
+        1699587900000,
+        1699588200000,
+        1699588500000,
+        1699588800000
+      ]
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-1m-2023-02.zip",
+      "day": 24,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-NEARUSDT-1m-2024-08.zip",
+      "day": 12,
+      "recovered": 0,
+      "missing": [
+        1723456920000,
+        1723456980000
+      ]
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-15m-2021-07.zip",
+      "day": 1,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-15m-2021-07.zip",
+      "day": 24,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-15m-2021-07.zip",
+      "day": 25,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-15m-2021-07.zip",
+      "day": 26,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-15m-2021-07.zip",
+      "day": 27,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-5m-2021-07.zip",
+      "day": 1,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-5m-2021-07.zip",
+      "day": 24,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-5m-2021-07.zip",
+      "day": 25,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-5m-2021-07.zip",
+      "day": 26,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-5m-2021-07.zip",
+      "day": 27,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-1m-2021-07.zip",
+      "day": 1,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-1m-2021-07.zip",
+      "day": 24,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-1m-2021-07.zip",
+      "day": 25,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-1m-2021-07.zip",
+      "day": 26,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-1m-2021-07.zip",
+      "day": 27,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-AVAXUSDT-1h-2022-04.zip",
+      "day": 17,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-AVAXUSDT-1h-2022-04.zip",
+      "day": 27,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-AVAXUSDT-1h-2022-07.zip",
+      "day": 24,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-AVAXUSDT-1h-2022-07.zip",
+      "day": 25,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-AVAXUSDT-1h-2022-07.zip",
+      "day": 27,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-AVAXUSDT-1h-2022-07.zip",
+      "day": 28,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-AVAXUSDT-1h-2022-07.zip",
+      "day": 30,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-AVAXUSDT-1h-2022-07.zip",
+      "day": 31,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-AVAXUSDT-1h-2022-10.zip",
+      "day": 2,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-15m-2022-07.zip",
+      "day": 31,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-15m-2022-10.zip",
+      "day": 2,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-5m-2022-07.zip",
+      "day": 31,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-5m-2022-10.zip",
+      "day": 2,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-1m-2022-07.zip",
+      "day": 12,
+      "recovered": 0,
+      "missing": [
+        1657631820000,
+        1657631880000,
+        1657631940000,
+        1657632000000,
+        1657632060000
+      ]
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-1m-2022-07.zip",
+      "day": 31,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-1m-2022-10.zip",
+      "day": 2,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-AVAXUSDT-1h-2023-02.zip",
+      "day": 13,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-AVAXUSDT-1h-2023-02.zip",
+      "day": 24,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-AVAXUSDT-1h-2023-04.zip",
+      "day": 7,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-AVAXUSDT-1h-2023-04.zip",
+      "day": 8,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-15m-2023-02.zip",
+      "day": 24,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-15m-2023-11.zip",
+      "day": 10,
+      "recovered": 0,
+      "missing": [
+        1699587900000
+      ]
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-5m-2023-02.zip",
+      "day": 24,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-5m-2023-11.zip",
+      "day": 10,
+      "recovered": 0,
+      "missing": [
+        1699587600000,
+        1699587900000,
+        1699588200000,
+        1699588500000,
+        1699588800000
+      ]
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-1m-2023-02.zip",
+      "day": 24,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-AVAXUSDT-1m-2024-08.zip",
+      "day": 12,
+      "recovered": 0,
+      "missing": [
+        1723456920000,
+        1723456980000
+      ]
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-15m-2021-07.zip",
+      "day": 1,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-15m-2021-07.zip",
+      "day": 24,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-15m-2021-07.zip",
+      "day": 25,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-15m-2021-07.zip",
+      "day": 26,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-15m-2021-07.zip",
+      "day": 27,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-5m-2021-07.zip",
+      "day": 1,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-5m-2021-07.zip",
+      "day": 24,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-5m-2021-07.zip",
+      "day": 25,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-5m-2021-07.zip",
+      "day": 26,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-5m-2021-07.zip",
+      "day": 27,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-1m-2021-07.zip",
+      "day": 1,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-1m-2021-07.zip",
+      "day": 24,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-1m-2021-07.zip",
+      "day": 25,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-1m-2021-07.zip",
+      "day": 26,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-1m-2021-07.zip",
+      "day": 27,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-LINKUSDT-1h-2022-07.zip",
+      "day": 25,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-LINKUSDT-1h-2022-07.zip",
+      "day": 31,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-LINKUSDT-1h-2022-10.zip",
+      "day": 2,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-15m-2022-07.zip",
+      "day": 31,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-15m-2022-10.zip",
+      "day": 2,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-5m-2022-07.zip",
+      "day": 31,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-5m-2022-10.zip",
+      "day": 2,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-1m-2022-07.zip",
+      "day": 12,
+      "recovered": 0,
+      "missing": [
+        1657631760000,
+        1657631820000,
+        1657631880000,
+        1657631940000,
+        1657632000000,
+        1657632060000
+      ]
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-1m-2022-07.zip",
+      "day": 31,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-1m-2022-10.zip",
+      "day": 2,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "indexPriceKlines-LINKUSDT-1h-2023-02.zip",
+      "day": 24,
+      "recovered": 24,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-15m-2023-02.zip",
+      "day": 24,
+      "recovered": 96,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-15m-2023-11.zip",
+      "day": 10,
+      "recovered": 0,
+      "missing": [
+        1699587900000
+      ]
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-5m-2023-02.zip",
+      "day": 24,
+      "recovered": 288,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-5m-2023-11.zip",
+      "day": 10,
+      "recovered": 0,
+      "missing": [
+        1699587600000,
+        1699587900000,
+        1699588200000,
+        1699588500000,
+        1699588800000
+      ]
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-1m-2023-02.zip",
+      "day": 24,
+      "recovered": 1440,
+      "missing": []
+    },
+    {
+      "file": "markPriceKlines-LINKUSDT-1m-2024-08.zip",
+      "day": 12,
+      "recovered": 0,
+      "missing": [
+        1723456920000,
+        1723456980000
+      ]
+    }
+  ],
+  "index": [
+    {
+      "asset": "BTC",
+      "year": 2021,
+      "index_hours": 8760,
+      "payments": 1095
+    },
+    {
+      "asset": "BTC",
+      "year": 2022,
+      "index_hours": 8760,
+      "payments": 1095
+    },
+    {
+      "asset": "BTC",
+      "year": 2023,
+      "index_hours": 8760,
+      "payments": 1095
+    },
+    {
+      "asset": "BTC",
+      "year": 2024,
+      "index_hours": 8784,
+      "payments": 1098
+    },
+    {
+      "asset": "ETH",
+      "year": 2021,
+      "index_hours": 8760,
+      "payments": 1095
+    },
+    {
+      "asset": "ETH",
+      "year": 2022,
+      "index_hours": 8760,
+      "payments": 1095
+    },
+    {
+      "asset": "ETH",
+      "year": 2023,
+      "index_hours": 8760,
+      "payments": 1095
+    },
+    {
+      "asset": "ETH",
+      "year": 2024,
+      "index_hours": 8784,
+      "payments": 1098
+    },
+    {
+      "asset": "NEAR",
+      "year": 2021,
+      "index_hours": 8760,
+      "payments": 1095
+    },
+    {
+      "asset": "NEAR",
+      "year": 2022,
+      "index_hours": 8760,
+      "payments": 1095
+    },
+    {
+      "asset": "NEAR",
+      "year": 2023,
+      "index_hours": 8760,
+      "payments": 1095
+    },
+    {
+      "asset": "NEAR",
+      "year": 2024,
+      "index_hours": 8784,
+      "payments": 1098
+    },
+    {
+      "asset": "AVAX",
+      "year": 2021,
+      "index_hours": 8760,
+      "payments": 1095
+    },
+    {
+      "asset": "AVAX",
+      "year": 2022,
+      "index_hours": 8760,
+      "payments": 1095
+    },
+    {
+      "asset": "AVAX",
+      "year": 2023,
+      "index_hours": 8760,
+      "payments": 1095
+    },
+    {
+      "asset": "AVAX",
+      "year": 2024,
+      "index_hours": 8784,
+      "payments": 1098
+    },
+    {
+      "asset": "LINK",
+      "year": 2021,
+      "index_hours": 8760,
+      "payments": 1095
+    },
+    {
+      "asset": "LINK",
+      "year": 2022,
+      "index_hours": 8760,
+      "payments": 1095
+    },
+    {
+      "asset": "LINK",
+      "year": 2023,
+      "index_hours": 8760,
+      "payments": 1095
+    },
+    {
+      "asset": "LINK",
+      "year": 2024,
+      "index_hours": 8784,
+      "payments": 1098
+    }
+  ],
+  "originals": "61faa57559fa5ff05d71ef46392ac92a08d84feeeb6a115b804ee51c720bf63a",
+  "count": 2090,
+  "downloaded": 770725043,
+  "returns": false
+}
