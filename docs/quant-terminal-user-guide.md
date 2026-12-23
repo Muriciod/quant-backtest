@@ -4,7 +4,7 @@
 
 ## Investigación histórica real de futuros
 
-Abrí **Research Lab → Investigación**. Para preparar ASD-07, elegí **Futuros reales**, **Procesamiento local** y **Deep Research · 8 h**. Revisá datos, recursos y límites. El botón **INICIAR INVESTIGACIÓN ADAPTATIVA** abre el resumen. La investigación espera tu confirmación. También podés simular reglas propias o consultar CAL-034 por separado.
+Abrí **Research Lab → Investigación**. Para preparar ASD-07, elegí **Futuros reales**, **Procesamiento local** y **Deep Research · 8 h**. Revisá los datos, la letra de la unidad para el diario y las cuotas. **Abrir carpeta de resultados** lleva a los archivos de la investigación seleccionada. El botón **INICIAR INVESTIGACIÓN ADAPTATIVA** abre el resumen. La investigación espera tu confirmación. También podés simular reglas propias o consultar CAL-034 por separado.
 
 La [guía de Research Lab](guia-asd-07.md) explica cómo configurar, pausar, reanudar, leer el descarte de una estrategia y compartir el ZIP compacto. Consultá [Codex y protección de gasto](codex-cli-034.md) para distinguir el modo local del automático. Para una investigación anterior usá **Historial** y la [guía de ASD-06](guia-asd-06.md). Las herramientas previas permanecen en Discovery Lab.
 

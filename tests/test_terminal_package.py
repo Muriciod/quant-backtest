@@ -26,9 +26,24 @@ def test_package_requires_all_webview_paths_and_not_just_x64(tmp_path):
         p.parent.mkdir(parents=True)
         p.write_bytes(b"loader")
     check_bundle(tmp_path)
-    for filename in ["otro.csv", "registro.zst", "api.key", "historico.zip", "live-state.json", "coverage.json", "ETH-2023-1.npz"]:
+    for filename in ["otro.csv", "registro.zst", "api.key", "historico.zip", "live-state.json", "coverage.json",
+                     "asd-07.json", ".profile", "ETH-2023-1.npz"]:
         p = tmp_path / filename
         p.write_bytes(b"file")
         with pytest.raises(ValueError, match="inesperado"):
             check_bundle(tmp_path)
         p.unlink()
+    for name in ("results/discovery-0.33.0/coverage.json", "results/discovery-0.34.0/preflight.json"):
+        approved = tmp_path / "_internal" / name
+        approved.parent.mkdir(parents=True)
+        approved.write_bytes((ROOT / name).read_bytes())
+        check_bundle(tmp_path)
+        misplaced = tmp_path / approved.name
+        misplaced.write_bytes(approved.read_bytes())
+        with pytest.raises(ValueError, match="inesperado"):
+            check_bundle(tmp_path)
+        misplaced.unlink()
+        approved.write_bytes(b"{}")
+        with pytest.raises(ValueError, match="inesperado"):
+            check_bundle(tmp_path)
+        approved.unlink()

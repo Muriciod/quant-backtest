@@ -361,3 +361,146 @@ def test_only_profiled_workers_fit_memory_and_spare_physical_cores(monkeypatch,a
     assert c["storage"]+10240<=hw["free"] and c["cpu"]==c["seconds"]*(workers+1)
     monkeypatch.setattr(runtime,"RATES",{1:110.,2:114.,4:115.})
     assert runtime.recommended(hw)["workers"]==1
+
+
+def output_folder(lab):
+    other = lab.root.parent / "QuantTerminal-ASD-07"
+    other.mkdir(parents=True)
+    lab.root.mkdir(exist_ok=True)
+    (other / ".profile").write_text("a"*32, encoding="ascii")
+    (lab.root / "asd-07.json").write_text(json.dumps(dict(folder=str(other), profile="a"*32)), encoding="ascii")
+    return other
+
+
+def test_asd07_destination_preserves_history_charge_and_both_exports(lab, monkeypatch):
+    old = sealed(lab)
+    original = old.path.read_bytes()
+    other = output_folder(lab)
+    hw = dict(ram=32768, available=9000, physical=8, logical=16)
+    monkeypatch.setattr(runtime, "hardware", lambda p: hw | dict(free=20000 if p == other else 10900))
+    opts = lab.request("options", {})
+    assert opts["defaults"]["storage"] == 8192 and opts["localHardware"]["free"] == 10900
+    with closing(acquire(other)), pytest.raises(ValueError, match="Otra ventana"):
+        lab.request("start", dict(config=spec()))
+    # Un cierre sin trabajo permite probar la ruta sin iniciar procesos ni abrir mercados.
+    def finish(runner):
+        runner.event("completed", fingerprint=runner.log.result_hash)
+    monkeypatch.setattr(study.Study, "run", finish)
+    saved = study.create(other, spec())
+    saved.append("paused")
+    lab.request("resume", dict(id=saved.id))
+    lab.thread.join(20)
+    assert lab.current["state"] == "completed" and (other/lab.current["package"]).is_file()
+    ref = lab.request("start", dict(config=spec(), folder="ignorado"))
+    lab.thread.join(20)
+    sid = ref["id"]
+    assert (other/(sid+".sqlite3")).exists() and not (lab.root/(sid+".sqlite3")).exists()
+    fresh = runtime.Lab(lab.root.parent)
+    assert {x["id"] for x in fresh.request("history", {})} == {old.id, saved.id, sid}
+    opened = []
+    monkeypatch.setattr(runtime.os, "startfile", opened.append, raising=False)
+    for identity, folder in ((old.id, lab.root), (sid, other)):
+        fresh.request("folder", dict(id=identity))
+        assert opened[-1] == folder
+        for full in (True, False):
+            path = folder/fresh.request("export", dict(id=identity, full=full))
+            assert report.verify(path)["full"] is full
+            with ZipFile(path) as archive:
+                assert b"QuantTerminal-ASD-07" not in b"".join(archive.read(k) for k in archive.namelist())
+    assert old.path.read_bytes() == original
+    fresh.request("start", dict(config=spec(source="calibration", trials=180)))
+    fresh.thread.join(20)
+    assert (lab.root/(fresh.current["id"]+".sqlite3")).is_file()
+
+
+@pytest.mark.parametrize("problem", ["missing", "other", "redirect", "relative", "unknown", "malformed"])
+def test_missing_or_changed_asd07_destination_never_spills_into_default(lab, problem):
+    old = study.create(lab.root, spec())
+    old.append("paused")
+    other = output_folder(lab)
+    link = lab.root / "asd-07.json"
+    if problem == "missing":
+        (other/".profile").unlink()
+    elif problem == "other":
+        (other/".profile").write_bytes(b"b"*32)
+    elif problem == "malformed":
+        link.write_bytes(b"[]")
+    else:
+        cfg = json.loads(link.read_bytes())
+        if problem == "relative":
+            cfg["folder"] = "QuantTerminal-ASD-07"
+        elif problem == "unknown":
+            cfg["url"] = "invalid"
+        else:
+            cfg["folder"] = str(lab.root)
+            (lab.root / ".profile").write_bytes(b"a"*32)
+        link.write_text(json.dumps(cfg), encoding="ascii")
+    assert lab.request("options", {})["storageError"]
+    with pytest.raises(ValueError, match="destino"):
+        lab.request("start", dict(config=spec()))
+    assert [r["id"] for r in lab.request("history", {})] == [old.id]
+    assert not list(other.glob("*.sqlite3"))
+
+
+def test_ambiguous_id_never_redirects_an_existing_session(lab):
+    local = study.create(lab.root, spec())
+    other = output_folder(lab)
+    (other/local.path.name).write_bytes(local.path.read_bytes())
+    with pytest.raises(ValueError, match="duplicado"):
+        lab.request("resume", dict(id=local.id))
+    with pytest.raises(ValueError):
+        lab.request("folder", dict(id="../invalid"))
+
+
+def test_start_checks_the_same_destination_seen_in_the_budget(lab):
+    output_folder(lab)
+    assert not lab.request("options", {})["storageError"]
+    (lab.root/"asd-07.json").unlink()
+    with pytest.raises(ValueError, match="destino"):
+        lab.request("start", dict(config=spec()))
+    assert not lab.request("history", {})
+
+
+def test_lost_volume_cannot_leave_the_panel_running_or_reset_the_journal(lab, monkeypatch):
+    import sqlite3
+
+    other = output_folder(lab)
+
+    def unplug(runner):
+        runner.event("backtesting")
+        raise sqlite3.OperationalError("disk I/O error")
+
+    monkeypatch.setattr(study.Study, "run", unplug)
+    sid = lab.request("start", dict(config=spec()))["id"]
+    lab.thread.join(20)
+    state = lab.request("status", dict(id=sid))
+    assert not state["active"] and state["state"] == "interrupted" and state["error"]
+    assert not list(other.glob("*.zip"))
+    stored = study.load(other, sid, True)
+    assert stored.events[-1]["kind"] == "backtesting"
+    monkeypatch.setattr(study.Study, "run", lambda runner: runner.event("paused"))
+    lab.request("resume", dict(id=sid))
+    lab.thread.join(20)
+    resumed = study.load(other, sid, True)
+    assert resumed.events[:-1] == stored.events and resumed.events[-1]["kind"] == "paused"
+    assert not list(lab.root.glob(sid+".sqlite3"))
+
+
+def test_options_budget_and_screen_use_the_same_reference_for_the_second_drive(lab, monkeypatch):
+    from pathlib import PureWindowsPath
+
+    hw = dict(ram=32768, available=9000, physical=8, logical=16, free=21000)
+    monkeypatch.setattr(runtime, "hardware", lambda path: hw)
+    monkeypatch.setattr(runtime.data, "inventory", lambda: [])
+    monkeypatch.setattr(runtime, "RATES", {1: 70., 2: 90., 4: 130.})
+    local = lab.request("options", {})
+    assert local["rates"] == runtime.RATES and local["defaults"]["workers"] == 4
+
+    secondary = {1: 72., 2: 110., 4: 114.}
+    monkeypatch.setattr(runtime, "SECONDARY_RATES", secondary, raising=False)
+    drive = "Q:" if lab.root.drive != "Q:" else "R:"
+    monkeypatch.setattr(lab, "_output", lambda: PureWindowsPath(drive + "/QuantTerminal-ASD-07"))
+    opts = lab.request("options", {})
+    assert opts["drive"] == drive and opts["rates"] == secondary
+    assert opts["defaults"]["workers"] == 2 and opts["defaults"]["ram"] == 3584
+    assert opts["defaults"]["storage"] == 8192 and opts["defaults"]["cpu"] == 86400

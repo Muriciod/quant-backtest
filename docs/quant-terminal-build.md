@@ -4,7 +4,7 @@ Si ya tenés el ejecutable, seguí la [guía de uso](quant-terminal-user-guide.m
 
 ## Qué se distribuye
 
-Una carpeta portable para Windows x64. `QuantTerminal.exe` lleva el icono y la versión del producto, solicita permisos de usuario normal y se inicia sin consola. `_internal` contiene el intérprete, SQLite, NumPy, SciPy, scikit-learn, las bibliotecas, la interfaz, el material de lectura, los dos CSV sintéticos y `avisos.txt`. `LEEME.txt` resume los primeros pasos. No se incluye el entorno de desarrollo, el código de QA, las sesiones ni la carpeta del proyecto con sus históricos. Los datos del agente y del laboratorio se guardan por separado en `%LOCALAPPDATA%\QuantTerminal\agente` y `%LOCALAPPDATA%\QuantTerminal\discovery`.
+Una carpeta portable para Windows x64. `QuantTerminal.exe` lleva el icono y la versión del producto, solicita permisos de usuario normal y se inicia sin consola. `_internal` contiene el intérprete, SQLite, NumPy, SciPy, scikit-learn, las bibliotecas, la interfaz, el material de lectura, los dos CSV sintéticos y `avisos.txt`. `LEEME.txt` resume los primeros pasos. No se incluye el entorno de desarrollo, el código de QA, las sesiones ni la carpeta del proyecto con sus históricos. Por defecto, los datos del agente y del laboratorio se guardan por separado en `%LOCALAPPDATA%\QuantTerminal\agente` y `%LOCALAPPDATA%\QuantTerminal\discovery`.
 
 Se necesita **Windows x64 con .NET Framework 4.6.2 o posterior y Microsoft Edge WebView2 Runtime**. Se probó en Windows 11. Si el runtime falta, usá el [instalador oficial de Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/). Para un equipo sin conexión se puede llevar el instalador independiente de Evergreen. El programa comprueba los requisitos al iniciarse y no intenta instalarlos.
 
@@ -63,7 +63,9 @@ py -3.11 -m venv .venv
 
 ### Discovery Lab
 
-En 0.34.0 la preparación comprueba nueve recursos por SHA-256. Son el esquema de estrategias, los cuatro protocolos ASD-06, CAL-033, ASD-07 y CAL-034, el inventario y piloto de 0.33 y el preflight y piloto de 0.34. También exige los archivos de interfaz y la zona horaria de Nueva York. La única excepción para `coverage.json` corresponde al inventario aprobado de ASD-06 con su huella. Se excluyen NPZ, históricos, credenciales, diarios, preferencias y capturas. La biblioteca local contiene 105 documentos. [Guía de Research Lab](guia-asd-07.md).
+En 0.34.0 la preparación comprueba nueve recursos por SHA-256. Son el esquema de estrategias, los cuatro protocolos ASD-06, CAL-033, ASD-07 y CAL-034, el inventario y piloto de 0.33 y el preflight y piloto de 0.34. También exige los archivos de interfaz y la zona horaria de Nueva York. Solo se admiten `coverage.json` de ASD-06 y `preflight.json` de ASD-07 en las rutas exactas de los dos informes públicos y con la huella registrada de cada uno. Se excluyen NPZ, históricos, credenciales, diarios, preferencias y capturas. La biblioteca local contiene 105 documentos. [Guía de Research Lab](guia-asd-07.md).
+
+**Destino privado opcional de ASD-07.** El perfil local puede contener `%LOCALAPPDATA%\QuantTerminal\discovery\lab\asd-07.json`, un objeto JSON con `folder` (ruta absoluta a una carpeta `QuantTerminal-ASD-07` en disco fijo, fuera del proyecto y de las carpetas sincronizadas) y `profile` (32 caracteres hexadecimales en minúscula). Creá la carpeta con acceso restringido al usuario y SYSTEM. La marca `.profile` contiene el mismo identificador ASCII sin salto de línea. La coincidencia comprueba la identidad del directorio. Los permisos de Windows protegen los archivos. Ninguno de los dos archivos se distribuye. La interfaz y las estrategias no pueden elegir esta ruta. El inicio comprueba el destino y los presupuestos antes de abrir el diario. Los estudios anteriores y CAL-034 permanecen en su ubicación original.
 
 Para probar el investigador sin mercado ejecutá `python -m qa.lab_scale` en el entorno de pruebas. La comparación larga de uno, dos y cuatro trabajadores se encuentra en `qa.lab_scale34`. Emplea precios artificiales, requiere un perfil de QA fuera del repositorio y conserva sus salidas. El [procedimiento de integración](qa-asd-07.md) separa explícitamente los ejercicios del acceso histórico. No repitas el QA económico, el piloto único ni las campañas reservadas al reconstruir la aplicación.
 
@@ -84,6 +86,8 @@ $exe = Join-Path $qa 'QuantTerminal\QuantTerminal.exe'
 ```
 
 `qa.lab_window` abre Research Lab con `--research` en un perfil aislado. Con históricos solo revisa el cuadro de confirmación. Con `--missing` comprueba la ausencia de Codex y de archivos de mercado en el perfil de prueba. El flujo de trabajo que sí inicia es ficticio. El segundo arranque verifica la reanudación, las exportaciones y el gráfico navegable por teclado. Las capturas y comprobaciones de resolución y escala quedan bajo `%LOCALAPPDATA%\QuantBacktest\qa-034`.
+
+`qa.lab_window` y `qa.lab_recovery` admiten `--journal-parent` con una carpeta privada de QA existente en un disco fijo. Crean una subcarpeta nueva por perfil para verificar la letra de la unidad, la separación de los diarios y la reanudación. Nunca les pases el directorio de resultados del usuario.
 
 `qa.lab_recovery` interrumpe solo la instancia ficticia del perfil de prueba. Verifica que los cargos persistan, que las claves terminadas no se dupliquen y que el cierre normal guarde la pausa y deje de ejecutar los procesos. La escala de 100 %, 125 % y 150 % se prueba en el WebView2 del ejecutable mediante el ajuste de la superficie de visualización. No se cambia el escalado de Windows. La [verificación de ASD-07](qa-asd-07.md) describe los alcances y límites.
 

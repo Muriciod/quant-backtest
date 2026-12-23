@@ -11,7 +11,7 @@ from quant_terminal.discovery.lab import report
 from .agent import isolated
 from .agent_window import dispose_dialog
 from .windows import _owned
-from .lab_window import prepare, request, synthetic, tab
+from .lab_window import journal_folder, prepare, request, synthetic, tab
 from .night import click
 from .window import LOCAL, launch
 
@@ -39,11 +39,11 @@ def interrupt(p, root, exe):
     raise AssertionError("No se encontró un cargo pendiente de resultado.")
 
 
-def check(exe):
+def check(exe, journal_parent=None):
     folder = location(LOCAL/"qa-034"/("cut-"+uuid4().hex[:10]))
     profile = folder/"profile"
-    root = profile/"QuantTerminal/discovery/lab"
     isolated(profile)
+    root = journal_folder(profile, journal_parent)
     print(folder, flush=True)
     errors = []
     killed = False
@@ -111,4 +111,6 @@ def check(exe):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--exe", required=True, type=Path)
-    check(parser.parse_args().exe.resolve(strict=True))
+    parser.add_argument("--journal-parent", type=Path)
+    args = parser.parse_args()
+    check(args.exe.resolve(strict=True), args.journal_parent)

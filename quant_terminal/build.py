@@ -76,9 +76,9 @@ def check_bundle(bundle):
             if (file == bundle / "_internal/examples" / name
                     and file.read_bytes() == (ROOT / "examples" / name).read_bytes()):
                 continue
-        if file == bundle/"_internal/results/discovery-0.33.0/coverage.json":
-            from .discovery.lab.data import MANIFEST
-            if hashlib.sha256(file.read_bytes()).hexdigest() == MANIFEST:
+        if name in ("coverage.json", "preflight.json") and file.is_relative_to(bundle / "_internal"):
+            expected = lab_resources().get(file.relative_to(bundle / "_internal").as_posix())
+            if expected and hashlib.sha256(file.read_bytes()).hexdigest() == expected:
                 continue
         if file != allowed_zip and (name.endswith((".csv", ".zip", ".npz", ".parquet", ".zst", ".gz", ".pem",
                                                     ".key", ".env", ".jsonl", ".db", ".pfx", ".sqlite",
@@ -86,7 +86,8 @@ def check_bundle(bundle):
                                     or (name.startswith("demo-") and name.endswith(".json"))
                                     or name.endswith((".rest.json", ".checksum"))
                                     or name in ("preferences.json", "live-state.json", "manifest.json", "receipt.json",
-                                                "preflight.json", "primary.json", "replica.json", "coverage.json")):
+                                                "preflight.json", "primary.json", "replica.json", "coverage.json",
+                                                "asd-07.json", ".profile")):
             raise ValueError(f"Archivo inesperado en la distribución: {name}")
     files = ["quant_terminal/icon.ico", "library.json", "quant_terminal/ui/index.html", "avisos.txt",
              "webview/lib/Microsoft.Web.WebView2.Core.dll", "webview/lib/Microsoft.Web.WebView2.WinForms.dll",
@@ -194,7 +195,7 @@ def package(destination):
         "3. Para ASD-07 elegí Research Lab > Futuros reales > Procesamiento local > Deep Research (8 h).\n"
         "   Presioná INICIAR INVESTIGACIÓN ADAPTATIVA y confirmá. Se usan los datos locales de QuantBacktest/ASD-06/frames.\n"
         "   Para trabajar en segundo plano elegí Minimizar y continuar. Pausar permite reanudar desde Historial.\n"
-        "   El resumen para compartir queda en %LOCALAPPDATA%\\QuantTerminal\\discovery\\lab. Conservá el ZIP privado.\n"
+        "   Usá Abrir carpeta de resultados. Compartí solo el resumen. Conservá el diario y el ZIP privado.\n"
         "   En Discovery Lab > Diagnóstico del investigador elegí Abrir diagnóstico para ver CAL-032.\n"
         "   Seguir una señal explica el descarte. Exportar ZIP compacto genera el informe para compartir.\n"
         "   La reserva nocturna de CAL-032 ya se consumió. Research Lab > Diagnóstico muestra CAL-033 y CAL-034.\n"

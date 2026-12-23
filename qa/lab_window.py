@@ -15,6 +15,20 @@ from .review import go, inspect, ready, stability
 from .window import LOCAL, launch, viewport
 
 
+def journal_folder(profile, parent=None):
+    local = profile / "QuantTerminal/discovery/lab"
+    if parent is None:
+        return local
+    target = location(parent.resolve(strict=True) / profile.parent.name / "QuantTerminal-ASD-07")
+    target.mkdir(parents=True, exist_ok=False)
+    token = uuid4().hex
+    (target / ".profile").write_text(token, encoding="ascii")
+    local.mkdir(parents=True, exist_ok=True)
+    with (local / "asd-07.json").open("x", encoding="ascii") as stream:
+        json.dump(dict(folder=str(target), profile=token), stream)
+    return target
+
+
 def request(p, action, **kwargs):
     value = p.evaluate("([a,b])=>window.pywebview.api.request('lab_'+a,b)", [action,kwargs])
     assert value["ok"], value
@@ -67,7 +81,12 @@ def prepare(p, folder, checks, errors, exe):
     p.wait_for_function("!document.querySelector('#rlCliLine')?.textContent.includes('Comprobando')", timeout=90000)
 
 
-def tour(p,root,missing):
+def tour(p,root,local,missing):
+    opts=request(p,"options")
+    assert opts["drive"]==root.drive and opts["localDrive"]==local.drive and not opts["storageError"]
+    assert f"RAM · Disco {root.drive}" in p.text_content(".rl-launch")
+    assert p.text_content("#rlWorkers")==str(opts["defaults"]["workers"])
+    assert ("SSD local" if root.drive==local.drive else "HDD secundario") in p.text_content(".rl-rail")
     assert "INICIAR INVESTIGACIÓN ADAPTATIVA" in p.inner_text("[data-do=rlLaunch]")
     assert p.input_value('[data-setting=duration]')=="deep"
     assert "60 %" in p.inner_text("#rlWeights") and "40 %" in p.inner_text("#rlWeights")
@@ -82,6 +101,7 @@ def tour(p,root,missing):
         click(p,"rlLaunch")
         assert "2024" in p.inner_text("dialog[open]") and "ASD-07" in p.inner_text("dialog[open]")
         assert "08:00:00" in p.inner_text("dialog[open]")
+        assert f"RAM · Disco {root.drive}" in p.text_content("dialog[open]")
         screen(p,"confirmacion")
         p.locator("dialog [data-do=close]").last.press("Enter")
     assert not ids(root)
@@ -92,6 +112,8 @@ def tour(p,root,missing):
     click(p,"rlChoose","calibration")
     click(p,"rlChoose","evaluation")
     assert "24:00:00" in p.inner_text(".rl-launch")
+    assert f"RAM · Disco {local.drive}" in p.text_content(".rl-launch")
+    assert "CAL-034 usa un solo proceso" in p.text_content(".rl-rail")
     click(p,"rlLaunch")
     p.wait_for_selector("dialog[open] #rlIntensive")
     assert not p.is_checked("#rlIntensive")
@@ -177,7 +199,7 @@ def tour(p,root,missing):
     p.wait_for_selector(".rl-node")
     click(p,"rlRuleExport")
     p.wait_for_function("document.querySelector('#toast').textContent.includes('Regla guardada')")
-    exported,=root.glob("regla-*.json")
+    exported,=local.glob("regla-*.json")
     click(p,"rlImport")
     p.set_input_files("#rlFile",exported)
     click(p,"rlReadFile")
@@ -336,22 +358,26 @@ def development_panel(p,root):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--exe",type=Path)
+    parser.add_argument("--journal-parent",type=Path)
     parser.add_argument("--missing",action="store_true")
     parser.add_argument("--only",choices=["tour","campaign","both","calibration"],default="both")
     args=parser.parse_args()
     folder=location(LOCAL/"qa-034"/("lab-"+uuid4().hex[:10]))
     profile=folder/"profile"
-    root=profile/"QuantTerminal/discovery/lab"
     isolated(profile)
+    local=profile/"QuantTerminal/discovery/lab"
+    root=journal_folder(profile,args.journal_parent)
     print(folder,flush=True)
     checks,errors={},[]
     try:
         with launch(profile,args.exe,missing=args.missing,research=True) as p:
             prepare(p,folder,checks,errors,args.exe)
             if args.only in ("tour","both"):
-                tour(p,root,args.missing)
+                tour(p,root,local,args.missing)
             if args.only=="calibration":
-                development_panel(p,root)
+                development_panel(p,local)
+                if root!=local:
+                    assert not ids(root)
             if args.only in ("campaign","both"):
                 sid=synthetic(p,True)
         if args.only in ("campaign","both"):
@@ -361,6 +387,8 @@ def main():
                 click(p,"rlResume",sid)
                 p.wait_for_selector("[data-do=rlPause]")
                 finish(p,root)
+                if root!=local:
+                    assert not ids(local)
         assert not errors,errors
         print("OK",len(checks),flush=True)
     finally:

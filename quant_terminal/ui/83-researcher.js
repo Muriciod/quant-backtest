@@ -91,7 +91,11 @@ async function rlOpen(tab,reset=true){
   } else if(tab==='detail') await rlDetail(seq);
 }
 actions.rlGo=(_,v)=>rlOpen(v);
-actions.rlFolder=()=>rlApi('folder');
+actions.rlFolder=()=>{
+  const id=rl.tab==='run'?rl.live?.id:['results','detail'].includes(rl.tab)?rl.sid:null;
+  return rlApi('folder',id?{id}:{source:rl.cfg.source});
+};
+const rlVolume=cal=>esc(cal?rl.opt.localDrive:rl.opt.drive);
 async function rlProbe(){
   const id=epoch;
   try{rl.cli=await rlApi('cli');}catch(e){rl.cli={reason:e.message,auth:'Sin verificar',flags:{}};}
@@ -158,9 +162,11 @@ function rlSetStage(stage){
     {stage,mode:'local',workers:1,duration:'custom',seconds:1800,trials:3240,cpu:1800,storage:256});
 }
 function rlStart(reset=true){
-  const c=rl.cfg, hw=rl.opt.hardware, hist=c.source==='historical', cal=c.source==='calibration';
+  const c=rl.cfg, hist=c.source==='historical', cal=c.source==='calibration';
+  const hw=cal?rl.opt.localHardware:rl.opt.hardware, blocked=!cal&&rl.opt.storageError;
   const missing=hist&&assets.some(a=>c.steps.some(s=>!rl.opt.grids.some(x=>x.asset===a&&x.step===s&&x.available&&x.rows)));
   const reserved=cal&&c.stage==='evaluation';
+  const suggested=cal?1:rl.opt.defaults.workers, reference=rl.opt.drive===rl.opt.localDrive?'SSD local':'HDD secundario';
   const action=cal?reserved?'Revisar evaluación reservada':'Comprobar CAL-034':'INICIAR INVESTIGACIÓN ADAPTATIVA';
   let basket=rl.basket.length?`<div class="rl-basket stack"><div class="between wrap"><b>Reglas elegidas · ${rl.basket.length}/10</b>
     ${btn('Vaciar lista','rlEmpty','','text')}</div>${rl.basket.map((r,i)=>`<div class="between"><span>${esc(r.name)} · v${r.version} · ${rlStep[r.step]}</span>
@@ -192,17 +198,19 @@ function rlStart(reset=true){
       <div class="rl-budget">${cal?`<div><small>Etapa</small><b>${reserved?'Reserva':'Desarrollo'}</b></div>`:rlSelect('Duración',rlProfiles,c.duration,'data-setting="duration"')} <div><small>Duración máxima</small><strong id="rlTime">${rlDuration(c.seconds)}</strong></div></div>
       <div class="rl-summary">${rlStat('Consultas máximas',rlMaximum(c))}${rlStat('Tope de ensayos',`<span id="rlTrials">${num(c.trials,0)}</span>`)}
       ${rlStat('Procesos locales',`<span id="rlWorkers">${cal?1:c.workers}</span>`)}
-      ${rlStat('RAM · Disco',`<span id="rlLimits">${bytes(c.ram*1048576)} · ${bytes(c.storage*1048576)}</span>`)}
+      ${rlStat('RAM · Disco '+rlVolume(cal),`<span id="rlLimits">${bytes(c.ram*1048576)} · ${bytes(c.storage*1048576)}</span>`)}
       ${rlStat('Datos',hist?missing?'Revisar archivos':'Disponibles · UTC':'Ficticios',missing?'negative':'positive')}</div>
+      ${blocked?note(esc(blocked),'shield','warn'):''}
       ${missing?note('Faltan archivos para la selección. Revisá la cobertura.','info','warn'):''}
-      ${rl.live?.active?rlGo('run','Ver investigación activa','live','primary'):btn(action,'rlLaunch','play','primary',missing?'disabled':'')}
+      ${rl.live?.active?rlGo('run','Ver investigación activa','live','primary'):btn(action,'rlLaunch','play','primary',missing||blocked?'disabled':'')}
       <small>${hist?'2024 ya fue evaluado en ASD-06. Solo se abre para las nuevas reglas congeladas. Resultado exploratorio.':'Sin operaciones financieras ni conexión a cuentas.'}</small>
     </section>
     ${rlPanel('Este equipo',`<div class="rl-summary">${rlStat('CPU',hw.physical+' núcleos · '+hw.logical+' hilos')}
-      ${rlStat('Perfil sugerido',num(rl.opt.defaults.workers,0)+(rl.opt.defaults.workers===1?' proceso':' procesos')+' · 1 hilo c/u')}
-      ${rlStat('RAM disponible',bytes(hw.available*1048576))}${rlStat('Disco libre',bytes(hw.free*1048576))}
+      ${rlStat('Perfil sugerido',num(suggested,0)+(suggested===1?' proceso':' procesos')+' · 1 hilo c/u')}
+      ${rlStat('RAM disponible',bytes(hw.available*1048576))}${rlStat('Disco libre '+rlVolume(cal),bytes(hw.free*1048576))}
       ${rlStat('Codex',`<span id="rlCliLine">${rlCliLine()}</span>`)}</div>
-      <small>Ritmo de referencia con datos ficticios · ${Object.entries(rl.opt.rates).map(([n,v])=>n+'× '+num(v,0)).join(' · ')} ensayos/min. El ritmo histórico puede variar.</small>
+      <small>${cal?'CAL-034 usa un solo proceso y la cuota del perfil local.':
+        `Referencia sintética en ${reference} · ${Object.entries(rl.opt.rates).map(([n,v])=>n+'× '+num(v,0)).join(' · ')} ensayos/min. El ritmo histórico puede variar.`}</small>
       <small>Reserva de 10 GiB de disco y 1 GiB de RAM. Windows puede suspender la sesión.</small>`,ibtn('Actualizar recursos','rlRefresh','restart'))}
     ${rlPanel('Accesos rápidos',`<div class="rl-links">${rlGo('templates','Biblioteca de estrategias','layers','ghost')}
       ${rlGo('mine','Mis estrategias','star','ghost')}${rlGo('cli','Investigador IA y cuota','agent','ghost')}
@@ -303,6 +311,7 @@ actions.rlLaunch=()=>{
     return el.reportValidity();
   }
   const c=rl.cfg,h=c.source==='historical',cal=c.source==='calibration',reserved=cal&&c.stage==='evaluation';
+  if(!cal&&rl.opt.storageError)return toast(rl.opt.storageError);
   if(c.mode==='manual'&&!rl.basket.length&&!cal)return rlOpen('editor');
   if(!cal&&!c.specific&&rlWeights(c).includes('negative')){
     $('#rlAdvanced').open=true;
@@ -319,7 +328,7 @@ actions.rlLaunch=()=>{
     <div class="rl-summary">${rlStat('Modo',calls?'Codex CLI':c.mode==='manual'?'Manual y local':'Local')}${rlStat('Consultas',calls)}
     ${rlStat('Tiempo máximo',rlDuration(c.seconds))}${rlStat('Tope de ensayos',num(c.trials,0))}
     ${rlStat('Procesos · CPU acumulada',c.workers+' · '+num(c.cpu,0)+' s')}
-    ${rlStat('RAM · Disco',bytes(c.ram*1048576)+' · '+bytes(c.storage*1048576))}
+    ${rlStat('RAM · Disco '+rlVolume(cal),bytes(c.ram*1048576)+' · '+bytes(c.storage*1048576))}
     ${cal?'':rlStat('Contratos',c.assets.join(' · '))+rlStat('Reglas',rl.next.specific?rl.basket.length+' y controles':'Descubrimiento adaptativo')}</div>
     ${rlConsent(c)}
     ${note(calls?'Se aplican los límites acreditados del proveedor.':'Procesamiento local sin gasto adicional. Dejá el equipo encendido y evitá suspenderlo.','shield')}

@@ -5,7 +5,7 @@
 1. Extraé la carpeta completa en Windows y abrí **QuantTerminal.exe**. Entrá en **Research Lab → Investigación**. El argumento opcional `--research` abre esta misma pantalla. La aplicación espera tu confirmación.
 2. Elegí **Futuros reales · ASD-07**, **Procesamiento local** y **Deep Research · 8 h**. Conservá BTC, ETH, NEAR, AVAX y LINK, Long y Short. Los datos locales se leen desde `%USERPROFILE%\QuantBacktest\ASD-06\frames`. No se descargan desde el programa. La tabla de cobertura marca las velas excluidas y los archivos ausentes. El motor comprueba sus huellas cuando los abre.
 3. Usá **Swing Trading** en 1 h, 4 h y 1 día y **Day Trading** en 15 min, 1 h y 4 h. Los pesos iniciales son 45, 40 y 15 por ciento. Al faltar datos de ejecución para Scalping, pasa su 15 % a Swing, por lo que vas a ver 60 % y 40 %. Se reparten propuestas principales. Los controles, modelos y reintentos también consumen presupuesto.
-4. Revisá los recursos de esta PC. El perfil local exige una reserva de 10 GiB de disco y 1 GiB de RAM, además de la cuota. **Presupuesto, recursos y filtros** permite elegir procesos, cuotas, modelos y porcentajes. Un inicio requiere que los archivos y las cuotas estén disponibles. La opción local hace cero llamadas de investigación a Codex.
+4. Revisá los recursos de esta PC. **RAM · Disco** indica la unidad en la que se guardará el diario. Verificá esa letra también al confirmar. La sugerencia compara ensayos ficticios en uno, dos y cuatro procesos. Si el diario queda en otra unidad usa como referencia el HDD secundario medido. Si comparte unidad con el perfil usa el SSD local medido. En el equipo probado, con memoria suficiente, se recomiendan dos procesos en el HDD y cuatro en el SSD. El programa no mide la velocidad de un disco desconocido. El perfil local exige una reserva de 10 GiB de disco y 1 GiB de RAM, además de la cuota. **Presupuesto, recursos y filtros** permite elegir procesos, cuotas, modelos y porcentajes. Un inicio requiere que los archivos y las cuotas estén disponibles. La opción local hace cero llamadas de investigación a Codex.
 5. Pulsá **INICIAR INVESTIGACIÓN ADAPTATIVA**. Revisá el resumen y elegí **Confirmar e iniciar ASD-07** únicamente cuando quieras comenzar. Dejá el equipo encendido y evitá que se suspenda. El programa no cambia la configuración de Windows.
 
 ## Durante el cálculo
@@ -26,7 +26,9 @@ Los ajustes emplean prefijos de entrenamiento desde 2021. Los semestres interior
 
 ## Compartir el informe
 
-**Abrir carpeta** lleva a `%LOCALAPPDATA%\QuantTerminal\discovery\lab`. El ZIP que conviene compartir es **ASD-07-…-resumen-….zip**. Incluye informe, contratos sin texto privado, configuración, protocolo, comparaciones, resultados y huellas. Revisalo antes de enviarlo. El ZIP marcado **privado** conserva textos y detalles de todos los cargos completados. Guardá ese archivo y el SQLite localmente. Las operaciones diarias y las variantes no son observaciones independientes.
+**Abrir carpeta de resultados** abre la ubicación de la investigación elegida. Con un destino privado configurado, los diarios y ZIP nuevos de ASD-07 van a la carpeta `QuantTerminal-ASD-07` de la unidad indicada. Sin esa configuración se usa `%LOCALAPPDATA%\QuantTerminal\discovery\lab`. El historial reúne las dos ubicaciones. Las campañas anteriores, las reglas exportadas y CAL-034 se conservan en la carpeta local. Si el destino configurado deja de estar disponible, reconectá la unidad y volvé a abrir la aplicación. Conservá la marca `.profile` de la carpeta.
+
+El ZIP que conviene compartir es **ASD-07-…-resumen-….zip**. Incluye informe, contratos sin texto privado, configuración, protocolo, comparaciones, resultados y huellas. Revisalo antes de enviarlo. El ZIP marcado **privado** conserva textos y detalles de todos los cargos completados. Guardá ese archivo y el SQLite localmente. Las operaciones diarias y las variantes no son observaciones independientes.
 
 ## Otras opciones
 

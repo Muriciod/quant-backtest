@@ -1,8 +1,10 @@
 """Interfaz del laboratorio. Solo se aceptan identificadores y parámetros cerrados."""
-from contextlib import closing
+from contextlib import ExitStack, closing
 from hashlib import sha256
 import json
 import os
+from pathlib import Path
+import sqlite3
 import subprocess
 from threading import RLock, Thread
 from uuid import uuid4
@@ -10,7 +12,7 @@ from uuid import uuid4
 import psutil
 
 from ..config import digest
-from ..journal import Journal, SEALED, Limit, acquire, ids, location, _open, _safe
+from ..journal import Journal, SEALED, Limit, acquire, ids, location, valid_id, _open, _safe
 from ..resources import hardware
 from . import codex, data, indicators, plan, report, rules, study, templates
 
@@ -22,18 +24,47 @@ PILOT = "7d6827ec8ed04fcac391b406cada369fb2def24277ecad63c9f4f59c966ea128"
 PUBLIC = data.PUBLIC.parents[1]/"discovery-0.34.0"
 
 
-# Ensayos ficticios/min de qa.lab_scale34, dos rondas completas por perfil.
+# qa.lab_scale34, dos rondas por perfil en el SSD local y en el HDD secundario.
 RATES = {1: 221.424, 2: 342.916, 4: 396.465}
+SECONDARY_RATES = {1: 94.489, 2: 114.620, 4: 118.406}
 
 
-def recommended(hw):
+def recommended(hw, measured=None):
     limit = min(16384,hw["ram"]//2,hw["available"]-1024)
     slots = max(1,min(hw["physical"]//2,hw["logical"]//2,(limit-1536)//1024))
-    rates = {n:rate for n,rate in RATES.items() if n<=slots}
+    rates = {n:rate for n,rate in (RATES if measured is None else measured).items() if n<=slots}
     workers = min(n for n,rate in rates.items() if rate>=.95*max(rates.values()))
     return plan.configure(dict(source="historical", workers=workers, cpu=28800*(workers+1),
         storage=max(32,min(8192,(hw["free"]-study.RESERVE-256)//128*128)),
         ram=max(512,min(1536+workers*1024,limit//128*128))))
+
+
+def output_folder(root):
+    """El perfil local, nunca el formulario ni una estrategia, fija el destino de ASD-07."""
+    try:
+        link = _safe(location(root)/"asd-07.json")
+        if not link.exists():
+            return root
+        if link.stat().st_size > 2048:
+            raise ValueError()
+        config = json.loads(link.read_bytes())
+        if (type(config) is not dict or set(config) != {"folder", "profile"}
+                or not valid_id(config["profile"]) or type(config["folder"]) is not str):
+            raise ValueError()
+        target = Path(config["folder"])
+        if (not target.is_absolute() or target.anchor.startswith("\\\\") or "2026" in target.parts
+                or target.name != "QuantTerminal-ASD-07" or target.is_relative_to(root)):
+            raise ValueError()
+        if os.name == "nt":
+            from ctypes import windll
+            if windll.kernel32.GetDriveTypeW(target.anchor) != 3:
+                raise ValueError()
+        marker = _safe(location(target)/".profile")
+        if marker.stat().st_size != 32 or marker.read_bytes() != config["profile"].encode("ascii"):
+            raise ValueError()
+        return target
+    except (OSError, ValueError, RuntimeError) as exc:
+        raise ValueError("Revisá el destino privado de ASD-07. Falta la carpeta o cambió su identificación.") from exc
 
 
 def candles(log, p):
@@ -205,6 +236,7 @@ class Lab:
     def __init__(self, root):
         self.root = location(root/"lab")
         self.folder = self.root/"strategies"
+        self.destination = None
         self.lock = RLock()
         self.intent = ""
         self.current = {}
@@ -224,16 +256,53 @@ class Lab:
                     self.intent = "paused"
                 self.thread.join()
 
+    def _output(self):
+        folder = output_folder(self.root)
+        if self.destination is None:
+            self.destination = folder
+        if folder != self.destination:
+            raise ValueError("Cambió el destino de ASD-07. Verificá la unidad y volvé a abrir la aplicación.")
+        return folder
+
+    def _journals(self):
+        records = dict.fromkeys(ids(self.root), self.root)
+        try:
+            target = self._output()
+            if target != self.root:
+                for sid in ids(target):
+                    records[sid] = None if sid in records else target
+        except (ValueError, OSError):
+            pass  # El historial local permanece consultable si falta el segundo disco.
+        return records
+
+    def _directory(self, sid):
+        records = self._journals()
+        if not valid_id(sid) or sid not in records:
+            raise ValueError("Diario inexistente o unidad no disponible.")
+        if records[sid] is None:
+            raise ValueError("Identificador de diario duplicado entre unidades.")
+        return records[sid]
+
     def _launch(self, p, resume=False, replay=None):
         with self.lock:
             if self.closing:
                 raise ValueError("Research Lab se está cerrando.")
             if self.active:
                 raise ValueError("Ya hay una investigación en curso.")
-            owner = acquire(self.root)
+            owner = ExitStack()
             try:
+                owner.enter_context(closing(acquire(self.root)))
                 if resume:
-                    log = study.load(self.root, p["id"], True)
+                    directory = self._directory(p["id"])
+                else:
+                    config = plan.configure(p["config"])
+                    directory = self.root if config["source"] == "calibration" else self._output()
+                if directory != self.root:
+                    owner.enter_context(closing(acquire(directory)))
+                if resume:
+                    log = study.load(directory, p["id"], True)
+                    if directory != self.root and log.meta["config"]["source"] == "calibration":
+                        raise ValueError("La calibración requiere su perfil original.")
                     if study.archived(log):
                         raise study.Incompatible("Diario de otra revisión, solo para consulta.")
                     if log.events[-1]["kind"] in SEALED:
@@ -242,23 +311,29 @@ class Lab:
                     if log.meta["config"]["calls"] and p.get("consent") is not True:
                         log.append("local_only", message="Reanudación con protección estricta.")
                 else:
-                    config = plan.configure(p["config"])
                     authorize(self.root,p,config)
                     if config["calls"] and not codex.probe()["ready"]:
                         config.update(mode="local", calls=0, consent=False)
-                    log = study.create(self.root, config, replay)
+                    log = study.create(directory, config, replay)
                 self.intent, self.cached = "", None
                 runner = study.Study(log, lambda:self.intent, self._update)
                 self._update(runner)
                 def work():
                     with closing(owner):
-                        runner.run()
                         try:
+                            runner.run()
                             if runner.phase in SEALED:
-                                self.current["package"] = report.export(study.load(self.root, log.id, True)).name
-                        except (ValueError, Limit, OSError) as exc:
-                            self.current["export_error"] = str(exc)[:160]
-                        self.current.update(active=False, workers=0)
+                                try:
+                                    saved = study.load(directory, log.id, True)
+                                    self.current["package"] = report.export(saved).name
+                                except (ValueError, Limit, OSError, sqlite3.Error) as exc:
+                                    self.current["export_error"] = str(exc)[:160]
+                        except (OSError, sqlite3.Error):
+                            # Sin el volumen ni siquiera se puede registrar el cierre de la sesión.
+                            self.current.update(state="interrupted",
+                                error="Se perdió el acceso al diario. Revisá la unidad y consultá Historial.")
+                        finally:
+                            self.current.update(active=False, workers=0)
                 self.thread = Thread(target=work, daemon=False, name=report.identity(log))
                 self.thread.start()
                 return self.current.copy()
@@ -272,8 +347,10 @@ class Lab:
     def _read(self, sid):
         if self.active and self.current.get("id") == sid:
             raise ValueError("Esperá el cierre o la pausa para inspeccionar el diario.")
-        if not self.cached or self.cached.id != sid or self.cached.events[-1]["kind"] not in SEALED:
-            self.cached = study.load(self.root, sid, True)
+        directory = self._directory(sid)
+        if (not self.cached or self.cached.id != sid or self.cached.path.parent != directory
+                or self.cached.events[-1]["kind"] not in SEALED):
+            self.cached = study.load(directory, sid, True)
         return self.cached
 
     def request(self, action, p):
@@ -282,8 +359,17 @@ class Lab:
                 markets = data.inventory()
             except (ValueError, OSError):
                 markets = []
-            hw = hardware(self.root)
-            return dict(defaults=recommended(hw), hardware=hw, rates=RATES, grids=markets,
+            local = hardware(self.root)
+            error = ""
+            try:
+                folder = self._output()
+                hw = hardware(folder) if folder != self.root else local
+            except (ValueError, OSError):
+                folder, hw = self.root, local
+                error = "Destino privado de ASD-07 no disponible. Revisá la unidad y actualizá los recursos."
+            rates = RATES if folder.drive == self.root.drive else SECONDARY_RATES
+            return dict(defaults=recommended(hw, rates), hardware=hw, localHardware=local, storageError=error,
+                        drive=folder.drive, localDrive=self.root.drive, rates=rates, grids=markets,
                         templates=templates.library(), units=indicators.UNITS, periods=indicators.PERIODS,
                         active=self.current.copy() if self.active else None, schema=indicators.SCHEMA)
         if action == "cli":
@@ -348,17 +434,24 @@ class Lab:
                 return self.current.copy()
             return snapshot(study.Study(self._read(p["id"]), None, None), False) if p else {}
         if action == "folder":
-            location(self.root).mkdir(parents=True, exist_ok=True)
-            os.startfile(self.root)
+            if "id" in p:
+                directory = self._directory(p["id"])
+            else:
+                directory = self.root if p.get("source") == "calibration" else self._output()
+            location(directory).mkdir(parents=True, exist_ok=True)
+            os.startfile(directory)
             return True
         if action == "history":
             history = []
-            for sid in ids(self.root):
+            for sid, directory in self._journals().items():
+                if directory is None:
+                    history.append(dict(id=sid, state="corrupt", created=""))
+                    continue
                 if self.active and self.current.get("id") == sid:
                     history.append(self.current.copy())
                     continue
                 try:
-                    history.append(snapshot(study.Study(study.load(self.root, sid), None, None), False))
+                    history.append(snapshot(study.Study(study.load(directory, sid), None, None), False))
                 except study.Incompatible:
                     history.append(dict(id=sid, state="incompatible", created=""))
                 except (ValueError, OSError, KeyError, TypeError):
@@ -376,8 +469,11 @@ class Lab:
             return codex.compress([r for r in study.projected_rows(log) if r["phase"]=="inner"],
                 dict(calls=0,trials=0,allowed={k:c[k] for k in ("styles","steps","assets","directions")}), c["context"])
         if action == "export":
-            with closing(acquire(self.root)):
-                return report.export(study.load(self.root, log.id, True), p["full"]).name
+            with ExitStack() as owner:
+                owner.enter_context(closing(acquire(self.root)))
+                if log.path.parent != self.root:
+                    owner.enter_context(closing(acquire(log.path.parent)))
+                return report.export(study.load(log.path.parent, log.id, True), p["full"]).name
         if action == "report":
             info = report.totals(log)
             md = report.markdown(info)
