@@ -153,7 +153,7 @@ def check_diagnosis(bundle):
 
 def lab_resources():
     from .discovery.lab import data, runtime
-    return {"quant_terminal/discovery/lab/strategy.schema.json":"bfeed596177cc81d9baa2916ea88ea6e13438e93cf22a1e54845117bd988f6a4",
+    return {"quant_terminal/discovery/lab/strategy.schema.json":"37ec06a0b5831f70a764bf791fa11f1af573a55e0eefd25f4f027a07ec8e48ee",
             "docs/protocolo-asd-06.md":"a9e6e0268bb84b24f06457e988d2866cfd377bc1deb3d07638e97bef27531888",
             "docs/protocolo-cal-033.md":"26e796d037dff44f84487f4e33e7beef4d4d7088ae86134091e7c2cba4887cdf",
             "results/discovery-0.33.0/coverage.json":data.MANIFEST,

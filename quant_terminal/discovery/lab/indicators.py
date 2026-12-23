@@ -20,9 +20,9 @@ UNITS = {
                  "support resistance donchian_high donchian_low opening_high opening_low",
         "distance": "macd histogram atr std",
         "percent": "rsi adx vol_pct",
-        "ratio": "roc slope width flow relative count_relative",
+        "ratio": "roc slope width flow relative count_relative leg4",
         "atr": "support_gap resistance_gap",
-        "sigma": "vwap_z",
+        "sigma": "vwap_z shock residual basket_residual market_move btc_move",
         "base": "volume buy delta cvd obv",
         "quote": "quote",
         "count": "count",
@@ -31,6 +31,7 @@ UNITS = {
     }.items() for name in group.split()
 }
 OHLC = ("open", "high", "low", "close")
+FACTORS = ("residual", "basket_residual", "market_move", "btc_move")
 SUMS = ("volume", "quote", "buy", "count")
 FIELDS = OHLC + SUMS + tuple("mark_" + key for key in OHLC)
 STEPS = tuple(SCHEMA["properties"]["step"]["enum"])
@@ -44,6 +45,8 @@ def reference(ref, step, context):
     native = int(minutes) if minutes else step
     if minutes and (native <= step or native not in context):
         raise ValueError("La temporalidad superior debe figurar en el contexto.")
+    if name in FACTORS and minutes:
+        raise ValueError("El factor contemporáneo usa el reloj de entrada.")
     if name.startswith("opening_") and native > 15:
         raise ValueError("El rango inicial requiere velas de hasta 15 minutos.")
     return name, int(period or 0), native
@@ -91,6 +94,20 @@ def aggregate(frame, source, step):
 
 def _divide(num, den):
     return num / den.where(den != 0)
+
+
+def _standardized(y, factor=None):
+    """Residuo actual respecto de 60 observaciones estrictamente anteriores."""
+    prior = y.shift().rolling(60)
+    surprise = y-prior.mean()
+    variance = prior.var(ddof=0)
+    if factor is not None:
+        x = factor.shift().rolling(60)
+        covariance = x.cov(y.shift(), ddof=0)
+        beta = _divide(covariance, x.var(ddof=0))
+        surprise -= beta*(factor-x.mean())
+        variance -= covariance*beta
+    return surprise / np.sqrt(variance.where(variance > 1e-18))
 
 
 def _structure_series(frame, atr):
@@ -173,8 +190,9 @@ def _adx(frame, n, tr):
 class Panel:
     """Caché por segmento y activo. Compartible entre reglas, nunca entre tramos."""
 
-    def __init__(self, frame, step):
+    def __init__(self, frame, step, *, factors=None):
         self.step = step
+        self.factors = factors
         self.frames = {step: _check_frame(frame, step)}
         self.index = frame.index
         if not ((self.index[1:] - self.index[:-1]) == pd.Timedelta(minutes=step)).all():
@@ -207,7 +225,7 @@ class Panel:
                 self._series[key] = pd.Series(index=frame.index, dtype=float)
             elif name in OHLC + SUMS:
                 self._series[key] = frame[name]
-            elif name in PERIODS or name in ("macd", "histogram", "vwap_day", "vwap_week",
+            elif name in PERIODS or name in FACTORS or name in ("leg4", "shock", "macd", "histogram", "vwap_day", "vwap_week",
                                               "vwap_anchor", "obv", "delta", "cvd", "flow",
                                               "opening_high", "opening_low"):
                 self._series[key] = self._compute(name, n, step, frame)
@@ -221,6 +239,21 @@ class Panel:
             return self._native(key, period, step)
 
         c, h, low = f.close, f.high, f.low
+        if name == "leg4":
+            return c.pct_change(4, fill_method=None).shift(3)
+        if name == "shock":
+            return _standardized(c.pct_change(fill_method=None))
+        if name in FACTORS:
+            if self.factors is None:
+                return pd.Series(np.nan, index=f.index)
+            asset, returns = self.factors
+            if name == "residual" and asset == "BTC":
+                return pd.Series(np.nan, index=f.index)
+            x = (returns["BTC"] if name in ("residual", "btc_move") else
+                 sum(v for k,v in returns.items() if k != asset)/(len(returns)-1))
+            if name in ("btc_move", "market_move"):
+                return _standardized(x)
+            return _standardized(returns[asset], x)
         if name == "ema":
             return pd.Series(_ema(c.to_numpy(), n)[:, 0], index=f.index)
         if name == "sma":
