@@ -74,7 +74,7 @@ async function rlResults(seq){
       <details><summary>Leer informe y limitaciones</summary><pre>${esc(rep.markdown)}</pre></details>
       <small>Variantes dependientes · ${num(s.duplicates,0)} duplicados · ${num(s.inactive,0)} inactivas · ${num(s.calls,0)} consultas de IA · ${rlDuration(s.spent.seconds||0)} activos. Ambos ZIP contienen CSV, JSON, Markdown y HTML.</small>`,rlExportButtons());
   if(s.source==='calibration'){
-    rlFrame(rlPanel('CAL-033 · Desarrollo ficticio',`<pre>${esc(rep.markdown)}</pre>`,rlExportButtons()));
+    rlFrame(rlPanel('CAL-033 · Desarrollo ficticio · '+rlPhases[s.status],`<pre>${esc(rep.markdown)}</pre>`,rlExportButtons()));
     return;
   }
   const best=s.leaders.slice(0,6);

@@ -105,6 +105,8 @@ def compress(rows, remaining, limit, idea=""):
         raise ValueError("Solo se admiten resúmenes interiores.")
     if type(idea) is not str or len(idea) > 1600 or re.search(r"202[56]|sk-|@\w+\.|[A-Za-z]:[\\/]", idea):
         raise ValueError("Quitá fechas reservadas y datos personales del texto.")
+    rows = [r | dict(control="regla y control"+(" · "+r["control"] if r["control"] else ""))
+            if r.get("candidate") and r.get("is_control") else r for r in rows]
     ordered = sorted(rows, key=lambda r: r["score"], reverse=True)
     aggregate = dict(trials=len(rows), positive=sum(r["rate"] > 0 for r in rows),
                      reasons=Counter(x for r in rows for x in r["reasons"]), controls=sum(bool(r["control"]) for r in rows))

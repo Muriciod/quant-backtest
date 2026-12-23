@@ -77,3 +77,14 @@ def test_safe_summary():
     for args in [([dict(phase="outer")], 3, 8192), ([], 1, 90), ([], 1, 8192, "2025")]:
         with pytest.raises(ValueError):
             codex.compress(*args)
+
+
+def test_summary_counts_both_control_roles_regardless_of_arrival():
+    row = dict(phase="inner", family="flow", step=60, model="rule", rate=-.01, stress=-.02,
+               drawdown=.05, direction="short", count=15, interval=None, reasons=["costos"], score=-1,
+               candidate=True, is_control=True, name="Nota privada")
+    rows = [row | dict(ordinal=i, control=label) for i, label in enumerate(("", "sin setup"), 1)]
+    packet = json.loads(codex.compress(rows, 5, 8192))
+    assert packet["summary"]["controls"] == 2
+    assert all("regla y control" in sample[-1] for sample in packet["samples"])
+    assert "sin setup" in packet["samples"][1][-1] and "Nota privada" not in str(packet)

@@ -112,8 +112,11 @@ def totals(log):
 
 
 def markdown(info):
+    status = dict(completed="completada", limited="límite alcanzado", cancelled="cancelada", failed="fallida")[info["status"]]
     if info["source"] == "calibration":
         lines = ["# CAL-033 · Comprobación ficticia de desarrollo", "",
+                 f"Estado · {status}. Paneles completos · {len(info['calibration'])} de 18. "
+                 f"Se registraron {info['trials']} cargos, {info['unprocessed']} sin resultado.", "",
                  "No se suma a la evaluación registrada. Un caso por mecanismo es insuficiente para certificar el buscador."]
         for row in info["calibration"]:
             lines.append("- "+row["case"]+" · "+", ".join(f"{arm} acierto {int(v['exact'])}, candidatura {int(v['candidate'])}"
@@ -122,7 +125,7 @@ def markdown(info):
     source = ("Futuros perpetuos reales · 2023 interior y 2024 exterior congelado" if info["source"] == "historical"
               else "Simulación ficticia · enero a marzo interior y abril exterior de 2019 sintético")
     lines = ["# ASD-06 · Informe de investigación", "", source,
-        "Reproducción interior aislada." if info["replay"] else "Estado de cierre · "+info["status"]+".",
+        ("Reproducción interior aislada. " if info["replay"] else "")+"Estado de cierre · "+status+".",
         info["stop"],
         f"Se registraron {info['proposals']} propuestas y {info['duplicates']} duplicados. "
         f"Quedaron {info['unprocessed']} cargos sin resultado. Los cierres parciales no promueven candidatas.",

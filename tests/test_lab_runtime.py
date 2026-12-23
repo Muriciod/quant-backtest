@@ -205,3 +205,44 @@ def test_preview_journal_with_different_schedule_is_kept_read_only(lab):
     with pytest.raises(ValueError, match="revisión"):
         lab.request("resume", dict(id=preview.id))
     assert preview.path.read_bytes() == before
+
+
+def test_partial_calibration_report_names_limit_and_counts(lab):
+    log = study.create(lab.root, spec(source="calibration", trials=135))
+    log.append("charge", size=135, stage="calibration", ordinal=0)
+    log.append("limited", message="Presupuesto agotado.")
+    result = lab.request("report", dict(id=log.id))
+    assert "límite alcanzado" in result["markdown"]
+    assert "0 de 18" in result["markdown"] and "135 cargos" in result["markdown"]
+    with ZipFile(report.export(log)) as archive:
+        assert archive.read("informe.md").decode() == result["markdown"]
+
+
+def test_forced_selection_in_synthetic_fixture_reaches_only_one_outer_report(lab, monkeypatch):
+    # Se fuerza únicamente la identidad elegida para recorrer el exterior ficticio.
+    # Ni los precios, ni la ejecución, ni la decisión económica se sustituyen.
+    freezes = []
+    def pick_one(rows):
+        assert rows and all(r["phase"] == "inner" for r in rows)
+        freezes.append(len(rows))
+        return [rows[0]["ordinal"]]
+
+    monkeypatch.setattr(study.analytics, "freeze", pick_one)
+    op = lab.request("start", dict(config=spec(source="synthetic", trials=5)))
+    lab.thread.join(650)
+    state = lab.request("status", {})
+    assert state["state"] == "completed" and freezes == [4] and state["outer"] == 1, state
+    ref = dict(id=op["id"])
+    log = study.load(lab.root, op["id"], True)
+    seal = log.slots["selection"]
+    assert seal["selected"] == [1] and log.slots["o1"]["seq"] > seal["seq"]
+    assert all(e["kind"] not in ("proposed", "consult") for e in log.events[seal["seq"]:])
+    assert log.detail("i1")["window"][-1] == log.detail("o1")["window"][0]
+    assert lab.request("results", ref | dict(filter="outer"))["total"] == 1
+    assert lab.request("results", ref | dict(filter="skipped"))["total"] == 3
+    with pytest.raises(ValueError, match="interior"):
+        lab.request("replay", ref | dict(phase="outer", ordinal=1))
+    with ZipFile(lab.root/state["package"]) as z:
+        assert "detalle/o1.json" in z.namelist() and "detalle/i1.json" not in z.namelist()
+        assert b"Texto privado" not in b"".join(z.read(name) for name in z.namelist())
+        assert json.loads(z.read("resumen.json"))["selected"] == [1]
