@@ -2,6 +2,10 @@
 
 Propuesta en 0.23.0 y adoptada prospectivamente en 0.24.0. Este procedimiento es obligatorio para nuevas investigaciones. Mantiene los criterios históricos, las decisiones de archivo, la reserva íntegra de 2025 y el protocolo independiente de L2I-01. No autoriza investigaciones, compras, capturas ni accesos por sí mismo.
 
+## Discovery Lab · ASD-07 y CAL-034, 23 de diciembre de 2026
+
+El titular autoriza [Adaptive Alpha Research](protocolo-asd-07.md) dentro de la misma excepción A/B dependiente de ASD-06, con adaptación causal, comprobación técnica, ML y controles en los mismos cinco perpetuos de 2021–24. Permanece cerrada la confirmación. En particular 2024 ya fue exterior, se reutiliza solo tras la selección sellada y queda fuera de todo ajuste. Las excepciones de potencia y reserva se limitan a esta exploración. [CAL-034](protocolo-cal-034.md) tiene sus propios límites y evaluación sintética independiente de inicio voluntario. No se reabre ningún estudio previo, adquisición ni reserva real.
+
 ## Discovery Lab · ASD-06 y CAL-033, 23 de diciembre de 2026
 
 El permiso del titular para [ASD-06](protocolo-asd-06.md) amplía exclusivamente A/B a 2021–2024 y a las estrategias declarativas humanas y automáticas del laboratorio. Se exceptúan pausa, novedad, potencia y reserva acreditada como requisitos de entrada a esta exploración dependiente. Rigen el inventario previo, los presupuestos y las puertas temporales del registro. No reclasifica CAL-032. [CAL-033](protocolo-cal-033.md) evalúa en paralelo una modificación sintética independiente. Sin afectar las restricciones específicas de estudios anteriores, el agente, las reservas ni el cierre de C.
