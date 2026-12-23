@@ -10,6 +10,8 @@ Quant Backtest es mi laboratorio para investigar estrategias de criptomonedas. S
 - Los lotes usan solo el desarrollo para proponer contrastes y descartar repeticiones. Se registran entradas, pagos, márgenes, motivos de descarte y requisitos de cada modelo. La cuenta simulada parte de 10.000 USDT. El laboratorio local funciona con cero invocaciones remotas. [Estado de Codex](docs/codex-cli-034.md).
 - **Estado científico exploratorio.** El [diagnóstico de ASD-06](docs/diagnostico-asd-06.md) explica el agotamiento y el fallo diario. La selección se congela antes de un eventual exterior de 2024, ya utilizado. [CAL-034](docs/validacion-cal-034.md) recuperó tres de cinco mecanismos fuertes en un piloto reducido. Quedan pendientes la evaluación final de calibración y una muestra económica independiente. Se preservan 2025 y 2026.
 
+El [control histórico de integración](results/discovery-0.34.0/README.md) completó 36 casos sobre 2023 y verificó 135 ajustes. Cuatro casos tuvieron neto positivo y 32 negativo en base. La campaña del titular sigue pendiente.
+
 [Guía de Research Lab](docs/guia-asd-07.md) · [Fundamento](docs/factibilidad-asd-07.md) · [Datos](docs/preflight-asd-07.md) · [Verificación técnica](docs/qa-asd-07.md) · [Protocolo de calibración](docs/protocolo-cal-034.md)
 
 ## Quant Terminal 0.33.0 · Autonomous AI Research Lab

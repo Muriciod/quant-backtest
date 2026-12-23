@@ -5,6 +5,7 @@
 - [ASD-07](docs/protocolo-asd-07.md) sustituye la agenda de ASD-06 por lotes con memoria de desarrollo. Se conservan las búsquedas anteriores en modo consulta. Los controles compartidos se cobran una vez. La selección cierra la generación antes del exterior exploratorio.
 - [Entrenamiento por calendario](docs/preflight-asd-07.md) y por tramo con purga y elegibilidad según modelo, activo y corte. Pruebas de persistencia, residuo y recuperación entre 15 min y 1 día. Especialistas Long y Short, hasta siete días de permanencia, margen aislado o cruzado y carteras sobre un solo capital simulado.
 - [Research Lab](docs/guia-asd-07.md) añade perfiles de duración, desglose de causas de descarte, seguimiento de propuestas, operaciones con velas, paquete interior, exportación compacta y copia privada. El inicio histórico espera confirmación del titular. La [CLI](docs/codex-cli-034.md) sigue bloqueada por dos garantías pendientes.
+- [QA histórico de desarrollo](docs/qa-asd-07.md) cerrado con 36 cargos y 135 ajustes válidos, 13.685 operaciones simuladas y 23.735 pagos. En base hubo cuatro casos netos positivos y 32 negativos. El ejercicio no selecciona candidatas ni evalúa 2024.
 - [CAL-034](docs/validacion-cal-034.md) conserva el piloto de verificación de 18 paneles. Sin certificación ni confirmación económica. No se abrió la evaluación reservada.
 
 ## 0.33.0 · Autonomous AI Research Lab

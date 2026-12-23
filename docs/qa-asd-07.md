@@ -81,3 +81,37 @@ La revisión verificó la compatibilidad de diarios de 0.33 en modo de lectura. 
 La suite completa `python -m pytest -q` terminó con **1.929 pruebas aprobadas** en 1.079,67 s, 181 más que las 1.748 informadas en la entrega anterior. La primera pasada de integración registró 1.917 aprobaciones y seis fallos. Cinco superaron las esperas de procesos en ahorro con la CPU ocupada. La sexta suponía que quedaba RAM suficiente para el perfil nocturno de CAL-032. La segunda, iniciada antes de cambiar esa prueba, registró 1.926 aprobaciones y dos fallos, RAM y agotamiento de tiempo en la recuperación de CAL-032. Se comprobaron explícitamente memoria suficiente e insuficiente en el test del puente. La última pasada usó prioridad normal de Windows para los descendientes de pruebas ficticias que bajaban su prioridad. No se cambiaron el plan de energía, los procesos ajenos, los protocolos ni los plazos de prueba. El antiguo modo de ahorro puede demorarse en equipos saturados.
 
 Este dictamen habilita únicamente la matriz cerrada con precios y etiquetas hasta 2023. En el QA quedan excluidos la búsqueda de candidatas, el ajuste de parámetros por el resultado y el uso económico de 2024. No habilita la primaria del titular, la reserva de CAL-034 ni confirmación científica.
+
+
+## Resultado cerrado del QA histórico · 23 de diciembre de 2026 UTC
+
+Se publicó y cotejó el dictamen en `1f2566bc8df2d71c06fbefc5450cb25845934d54` antes del primer cargo. El control se ejecutó una sola vez en un diario separado. La lista de acceso comprobó 60 lecturas de 15 paneles distintos de 15 minutos de 2021, 2022 y 2023, cinco contratos y cuatro frecuencias de trabajo. Los prefijos terminan antes del 1 de enero de 2024. La simulación cubre solo los tramos válidos de 2023. No se abrió el panel exterior. Sin búsqueda, cambio de parámetros, elección de finalistas ni uso de la reserva.
+
+**Se completaron los 36 casos y 72 simulaciones.** Cero cargos anteriores, interrupciones o repeticiones. Tiempo registrado de 20,672 s y 18,188 s de CPU con un proceso. El diario ocupa 6.443.008 bytes. Se comprobaron sus 74 eventos, la cadena de huellas, cada detalle y el control de integridad SQLite. Una segunda conciliación tomó directamente los flujos de los precios ejecutados, cantidades, pagos, penalidades y comisiones. La primera había reconstruido además los precios desde las referencias y costos. Se verificó el saldo de cada escenario con una tolerancia de 0,00000001 USDT. Cero ejecuciones indeterminadas. Doce casos intravela ambiguos en el conjunto de operaciones bajo la prioridad conservadora del protocolo.
+
+| Escenario | Operaciones | Long | Short | Más de 24 h | Pagos | Bruto positivo | Neto positivo | Neto negativo |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Base | 7.620 | 3.635 | 3.985 | 1.163 | 12.342 | 8/36 | 4/36 | 32/36 |
+| Adverso | 6.065 | 2.897 | 3.168 | 1.120 | 11.393 | 7/36 | 4/36 | 32/36 |
+
+En base, 28 perdieron antes de los costos y otras cuatro pasaron de ganancia bruta a pérdida neta. Los resultados dependen de reglas, períodos y mercados compartidos. No se suman las ganancias ni los saldos de distintas simulaciones. En conjunto hubo 3.346 operaciones con varios pagos, hasta 22 por operación, 16 salidas parciales y una permanencia máxima de siete días. Ambas carteras llegaron a cinco posiciones simultáneas dentro del capital inicial de 10.000 USDT. No hubo liquidaciones en estos casos. Ese camino se probó con precios artificiales.
+
+El reloj real del archivo puede apartarse unos milisegundos del límite de barra. Se cotejaron el orden y las dos fronteras de todos los pagos. En 1.370 operaciones entre ambos escenarios, el primer pago cayó en el primer segundo tras la entrada. En el ejemplo de 22 pagos, la entrada se registró el 19 de marzo de 2023 a las 00:00:00 UTC, el primer pago 13 ms después y el último coincidió con la salida del día 26 a las 00:00:00. La convención registrada incluye pagos estrictamente posteriores a la entrada y hasta la salida inclusive. La ejecución de mercado a esa precisión queda sin verificar. Se preservaron tasas, relojes y reglas de contabilización.
+
+### Verificación del entrenamiento
+
+Las diez políticas con filtro produjeron 135 ajustes válidos y cero fallidos. Se probaron los cinco modelos en cuatro contratos a 1 h y en cinco contratos a 1 día, con tres cortes en cada caso. Las 179.645 predicciones y 17.235 activaciones previas al filtro corresponden a denominadores distintos. Pasaron 2.812 activaciones, antes de las restricciones de ejecución.
+
+| Corte UTC | Muestras de 1 h | Muestras de 1 día | Menor recuento de clase diario |
+|---|---:|---:|---:|
+| 1 ene 2023 | 4.096 | 663 | 313 |
+| 1 jul 2023 | 4.096 | 844 | 399 |
+| 1 ene 2024 | 4.096 | 976 | 465 |
+
+El caso 19 de persistencia diaria con Ridge y horizonte de tres días tuvo 15 ajustes. El último ejemplo diario termina el 9 de noviembre de 2023. El tramo anterior al hueco aportó 976 muestras por contrato y el siguiente aportó cero. En 25 tramos de predicción diarios, correspondientes a los cinco modelos por cinco activos, faltó calentamiento tras el hueco. El motor registró las abstenciones y no empalmó precios. En los tramos disponibles de 2023, Ridge produjo 1.565 predicciones, filtró 230 oportunidades, admitió 78 y la cuenta base cerró 27 operaciones. El caso tuvo pérdida bruta, retorno neto de −0,1309 % y actividad insuficiente. La corrección de entrenamiento se verifica con una política nueva, sin volver a evaluar la descartada de ASD-06.
+
+### Lectura de evidencia y capacidad de disco
+
+[Recibo del control](../results/discovery-0.34.0/history-qa.json), SHA-256 `019c71fde2a03057e415184bfb80ab666ae98a52367b7d8a9454e76d0868137f`. Huella de resultados `8bc06ed96c3237ed2c76dcea049c333ef1c66db44376485018babcd7849e060c` y económica sin tiempos `3155bd89718ea8aa54399b5a61bbe9775518efd419e1226d1536b0e14c9c8f55`. Para revisar los casos usar el recibo o `qa.lab_history34.receipt` sobre el diario cerrado. No volver a lanzar el control.
+
+La media observada fue de 178.972 bytes por cargo en el diario técnico. La fila de informe que añade el motor de campaña representaría 5.418 bytes más en promedio. Dividiendo el 40 % de la cuota por 184.391 bytes se obtienen unos 2.330 cargos por GiB. Con 2 GiB serían aproximadamente 4.660, con 3 GiB cerca de 6.990 y con 8 GiB unos 18.630. Esta referencia incorpora operaciones reales simuladas sobre 2023, con una mezcla fija de casos. La agenda, el tamaño de los registros, la actividad, el tiempo disponible y los pagos pueden cambiar en la campaña. Es una estimación de capacidad de almacenamiento. No se extrapola una tasa de cálculo histórico a partir de este control.
