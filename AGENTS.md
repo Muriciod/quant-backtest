@@ -81,6 +81,10 @@ Publicá y verificá la [receta](quant_terminal/discovery/diagnosis/recipe.json)
 
 La [primaria ASD-05](docs/auditoria-asd-05.md) está cerrada sin candidatos, con pérdidas en los tres cortes. El [piloto CAL-032](docs/validacion-cal-032.md) consumió los 354 pares registrados y fue desfavorable. No volver a abrirlo ni recalibrar por sus resultados. Verificar los recibos y ejemplos de [la publicación](results/discovery-0.32.0/README.md) sin regenerar paneles reservados. La interfaz de Historial verifica resultados guardados sin tocar originales.
 
+### Excepción específica ASD-06 y CAL-033 · 0.33.0
+
+El 23 de diciembre de 2026 el titular autorizó únicamente A/B de [ASD-06](docs/protocolo-asd-06.md) en Discovery Lab, con reglas humanas y automáticas y ML local en los cinco perpetuos de 2021–2024. Rigen la [política](docs/research-policy.md), los límites y la separación temporal registrados. QA histórico acotado solo hasta 2023. En 2024 comprobar cobertura sin etiquetas y permitir resultados solo al titular desde el EXE tras congelar la selección. Preservar CAL-032 desfavorable y [CAL-033](docs/protocolo-cal-033.md) separado. Sin OI, L2, 2025, 2026, conexión financiera ni fase C. No enviar datos privados o exteriores a Codex. Protección estricta local salvo consentimiento específico y aislamiento verificable.
+
 ## Política científica desde 0.24.0
 
 Aplicá en orden la [política de investigación](docs/research-policy.md) a preguntas nuevas. La excepción A/B anterior solo alcanza al laboratorio. Las restricciones anteriores y cualquier condición más estricta siguen vigentes para la confirmación y para todo otro estudio. No reabras protocolos, reservas ni decisiones históricas.

@@ -2,6 +2,10 @@
 
 Propuesta en 0.23.0 y adoptada prospectivamente en 0.24.0. Este procedimiento es obligatorio para nuevas investigaciones. Mantiene los criterios históricos, las decisiones de archivo, la reserva íntegra de 2025 y el protocolo independiente de L2I-01. No autoriza investigaciones, compras, capturas ni accesos por sí mismo.
 
+## Discovery Lab · ASD-06 y CAL-033, 23 de diciembre de 2026
+
+El permiso del titular para [ASD-06](protocolo-asd-06.md) amplía exclusivamente A/B a 2021–2024 y a las estrategias declarativas humanas y automáticas del laboratorio. Se exceptúan pausa, novedad, potencia y reserva acreditada como requisitos de entrada a esta exploración dependiente. Rigen el inventario previo, los presupuestos y las puertas temporales del registro. No reclasifica CAL-032. [CAL-033](protocolo-cal-033.md) evalúa en paralelo una modificación sintética independiente. Sin afectar las restricciones específicas de estudios anteriores, el agente, las reservas ni el cierre de C.
+
 ## Discovery Lab · excepción prospectiva del 17 de diciembre de 2026
 
 La autorización del titular para 0.27.0 reabre exclusivamente el descubrimiento experimental offline acotado. Se mantienen los NO-GO de 0.24.0, el archivo de hipótesis previas, la parada de OI-01 sin etiquetas, el calendario de L2I-01, la prohibición de negociación real y la reserva completa de 2025. Quedan fuera sus observaciones, transformaciones, estadísticas, visualizaciones y selección indirecta. Ningún piloto ni calendario de eventos protegidos se cruza con etiquetas. No se autorizan capturas, compras ni servicios.
