@@ -251,7 +251,7 @@ def _condition(node, panel, reset):
     return ((signed > 0) & (previous <= 0)).astype("boolean").mask(signed.isna() | previous.isna())
 
 
-def signals(rule, frame):
+def signals(rule, frame, *, include_levels=True):
     """Decisiones al cierre. El motor aplica la apertura posterior, la cuenta y el cooldown."""
     spec = validate(rule)
     panel = frame if isinstance(frame, Panel) else Panel(frame, spec["step"])
@@ -279,5 +279,7 @@ def signals(rule, frame):
     both = out["long"] & out["short"]
     out["long"] &= ~both
     out["short"] &= ~both
-    out.update(atr=panel.get("atr:14"), support=panel.get("support"), resistance=panel.get("resistance"))
+    out.update(atr=panel.get("atr:14"))
+    if include_levels or "structure" in (spec["stop"], spec["target"]):
+        out.update(support=panel.get("support"), resistance=panel.get("resistance"))
     return pd.DataFrame(out, index=panel.index).join(panel.regimes())

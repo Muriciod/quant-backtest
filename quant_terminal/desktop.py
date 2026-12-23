@@ -117,6 +117,10 @@ def run(terminal=None):
                 Thread(target=window.run_js,args=(f"nightCloseDialog('{study}')",),daemon=True).start()
                 return False
         approved = None
+        if getattr(app, "_lab", None) and app.lab.active and not window.create_confirmation_dialog(
+                "Guardar y cerrar Research Lab",
+                "¿Querés pausar la investigación y salir? Para seguir en segundo plano, elegí No y minimizá la ventana."):
+            return False
         if app.discovery.active and not window.create_confirmation_dialog(
                 "Pausar la investigación y salir",
                 "¿Querés guardar los ensayos en curso y cerrar Quant Terminal? "

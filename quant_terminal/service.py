@@ -26,7 +26,8 @@ OPTIONS = {"theme": ["dark", "light"], "mode": ["simple", "advanced"],
            "interval": ["1m", "5m", "15m", "1h", "4h", "1d"]}
 DEFAULTS = {key: values[0] for key, values in OPTIONS.items()} | dict(
     favorites=ASSETS, layers=["v"], interval="1h", motion=True, contrast=False, large=False, welcomed=False)
-HEAVY = {"market", "latest", "datasets", "verify", "book", "footprint", "simulate", "document", "library",
+HEAVY = {"lab_cli", "lab_options", "lab_history", "lab_start", "lab_resume", "lab_report", "lab_results",
+         "lab_detail", "lab_export", "lab_replay", "lab_connection", "lab_library", "market", "latest", "datasets", "verify", "book", "footprint", "simulate", "document", "library",
          "agent_verify", "agent_export", "agent_archive", "agent_detail",
          "discovery_verify", "discovery_export", "discovery_detail", "discovery_history",
          "discovery_window", "discovery_decisions", "discovery_decision", "discovery_funded", "discovery_study",
@@ -94,7 +95,7 @@ class Terminal:
         self.night = Night(self.discovery.root)
         self.alpha = Alpha(self.discovery.root)
         self.multi = Multi(self.discovery.root)
-        self._cal = None
+        self._cal = self._lab = None
         self._lock = RLock()
         self._workers = BoundedSemaphore(2)
         self._closed = False
@@ -130,7 +131,7 @@ class Terminal:
     def _boot(self):
         with self._lock:
             return dict(version=__version__, prefs=self.prefs, recent=self.recent, warning=self._warning,
-                        alpha=sys.argv[1:]==["--alpha"],
+                        alpha=sys.argv[1:]==["--alpha"], researcher=sys.argv[1:]==["--research"],
                         folders={k: str(v) for k, v in (self.defaults | self.directories).items()},
                         strategies=demo.strategies())
 
@@ -172,7 +173,17 @@ class Terminal:
                 self._cal = Diagnosis(self.discovery.root)
             return self._cal
 
+    @property
+    def lab(self):
+        with self._lock:
+            if self._lab is None:
+                from .discovery.lab.runtime import Lab
+                self._lab = Lab(self.discovery.root)
+            return self._lab
+
     def _dispatch(self, action, p):
+        if action.startswith("lab_"):
+            return self.lab.request(action[4:], p)
         if action.startswith("agent_"):
             return self.agent.request(action[6:], p)
         if action.startswith("night_"):
@@ -247,7 +258,7 @@ class Terminal:
     def call(self, action, payload):
         try:
             if (self._closed or not isinstance(action, str) or type(payload) is not dict
-                    or len(json.dumps(payload, allow_nan=False)) > 4096):
+                    or len(json.dumps(payload, allow_nan=False)) > (800000 if action.startswith("lab_") else 4096)):
                 raise ValueError("Solicitud inválida o ventana cerrada.")
             if action in HEAVY:
                 with self._workers:
@@ -268,6 +279,8 @@ class Terminal:
 
     def close(self):
         self._closed = True
+        if self._lab is not None:
+            self._lab.close()
         self.discovery.close()
         self.agent.close()
         self.monitor.close()

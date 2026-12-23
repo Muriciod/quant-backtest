@@ -1,0 +1,237 @@
+"""Informe del diario sellado. No lee mercados, no ejecuta reglas."""
+from collections import Counter, defaultdict
+from hashlib import file_digest
+from html import escape
+import json
+import shutil
+from statistics import median
+from uuid import uuid4
+from zipfile import ZIP_DEFLATED, ZipFile
+
+from ..adaptive.report import _Files
+from ..alpha.export import _Bounded, _lines
+from ..config import canonical, digest
+from ..journal import Limit, _safe
+from ..resources import MIB
+
+
+def adjusted(row, attempts):
+    return min(1., row["p"]*attempts) if row["p"] is not None else None
+
+
+def comparisons(log):
+    """Contrastes solo interiores, incluidas referencias deduplicadas ya contabilizadas."""
+    rows = {e["row"]["ordinal"]:e["row"] for e in log.events if "row" in e and e["row"]["phase"] == "inner"}
+    by_key = {r["identity"]:r for r in rows.values()}
+    def links():
+        for r in rows.values():
+            if r["parent"]:
+                yield r, r["parent"], r["control"] or r["why"]
+        for e in log.events:
+            for ordinal, parent, label in e.get("duplicates", []):
+                if label and ordinal in rows:
+                    yield rows[ordinal], parent, label
+    for r, parent, label in links():
+        base = by_key.get(parent)
+        if not base or base["ordinal"] == r["ordinal"]:
+            continue
+        def scaled(key):
+            return base["rate"]-r["rate"]*base[key]/r[key] if r[key] and base[key] else None
+        yield dict(parent=base["ordinal"], child=r["ordinal"], label=label, control=bool(r["control"]) or label!=r["why"],
+                   delta=r["rate"]-base["rate"], without_cost=r["gross_rate"]-base["gross_rate"],
+                   matched_frequency=scaled("count"), matched_exposure=scaled("exposure"), seconds=r["seconds"])
+
+
+def totals(log):
+    rows = [e["row"] for e in log.events if "row" in e]
+    attempts = sum(e["size"] for e in log.events if e["kind"] == "charge")
+    calls = [e for e in log.events if e["kind"] == "consult"]
+    calibration = [e["summary"] for e in log.events if "summary" in e]
+    outer = [r for r in rows if r["phase"] == "outer"]
+    inner = [r for r in rows if r["phase"] == "inner"]
+    candidates = [r for r in inner if not r["control"]]
+    axes = {}
+    for key in ("style", "step", "model", "direction", "regime", "origin", "leverage", "asset"):
+        values = defaultdict(list)
+        for r in candidates:
+            if key == "asset":
+                for asset in r["assets"]:
+                    values[asset].append(r["groups"].get("asset", {}).get(asset, 0)/10000)
+            else:
+                label = r["profile"]["leverage"] if key == "leverage" else r[key]
+                values[str(label)].append(r["rate"])
+        axes[key] = [dict(label=k, count=len(v), median=median(v), positive=sum(x > 0 for x in v))
+                     for k,v in sorted(values.items(), key=lambda pair: -median(pair[1]))]
+    return dict(source=log.meta["config"]["source"], status=log.events[-1]["kind"], spent=log.events[-1].get("usage", {}),
+        replay=bool(log.meta.get("replay")), unprocessed=attempts-len(rows)-135*len(calibration),
+        proposals=sum(e["count"] for e in log.events if e["kind"]=="proposed"),
+        duplicates=sum(len(e["duplicates"]) for e in log.events if e["kind"]=="proposed"),
+        leaders=sorted(candidates, key=lambda r: -r["score"])[:10],
+        trials=attempts, inner=len(inner), tested=len(candidates), controls=len(inner)-len(candidates),
+        inactive=sum(not r["count"] for r in candidates), distinct=len({r["signature"] for r in candidates if r["count"]}),
+        gross=sum(r["gross_rate"] > 0 for r in candidates), net=sum(r["rate"] > 0 for r in candidates),
+        stable=sum(r["eligible"] for r in candidates), ai=sum(r["origin"] == "codex" for r in candidates),
+        reasons=Counter(reason for r in candidates for reason in r["reasons"]), axes=axes,
+        selected=log.slots.get("selection", {}).get("selected", []), outer=outer,
+        calls=len(calls), tokens=sum(e["tokens"].get("input_tokens",0)+e["tokens"].get("output_tokens",0)
+            for e in log.events if e["kind"] == "answer"), estimated=sum(e["estimate"] for e in calls),
+        families=Counter(r["family"] for r in candidates), calibration=calibration, fingerprint=log.result_hash)
+
+
+def markdown(info):
+    if info["source"] == "calibration":
+        lines = ["# CAL-033 · Comprobación ficticia de desarrollo", "",
+                 "No se suma a la evaluación registrada. Un caso por mecanismo es insuficiente para certificar el buscador."]
+        for row in info["calibration"]:
+            lines.append("- "+row["case"]+" · "+", ".join(f"{arm} acierto {int(v['exact'])}, candidatura {int(v['candidate'])}"
+                                                        for arm,v in row["arms"].items()))
+        return "\n".join(lines)
+    source = ("Futuros perpetuos reales · 2023 interior y 2024 exterior congelado" if info["source"] == "historical"
+              else "Simulación ficticia · enero a marzo interior y abril exterior de 2019 sintético")
+    lines = ["# ASD-06 · Informe de investigación", "", source,
+        "Reproducción interior aislada." if info["replay"] else "Estado de cierre · "+info["status"]+".",
+        f"Se registraron {info['proposals']} propuestas y {info['duplicates']} duplicados. "
+        f"Quedaron {info['unprocessed']} cargos sin resultado. Los cierres parciales no promueven candidatas.",
+        "", "## Balance interior", "",
+        f"Se cargaron {info['trials']} ensayos. De {info['tested']} estrategias y variantes, "
+        f"{info['gross']} tuvieron retorno bruto positivo, {info['net']} neto positivo y {info['stable']} superaron los filtros. "
+        f"Se midieron {info['controls']} controles. Hubo {info['inactive']} sin cierres y {info['distinct']} trayectorias distintas con actividad.",
+        "", "Las cifras cuentan variantes dependientes. El efectivo devuelve 0 %. No se suman saldos entre configuraciones.",
+        "", "## Familias y motivos de descarte", ""]
+    for values in (info["families"], info["reasons"]):
+        lines.extend(f"- {k} · {n}" for k,n in values.items())
+        lines.append("")
+    lines.extend(["## Comparaciones interiores", "",
+        "Mediana del retorno neto por configuración. Para cada activo se mide su contribución al capital inicial de la cuenta. "
+        "La composición de cada grupo puede diferir. El apalancamiento configurado no es exposición efectiva.", ""])
+    for key, label in dict(asset="Activo", direction="Dirección", style="Modalidad", step="Minutos", leverage="Apalancamiento",
+                           regime="Régimen", model="Modelo", origin="Origen").items():
+        lines.append(f"- {label} · "+", ".join(f"{r['label']} {r['median']:.2%} (n={r['count']})" for r in info["axes"][key]))
+    lines.extend(["", "## Primeras por criterio interior", ""])
+    for row in info["leaders"]:
+        lines.append(f"- #{row['ordinal']} · {row['family']} · {row['style']} · {row['step']} min · {row['model']} · "
+                     f"neto {row['rate']:.2%}, adverso {row['stress']:.2%}, caída {row['drawdown']:.2%} · "
+                     +(", ".join(row["reasons"]) or "supera filtros interiores"))
+    lines.extend(["", "Ver resultados.csv y estrategias.jsonl para las reglas y motivos individuales. "
+                  "En contrastes.jsonl, delta es hijo menos padre. Las columnas matched comparan el padre frente "
+                  "al hijo escalado a igual número de cierres o tiempo expuesto. Son diagnósticos contables.",
+                  "", "## Exterior", ""])
+    if not info["outer"]:
+        lines.append("Sin resultados exteriores. No se evaluaron descartes para completar el informe.")
+    for row in info["outer"]:
+        label = ("candidata exploratoria pendiente de confirmación" if info["status"] == "completed" else "cierre incompleto") if row["eligible"] else ", ".join(row["reasons"])
+        lines.append(f"- #{row['ordinal']} · neto {row['rate']:.2%}, adverso {row['stress']:.2%}, {row['count']} cierres · {label}")
+    lines.extend(["", "## Asistencia y límites", "",
+        f"{info['ai']} propuestas asistidas evaluadas, {info['calls']} consultas. Tokens observados {info['tokens']}, "
+        f"estimación de entrada {info['estimated']}. La cuota restante no se deduce del recuento.",
+        "", "Muestra reutilizada. CAL-032 desfavorable y CAL-033 reducida. Sin confirmación independiente. "
+        "Margen, liquidación, orden intravela y marca del funding son aproximaciones. Escalping limitado. "
+        "Intervalos descriptivos por bloques de siete días y ajuste Bonferroni por todos los intentos. "
+        "Sin intervalos fiables con pocos bloques. Los análisis de sensibilidad no modifican el ranking.",
+        "", "Huella de resultados `"+info["fingerprint"]+"`."])
+    return "\n".join(lines)
+
+
+def public_rule(rule):
+    # Conservar condiciones ejecutables sin textos personales ni identificadores arbitrarios.
+    if rule["origin"] == "local":
+        return rule
+    return rule | dict(id="privada", name="Regla privada", hypothesis="Reservada", refutation="Reservada",
+                       limitations="Reservadas", rationale="Reservada")
+
+
+def safe_row(row, attempts):
+    public = row if row["origin"] == "local" else row | dict(name="Regla privada")
+    return public | dict(p_adjusted=adjusted(row, attempts))
+
+
+def csv_rows(rows, attempts):
+    yield "\ufeffordinal,fase,familia,paso_min,direccion,modelo,apalancamiento,bruto,neto,adverso,drawdown,cierres,elegible,p_ajustada,motivos\r\n"
+    for r in rows:
+        fields = [r[k] for k in ("ordinal", "phase", "family", "step", "direction", "model")]
+        fields += [r["profile"]["leverage"], r["gross_rate"], r["rate"], r["stress"], r["drawdown"],
+                   r["count"], r["eligible"], adjusted(r, attempts), " | ".join(r["reasons"])]
+        yield ",".join("" if v is None else str(v) for v in fields)+"\r\n"
+
+
+def verify(path):
+    with ZipFile(_safe(path)) as z:
+        names = z.namelist()
+        if len(set(names)) != len(names) or "SHA256SUMS" not in names:
+            raise ValueError("Inventario del ZIP inválido.")
+        expected = set(names)-{"SHA256SUMS"}
+        for line in z.read("SHA256SUMS").decode("ascii").splitlines():
+            checksum, name = line.split("  ",1)
+            if name not in expected:
+                raise ValueError("Miembro no previsto.")
+            expected.remove(name)
+            with z.open(name) as f:
+                if file_digest(f, "sha256").hexdigest() != checksum:
+                    raise ValueError("Archivo de informe alterado.")
+        if expected:
+            raise ValueError("Faltan huellas de exportación.")
+        return json.loads(z.read("manifest.json"))
+
+
+def export(log, full=False):
+    if log.events[-1]["kind"] not in ("completed","limited","cancelled","failed") or type(full) is not bool:
+        raise ValueError("Esperá el cierre antes de exportar.")
+    summary = totals(log)
+    title = "CAL-033" if summary["source"] == "calibration" else "ASD-06"
+    tag = digest([log.head, log.result_hash])[:16]
+    family = f"{title}-{tag}-"
+    folder = log.path.parent
+    name = family+("privado" if full else "resumen")
+    manifest = dict(study=title, version=log.meta["version"], hash=log.result_hash, full=full, tag=tag,
+                    protocol=log.meta["protocol"], data=log.meta["manifest"], timezone="UTC", units="USDT, fracción, ms")
+    for prior in folder.glob(name+"-*.zip"):
+        with _safe(prior).open("rb") as f:
+            if prior.stem != name+"-"+file_digest(f, "sha256").hexdigest()[:16] or verify(prior) != manifest:
+                raise ValueError("Paquete anterior alterado.")
+        return prior
+    remaining = log.quota-log.path.stat().st_size-sum(p.stat().st_size for p in folder.glob(family+"*"))
+    room = min(remaining, shutil.disk_usage(folder).free-10240*MIB)
+    if room < MIB//4:
+        raise Limit("Presupuesto insuficiente para exportar.")
+    partial = folder/(family+uuid4().hex+".part")
+    rows = [e["row"] for e in log.events if "row" in e]
+    count = summary["trials"]
+    if not full:
+        for key in ("outer", "leaders"):
+            summary[key] = [safe_row(r, count) for r in summary[key]]
+    md = markdown(summary)
+    def proposals():
+        for e in log.events:
+            for ordinal, job in e.get("jobs", []):
+                yield canonical(dict(ordinal=ordinal, **(job | dict(rule=job["rule"] if full else public_rule(job["rule"])))))+"\n"
+    try:
+        with partial.open("xb") as stream:
+            with ZipFile(_Bounded(stream, folder, room), "w", ZIP_DEFLATED, compresslevel=4) as archive:
+                files = _Files(archive)
+                files.writestr("manifest.json", canonical(manifest))
+                files.writestr("informe.md", md)
+                files.writestr("informe.html", '<!doctype html><html lang="es"><meta charset="utf-8"><title>Quant Terminal</title>'
+                    '<style>body{font:17px/1.6 system-ui;max-width:900px;margin:5vh auto;padding:20px;white-space:pre-wrap}'
+                    '</style><body>'+escape(md)+'</body></html>')
+                files.writestr("resumen.json", canonical(summary))
+                config = {k:v for k,v in log.meta["config"].items() if k != "rules"}
+                if not full:
+                    config.pop("model")
+                files.writestr("configuracion.json", canonical(config))
+                _lines(files, "contrastes.jsonl", (canonical(r)+"\n" for r in comparisons(log)))
+                _lines(files, "resultados.csv", csv_rows(rows, count))
+                _lines(files, "estrategias.jsonl", proposals())
+                _lines(files, "resultados.jsonl", (canonical(r if full else safe_row(r, count))+"\n" for r in rows))
+                _lines(files, "registro.jsonl", (canonical({k:v for k,v in e.items() if k not in
+                    ("meta","row","jobs","message","summary")})+"\n" for e in log.events))
+                for key, e in log.slots.items():
+                    if "sha" in e and (full or key.startswith("o")):
+                        files.writestr("detalle/"+key+".json", canonical(log.detail(key)))
+                archive.writestr("SHA256SUMS","".join(files.checksums))
+        if verify(partial) != manifest:
+            raise ValueError("No coincide la exportación.")
+        with partial.open("rb") as f:
+            target = folder/(name+"-"+file_digest(f, "sha256").hexdigest()[:16]+".zip")
+        return partial.rename(target)
+    finally:
+        partial.unlink(missing_ok=True)
