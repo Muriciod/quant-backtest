@@ -4,7 +4,7 @@ Quant Backtest es mi laboratorio para investigar estrategias de criptomonedas. S
 
 ## Quant Terminal 0.34.0 · Adaptive Alpha Research Engine
 
-**Research Lab → Futuros reales → Procesamiento local → Deep Research · 8 h** prepara [ASD-07](docs/protocolo-asd-07.md). El inicio requiere confirmación personal en el EXE. El paquete portable se construye con la [guía de compilación](docs/quant-terminal-build.md). La carpeta de datos de desarrollo permanece separada del programa.
+**Research Lab → Futuros reales → Procesamiento local → Deep Research · 8 h** prepara [ASD-07](docs/protocolo-asd-07.md). El inicio requiere confirmación personal en el EXE. El paquete portable se construye con la [guía de compilación](docs/quant-terminal-build.md). La carpeta de datos de desarrollo permanece separada del programa. El presupuesto identifica la unidad para los diarios y ZIP. La recomendación de procesos usa [mediciones específicas](results/discovery-0.34.0/README.md) para el SSD del perfil y el HDD secundario.
 
 - BTC, ETH, NEAR, AVAX y LINK, futuros perpetuos USDⓈ-M en 15 min, 1 h, 4 h y 1 día. Se investiga persistencia multidiaria, reversión del movimiento residual y recuperación tras shocks. Swing recibe el 60 % de las propuestas iniciales y Day el 40 %. Scalping requiere un ejercicio ficticio.
 - Los lotes usan solo el desarrollo para proponer contrastes y descartar repeticiones. Se registran entradas, pagos, márgenes, motivos de descarte y requisitos de cada modelo. La cuenta simulada parte de 10.000 USDT. El laboratorio local funciona con cero invocaciones remotas. [Estado de Codex](docs/codex-cli-034.md).
@@ -12,7 +12,7 @@ Quant Backtest es mi laboratorio para investigar estrategias de criptomonedas. S
 
 El [control histórico de integración](results/discovery-0.34.0/README.md) completó 36 casos sobre 2023 y verificó 135 ajustes. Cuatro casos tuvieron neto positivo y 32 negativo en base. La campaña del titular sigue pendiente.
 
-[Guía de Research Lab](docs/guia-asd-07.md) · [Fundamento](docs/factibilidad-asd-07.md) · [Datos](docs/preflight-asd-07.md) · [Verificación técnica](docs/qa-asd-07.md) · [Protocolo de calibración](docs/protocolo-cal-034.md)
+[Guía de Research Lab](docs/guia-asd-07.md) · [Informe de entrega](docs/informe-0.34.0.md) · [Fundamento](docs/factibilidad-asd-07.md) · [Datos](docs/preflight-asd-07.md) · [Verificación técnica](docs/qa-asd-07.md) · [Protocolo de calibración](docs/protocolo-cal-034.md)
 
 ## Quant Terminal 0.33.0 · Autonomous AI Research Lab
 

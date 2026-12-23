@@ -2,6 +2,8 @@
 
 ## 0.34.0 · Adaptive Alpha Research Engine
 
+[Implementación y empaquetado verificados en `main`](https://github.com/Muriciod/quant-backtest/commit/2813ef0f25592b453b19b198ff428b03dd706136) · `2813ef0f25592b453b19b198ff428b03dd706136`. **1.940 pruebas aprobadas**, 192 más que en la versión anterior. ASD-07 admite una unidad privada para sus diarios y exportaciones. El historial conserva los resultados previos en su ubicación original. [Informe de entrega](docs/informe-0.34.0.md) y [comprobantes](results/discovery-0.34.0/README.md).
+
 - [ASD-07](docs/protocolo-asd-07.md) sustituye la agenda de ASD-06 por lotes con memoria de desarrollo. Se conservan las búsquedas anteriores en modo consulta. Los controles compartidos se cobran una vez. La selección cierra la generación antes del exterior exploratorio.
 - [Entrenamiento por calendario](docs/preflight-asd-07.md) y por tramo con purga y elegibilidad según modelo, activo y corte. Pruebas de persistencia, residuo y recuperación entre 15 min y 1 día. Especialistas Long y Short, hasta siete días de permanencia, margen aislado o cruzado y carteras sobre un solo capital simulado.
 - [Research Lab](docs/guia-asd-07.md) añade perfiles de duración, desglose de causas de descarte, seguimiento de propuestas, operaciones con velas, paquete interior, exportación compacta y copia privada. El inicio histórico espera confirmación del titular. La [CLI](docs/codex-cli-034.md) sigue bloqueada por dos garantías pendientes.

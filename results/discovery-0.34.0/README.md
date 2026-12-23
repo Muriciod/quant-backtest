@@ -1,6 +1,6 @@
 # Evidencia de Quant Terminal 0.34.0
 
-[Registro de ASD-07](../../docs/protocolo-asd-07.md) y [registro de CAL-034](../../docs/protocolo-cal-034.md) del 23 de diciembre de 2026 UTC. Solo se publican comprobantes técnicos y agregados del laboratorio. Los originales, diarios, copias de trabajo, archivos de distribución y exportaciones privadas quedan fuera del repositorio.
+[Informe de entrega](../../docs/informe-0.34.0.md), [registro de ASD-07](../../docs/protocolo-asd-07.md) y [registro de CAL-034](../../docs/protocolo-cal-034.md) del 23 de diciembre de 2026 UTC. Solo se publican comprobantes técnicos y agregados del laboratorio. Los originales, diarios, copias de trabajo, archivos de distribución y exportaciones privadas quedan fuera del repositorio.
 
 | Archivo | Qué permite comprobar | SHA-256 |
 |---|---|---|
