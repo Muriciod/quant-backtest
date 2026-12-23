@@ -87,6 +87,8 @@ El 23 de diciembre de 2026 el titular autorizó únicamente A/B de [ASD-06](docs
 
 Conservá la [auditoría nocturna](docs/auditoria-cal-032.md), los [18 paneles evaluados](docs/validacion-cal-033.md), la [cobertura](docs/preflight-asd-06.md) y los [33 cargos de integración](docs/qa-asd-06.md). En QA de ventana usá perfiles aislados y solo ejercicios ficticios de desarrollo. No repitas la ronda formal ni ejecutes la noche histórica. No vuelvas a evaluar exteriores interrumpidos. Toda reproducción de fila se limita al interior y coteja la huella. No divulgues fichas privadas, diarios, respuestas del modelo, imágenes con datos personales ni binarios. Verificá los ZIP anteriores y la carpeta portable antes de sustituir la distribución.
 
+La [primaria ASD-06 auditada](docs/auditoria-asd-06.md) concluyó con 10.660 cargos, tres evaluaciones exteriores y cero candidatas. Preservá ese cierre, las pérdidas, la abstención de Ridge y las huellas de los dos archivos privados. No reemplaces las finalistas ni recalibres por los resultados de 2024. Otra búsqueda histórica requiere registro prospectivo y autorización específica. La auditoría posterior se limita a los resultados ya guardados.
+
 ## Política científica desde 0.24.0
 
 Aplicá en orden la [política de investigación](docs/research-policy.md) a preguntas nuevas. La excepción A/B anterior solo alcanza al laboratorio. Las restricciones anteriores y cualquier condición más estricta siguen vigentes para la confirmación y para todo otro estudio. No reabras protocolos, reservas ni decisiones históricas.

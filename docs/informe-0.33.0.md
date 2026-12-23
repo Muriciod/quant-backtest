@@ -2,6 +2,8 @@
 
 23 de diciembre de 2026 UTC · Windows 11 x64 · [Guía de uso](guia-asd-06.md) · [Evidencia](../results/discovery-0.33.0/README.md) · [Arquitectura](discovery-lab-architecture.md)
 
+> Acta de entrega anterior al inicio personal. La [auditoría posterior de la primaria](auditoria-asd-06.md) registra el cierre desfavorable con 10.660 cargos y cero candidatas exteriores.
+
 **ASD-06 queda disponible en la aplicación con los históricos verificados en este equipo.** Se puede iniciar con un clic de confirmación tras revisar la configuración. La noche de ocho horas no se inició durante la entrega. El modo recomendado es **Local**. La CLI detectada no acredita el aislamiento exigido. Todavía no hay candidatas de la investigación completa ni evidencia independiente de una ventaja.
 
 ## Investigación histórica

@@ -8,6 +8,7 @@
 - [Cobertura verificada](docs/preflight-asd-06.md) para los cinco perpetuos de 2021–2024, con segmentos discontinuos, seis temporalidades y exclusiones locales. Los cargos de QA no abrieron el exterior. Las [ocho integraciones](docs/qa-asd-06.md) fueron negativas.
 - Cuenta simulada con margen, apalancamiento, liquidación aproximada, funding, salidas parciales y riesgo. Conservación de propuestas, controles y cargos, selección congelada, panel, explorador y exportaciones verificadas. El [canal automático de Codex](docs/codex-cli-033.md) permanece inactivo en la instalación revisada.
 - [CAL-032](docs/auditoria-cal-032.md) se conserva desfavorable. [CAL-033](docs/validacion-cal-033.md) produjo tres recuperaciones en cinco casos fuertes frente a dos de la referencia. Alcance reducido, sin certificación ni promoción.
+- 23/12/2026. [Auditoría de la primaria ASD-06](docs/auditoria-asd-06.md): 10.657 interiores y tres exteriores congelados, cero candidatas y cero consultas a Codex. Se conserva el cierre desfavorable.
 
 ## 0.32.0 · Alpha Discovery Engine Repair
 
