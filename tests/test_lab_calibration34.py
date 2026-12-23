@@ -161,3 +161,22 @@ def test_verification_output_cannot_overwrite_a_run_or_enter_one_drive(tmp_path)
     assert lab_calibration34.create_log(fresh, {}).meta["stage"] == "verification"
     with pytest.raises(FileExistsError):
         lab_calibration34.create_log(fresh, {})
+
+
+def test_published_pilot_receipts_reconcile_without_opening_a_market():
+    import json
+    from hashlib import sha256
+    from pathlib import Path
+    from quant_terminal.discovery.lab import calibration34 as cal
+    raw = (Path(__file__).resolve().parents[1]/"results/discovery-0.34.0/calibration.json").read_bytes()
+    assert sha256(raw).hexdigest()=="7d6827ec8ed04fcac391b406cada369fb2def24277ecad63c9f4f59c966ea128"
+    pilot = json.loads(raw)
+    assert pilot["charged"]==18*cal.COST and pilot["status"]=="completed"
+    assert all(r["calls"]==0 for r in pilot["runs"])
+    assert cal.digest(pilot["aggregate"])==cal.digest(cal.assess(pilot["runs"],"verification"))
+    assert not pilot["aggregate"]["ready"] and pilot["aggregate"]["complete"]
+    for name, expected in zip(cal.ARMS, [2,2,3], strict=True):
+        results = [r["arms"][name] for r in pilot["runs"]]
+        assert sum(r["exact"] for r in results[:5])==expected
+        assert not any(r["candidate"] for r in results[9:14])
+        assert sum(r["budget12"]["exact"] for r in results[:5])==1
