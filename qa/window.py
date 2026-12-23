@@ -44,7 +44,7 @@ def viewport(page, width, height, scale=1):
 
 
 @contextmanager
-def launch(profile, exe=None, fixture=False, alpha=False, missing=False):
+def launch(profile, exe=None, fixture=False, alpha=False, missing=False, research=False):
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
@@ -74,12 +74,14 @@ def launch(profile, exe=None, fixture=False, alpha=False, missing=False):
             sys.executable, "-m", "quant_terminal"]
     if alpha:
         command.append("--alpha")
+    if research:
+        command.append("--research")
     with (profile / "run.log").open("w", encoding="utf8") as log, sync_playwright() as pw:
         start = time.monotonic()
         proc = subprocess.Popen(command, env=env, cwd=profile, stdout=log, stderr=log)
         try:
             url = f"http://127.0.0.1:{port}"
-            while proc.poll() is None and time.monotonic() - start < 25:
+            while proc.poll() is None and time.monotonic() - start < (100 if research else 25):
                 failure = profile / "QuantTerminal" / "inicio.log"
                 if failure.exists() and failure.stat().st_mtime >= time.time() - (time.monotonic() - start):
                     raise RuntimeError(failure.read_text(encoding="utf8"))
@@ -91,7 +93,7 @@ def launch(profile, exe=None, fixture=False, alpha=False, missing=False):
                     time.sleep(.1)
             else:
                 raise RuntimeError(f"No apareció la ventana. Salida {proc.poll()}. Ver {profile / 'run.log'}")
-            browser = pw.chromium.connect_over_cdp(url, timeout=10000)
+            browser = pw.chromium.connect_over_cdp(url, timeout=45000 if research else 10000)
             page = browser.contexts[0].pages[0]
             page.host_pid = proc.pid
             page.set_default_timeout(15000)
@@ -99,7 +101,7 @@ def launch(profile, exe=None, fixture=False, alpha=False, missing=False):
             page.on("console", lambda m: print(m.type, m.text[:300], flush=True) if m.type == "error" else None)
             try:
                 page.wait_for_function("window.pywebview?.api?.request && document.title === 'Quant Terminal'",
-                                       timeout=5000)
+                                       timeout=30000 if research else 5000)
             except Exception:
                 print([(p.url[:100], p.title()) for p in browser.contexts[0].pages])
                 print(page.evaluate("({html:document.documentElement.outerHTML.slice(0,300),api:typeof window.pywebview, methods:Object.keys(window.pywebview?.api||{})})"))

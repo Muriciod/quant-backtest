@@ -15,7 +15,8 @@ function loadInventory(refresh=false) {
 async function startApp() {
   try {
     install(await api('boot'));
-    if(state.alpha) navigate('discovery',{alpha:true});
+    if(state.researcher) navigate('researcher');
+    else if(state.alpha) navigate('discovery',{alpha:true});
     else {
       loadInventory().catch(e=>toast(e.message,true));
       navigate('home');

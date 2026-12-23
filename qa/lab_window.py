@@ -1,0 +1,256 @@
+"""Verificación de escritorio de ASD-06 en un perfil nuevo. Solo inicia mercados ficticios."""
+import argparse
+from hashlib import file_digest
+import json
+from pathlib import Path
+from uuid import uuid4
+
+import psutil
+
+from quant_terminal.discovery.journal import Journal, ids, location
+from quant_terminal.discovery.lab import report
+from .agent import isolated
+from .night import click, contrast
+from .review import go, inspect, ready, stability
+from .window import LOCAL, launch, viewport
+
+
+def request(p, action, **kwargs):
+    value = p.evaluate("([a,b])=>window.pywebview.api.request('lab_'+a,b)", [action,kwargs])
+    assert value["ok"], value
+    return value["data"]
+
+
+def screen(p, title, all_sizes=False):
+    sizes = [(w,h,s) for w,h in ((1366,768),(1920,1080)) for s in (1,1.25,1.5)] if all_sizes else [(1366,768,1)]
+    for w,h,s in sizes:
+        p.view.send("Emulation.setDeviceMetricsOverride",
+                    dict(width=round(w/s), height=round(h/s), deviceScaleFactor=s, mobile=False))
+        key = f"{title}-{w}-{s}"
+        row = inspect(p,key,p.folder if s == 1 else None)
+        # Los botones dentro de tablas tienen su propia barra horizontal.
+        clipped = p.evaluate("""()=>[...document.querySelectorAll('button,input,select,canvas')]
+            .filter(x=>x.clientWidth&&x.clientHeight&&!x.closest('.scroll-table'))
+            .filter(x=>x.getBoundingClientRect().right>innerWidth+2||x.getBoundingClientRect().left<-2)
+            .map(x=>x.id||x.tagName)""")
+        assert not row["missing"] and not clipped and not row["long"],(key,clipped,row)
+        assert not any(r[-1]>2 for r in row["canvases"]),row
+        if w==1366 and s==1:
+            row["contrast"] = contrast(p)
+            assert not row["contrast"]["low"], (key,row["contrast"]["low"])
+        p.checks[key]=row
+    p.view.send("Emulation.setDeviceMetricsOverride",dict(width=1366,height=768,deviceScaleFactor=1,mobile=False))
+    print(title,"OK",flush=True)
+
+
+def tab(p, name):
+    p.locator(f'.rl-nav [data-value="{name}"]').press("Enter")
+
+
+def prepare(p, folder, checks, errors, exe):
+    p.set_default_timeout(60000)
+    p.on("pageerror",lambda e:errors.append(str(e)))
+    p.on("console",lambda e:errors.append(e.text[:160]) if e.type=="error" else None)
+    ready(p)
+    p.context.set_offline(True)
+    if exe:
+        assert Path(psutil.Process(p.host_pid).exe()).samefile(exe)
+    p.folder,p.checks=folder,checks
+    p.view=viewport(p,1366,768)
+    p.wait_for_selector("[data-do=rlLaunch]")
+    p.wait_for_function("!document.querySelector('#rlCliLine')?.textContent.includes('Comprobando')", timeout=90000)
+
+
+def tour(p,root,missing):
+    assert "INICIAR INVESTIGACIÓN HISTÓRICA" in p.inner_text("[data-do=rlLaunch]")
+    if missing:
+        assert p.is_disabled("[data-do=rlLaunch]")
+        assert not request(p,"cli")["installed"]
+    else:
+        assert p.is_enabled("[data-do=rlLaunch]")
+        click(p,"rlLaunch")
+        assert "2024" in p.inner_text("dialog[open]")
+        p.locator("dialog [data-do=close]").last.press("Enter")
+    assert not ids(root)
+    screen(p,"inicio",True)
+    click(p,"theme")
+    click(p,"mode","advanced")
+    p.wait_for_selector("html[data-mode=advanced] .rl-launch")
+    p.wait_for_function("document.querySelector('html').dataset.theme==='light'")
+    screen(p,"claro",True)
+    tab(p,"cli")
+    p.wait_for_selector("#rlConsent")
+    assert p.is_disabled("#rlConsent")
+    screen(p,"codex",True)
+    tab(p,"science")
+    p.wait_for_selector("[data-do=rlDevelopment]")
+    assert p.locator(".rl tbody tr").count()==18
+    screen(p,"diagnostico",True)
+    click(p,"theme")
+    tab(p,"templates")
+    p.wait_for_selector(".rl-catalog")
+    assert p.locator(".rl-catalog [data-do=rlEdit]").count()==14
+    screen(p,"biblioteca",True)
+    click(p,"rlGo","pending")
+    p.fill('[data-note="market"]',"Sin verificar")
+    click(p,"rlSavePending")
+    p.wait_for_function("document.querySelector('#toast').textContent.includes('Ficha guardada')")
+    assert request(p,"pending")["market"]=="Sin verificar"
+    tab(p,"templates")
+    click(p,"rlEdit","0")
+    p.wait_for_selector(".rl-node")
+    screen(p,"editor",True)
+    click(p,"rlSide","short")
+    p.select_option('[data-op="short.trigger"]',"cross_down")
+    click(p,"rlReview")
+    p.wait_for_selector("dialog[open].rl-wide")
+    p.keyboard.press("Escape")
+    click(p,"rlMode","text")
+    p.fill("#rlIdea","Tendencia horaria y recuperación del VWAP")
+    click(p,"rlPacket")
+    assert "strategies" in p.input_value("#rlPacket")
+    click(p,"rlMode","json")
+    raw=p.input_value("#rlJson")
+    p.fill("#rlJson","{}")
+    click(p,"rlJsonApply")
+    p.wait_for_selector("#toast.bad")
+    p.fill("#rlJson",raw)
+    click(p,"rlJsonApply")
+    p.wait_for_selector(".rl-node")
+    click(p,"rlRuleExport")
+    p.wait_for_function("document.querySelector('#toast').textContent.includes('Regla guardada')")
+    exported,=root.glob("regla-*.json")
+    click(p,"rlImport")
+    p.set_input_files("#rlFile",exported)
+    click(p,"rlReadFile")
+    p.wait_for_selector("dialog[open]",state="hidden")
+    click(p,"rlStore")
+    p.wait_for_function("document.querySelector('#toast').textContent.includes('Versión 1')")
+    p.fill('[data-node="name"]',"Variante privada")
+    click(p,"rlStore")
+    p.wait_for_function("document.querySelector('#toast').textContent.includes('Versión 2')")
+    tab(p,"mine")
+    p.wait_for_selector("[data-do=rlArchive]")
+    assert p.locator("[data-do=rlEdit]").count()==2
+    click(p,"rlArchive","0")
+    p.wait_for_function("document.querySelector('[data-do=rlArchive]')?.textContent.includes('Restaurar')")
+    click(p,"rlArchive","0")
+    p.wait_for_selector("[data-do=rlAdd]")
+    assert not ids(root)
+    go(p,"discovery")
+    p.wait_for_selector(".rl-legacy")
+    p.locator(".rl-legacy [data-go=researcher]").press("Enter")
+    p.wait_for_selector(".rl-launch")
+
+
+def synthetic(p, pause=False):
+    tab(p,"templates")
+    click(p,"rlEdit","11")
+    p.wait_for_selector('[data-node="name"]')
+    assert "FLOW" in p.input_value('[data-node="name"]')
+    p.fill('[data-node="name"]',"Flujo de prueba")
+    for key in ("ETH","NEAR","AVAX","LINK"):
+        click(p,"rlRulePick",key)
+    click(p,"rlBacktest")
+    click(p,"rlChoose","synthetic")
+    if not p.locator("#rlAdvanced[open]").count():
+        p.locator("#rlAdvanced summary").press("Enter")
+    for key,val in {"seconds":600,"trials":15,"ram":1024,"storage":96}.items():
+        x=p.locator(f'[data-setting="{key}"]')
+        x.fill(str(val))
+        x.press("Tab")
+    assert "Iniciar simulación" in p.inner_text("[data-do=rlLaunch]")
+    click(p,"rlLaunch")
+    assert "ficticio" in p.inner_text("dialog[open]")
+    click(p,"rlConfirm")
+    p.wait_for_selector("[data-do=rlPause]")
+    if pause:
+        click(p,"rlPause")
+        p.wait_for_selector("[data-do=rlResume]",timeout=120000)
+        s=request(p,"status")
+        assert not s["active"] and s["state"]=="paused" and s["source"]=="synthetic"
+        print("Pausa",s["trials"],flush=True)
+        return s["id"]
+
+
+def finish(p,root):
+    p.wait_for_selector("[data-do=rlReport]",timeout=630000)
+    state=request(p,"status")
+    assert state["state"]=="completed" and state["trials"]<=15 and state["source"]=="synthetic",state
+    assert "package" in state,state
+    s=Journal.load(root,state["id"],True)
+    assert not any(e.get("stage")=="outer" for e in s.events)
+    screen(p,"progreso")
+    click(p,"rlReport")
+    p.wait_for_selector("#rlRows table")
+    screen(p,"informe",True)
+    for key in ("controls","skipped","all"):
+        p.select_option("[data-filter=filter]",key)
+        p.wait_for_selector("#rlRows table")
+    p.locator("[data-compare]").first.check()
+    p.locator("[data-compare]").nth(1).check()
+    click(p,"rlContrast")
+    p.wait_for_selector("dialog[open] .rl-bars")
+    p.keyboard.press("Escape")
+    for full in (False,True):
+        click(p,"rlExport","full" if full else "compact")
+        expected = "-privado-" if full else "-resumen-"
+        field = p.locator("dialog[open] #rlExportName").filter(has_text=expected)
+        field.wait_for(state="visible")
+        name=field.inner_text()
+        assert report.verify(root/name)["full"] is full
+        with (root/name).open("rb") as f:
+            assert file_digest(f,"sha256").hexdigest().startswith(Path(name).stem.split("-")[-1])
+        p.locator("dialog[open] .dialog-foot [data-do=close]").press("Enter")
+        p.wait_for_selector("dialog[open]",state="hidden")
+    click(p,"rlDetail","inner-1")
+    p.wait_for_selector("#rlEquity")
+    screen(p,"detalle",True)
+    p.locator("#rlEquity").press("ArrowLeft")
+    p.locator("#rlEquity").press("Enter")
+    p.wait_for_selector("dialog[open] table")
+    screen(p,"operacion")
+    p.keyboard.press("Escape")
+    click(p,"rlReplay")
+    p.wait_for_selector("[data-do=rlReplayYes]")
+    p.keyboard.press("Escape")
+    tab(p,"history")
+    p.wait_for_selector("[data-do=rlReport]")
+    screen(p,"historial")
+    print("Ensayos",state["trials"],"huella",s.result_hash,flush=True)
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--exe",type=Path)
+    parser.add_argument("--missing",action="store_true")
+    parser.add_argument("--only",choices=["tour","campaign","both"],default="both")
+    args=parser.parse_args()
+    folder=location(LOCAL/"qa-033"/("lab-"+uuid4().hex[:10]))
+    profile=folder/"profile"
+    root=profile/"QuantTerminal/discovery/lab"
+    isolated(profile)
+    print(folder,flush=True)
+    checks,errors={},[]
+    try:
+        with launch(profile,args.exe,missing=args.missing,research=True) as p:
+            prepare(p,folder,checks,errors,args.exe)
+            if args.only!="campaign":
+                tour(p,root,args.missing)
+            if args.only!="tour":
+                sid=synthetic(p,True)
+        if args.only!="tour":
+            with launch(profile,args.exe,missing=args.missing,research=True) as p:
+                prepare(p,folder,checks,errors,args.exe)
+                tab(p,"history")
+                click(p,"rlResume",sid)
+                p.wait_for_selector("[data-do=rlPause]")
+                finish(p,root)
+        assert not errors,errors
+        print("OK",len(checks),flush=True)
+    finally:
+        (folder/"checks.json").write_text(json.dumps(dict(checks=checks,errors=errors),ensure_ascii=False),encoding="utf8")
+
+
+if __name__=="__main__":
+    main()

@@ -8,7 +8,7 @@ const main = $('#main'), modal = $('#modal');
 const nonce = document.currentScript.nonce;
 const symbols = {BTC:'Bitcoin', ETH:'Ethereum', NEAR:'NEAR Protocol', AVAX:'Avalanche', LINK:'Chainlink'};
 const assets = Object.keys(symbols);
-const names = {home:'Inicio', agent:'Agente IA', discovery:'Discovery Lab', market:'Mercado', flow:'Order Flow', lab:'Backtesting',
+const names = {home:'Inicio', researcher:'Research Lab', agent:'Agente IA', discovery:'Discovery Lab', market:'Mercado', flow:'Order Flow', lab:'Backtesting',
                research:'Investigaciones', data:'Datos', settings:'Configuración', live:'Monitor en vivo'};
 const intervalNames = {'1m':'1 min', '5m':'5 min', '15m':'15 min', '1h':'1 h', '4h':'4 h', '1d':'1 d'};
 const layerNames = {v:'Volumen', ema:'EMA 20', vwap:'VWAP', oi:'Interés abierto', funding:'Funding', cvd:'CVD', delta:'Delta'};
@@ -22,6 +22,7 @@ const strategies = {
   momentum:['Momentum','Compara el cierre con un precio anterior y un umbral de cambio.'],
 };
 const icons = {
+  researcher:'M3 19h18M5 15l4-5 4 3 6-9m-5 0h5v5M4 4h4M4 7h2',
   discovery:'M9 3h6M10 3v6L4 18a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3l-6-9V3M7.5 13h9M11 17h.2m3.3 1h.2',
   agent:'M3 12h4l3-7 4 14 3-7h4M5 5H3v2m16-2h2v2M3 17v2h2m14 0h2v-2',
   download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',

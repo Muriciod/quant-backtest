@@ -80,6 +80,8 @@ function dlResources(c,b) {
 function dlConfigure() {
   const c=dl.cfg,b=dl.budget;
   dlShow('config',`${dlHeading('Elegí el mercado para investigar con capital ficticio.',dlMarkets('spot')+dlHow()+dlHistoryButton())}
+    <section class="panel rl-legacy between wrap"><div><h2>Autonomous AI Research Lab</h2><p>ASD-06 · Perpetuos reales de 2021 a 2024, editor de reglas y diagnóstico CAL-033.</p></div>
+      ${link('Abrir Research Lab','researcher','researcher','primary')}</section>
     ${calEntry()}
     ${multiEntry()}
     ${alphaEntry()}

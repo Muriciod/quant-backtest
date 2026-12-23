@@ -28,7 +28,7 @@ La línea principal es **Systematic Day Trading**. La línea complementaria es *
 - Desde 0.20.0 usá el preflight de Windows y el registro de una captura breve RESEARCH antes de pedir autorización para el piloto de 24 horas. Auditá la ventana completa, incluidos los cortes ausentes, y conservá el inventario de hashes fuera de los originales. La cobertura técnica del piloto no cuenta para el calendario L2I-01.
 - Desde 0.21.0 preservá el registro y los resultados de CML-01 (C, económicamente desfavorable). Contá cada evento de BTC una sola vez y conservá los bloques comunes entre destinos. No reutilices 2023–2024 como evidencia independiente ni recalibres esta especificación. L2I-01 sigue pendiente de factibilidad por separado.
 - OI-01 se detuvo en el preflight de 0.22.0 por potencia insuficiente (B). Preservá su registro y su muestra sin etiquetas posteriores. Mantené la distinción entre cantidad abierta y valor monetario, sin inferir liquidaciones, rellenar huecos ni anticipar la publicación.
-- Conservá cada original de mercado y su procedencia fuera de los resultados procesados. Prohibidos el trading real, las credenciales y las conexiones a cuentas financieras. La optimización automatizada y el aprendizaje automático solo están permitidos en los ámbitos explícitos de 0.26.0 a 0.32.0 que siguen.
+- Conservá cada original de mercado y su procedencia fuera de los resultados procesados. Prohibidos el trading real, las credenciales y las conexiones a cuentas financieras. La optimización automatizada y el aprendizaje automático solo están permitidos en los ámbitos explícitos de 0.26.0 a 0.33.0 que siguen.
 
 ### Alcance específico de Quant Terminal 0.26.0
 
@@ -84,6 +84,8 @@ La [primaria ASD-05](docs/auditoria-asd-05.md) está cerrada sin candidatos, con
 ### Excepción específica ASD-06 y CAL-033 · 0.33.0
 
 El 23 de diciembre de 2026 el titular autorizó únicamente A/B de [ASD-06](docs/protocolo-asd-06.md) en Discovery Lab, con reglas humanas y automáticas y ML local en los cinco perpetuos de 2021–2024. Rigen la [política](docs/research-policy.md), los límites y la separación temporal registrados. QA histórico acotado solo hasta 2023. En 2024 comprobar cobertura sin etiquetas y permitir resultados solo al titular desde el EXE tras congelar la selección. Preservar CAL-032 desfavorable y [CAL-033](docs/protocolo-cal-033.md) separado. Sin OI, L2, 2025, 2026, conexión financiera ni fase C. No enviar datos privados o exteriores a Codex. Protección estricta local salvo consentimiento específico y aislamiento verificable.
+
+Conservá la [auditoría nocturna](docs/auditoria-cal-032.md), los [18 paneles evaluados](docs/validacion-cal-033.md), la [cobertura](docs/preflight-asd-06.md) y los [24 cargos de integración](docs/qa-asd-06.md). En QA de ventana usá perfiles aislados y solo ejercicios ficticios de desarrollo. No repitas la ronda formal ni ejecutes la noche histórica. No vuelvas a evaluar exteriores interrumpidos. Toda reproducción de fila se limita al interior y coteja la huella. No divulgues fichas privadas, diarios, respuestas del modelo, imágenes con datos personales ni binarios. Verificá los ZIP anteriores y la carpeta portable antes de sustituir la distribución.
 
 ## Política científica desde 0.24.0
 

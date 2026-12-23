@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.33.0 · Autonomous AI Research Lab
+
+- [Research Lab](docs/guia-asd-06.md) para investigaciones A/B de desarrollo real o ficticio. Contrato v1 y editor por bloques, catorce plantillas, ficha privada pendiente, comparaciones y filtros de entrada por modelo y régimen. Publicación previa del [protocolo](docs/protocolo-asd-06.md) en eedd650.
+- [Cobertura verificada](docs/preflight-asd-06.md) para los cinco perpetuos de 2021–2024, con segmentos discontinuos, seis temporalidades y exclusiones locales. Los cargos de QA no abrieron el exterior. Las [ocho integraciones](docs/qa-asd-06.md) fueron negativas.
+- Cuenta simulada con margen, apalancamiento, liquidación aproximada, funding, salidas parciales y riesgo. Conservación de propuestas, controles y cargos, selección congelada, panel, explorador y exportaciones verificadas. El [canal automático de Codex](docs/codex-cli-033.md) permanece inactivo en la instalación revisada.
+- [CAL-032](docs/auditoria-cal-032.md) se conserva desfavorable. [CAL-033](docs/validacion-cal-033.md) produjo tres recuperaciones en cinco casos fuertes frente a dos de la referencia. Alcance reducido, sin certificación ni promoción.
+
 ## 0.32.0 · Alpha Discovery Engine Repair
 
 [Implementación verificada en `main`](https://github.com/Muriciod/quant-backtest/commit/40c2469c8a5d83150ce17fc27f783fca4ea19117) · `40c2469c8a5d83150ce17fc27f783fca4ea19117` · 1.526 pruebas aprobadas, 97 más que en 0.31.0.

@@ -14,7 +14,7 @@ from .library import archive
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "quant_terminal"
 ASSETS = ROOT / "build" / "terminal-assets"
-VERSION = "0.32.0"
+VERSION = "0.33.0"
 
 
 def version_info():
@@ -76,7 +76,11 @@ def check_bundle(bundle):
             if (file == bundle / "_internal/examples" / name
                     and file.read_bytes() == (ROOT / "examples" / name).read_bytes()):
                 continue
-        if file != allowed_zip and (name.endswith((".csv", ".zip", ".parquet", ".zst", ".gz", ".pem",
+        if file == bundle/"_internal/results/discovery-0.33.0/coverage.json":
+            from .discovery.lab.data import MANIFEST
+            if hashlib.sha256(file.read_bytes()).hexdigest() == MANIFEST:
+                continue
+        if file != allowed_zip and (name.endswith((".csv", ".zip", ".npz", ".parquet", ".zst", ".gz", ".pem",
                                                     ".key", ".env", ".jsonl", ".db", ".pfx", ".sqlite",
                                                     ".sqlite3", ".sqlite3-wal", ".sqlite3-shm", ".part"))
                                     or (name.startswith("demo-") and name.endswith(".json"))
@@ -147,10 +151,27 @@ def check_diagnosis(bundle):
             raise ValueError(f"Falta o cambió el recurso CAL-032 {path.name}.")
 
 
+def lab_resources():
+    from .discovery.lab import data, runtime
+    return {"quant_terminal/discovery/lab/strategy.schema.json":"bfeed596177cc81d9baa2916ea88ea6e13438e93cf22a1e54845117bd988f6a4",
+            "docs/protocolo-asd-06.md":"a9e6e0268bb84b24f06457e988d2866cfd377bc1deb3d07638e97bef27531888",
+            "docs/protocolo-cal-033.md":"26e796d037dff44f84487f4e33e7beef4d4d7088ae86134091e7c2cba4887cdf",
+            "results/discovery-0.33.0/coverage.json":data.MANIFEST,
+            "results/discovery-0.33.0/calibration.json":runtime.CALIBRATION}
+
+
+def check_lab(bundle):
+    for name,expected in lab_resources().items():
+        path = bundle/"_internal"/name
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=expected:
+            raise ValueError(f"Falta o cambió el recurso ASD-06 {path.name}.")
+
+
 def package(destination):
     bundle = destination / "QuantTerminal"
     check_bundle(bundle)
-    resources = ["_sqlite3.pyd", "sqlite3.dll", "quant_terminal/ui/50-agent.js",
+    check_lab(bundle)
+    resources = ["tzdata/zoneinfo/America/New_York", "_sqlite3.pyd", "sqlite3.dll", "quant_terminal/ui/50-agent.js",
                  "sklearn/tree/_tree*.pyd", "scipy/linalg/_fblas*.pyd",
                  "sklearn/ensemble/_hist_gradient_boosting/_predictor*.pyd"]
     resources.extend(p.relative_to(ROOT).as_posix() for p in (HERE/"ui").glob("6*-discovery*"))
@@ -158,6 +179,7 @@ def package(destination):
     resources.extend(p.relative_to(ROOT).as_posix() for p in (HERE/"ui").glob("7*-alpha*"))
     resources.extend(p.relative_to(ROOT).as_posix() for p in (HERE/"ui").glob("7*-multi*"))
     resources.extend(p.relative_to(ROOT).as_posix() for p in (HERE/"ui").glob("8*-diagnosis*"))
+    resources.extend(p.relative_to(ROOT).as_posix() for p in (HERE/"ui").glob("8[3-6]-*"))
     for resource in resources:
         if not any(p.is_file() and p.stat().st_size for p in (bundle/"_internal").glob(resource)):
             raise ValueError(f"Quant Terminal requiere {resource}.")
@@ -165,7 +187,11 @@ def package(destination):
         "Quant Terminal " + VERSION + " · Windows x64\n\n"
         "1. Extraé la carpeta completa. Dejá el ejecutable junto a la carpeta _internal.\n"
         "2. Abrí QuantTerminal.exe con doble clic. Requiere WebView2 Runtime y .NET Framework 4.6.2 o posterior.\n"
-        "3. En Discovery Lab > Diagnóstico del investigador elegí Abrir diagnóstico para ver CAL-032.\n"
+        "3. Para ASD-06 elegí Research Lab > Futuros reales > Procesamiento local. Revisá las reglas y el presupuesto.\n"
+        "   Presioná INICIAR INVESTIGACIÓN HISTÓRICA y confirmá. Se usan los datos locales de QuantBacktest/ASD-06/frames.\n"
+        "   Podés minimizar y continuar. Si cerrás la ventana, pausá y reanudá desde Historial.\n"
+        "   El resumen para compartir queda en %LOCALAPPDATA%\\QuantTerminal\\discovery\\lab. Conservá el ZIP privado.\n"
+        "   En Discovery Lab > Diagnóstico del investigador elegí Abrir diagnóstico para ver CAL-032.\n"
         "   Seguir una señal explica el descarte. Exportar ZIP compacto genera el informe para compartir.\n"
         "   Nueva comprobación ofrece una prueba ficticia breve o una reserva nocturna única de hasta 8 h.\n"
         "   Historial ASD-05 > Auditar lee resultados anteriores de Multi-Strategy Alpha Discovery.\n"
@@ -184,7 +210,8 @@ def package(destination):
         "   ASD-05 también necesita la carpeta QuantBacktest/ASD-05/data de tu perfil.\n"
         "   El informe de ASD-02 y las simulaciones ficticias funcionan sin esos archivos.\n\n"
         "Los experimentos son exploratorios. Pueden terminar sin candidatos. No habilitan el agente.\n"
-        "El inicio es local. La conexión pública solo se activa al confirmar una demo breve del monitor.\n"
+        "El cálculo local no usa consultas a Codex. La CLI requiere compatibilidad, aislamiento y autorización.\n"
+        "La conexión pública del monitor solo se activa al confirmar su demostración.\n"
         "El observador es descriptivo. Paper Trading sobre mercados reales sigue pendiente de habilitación científica.\n"
         "Esta aplicación no opera con dinero real. No hay una ventaja económica confirmada.\n"
         "Avisos de terceros en _internal\\avisos.txt.\n", encoding="utf-8-sig")

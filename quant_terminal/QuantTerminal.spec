@@ -24,7 +24,11 @@ files += [(app / "discovery/diagnosis" / name, "quant_terminal/discovery/diagnos
           for name in ("recipe.json", "reference.json")]
 files += [(root / "results/discovery-0.32.0" / name, "results/discovery-0.32.0")
           for name in ("audit.json", "pilot.json", "examples.json")]
-files += [(root / "docs" / name, "docs") for name in ("protocolo-asd-05.md", "protocolo-cal-032.md")]
+files += [(app / "discovery/lab/strategy.schema.json", "quant_terminal/discovery/lab")]
+files += [(root / "results/discovery-0.33.0" / name, "results/discovery-0.33.0")
+          for name in ("coverage.json", "calibration.json")]
+files += [(root / "docs" / name, "docs") for name in
+          ("protocolo-asd-05.md", "protocolo-cal-032.md", "protocolo-asd-06.md", "protocolo-cal-033.md")]
 
 a = Analysis(
     [str(app / "__main__.py")],

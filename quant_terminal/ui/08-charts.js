@@ -159,7 +159,10 @@ function trend(canvas, rows, {get, format, color='teal', axis, onFocus, select, 
       keyIndex=at((keyIndex??fixed??rows.length-1)+(e.key==='ArrowRight'?1:-1));
       chart.clear();
     }
-    if(e.key==='Enter') select?.(keyIndex??fixed??rows.length-1);
+    if(e.key==='Enter' && select) {
+      e.preventDefault(); // WebView2 enviaría la misma tecla al primer botón del diálogo recién abierto.
+      select(keyIndex??fixed??rows.length-1);
+    }
     if(e.key==='Escape') {keyIndex=null;chart.clear();}
   };
   canvas.onblur=()=>{keyIndex=null;chart.clear();};

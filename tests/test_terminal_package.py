@@ -26,7 +26,7 @@ def test_package_requires_all_webview_paths_and_not_just_x64(tmp_path):
         p.parent.mkdir(parents=True)
         p.write_bytes(b"loader")
     check_bundle(tmp_path)
-    for filename in ["otro.csv", "registro.zst", "api.key", "historico.zip", "live-state.json"]:
+    for filename in ["otro.csv", "registro.zst", "api.key", "historico.zip", "live-state.json", "coverage.json", "ETH-2023-1.npz"]:
         p = tmp_path / filename
         p.write_bytes(b"file")
         with pytest.raises(ValueError, match="inesperado"):

@@ -2,6 +2,10 @@
 
 **Para empezar solo necesitás abrir la aplicación.** No hace falta tener cuenta, escribir comandos ni entender estadística. Podés explorar precios, leer estudios y practicar con dinero ficticio. La aplicación no envía órdenes. Ninguna de las investigaciones confirmó una ventaja económica.
 
+## Investigación histórica real de futuros
+
+Abrí **Research Lab** para preparar una investigación ASD-06 con históricos de desarrollo, simular reglas propias o consultar el diagnóstico CAL-033. El perfil local trabaja sin cuota y se detiene a las ocho horas como máximo. Seguí la [guía de Research Lab](guia-asd-06.md) para elegir datos, configurar el presupuesto, reanudar y exportar el informe. Las herramientas anteriores permanecen en Discovery Lab. Usá [Configuración de Codex y seguridad](codex-cli-033.md) para entender el bloqueo automático cuando no se acredita aislamiento.
+
 ## Abrir por primera vez
 
 1. Si recibiste un ZIP, hacé clic derecho, elegí **Extraer todo** y abrí la carpeta **QuantTerminal**. Dejá la carpeta `_internal` junto al programa.

@@ -1,4 +1,4 @@
-# Guía técnica de Quant Backtest 0.27.0
+# Guía técnica de Quant Backtest 0.33.0
 
 [Volver a la presentación del proyecto](README.md)
 
@@ -8,7 +8,13 @@
 
 En el equipo donde se compiló, hacé doble clic en **`dist\QuantTerminal\QuantTerminal.exe`**. Si recibiste el ZIP, elegí **Extraer todo** y conservá `_internal` junto al ejecutable. Para la demo no hacen falta Python, ChatGPT, Codex, un navegador externo, claves ni históricos.
 
-### Discovery Lab
+### Research Lab · Perpetuos
+
+**Research Lab → Futuros reales → Procesamiento local** prepara ASD-06 con cinco contratos entre 2021 y 2024. Revisa los recursos y la disponibilidad de derivados verificados en la carpeta de usuario. Se requiere confirmación en la ventana. En **Crear estrategia** podés editar y validar condiciones v1 por lado, riesgo y salidas. En **Diagnóstico** queda accesible la comprobación de desarrollo de CAL-033. Los resultados adversos de CAL-032 permanecen archivados.
+
+[Guía de inicio](docs/guia-asd-06.md) · [Indicadores](docs/reglas-asd-06.md) · [Arquitectura](docs/discovery-lab-architecture.md) · [Seguridad de Codex](docs/codex-cli-033.md) · [Datos locales](docs/preflight-asd-06.md) · [Pruebas acotadas](docs/qa-asd-06.md)
+
+### Discovery Lab de contado · 0.27.0
 
 Abrí **Discovery Lab → Sintético**. Revisá objetivo, familias, modelos y límites antes de pulsar **Iniciar investigación**. La aplicación conserva los intentos, sus configuraciones y los resultados en SQLite. Permite reanudar, comparar y reproducir campañas. La configuración histórica está limitada a una réplica de ASD-01 con dos CSV de contado, horarios y verificados. El resultado de un exterior nunca altera la grilla.
 

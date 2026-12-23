@@ -189,13 +189,19 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 - Conservar la variante, los seis cierres de selección por par y el piloto. La [noche del titular](docs/guia-cal-032.md) mide precisión en 200 campañas por escenario y contrasta tres presupuestos en un único mercado común. No sustituye los 2.000 pares a escala completa.
 - Antes de cambiar la búsqueda, exigir otra hipótesis, protocolo y reserva independiente. Distinguir ampliar combinaciones observables de alterar el ranking por resultados ya conocidos. No relajar costos ni restricciones para recuperar los aciertos perdidos.
 
+## 0.33.0 · Autonomous AI Research Lab
+
+- [ASD-06](docs/protocolo-asd-06.md) habilita la exploración local de cinco perpetuos. La [prueba de integración](docs/qa-asd-06.md) no produce evidencia de rentabilidad. La investigación nocturna completa queda para el inicio personal desde el EXE.
+- Conservar sin cambios la [noche CAL-032](docs/auditoria-cal-032.md) y [CAL-033](docs/validacion-cal-033.md). El acceso directo a pares recuperó la interacción conocida en un panel. Faltan replicación independiente y precisión para certificar la decisión. Validar nuevas hipótesis sobre interacciones desconocidas solo tras otro registro.
+- Tras el informe, separar los controles de desarrollo de las decisiones congeladas. Estudiar la factibilidad de una muestra independiente y una eventual evaluación prospectiva en 2027 solo con autorización. Sin usar 2025 o 2026. Mantener la integración automática con IA cerrada hasta demostrar aislamiento y resolver el mecanismo de gasto.
+
 ## Hitos condicionales, sin implementación ni autorización de ejecución
 
 | Versión | Línea | Condición previa |
 |---|---|---|
 | Pospuesto | Prediction Market Research | Estudiar factibilidad de fuentes, costos, reglas de resolución y alcance permitido |
 | Sin versión asignada | AI Market Analyst | Investigación contextual separada del buscador y del agente |
-| 0.33.0 | Live Paper Trading | Autorización específica, candidato elegible y protocolo prospectivo aprobado |
+| Sin versión asignada | Live Paper Trading | Autorización específica, candidato elegible y protocolo prospectivo aprobado |
 | 0.34.0 | Prop Firm Simulator | Reglas verificadas y candidatos que justifiquen evaluarlas |
 
 ## Criterios para investigaciones posteriores

@@ -80,7 +80,7 @@ function chromeUI() {
   const item = key=>`<button class="nav-item" aria-label="${names[key]}" title="${names[key]}" data-go="${key}" ${view===key?'aria-current="page"':''}>${icon(key,20)}<span>${names[key]}</span></button>`;
   $('#sidebar').innerHTML = `<button class="brand" aria-label="Quant Terminal · Inicio" data-go="home">${logo}<span>Quant <b>Terminal</b></span></button>
     <nav aria-label="Principal">
-      ${item('home')}${item('agent')}${item('discovery')}${item('market')}${item('flow')}${item('lab')}${item('research')}${item('data')}
+      ${item('home')}${item('researcher')}${item('agent')}${item('discovery')}${item('market')}${item('flow')}${item('lab')}${item('research')}${item('data')}
       <hr>${item('live')}
     </nav>
     <div class="side-foot">
