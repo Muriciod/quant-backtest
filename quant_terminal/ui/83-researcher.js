@@ -11,7 +11,7 @@ const rlCalls={local:0,economy:5,balanced:12,deep:25,custom:25};
 const rlPhases={created:'Registrada',preflight:'Verificando recursos',ready:'Procesos listos',requesting:'Consultando Codex',generating:'Generando variantes',
   backtesting:'Simulando',analyzing:'Comparando resultados',local_only:'Continúa localmente',quota_limit:'Cuota agotada',freezing:'Selección congelada',
   outer_validation:'Evaluación exterior',reporting:'Generando informe',completed:'Completada',limited:'Límite alcanzado',failed:'Falló',paused:'Pausada',
-  interrupted:'Interrumpida',cancelled:'Cancelada',corrupt:'Diario inválido'};
+  interrupted:'Interrumpida',cancelled:'Cancelada',corrupt:'Diario inválido',incompatible:'Otra revisión'};
 const rlClosed=s=>['completed','limited','cancelled','failed'].includes(s.state);
 const rlApi=(name,p={})=>api('lab_'+name,p);
 const rlGo=(tab,label,glyph='',cls='')=>btn(label,'rlGo',glyph,cls,`data-value="${tab}"`);
@@ -132,7 +132,9 @@ function rlAdvanced(c){
     </div>${c.source==='calibration'?'<p>El diagnóstico está limitado a 18 paneles de desarrollo, un proceso y 5.000 cargos.</p>':`
     <h3>Margen simulado y apalancamiento</h3>${rlPick('margins',{isolated:'Aislado',cross:'Cruzado'},c.margins)}
     ${rlPick('leverages',{1:'1×',2:'2×',3:'3×',5:'5×',10:'10×'},c.leverages)}
-    <label class="row"><input type="checkbox" data-setting="variable" ${c.variable?'checked':''}>Comparar nominal fijo y exposición variable</label>
+    <label class="row"><input type="checkbox" data-setting="variable" ${c.variable?'checked':''}>Comparar topes de exposición fijos y variables</label>
+    <small>El riesgo, el volumen y el margen limitan el nominal. Dos perfiles pueden abrir la misma cantidad aunque reserven distinto margen.</small>
+    <small>Primero se prueban reglas y combinaciones. Un presupuesto corto puede terminar antes de llegar a los especialistas por activo y dirección.</small>
     <h3>Filtros de entrada</h3>${rlPick('models',rlModel,c.models)}
     <small>Cada filtro se contrasta con la regla sin modelo. Los modelos ajustan solo con observaciones anteriores. Capital inicial de 10.000 USDT.</small>`}`;
 }

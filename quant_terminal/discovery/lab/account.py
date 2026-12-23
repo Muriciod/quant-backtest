@@ -41,9 +41,10 @@ class Account:
         self.frozen = False
         self.next_open = 0
 
-    def mark(self, value):
+    def mark(self, value, prior_peak=None):
         self.peak = max(value, self.peak)
-        self.drawdown = max(self.drawdown, (self.peak-value)/self.peak)
+        peak = self.peak if prior_peak is None else prior_peak
+        self.drawdown = max(self.drawdown, (peak-value)/peak)
         if self.drawdown*BPS >= SPEC["freeze_bp"] or value <= 0:
             self.frozen = True
 
@@ -109,9 +110,15 @@ class Account:
             return
         initial = self.cash
         unit_risk = distance+price*self.reserve
-        cap = min(initial*self.ceiling, number(f["quote"][sig])*SPEC["participation_bp"]/BPS,
-                  initial*(1-D(SPEC["reserve_bp"])/BPS)/(D(1)/self.leverage+2*(self.friction+self.fee)))
-        units = min(initial*r["risk_bp"]/BPS/unit_risk, cap/max(price, fill, mark)).quantize(QUANTUM, rounding=ROUND_DOWN)
+        ref_price = max(price, fill, mark)
+        limits = {
+            "riesgo": initial*r["risk_bp"]/BPS/unit_risk,
+            "exposición": initial*self.ceiling/ref_price,
+            "volumen": number(f["quote"][sig])*SPEC["participation_bp"]/BPS/ref_price,
+            "margen": initial*(1-D(SPEC["reserve_bp"])/BPS)/(D(1)/self.leverage+2*(self.friction+self.fee))/ref_price,
+        }
+        binding = min(limits, key=limits.get)
+        units = limits[binding].quantize(QUANTUM, rounding=ROUND_DOWN)
         if units <= 0:
             self.veto["sin volumen o margen"] += 1
             return
@@ -129,14 +136,24 @@ class Account:
         due = entry+r["hold"]
         ambiguous = 0
 
-        def settle(clock):
-            nonlocal payment, funding
+        def settle(clock, opening=None):
+            nonlocal payment, funding, minimum
+            floor = funding
             while payment < len(payments) and payments[payment, 0] <= clock:
                 ts, rate, proxy = payments[payment]
-                cash = funding_cash(q, number(rate), number(proxy))
-                paid.append(dict(at=int(ts), rate=str(rate), mark=str(proxy), cash=str(cash), qty=str(q)))
+                m = number(proxy)
+                cash = funding_cash(q, number(rate), m)
                 funding += cash
+                floor = min(floor, funding)
+                room = buffer(m)
+                minimum = min(minimum, room)
+                self.mark(initial+realized-fee+funding+q*(m-fill))
+                paid.append(dict(at=int(ts), rate=str(rate), mark=str(proxy), cash=str(cash), qty=str(q), buffer=str(room)))
                 payment += 1
+                if room <= 0:
+                    close(q, m if opening is None else opening, int(ts), "liquidación", funding_proxy=opening is None)
+                    break
+            return floor
 
         def buffer(m):
             collateral = initial+realized-fee if self.cross else abs(q)*fill/self.leverage
@@ -144,7 +161,7 @@ class Account:
             return (collateral+funding+q*(m-fill)-maintenance(value)*self.multiplier
                     -value*(self.penalty+self.fee+self.friction))
 
-        def close(size, ref, clock, reason):
+        def close(size, ref, clock, reason, funding_proxy=False):
             nonlocal q, fee, spread, slip, penalty, realized, gross
             out = ref*(1-side*self.friction)
             gross += size*(ref-price)
@@ -154,7 +171,9 @@ class Account:
             slip += abs(size)*ref*self.slip
             if reason == "liquidación":
                 penalty += abs(size)*out*self.penalty
-            exits.append(dict(at=clock, qty=str(size), ref=str(ref), fill=str(out), reason=reason))
+            exits.append(dict(at=clock, qty=str(size), ref=str(ref), fill=str(out), reason=reason,
+                              trigger=staged[1] if staged else None, trigger_level=str(staged[0]) if staged else None,
+                              trigger_bar=clock-bars if staged else None, funding_proxy=funding_proxy))
             q -= size
             self.mark(initial+realized-fee+funding-penalty+q*(ref-fill))
 
@@ -166,8 +185,10 @@ class Account:
         invalid = f["exit_long" if side > 0 else "exit_short"]
         for i in range(entry, due+1):
             clock = base+i*bars
-            settle(clock)
             op, marking = number(f["open"][i]), number(f["mark_open"][i])
+            settle(clock, op)
+            if not q:
+                break
             self.mark(initial+realized-fee+funding+q*(marking-fill))
             room = buffer(marking)
             minimum = min(minimum, room)
@@ -194,19 +215,24 @@ class Account:
                 close(q, goal, clock, "objetivo")
                 break
             # No usar extremos ni pagos de una barra después de una salida en su apertura.
-            before = funding
-            settle(clock+bars-1)
+            prior_peak = self.peak
+            floor = settle(clock+bars-1)
+            if not q:
+                break
             weak, strong = number(f[low][i]), number(f[high][i])
             worst = number(f["mark_"+low][i])
-            room = buffer(worst)-max(ZERO, funding-before)
+            room = buffer(worst)-(funding-floor)
             minimum = min(minimum, room)
             mae = min(mae, side*(weak-price)/distance)
             mfe = max(mfe, side*(strong-price)/distance)
-            self.mark(initial+realized-fee+min(before, funding)+q*(worst-fill))
+            self.mark(initial+realized-fee+floor+q*(worst-fill), prior_peak)
             if room <= 0:
                 ambiguous += 1
                 close(q, weak, clock+bars-1, "liquidación")
                 break
+            # El extremo favorable sobrevivido solo sirve como pico para observaciones posteriores.
+            best = number(f["mark_"+high][i])
+            self.peak = max(self.peak, initial+realized-fee+floor+q*(best-fill))
             bad, good = side*(weak-stop) <= 0, side*(strong-goal) >= 0
             ambiguous += int(bad and good)
             if bad or good:
@@ -227,8 +253,13 @@ class Account:
         self.cash += net
         reason = exits[-1]["reason"]
         self.frozen |= reason == "liquidación"
+        # Los recuentos de la vela de ejecución se conocen después de la orden.
+        fills = [("entrada", entry)] + [("parcial" if e["reason"] == "parcial" else "salida",
+                                          (e["at"]-base)//bars) for e in exits]
+        uncertain = [role for role, idx in fills if f["quote"][idx] <= 0 or "count" in f and f["count"][idx] <= 0]
         self.trades.append(dict(asset=asset, side="long" if side > 0 else "short", signal=base+(sig+1)*bars,
             entry=at, exit=exits[-1]["at"], reason=reason, payments=paid, exits=exits, ambiguous=ambiguous,
+            binding_cap=binding, indeterminate=uncertain,
             regime=f["trend"][sig], volatility=f["volatility"][sig], leverage=self.leverage,
             **{k: str(v) for k, v in dict(qty=units*side, ref=price, fill=fill, margin=margin, nominal=amount,
                exposure=amount/initial, risk=risk, mm=maintenance(units*mark)*self.multiplier,

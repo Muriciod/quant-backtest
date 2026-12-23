@@ -93,6 +93,7 @@ def run(terminal=None):
 
     app = terminal or Terminal(root, app_dir / "preferences.json", choose=choose)
     approved = None
+    exit_ready = None
 
     def request(action, payload):
         nonlocal approved
@@ -109,7 +110,9 @@ def run(terminal=None):
         return app.call(action, payload)
 
     def closing():
-        nonlocal approved
+        nonlocal approved, exit_ready
+        if exit_ready is not None:
+            return exit_ready
         for study in ("cal","multi","alpha","night"):
             current = closing_study(app,study)
             if current and current!=approved:
@@ -117,9 +120,11 @@ def run(terminal=None):
                 Thread(target=window.run_js,args=(f"nightCloseDialog('{study}')",),daemon=True).start()
                 return False
         approved = None
-        if getattr(app, "_lab", None) and app.lab.active and not window.create_confirmation_dialog(
+        lab_active = getattr(app, "_lab", None) and app.lab.active
+        if lab_active and not window.create_confirmation_dialog(
                 "Guardar y cerrar Research Lab",
-                "¿Querés pausar la investigación y salir? Para seguir en segundo plano, elegí No y minimizá la ventana."):
+                "¿Querés guardar y salir? La búsqueda se pausará. Si hay un lote exterior o un informe en curso, "
+                "la ventana esperará a que termine. Para continuar, cancelá el cierre y minimizá la ventana."):
             return False
         if app.discovery.active and not window.create_confirmation_dialog(
                 "Pausar la investigación y salir",
@@ -131,6 +136,20 @@ def run(terminal=None):
                 "¿Querés detener la demostración y cerrar Quant Terminal? Se cancelarán las entradas "
                 "pendientes y se intentará cerrar cada posición virtual al último precio válido con "
                 "costos. Las que no tengan liquidez quedarán congeladas en el diario."):
+            return False
+        if lab_active:
+            # Devolver el control a WebView2 mientras se guarda un lote exterior o se verifica el ZIP.
+            exit_ready = False
+            def finish():
+                nonlocal exit_ready
+                try:
+                    app.close()
+                except Exception:
+                    exit_ready = None
+                    raise
+                exit_ready = True
+                window.destroy()
+            Thread(target=finish, daemon=False).start()
             return False
         app.close()
 

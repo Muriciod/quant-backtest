@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import subprocess
 import tempfile
 
@@ -27,11 +28,26 @@ LIMIT = 65536
 def executable():
     if os.name != "nt":
         return shutil.which("codex")
+    from ctypes import windll
     npm = Path(os.environ.get("APPDATA", ""))/"npm/node_modules/@openai/codex/node_modules/@openai"
     official = npm/"codex-win32-x64/vendor/x86_64-pc-windows-msvc/bin/codex.exe"
-    if official.is_absolute() and official.is_file():
-        return str(official)
-    return shutil.which("codex.exe", path=os.environ.get("PATH", ""))
+    cwd = Path.cwd().resolve()
+    candidates = (Path(p.strip('"'))/"codex.exe" for p in os.environ.get("PATH", "").split(os.pathsep))
+    for path in (official, *candidates):
+        if (not path.is_absolute() or path.anchor.startswith("\\\\") or ".." in path.parts
+                or path.parent == cwd or windll.kernel32.GetDriveTypeW(path.anchor) != 3):
+            continue
+        try:
+            # Comprobar cada directorio antes de atravesar una posible unión hacia la red.
+            if any(p.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT for p in reversed(path.parents)):
+                continue
+            info = path.lstat()
+            if (stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+                    and not info.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT and path.resolve() == path):
+                return str(path)
+        except (OSError, RuntimeError, ValueError):
+            continue
+    return None
 
 
 def invoke(args, folder, timeout=10, prompt=None, isolated=False):

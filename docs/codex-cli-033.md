@@ -4,6 +4,8 @@
 
 El 23 de diciembre de 2026 se consultaron `codex --version`, `codex --help`, `codex exec --help` y `codex login status`. La instalación examinada fue codex-cli 0.173.0 con sesión ChatGPT. Se reconocieron ejecución no interactiva, salida JSONL, esquema, último mensaje, modelo, modo efímero, omisión de la configuración de usuario, ejecución fuera de Git y sandbox de lectura. [Ejecución no interactiva](https://developers.openai.com/codex/noninteractive/), [referencia CLI](https://developers.openai.com/codex/cli/reference/) y [configuración oficial](https://developers.openai.com/codex/config-reference/).
 
+En Windows se busca el binario del paquete oficial y después las entradas absolutas del PATH. Se excluyen el directorio de trabajo, las redirecciones, las rutas de red y las unidades que [GetDriveTypeW de Windows](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getdrivetypew) no identifique como fijas. Esto evita seleccionar por accidente un archivo homónimo situado junto a un paquete extraído. La ruta por sí sola no certifica al editor del binario.
+
 Hay dos límites independientes.
 
 - La ayuda de esta versión no contiene una opción que acredite la eliminación total de herramientas. La vista previa local `debug prompt-input` en una carpeta temporal, con configuración aislada y capacidades deshabilitadas, aún ofrece ejecución de comandos, parches, subagentes y acceso a recursos MCP. Solo lectura no impide leer documentos. Se bloqueó la participación automática, incluida la prueba de conexión. No hubo solicitudes reales de inferencia. Tampoco se certificó otro modelo o versión.

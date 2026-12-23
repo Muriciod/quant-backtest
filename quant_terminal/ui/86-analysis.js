@@ -10,9 +10,11 @@ async function rlDetail(seq){
     ${metric('Costo adverso',pc(r.stress),'Retorno neto',signClass(r.stress))}
     ${metric('Máxima caída',pc(m.drawdown),'Intrabar conservador')}
     ${metric('Operaciones',num(m.count,0),pc(m.win_rate)+' positivas')}
-    ${metric('Resultado',rlVerdict(r),esc(r.control||'Exploración'))}</div>
+    ${metric('Resultado',rlVerdict(r),esc(r.candidate&&r.is_control?'También sirve de control':r.control||'Exploración'))}</div>
     ${note(esc(r.reasons.join(' · ')||'Cumple los filtros económicos de esta etapa. Se requiere confirmación independiente.'),'shield',r.reasons.length?'warn':'')}
-    <small>${esc(job.why)} · ${num(r.seconds,3)} s de simulación · ${r.profile.leverage}× · ${r.profile.margin==='cross'?'Margen cruzado':'Margen aislado'} · ${r.profile.variable?'Exposición variable':'Nominal fijo acotado'} · ${r.signals.slice(0,12)}</small>`,
+    ${r.reasons.includes('muestra insuficiente')?`<small>Se exigen al menos 30 cierres. ${r.phase==='inner'?'En el interior se necesitan 10 por semestre o tramo ficticio. ':''}Cierres en cada mitad del período · ${m.halves.map(h=>num(h.count,0)).join(' y ')}.</small>`:''}
+    ${r.indeterminate||r.adverse_indeterminate?note('Ejecuciones inciertas sin negociación verificable · '+r.indeterminate+' en base y '+r.adverse_indeterminate+' en adverso. Se conserva el cálculo, excluido de la selección.','shield','warn'):''}
+    <small>${esc(job.why)} · ${num(r.seconds,3)} s de simulación · ${r.profile.leverage}× · ${r.profile.margin==='cross'?'Margen cruzado':'Margen aislado'} · ${r.profile.variable?'Tope de exposición variable':'Tope de exposición fijo'} · ${r.signals.slice(0,12)}</small>`,
     rlGo('results','Volver al explorador','left','sm'));
   const chart=(title,id)=>rlPanel(title,`<canvas class="rl-chart" tabindex="0" id="${id}" aria-label="${title}. Flechas para recorrer, Enter para abrir la operación"></canvas>`,`<small id="${id}Label"></small>`);
   const curves=trades.length?`<div class="rl-plots">${chart('Capital al cierre · USDT','rlEquity')}${chart('Caída entre cierres','rlDrawdown')}</div>`+
@@ -22,9 +24,10 @@ async function rlDetail(seq){
     ['Expectativa USDT',num(m.expectancy)],['Expectativa R',num(m.r)],['Profit factor',num(m.profit_factor)],['Equilibrios',num(m.break_even,0)],
     ['Sharpe',num(m.sharpe)],['Sortino',num(m.sortino)],['Calmar',num(m.calmar)],['Días bajo máximo',num(m.drawdown_days,0)],
     ['Racha ganadora',m.win_streak],['Racha perdedora',m.loss_streak],['Cierres por día',num(m.per_day,3)],['Tiempo expuesto',pc(m.exposure)],
+    ['Exposición media',pc(r.effective_exposure)],['Exposición máxima',pc(r.max_exposure)],
     ['Liquidaciones',m.liquidation],['Pagos de funding',m.payments],['MFE en R de precio',num(m.mfe)],['MAE en R de precio',num(m.mae)],
     ['Mejor / ganancias',pc(m.concentration)],['Neto sin el mejor',pc(m.without_best)],['Ambigüedades',m.ambiguous],['Bloques de 7 días',m.blocks],
-    ['Primer tramo',pc(m.halves[0].net)],['Segundo tramo',pc(m.halves[1].net)],['p ajustada',num(adjusted,4)],
+    ['Primer tramo · '+num(m.halves[0].count,0)+' cierres',pc(m.halves[0].net)],['Segundo tramo · '+num(m.halves[1].count,0)+' cierres',pc(m.halves[1].net)],['p ajustada',num(adjusted,4)],
     ['Intervalo descriptivo',m.interval?m.interval.map(v=>pc(v)).join(' a '):'Insuficiente']].map(([k,v])=>metric(k,v)).join('')}</div>
     <small>Intervalo percentil del 95 % sobre bloques completos. Bonferroni sobre todos los cargos. Estrategias dependientes y muestra reutilizada. El guion indica métrica inaplicable o sin base suficiente.</small>
     <details><summary>Ventanas efectivas, vetos y ajustes de modelo</summary>
@@ -48,10 +51,11 @@ async function rlDetail(seq){
     <small>Cada barra usa como denominador el capital inicial. Se atribuye el resultado al cierre. Pulsá una barra para ver el importe y su base.</small>`;
   const evolution=rlPanel('Evolución de la hipótesis',`<p>${esc(job.rule.hypothesis)}</p><p>${esc(job.rule.rationale)}</p>
     ${r.phase==='outer'?note('Evaluación congelada. El desarrollo y los controles pertenecen al interior.','verified'):
-    comparisons.length?rlList(['Padre → hijo','Cambio','Δ neto','A igual frecuencia','A igual exposición','Tiempo hijo'],
-      comparisons.map(l=>[`#${l.parent} → #${l.child}`,esc(l.label),rlRate(l.delta),rlRate(l.matched_frequency),rlRate(l.matched_exposure),num(l.seconds,3)+' s'])):'<small>Sin contrastes vinculados en este presupuesto.</small>'}
-    ${comparisons.length?'<small>Δ neto es hijo menos padre. Las comparaciones normalizadas muestran el padre menos el hijo ajustado a igual actividad o exposición. Solo son sensibilidades contables.</small>':''}
+    comparisons.length?rlList(['Padre → hijo','Cambio','Δ neto','A igual frecuencia','A igual exposición','Actividad común','Tiempo hijo'],
+      comparisons.map(l=>[`#${l.parent} → #${l.child}`,esc(l.label),rlRate(l.delta),rlRate(l.matched_frequency),rlRate(l.matched_exposure),pc(l.activity_jaccard),num(l.seconds,3)+' s'])):'<small>Sin contrastes vinculados en este presupuesto.</small>'}
+    ${comparisons.length?'<small>Δ neto es hijo menos padre. Las comparaciones normalizadas muestran el padre menos el hijo ajustado a igual actividad o exposición. La actividad común mide la coincidencia de días, símbolos y lados de entrada. Son diagnósticos descriptivos.</small>':''}
     ${related.length?rlList(['Relaciones interiores','Motivo','Neto','Decisión'],related.map(q=>[rlInspect(q,'#'+q.ordinal+' · '+q.name),esc(q.control||q.why),rlRate(q.rate),rlVerdict(q)])):''}
+    <small class="path">Huella económica · <span class="mono">${esc(r.economic_sha)}</span></small>
     <details><summary>Reglas y parámetros congelados</summary>${rlReview(job.rule)}<pre>${esc(JSON.stringify(job,null,2))}</pre></details>
     ${r.phase==='inner'?`<div>${btn('Reproducir interior','rlReplay','restart')}</div>`:''}`);
   rlFrame(summary+curves+rlPanel('Operaciones individuales',`<div id="rlTrades" class="stack"></div>`)+stats+plots+evolution);
@@ -85,7 +89,10 @@ function rlTrade(i){
     ${rlStat('Apalancamiento',t.leverage+'×')+rlStat('Exposición efectiva',pc(+t.exposure))+rlStat('Distancia aproximada a liquidación',pc(+t.distance_liq))}
     </div><div class="rl-fields">${Object.entries({qty:'Cantidad',fill:'Precio entrada',nominal:'Nominal',margin:'Margen inicial',mm:'Mantenimiento',risk:'Riesgo USDT',buffer:'Margen libre mínimo',
     gross:'Bruto',net:'Neto',fees:'Comisiones',spread:'Spread',slippage:'Slippage',funding:'Funding',penalty:'Liquidación',capital:'Capital final',mfe:'MFE',mae:'MAE',r:'Neto en R'}).map(([k,label])=>metric(label,num(+t[k],k==='qty'?8:4))).join('')}</div>
-    ${rlList(['Salida','Cantidad','Precio','Motivo'],t.exits.map(x=>[when(x.at),num(+x.qty,8),num(+x.fill,4),esc(x.reason)]))}
+    ${rlStat('Tamaño limitado por',esc(t.binding_cap))}
+    ${t.indeterminate.length?note('Ejecución incierta por falta de negociación en '+esc(t.indeterminate.join(', '))+'.','shield','warn'):''}
+    ${rlList(['Salida','Cantidad','Precio','Disparo previo','Motivo final'],t.exits.map(x=>[when(x.at),num(+x.qty,8),num(+x.fill,4),
+      x.trigger?esc(x.trigger)+' · '+num(+x.trigger_level,4)+' · '+when(x.trigger_bar):'—',esc(x.reason)+(x.funding_proxy?' · marca aproximada de pago':'')]))}
     ${t.payments.length?rlList(['Pago UTC','Tasa','Marca aprox.','Flujo USDT'],t.payments.map(p=>[when(p.at),pc(+p.rate,5),num(+p.mark,4),num(+p.cash,6)])):'<small>Sin pagos durante esta posición.</small>'}
     </div>`,'rl-wide');
 }

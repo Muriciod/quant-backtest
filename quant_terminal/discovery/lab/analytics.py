@@ -17,10 +17,12 @@ FLOWS = ("gross", "net", "fees", "slippage", "spread", "penalty", "funding")
 def uncertainty(parts):
     blocks = [x[:len(x)//7*7].reshape(-1, 7).sum(axis=1) for x in parts if len(x) >= 7]
     n = sum(map(len, blocks))
-    if n < 8 or not np.std(np.concatenate(blocks)):
+    if n < 8 or not any(np.any(x != x[0]) for x in blocks):
         return dict(blocks=n, interval=None, p=None)
     rng = np.random.default_rng(3306)
     simulated = sum(rng.choice(x, (999, len(x))).sum(axis=1) for x in blocks)
+    if simulated.max() == simulated.min():
+        return dict(blocks=n, interval=None, p=None)
     observed = sum(x.sum() for x in blocks)
     return dict(blocks=n, interval=(np.quantile(simulated, [.025, .975])/float(CAPITAL)).tolist(),
                 p=float((1+np.count_nonzero(simulated-observed >= observed))/1000))
@@ -63,6 +65,7 @@ def stats(account, spans, start, mid, end):
     downside = float(np.sqrt(np.mean(np.minimum(0, daily_return)**2)))
     annualized = (1+net)**(365/days)-1 if days >= 365 and net > -1 else None
     active = sum(t["exit"]-t["entry"] for t in trades)
+    exposures = [float(t["exposure"]) for t in trades]
     curve = np.cumsum(amounts)
     underwater = curve < np.maximum.accumulate(np.maximum(0, curve))
     return dict(initial=capital, final=float(account.cash), **totals, pnl=totals["net"], rate=net,
@@ -74,6 +77,9 @@ def stats(account, spans, start, mid, end):
         sortino=float(daily_return.mean()/downside*sqrt(365)) if downside and days >= 30 else None,
         calmar=annualized/drawdown if annualized is not None and drawdown else None,
         per_day=count/days, exposure=active/(end-start), months=dict(monthly), years=dict(annual),
+        effective_exposure=sum(exposures)/count if count else None, max_exposure=max(exposures, default=None),
+        binding_caps=dict(Counter(t["binding_cap"] for t in trades)),
+        indeterminate=sum(len(t["indeterminate"]) for t in trades),
         groups=groups, liquidation=sum(t["reason"] == "liquidación" for t in trades),
         ambiguous=sum(t["ambiguous"] for t in trades), payments=sum(len(t["payments"]) for t in trades),
         concentration=float(profits.max()/positive) if positive else None,
@@ -85,6 +91,8 @@ def stats(account, spans, start, mid, end):
 
 def judge(base, adverse, outer=False):
     reasons = []
+    if base.get("indeterminate") or adverse.get("indeterminate"):
+        reasons.append("ejecución indeterminada")
     if base["count"] < 30 or (not outer and any(h["count"] < 10 for h in base["halves"])):
         reasons.append("muestra insuficiente")
     if max(base["drawdown"], adverse["drawdown"]) > .15 or base["liquidation"] or adverse["liquidation"]:
@@ -105,7 +113,8 @@ def freeze(rows):
     selected = []
     signatures = set()
     for row in sorted(rows, key=lambda r: (-r["score"], r["ordinal"])):
-        if row["eligible"] and not row.get("control") and row["signature"] not in signatures:
+        if (row.get("phase", "inner") == "inner" and row["eligible"]
+                and row.get("candidate", not row.get("control")) and row["signature"] not in signatures):
             selected.append(row["ordinal"])
             signatures.add(row["signature"])
             if len(selected) == 3:

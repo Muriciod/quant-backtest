@@ -16,7 +16,8 @@ from . import campaign, contract, report
 
 class _Bounded:
     """Comprobar incluso los encabezados y el cierre del directorio ZIP."""
-    def __init__(self, stream, folder, allowance):
+    def __init__(self, stream, folder, allowance, *, reserve_mib=contract.BUDGET["reserve_mib"]):
+        self.reserve_mib = reserve_mib
         self.stream, self.folder, self.allowance = stream, folder, allowance
         self.seek, self.tell, self.flush = stream.seek, stream.tell, stream.flush
         self.next_check = 0
@@ -24,10 +25,10 @@ class _Bounded:
     def write(self, data):
         end = self.tell()+len(data)
         if end >= self.next_check:
-            room = shutil.disk_usage(self.folder).free-contract.BUDGET["reserve_mib"]*MIB
+            room = shutil.disk_usage(self.folder).free-self.reserve_mib*MIB
             self.next_check = self.tell()+min(4*MIB, room)
             if len(data)>room:
-                raise Limit("La exportación invadiría los 8 GiB de reserva.")
+                raise Limit(f"La exportación invadiría los {self.reserve_mib/1024:g} GiB de reserva.")
         if end>self.allowance:
             raise Limit("La exportación supera la cuota de la campaña.")
         return self.stream.write(data)

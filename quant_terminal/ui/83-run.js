@@ -6,6 +6,8 @@ function rlRun(s,seq) {
   if(!s?.id)return rlOpen('history');
   const u=s.usage,cal=s.source==='calibration',done=rlClosed(s),active=s.active,remaining=Math.max(0,s.seconds-u.seconds);
   const batch=s.state==='outer_validation'?[s.outer,s.selected]:cal?[s.done,18]:[s.done,s.done+s.pending];
+  const left=Math.max(0,batch[1]-batch[0]);
+  const eta=left&&s.done&&active&&!done?rlDuration(Math.min(remaining,left*u.seconds/s.done)):null;
   const next={created:'Comprobar límites y disponibilidad',preflight:'Iniciar procesos y verificar bibliotecas',ready:'Programar primer lote',
     generating:'Validar y deduplicar propuestas',backtesting:'Guardar el siguiente resultado',analyzing:'Evaluar controles y presupuesto',
     requesting:'Validar la respuesta estructurada',freezing:'Evaluar solo firmas seleccionadas',outer_validation:'Cerrar sin nuevas propuestas',
@@ -16,10 +18,13 @@ function rlRun(s,seq) {
       ${metric('Tiempo disponible',rlDuration(done?0:remaining),done?'Sesión cerrada':'Puede acabar antes')}
       ${metric('Ensayos cargados',num(s.trials,0),num(s.budget-s.trials,0)+' restantes')}
       </div>
-      ${s.state==='preflight'||s.state==='reporting'||s.state==='requesting'?`<progress aria-label="${rlPhases[s.state]}"></progress>`:
+      ${done?'':s.state==='preflight'||s.state==='reporting'||s.state==='requesting'?`<progress aria-label="${rlPhases[s.state]}"></progress>`:
         batch[1]?rlMeter(cal?'Paneles ficticios':s.state==='outer_validation'?'Finalistas':'Simulaciones programadas',...batch):''}
       <div class="rl-summary">${rlStat('Próxima acción',active?(done?'Verificar ZIP':next[s.state]||'Continuar cálculo local'):done?'Consultar informe':'Reanudar desde el diario')}
-        ${rlStat('Último registro',when(Date.parse(s.saved)))}${rlStat('Cargos pendientes de resultado',num(s.trials-(cal?135*s.done:s.done),0))}</div>
+        ${rlStat('Último registro',when(Date.parse(s.saved)))}${rlStat('Cargos sin resultado',num(s.trials-(cal?135*s.done:s.done),0))}
+        ${active&&!done&&batch[1]?rlStat('Pendientes en esta fase',num(left,0))+rlStat('Tiempo estimado del lote',eta||'Calculando…'):''}</div>
+      ${eta?'<small>Estimación al ritmo medio de esta sesión. Puede cambiar al incorporar nuevas variantes y controles.</small>':''}
+      ${done&&s.pending?note(num(s.pending,0)+' propuestas únicas quedaron sin resultado interior. El diario conserva el orden y los cargos.','info'):''}
       ${s.error?note(esc(s.error),'info','warn'):''}${s.export_error?note(esc(s.export_error),'info','warn'):''}
       ${s.package?note(`ZIP compacto verificado · <span class="path">${esc(s.package)}</span>`,'verified'):''}
       <div class="row wrap">${active&&!done?btn('Pausar','rlPause','pause')+btn('Cancelar','rlCancel','stop','danger')+
@@ -29,7 +34,7 @@ function rlRun(s,seq) {
     ${cal?'':rlPanel('Investigación realizada',`<div class="rl-fields">
       ${metric('Hipótesis',num(s.hypotheses,0))}${metric('Propuestas',num(s.proposed,0))}
       ${metric('Variantes únicas',num(s.variants,0))}${metric('Trayectorias distintas',num(s.distinct,0))}
-      ${metric('Controles',num(s.controls,0))}${metric('Simulaciones',num(s.done,0))}
+      ${metric('Especialistas',num(s.specialists,0),num(s.asset_specialists,0)+' por activo')}${metric('Controles',num(s.controls,0))}${metric('Simulaciones',num(s.done,0))}
       ${metric('Superan el interior',num(s.inner,0))}${metric('Descartes interiores',num(s.discarded,0))}
       ${metric('Finalistas congeladas',num(s.selected,0))}</div>
       <small>Las propuestas y los ensayos no son muestras independientes. Se omiten resultados exteriores durante la ejecución.</small>`)}
@@ -39,7 +44,7 @@ function rlRun(s,seq) {
     ${rlPanel('Recursos locales',`${rlMeter('CPU consumida',u.cpu,s.cpu,' s')}${rlMeter('RAM de procesos',u.memory,s.memory,' MiB')}
       ${rlMeter('Diario',s.bytes/1048576,s.storage,' MiB')}
       ${rlStat('Procesos',s.workers)}${rlStat('CPU del equipo',num(s.busy,1)+' %')}
-      <small>Se reserva espacio para los informes. Una pausa conserva los cargos, incluso los del lote interrumpido.</small>`)}
+      <small>La cuota de disco incluye el diario y ambos ZIP. Una pausa conserva los cargos, incluso los del lote interrumpido.</small>`)}
     ${rlPanel('Asistencia',`${rlStat('Modo',s.local?'Procesamiento local':'Codex CLI')}
       ${rlStat('Consultas consumidas',s.calls+' de '+s.cli_limit)}
       ${rlStat('Tokens observados',num(s.tokens,0))}${rlStat('Entrada estimada',num(s.estimated,0))}
@@ -81,7 +86,7 @@ function rlHistory(rows,closedOnly){
     s.created?when(Date.parse(s.created)):'—',esc(rlSource[s.source]||'—')+(s.replay?' · Réplica':''),esc(rlPhases[s.state]),num(s.trials,0),
     s.usage?rlDuration(s.usage.seconds):'—',`<code>${esc(s.id.slice(0,10))}</code>`,
     s.active?rlGo('run','Panel','live','sm'):rlClosed(s)?btn('Informe','rlReport','chart','sm',rlArg(s.id)):
-    s.state==='corrupt'?'Revisar archivo':btn('Reanudar','rlResume','play','sm',rlArg(s.id))]));
+    s.state==='incompatible'?'Usar la revisión original':s.state==='corrupt'?'Revisar archivo':btn('Reanudar','rlResume','play','sm',rlArg(s.id))]));
   rlFrame(rlPanel(closedOnly?'Resultados guardados':'Historial de Research Lab',list.length?table:empty('Sin diarios para mostrar','Cada investigación conserva un identificador y sus resultados locales.',rlGo('start','Nueva investigación','plus','primary')),
     btn('Abrir carpeta','rlFolder','folder','sm'))+note('Al reanudar se conservan el presupuesto consumido y el orden de propuestas. Se sigue localmente para proteger la cuota.','shield')+
     `<div class="row wrap">${link('Herramientas y campañas anteriores','discovery','discovery')}</div>`);

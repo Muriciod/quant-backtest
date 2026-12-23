@@ -79,18 +79,31 @@ def _write_rule(folder, rule):
 
 
 def results(log, p):
-    snapshot_rows = [e["row"] for e in log.events if "row" in e]
+    snapshot_rows = study.projected_rows(log)
     outer = {row["ordinal"] for row in snapshot_rows if row["phase"] == "outer"}
     mode = p.get("filter", "inner")
+    selected = log.slots.get("selection", {}).get("selected", [])
+    closed = log.events[-1]["kind"] == "completed"
+    status = p.get("status", "")
+    states = {
+        "": lambda r: True,
+        "candidate": lambda r: r["phase"] == "outer" and r["eligible"] and closed,
+        "frozen": lambda r: r["phase"] == "inner" and r["ordinal"] in selected,
+        "stable": lambda r: r["phase"] == "inner" and r["candidate"] and r["eligible"],
+        "rejected": lambda r: r["candidate"] and not r["eligible"],
+        "uncertain": lambda r: bool(r["indeterminate"] or r["adverse_indeterminate"]),
+        "insufficient": lambda r: "muestra insuficiente" in r["reasons"],
+        "control": lambda r: r["is_control"],
+    }
     filters = dict(inner=lambda r:r["phase"] == "inner", outer=lambda r:r["phase"] == "outer",
         gross=lambda r:r["gross_rate"] > 0, positive=lambda r:r["rate"] > 0,
         stable=lambda r:r["eligible"], risk=lambda r:"riesgo" in r["reasons"],
         cost=lambda r:any("costos" in x for x in r["reasons"]),
         sample=lambda r:"muestra insuficiente" in r["reasons"],
-        skipped=lambda r:r["ordinal"] not in outer, controls=lambda r:bool(r["control"]),
+        skipped=lambda r:r["ordinal"] not in outer, controls=lambda r:r["is_control"],
         all=lambda r:True)
     def match(r):
-        if not filters[mode](r):
+        if not filters[mode](r) or not states[status](r):
             return False
         for key in ("direction", "style", "step", "model", "origin", "regime"):
             if p.get(key) and str(r[key]) != str(p[key]):
@@ -102,7 +115,7 @@ def results(log, p):
                 r["rate"] >= float(p.get("min", -1000))/100 and r["drawdown"] <= float(p.get("dd", 1000))/100 and
                 r["per_day"] >= float(p.get("frequency", 0)))
     key = p.get("sort", "score")
-    if mode not in filters or key not in ("score","ordinal","rate","stress","drawdown","count","per_day","gross_rate"):
+    if mode not in filters or status not in states or key not in ("score","ordinal","rate","stress","drawdown","count","per_day","gross_rate"):
         raise ValueError("Filtro inválido.")
     rows = sorted(filter(match, snapshot_rows), key=lambda r:r[key], reverse=key not in ("drawdown","ordinal"))
     offset = p.get("offset", 0)
@@ -119,6 +132,7 @@ class Lab:
         self.intent = ""
         self.current = {}
         self.thread = None
+        self.closing = False
         self.cached = None
 
     @property
@@ -126,12 +140,17 @@ class Lab:
         return bool(self.thread and self.thread.is_alive())
 
     def close(self):
-        if self.active:
-            self.intent = "paused"
-            self.thread.join(10)
+        with self.lock:
+            self.closing = True
+            if self.active:
+                if self.intent != "cancelled":
+                    self.intent = "paused"
+                self.thread.join()
 
     def _launch(self, p, resume=False, replay=None):
         with self.lock:
+            if self.closing:
+                raise ValueError("Research Lab se está cerrando.")
             if self.active:
                 raise ValueError("Ya hay una investigación en curso.")
             owner = acquire(self.root)
@@ -161,7 +180,7 @@ class Lab:
                         except (ValueError, Limit, OSError) as exc:
                             self.current["export_error"] = str(exc)[:160]
                         self.current.update(active=False, workers=0)
-                self.thread = Thread(target=work, daemon=True, name="ASD-06")
+                self.thread = Thread(target=work, daemon=False, name="ASD-06")
                 self.thread.start()
                 return self.current.copy()
             except BaseException:
@@ -256,6 +275,8 @@ class Lab:
                     continue
                 try:
                     history.append(snapshot(study.Study(study.load(self.root, sid), None, None), False))
+                except study.Incompatible:
+                    history.append(dict(id=sid, state="incompatible", created=""))
                 except (ValueError, OSError, KeyError, TypeError):
                     history.append(dict(id=sid, state="corrupt", created=""))
             return sorted(history, key=lambda x:x["created"], reverse=True)
@@ -275,7 +296,6 @@ class Lab:
             if type(n) is not int or p["phase"] not in ("inner", "outer"):
                 raise ValueError("Ensayo inválido.")
             key = p["phase"][0]+str(n)
-            row = log.slots[key]["row"]
             detail = log.detail(key)
             job = next(j for e in log.events for i,j in e.get("jobs", []) if i == n)
             if action == "replay":
@@ -286,10 +306,11 @@ class Lab:
                                                  rules=[], specific=False)
                 return self._launch(dict(config=config, confirm=p.get("confirm")),
                                     replay=dict(expected=digest(detail), job=job))
+            rows = study.projected_rows(log)
+            row = next(r for r in rows if r["ordinal"] == n and r["phase"] == p["phase"])
             aliases = [x[0] for e in log.events for x in e.get("duplicates", []) if x[1] == row["identity"]]
-            related = [e["row"] for e in log.events if "row" in e and e["row"]["phase"] == "inner" and
-                       (e["row"]["parent"] == row["identity"] or e["row"]["identity"] == row["parent"]
-                        or e["row"]["ordinal"] in aliases)]
+            related = [r for r in rows if r["phase"] == "inner" and r["ordinal"] != n and
+                       (r["parent"] == row["identity"] or r["identity"] == row["parent"] or r["ordinal"] in aliases)]
             pairs = [r for r in report.comparisons(log) if n in (r["parent"],r["child"])] if p["phase"]=="inner" else []
             return dict(job=job, row=row, result=detail, related=related[:80], comparisons=pairs[:80],
                         adjusted=report.adjusted(row, sum(e["size"] for e in log.events if e["kind"]=="charge")))

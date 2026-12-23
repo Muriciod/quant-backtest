@@ -96,3 +96,52 @@ def test_one_human_rule_has_no_unrequested_variant_as_candidate():
     spec = templates.make("flow_activity", "day", 60) | dict(origin="human", assets=["BTC"])
     tasks = list(plan.agenda(plan.configure(config(specific=True, rules=[spec]))))
     assert tasks[0]["rule"] == spec and all(j["control"] for j in tasks[1:])
+
+
+def test_limits_leave_room_for_selection_and_both_packages(root, monkeypatch):
+    log = study.create(root, config())
+    runner = study.Study(log, lambda: "", lambda s: None)
+    assert not runner.search_stop()
+    runner.usage["cpu"] = runner.c["cpu"]*.95
+    assert "CPU" in runner.search_stop()
+    runner.usage["cpu"] = 0
+    runner.usage["seconds"] = runner.c["seconds"]*.95
+    assert "tiempo" in runner.search_stop()
+    runner.usage["seconds"] = 0
+    # Solo el diario de esta prueba usa una cuota reducida.
+    monkeypatch.setattr(type(log), "quota", property(lambda self: 2*2**20))
+    log.append("padding", note="0"*855000)
+    assert log.quota*.4 < log.path.stat().st_size < log.quota*.45
+    assert "disco" in runner.search_stop()
+    monkeypatch.setattr(runner, "start_pool", lambda: None)
+    runner.run()
+    assert "selection" in log.slots and not runner.attempts
+    assert "disco" in log.slots["selection"]["message"]
+    assert runner.phase == "completed"
+    from quant_terminal.discovery.lab import report
+    for full in (False, True):
+        assert report.verify(report.export(log, full))["full"] is full
+
+
+def test_similarity_uses_asset_side_and_entry_day_only():
+    from quant_terminal.discovery.lab import report
+    from quant_terminal.discovery.lab.data import DAY
+    trade = dict(asset="BTC", side="long", entry=2*DAY+100)
+    a = study.active_days([trade, trade | {"entry":3*DAY}], DAY)
+    b = study.active_days([trade, trade | {"entry":4*DAY}], DAY)
+    assert report.overlap(a, b) == pytest.approx(1/3)
+    for delta in (dict(asset="ETH"), dict(side="short"), dict(entry=4*DAY)):
+        assert report.overlap(a, study.active_days([trade | delta], DAY)) == 0
+    assert report.overlap("0","0") is None
+
+
+def test_default_schedule_reaches_specialists_before_repeating_other_windows():
+    c = plan.configure({})
+    agenda = list(plan.agenda(c))
+    assert len(agenda) == 10701
+    # Misma colección de propuestas que el primer orden registrado. Solo cambia la secuencia.
+    assert digest(sorted(map(plan.key, agenda))) == "ed60756608bccaf7d4da4ea42b453d6f0dfe35a075e97aa95507cd1675e20ff2"
+    initial = agenda[:3000]
+    assert any(j["model"] == "hist" for j in initial)
+    assert any(j["profile"]["leverage"] == 10 for j in initial)
+    assert any(all(plan.specialization(j["rule"], c)) for j in initial)

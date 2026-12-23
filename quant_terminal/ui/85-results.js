@@ -10,7 +10,8 @@ function rlPeriod(phase){
   return phase==='inner'?(year?'Interior 2023':'Interior ficticio'):(year?'Exterior 2024':'Exterior ficticio');
 }
 function rlVerdict(r){
-  if(r.control)return 'Control';
+  if(!r.candidate&&r.phase==='inner')return 'Control';
+  if(r.indeterminate||r.adverse_indeterminate)return 'Ejecución incierta';
   if(!r.eligible)return r.reasons.includes('muestra insuficiente')?'Evidencia insuficiente':'Descartada';
   if(r.phase==='outer')return rl.summary.status==='completed'?'Candidata exploratoria':'Cierre parcial';
   return rl.summary.replay?'Reproducción interior':rl.summary.selected.includes(r.ordinal)?'Congelada':'Supera el interior';
@@ -41,10 +42,12 @@ function rlSearch(){
     ${filter('asset','Activo',Object.fromEntries(assets.map(a=>[a,a])))}
     ${filter('direction','Dirección',rlSide)}${filter('style','Modalidad',rlStyle)}
     ${filter('step','Temporalidad',rlStep)}${filter('model','Modelo',rlModel)}</div>
-    <details id="rlFilters" ${rl.more?'open':''}><summary>Indicadores, apalancamiento, riesgo y frecuencia</summary>
+    <details id="rlFilters" ${rl.more?'open':''}><summary>Estado científico, indicadores, apalancamiento y riesgo</summary>
     <div class="rl-fields">${filter('indicator','Indicador',Object.fromEntries(Object.keys(rl.opt.units).map(k=>[k,k])))}
     ${filter('leverage','Apalancamiento',{1:'1×',2:'2×',3:'3×',5:'5×',10:'10×'})}${filter('regime','Régimen',rlRegime)}
     ${filter('origin','Procedencia',rlOrigins)}
+    ${filter('status','Estado científico',{candidate:'Candidata exploratoria',frozen:'Congelada',stable:'Superó el interior',
+      rejected:'Descartada',uncertain:'Ejecución incierta',insufficient:'Evidencia insuficiente',control:'Control'})}
     ${thresholds.map(([k,t])=>rlInput(t,f[k]??'',`data-filter="${k}" type="number" step="any"`)).join('')}</div></details>
     <div class="row wrap">${btn('Aplicar filtros','rlFilter','filter','sm')+btn('Restablecer','rlReset','','text')}
     <span class="spacer"></span>${btn('Comparar selección','rlContrast','layers','sm')}</div>
@@ -65,19 +68,29 @@ async function rlResults(seq){
       ${metric('Bruto positivo',num(s.gross,0),'Interior')+metric('Neto positivo',num(s.net,0),'Interior')}
       ${metric('Superan filtros',num(s.stable,0),'Interior')}
       ${metric('Exteriores',num(s.outer.length,0),s.status==='completed'?s.outer.filter(r=>r.eligible).length+' candidatas':'Sin promoción')}</div>
+      ${s.dual_role?`<small>${num(s.dual_role,0)} configuraciones sirven también de control. El diario registra un único cargo por resultado.</small>`:''}
+      ${s.indeterminate?note(num(s.indeterminate,0)+' configuraciones con ejecuciones inciertas. Se excluyen de la selección.','shield','warn'):''}
+      ${s.automatic&&!s.specialists&&s.source!=='calibration'?note('Esta sesión no llegó a evaluar variantes especializadas por símbolo y dirección.','info'):''}
       <details><summary>Leer informe y limitaciones</summary><pre>${esc(rep.markdown)}</pre></details>
-      <small>Firmas dependientes · ${num(s.duplicates,0)} duplicados · ${num(s.inactive,0)} inactivas · ${num(s.calls,0)} consultas de IA · ${rlDuration(s.spent.seconds||0)} activos. Ambos ZIP contienen CSV, JSON, Markdown y HTML.</small>`,rlExportButtons());
+      <small>Variantes dependientes · ${num(s.duplicates,0)} duplicados · ${num(s.inactive,0)} inactivas · ${num(s.calls,0)} consultas de IA · ${rlDuration(s.spent.seconds||0)} activos. Ambos ZIP contienen CSV, JSON, Markdown y HTML.</small>`,rlExportButtons());
   if(s.source==='calibration'){
     rlFrame(rlPanel('CAL-033 · Desarrollo ficticio',`<pre>${esc(rep.markdown)}</pre>`,rlExportButtons()));
     return;
   }
   const best=s.leaders.slice(0,6);
+  const size=s.exposure;
+  const sizing=size?.peak!=null?rlPanel('Tamaño de las posiciones',`<div class="metrics">
+      ${metric('Exposición máxima',pc(size.peak),'Nominal / saldo a la entrada')}
+      ${metric('Entradas idénticas',size.compared?num(size.same,0)+' / '+num(size.compared,0):'—','Perfiles frente a su base')}
+      ${metric('Mediana del cambio neto',size.median_delta==null?'—':num(100*size.median_delta,4)+' pp','Diferencia respecto de la base')}
+      </div><div class="rl-fields">${Object.entries(size.binding).map(([k,n])=>rlStat('Límite de '+esc(k),num(n,0))).join('')}</div>
+      <small>Se comparan perfiles con actividad. El apalancamiento cambia el margen reservado. Si manda el riesgo o el volumen, la cantidad puede coincidir.</small>`):'';
   const axes=s.tested?`<div class="rl-plots">${rlPanel('Resultado por grupo',`<div id="rlGroup" class="stack">${rlPlotAxis('asset')}</div>`,
     '<select id="rlAxis" aria-label="Agrupar por">'+options(rlAxes,'asset')+'</select>')}
     ${rlPanel('Primeras por criterio interior',rlList(['Regla','Neto','Adverso','Cierres'],best.map(r=>[rlInspect(r,'#'+r.ordinal+' · '+r.name),rlRate(r.rate),rlRate(r.stress),num(r.count,0)])))}</div>`:'';
   rlFrame(intro+note(s.replay?'Reproducción interior aislada. No abre el exterior.':s.outer.length?'Exploración histórica o ficticia sin confirmación independiente. La lista exterior contiene solo las reglas congeladas.':
     'Sin evaluación exterior. Las estrategias no seleccionadas conservan sus resultados interiores.','shield')+
-    rlPanel('Explorador de resultados',rlSearch(),rlGo('history','Otros diarios','clock','text'))+axes);
+    rlPanel('Explorador de resultados',rlSearch(),rlGo('history','Otros diarios','clock','text'))+axes+sizing);
   if($('#rlAxis'))$('#rlAxis').onchange=e=>$('#rlGroup').innerHTML=rlPlotAxis(e.target.value);
   $('#rlFilters').ontoggle=e=>rl.more=e.target.open;
   $$('[data-filter]').forEach(el=>{
@@ -126,7 +139,7 @@ actions.rlContrast=()=>{
   const rows=rl.compare;
   dialog('Comparación descriptiva',`<div class="stack">
     ${rlBars(rows.map(r=>['#'+r.ordinal+' · '+rlPeriod(r.phase),r.rate,r.name]))}
-    ${rlList(['Estrategia','Neto','Adverso','Caída','Cierres','Exposición'],rows.map(r=>[esc(r.name),rlRate(r.rate),rlRate(r.stress),pc(r.drawdown),r.count,pc(r.exposure)]))}
+    ${rlList(['Estrategia','Neto','Adverso','Caída','Cierres','Tiempo expuesto','Exposición media','Apalancamiento'],rows.map(r=>[esc(r.name),rlRate(r.rate),rlRate(r.stress),pc(r.drawdown),r.count,pc(r.exposure),pc(r.effective_exposure),r.profile.leverage+'×']))}
     ${note('Se comparan retornos sobre 10.000 USDT. Revisá calendario, dirección, actividad y costos antes de interpretar diferencias.','info')}</div>`,'rl-wide');
 };
 actions.rlExport=(b,kind)=>pending(b,async()=>{

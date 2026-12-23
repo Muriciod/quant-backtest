@@ -68,6 +68,10 @@ def key(job):
     return digest([rules.fingerprint(job["rule"]), job["model"], job["profile"], job["regime"], job["variant"]])
 
 
+def specialization(row, c):
+    return len(row["assets"]) < len(c["assets"]), len(c["directions"]) == 2 and row["direction"] != "both"
+
+
 def basic(c, rule, why="Regla registrada"):
     return dict(rule=rule, model="rule", profile=dict(leverage=c["leverages"][0], margin=c["margins"][0],
                 variable=False), regime="any", variant="base", why=why, parent="", control="")
@@ -168,14 +172,12 @@ def agenda(c):
                     yield job | dict(model=model, why="Filtro de movimiento posterior", parent=parent)
             for regime in REGIMES[1:]:
                 yield job | dict(regime=regime, why="Especialista de régimen previo", parent=parent)
-    for group in bases:
         for job in group:
             parent = key(job)
             for leverage, margin, variable in product(c["leverages"], c["margins"], (False, True) if c["variable"] else (False,)):
                 profile = dict(leverage=leverage, margin=margin, variable=variable)
                 if profile != job["profile"]:
                     yield job | dict(profile=profile, why="Comparar reserva y exposición efectiva", parent=parent)
-    for group in bases:
         for universe, direction in product([assets]+[[a] for a in assets], [both]+c["directions"]):
             if universe == assets and direction == both:
                 continue
@@ -198,4 +200,4 @@ def evolve(job):
             check = dict(op="gt", left=indicator, right=threshold)
             v[side]["confirm"] = dict(op="and", args=[existing, check]) if existing else check
         v["version"] += 1
-        yield job | dict(rule=v, why="Probar si "+indicator+" filtra las entradas del padre interior", parent=key(job))
+        yield job | dict(rule=v, control="", why="Probar si "+indicator+" filtra las entradas del padre interior", parent=key(job))

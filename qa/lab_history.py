@@ -6,7 +6,8 @@ import psutil
 
 from quant_terminal.discovery.workers import initialize
 from quant_terminal.discovery.journal import acquire, ids, Journal
-from quant_terminal.discovery.lab import engine, plan, data, templates
+from quant_terminal.discovery.config import digest
+from quant_terminal.discovery.lab import engine, plan, data, templates, report, study
 
 ROOT = data.ROOT/"qa"
 TESTS = (
@@ -21,10 +22,30 @@ TESTS = (
 )
 
 
+def replay_one(session):
+    """Reproduce el primer interior en el trabajador real, sin agenda, selección ni exterior."""
+    job = session.events[1]["job"]
+    detail = session.detail("j0")
+    detail.pop("seconds")
+    assert job["rule"]["assets"] == ["BTC"] and job["rule"]["step"] == 15
+    options = dict(source="historical", mode="local", trials=1, seconds=300, cpu=300,
+                   workers=1, storage=128, ram=1024, assets=["BTC"], steps=[15], styles=["day"])
+    log = study.create(ROOT, options, replay=dict(expected=digest(detail), job=job))
+    runner = study.Study(log, lambda: "", lambda _: None)
+    runner.run()
+    loaded = study.load(ROOT, log.id, True)
+    assert runner.phase == "completed" and runner.attempts == 1, loaded.events[-1]
+    assert set(loaded.slots) == {"i1"} and loaded.slots["i1"]["row"]["economic_sha"] == digest(detail)
+    assert all(e.get("stage") != "outer" for e in loaded.events)
+    for full in (False, True):
+        assert report.verify(report.export(loaded, full))["full"] is full
+    print("Reproducción interior verificada", digest(detail), flush=True)
+
+
 def main():
     with closing(acquire(ROOT)):
         used = sum(e["kind"] == "charge" for sid in ids(ROOT) for e in Journal.load(ROOT, sid, True).events)
-        if used+len(TESTS) > 100:
+        if used+len(TESTS)+1 > 100:
             raise ValueError("Agotado el presupuesto de integración.")
         env = initialize(1, False)
         session = Journal.create(ROOT, dict(source=data.MANIFEST, env=env, budget=dict(storage=512)))
@@ -51,7 +72,8 @@ def main():
                   round(result["seconds"], 3), session.events[-1]["memory"], flush=True)
         session.append("completed", fingerprint=session.result_hash)
         assert Journal.load(ROOT, session.id, True).result_hash == session.result_hash
-        print("Huellas", session.result_hash, "Cargos acumulados", used+len(TESTS))
+        replay_one(session)
+        print("Huellas", session.result_hash, "Cargos acumulados", used+len(TESTS)+1)
 
 
 if __name__ == "__main__":

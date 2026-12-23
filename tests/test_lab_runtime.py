@@ -146,3 +146,62 @@ def test_terminal_keeps_other_payload_limits(lab):
         assert not t.call("lab_save", dict(text={"code":"pass"}))["ok"]
     finally:
         t.close()
+
+
+def test_reproducible_economic_hash_does_not_depend_on_clocks(lab):
+    first, second = sealed(lab), sealed(lab)
+    one, two = report.totals(first), report.totals(second)
+    assert one["economic_sha"] == two["economic_sha"]
+    assert one["economic_sha"] == digest({k:v["row"]["economic_sha"] for k,v in first.slots.items()})
+    assert one["controls"] == 1 and one["tested"] == 1 and one["dual_role"] == 0
+    assert one["exposure"]["compared"] == 0 and one["specialists"] == 0
+    with ZipFile(report.export(first)) as z:
+        assert json.loads(z.read("resumen.json"))["economic_sha"] == one["economic_sha"]
+        assert "Texto privado" not in z.read("informe.md").decode()
+        assert "exposicion_efectiva" in z.read("resultados.csv").decode()
+
+
+def test_same_quantity_report_requires_matching_trades_and_live_profiles():
+    row = dict(count=7, identity="base", parent="", profile={"leverage":1}, effective_exposure=.1,
+               max_exposure=.2, binding_caps={"riesgo":7}, rate=.04, size_sha="one")
+    pair = row | dict(parent="base", identity="size", profile={"leverage":3})
+    changed = pair | dict(identity="other", size_sha="two")
+    inactive = pair | dict(identity="inactive", count=0, binding_caps={}, effective_exposure=None, max_exposure=None)
+    unrelated = row | dict(identity="model", parent="base")
+    data = report.exposure([row, pair, changed, inactive, unrelated])
+    assert data["same"] == 1 and data["compared"] == 2
+    assert data["binding"] == {"riesgo":28} and data["peak"] == .2
+
+
+def test_zip_rechecks_the_lab_reserve_if_free_space_changes(lab, monkeypatch):
+    from types import SimpleNamespace
+    log = sealed(lab)
+    available = iter((11000, 9999))
+    monkeypatch.setattr(report.shutil, "disk_usage",
+                        lambda path: SimpleNamespace(free=next(available, 9999)*2**20))
+    with pytest.raises(report.Limit, match="reserva"):
+        report.export(log)
+    assert not list(lab.root.glob("*.part")) and not list(lab.root.glob("*.zip"))
+
+
+def test_scientific_status_is_distinct_from_profit_and_control(lab):
+    log = sealed(lab)
+    result = lambda k: lab.request("results", dict(id=log.id, filter="all", status=k))
+    assert result("control")["total"] == 1
+    assert result("rejected")["total"] == 1
+    assert result("candidate")["total"] == result("frozen")["total"] == 0
+    with pytest.raises(ValueError):
+        result("other")
+
+
+def test_preview_journal_with_different_schedule_is_kept_read_only(lab):
+    from quant_terminal.discovery.journal import Journal
+    meta = study.create(lab.root, spec()).meta.copy()
+    meta.pop("revision", None)
+    preview = Journal.create(lab.root, meta)
+    preview.append("paused")
+    before = preview.path.read_bytes()
+    assert next(item for item in lab.request("history", {}) if item["id"] == preview.id)["state"] == "incompatible"
+    with pytest.raises(ValueError, match="revisión"):
+        lab.request("resume", dict(id=preview.id))
+    assert preview.path.read_bytes() == before

@@ -15,9 +15,14 @@ from ..workers import initialize, _watch
 from . import analytics, calibration, codex, data, engine, plan, indicators
 
 VERSION = "0.33.0"
+REVISION = 2
 RESERVE = 10240
 PHASES = {"created", "preflight", "ready", "generating", "backtesting", "analyzing", "requesting",
           "quota_limit", "local_only", "freezing", "outer_validation", "reporting", "paused", *SEALED}
+
+
+class Incompatible(ValueError):
+    """Un diario de otra revisión requiere el programa que lo creó."""
 
 
 def preflight(root, c):
@@ -36,7 +41,7 @@ def preflight(root, c):
 def create(root, options, replay=None):
     c = plan.configure(options)
     hw = preflight(root, c)
-    return Journal.create(root, dict(replay=replay, version=VERSION, protocol="eedd650", config=c, hardware=hw,
+    return Journal.create(root, dict(replay=replay, version=VERSION, revision=REVISION, protocol="eedd650", config=c, hardware=hw,
         manifest=data.MANIFEST if c["source"] == "historical" else "", signature=digest(c),
         budget=dict(storage=c["storage"])))
 
@@ -44,7 +49,9 @@ def create(root, options, replay=None):
 def load(root, sid, verify=False):
     log = Journal.load(root, sid, verify)
     c = log.meta["config"]
-    if (log.meta["version"] != VERSION or log.meta["signature"] != digest(c) or plan.configure(c) != c
+    if log.meta["version"] != VERSION or log.meta.get("revision") != REVISION:
+        raise Incompatible("Diario de otra revisión. Se conserva sin reanudarlo ni convertirlo.")
+    if (log.meta["signature"] != digest(c) or plan.configure(c) != c
             or log.meta["protocol"] != "eedd650" or log.quota != c["storage"]*MIB
             or c["source"] == "historical" and log.meta["manifest"] != data.MANIFEST):
         raise ValueError("Configuración o inventario incompatible.")
@@ -90,16 +97,51 @@ def references(node):
         yield node.partition("@")[0].partition(":")[0]
 
 
+def active_days(trades, start):
+    # Un bit por día UTC, activo y lado. Solo se usa para contrastes posteriores.
+    mask = 0
+    for t in trades:
+        day = (t["entry"]-start)//data.DAY
+        bit = 2*(day*len(data.ASSETS)+data.ASSETS.index(t["asset"]))+(t["side"] == "short")
+        mask |= 1 << bit
+    return format(mask, "x")
+
+
 def compact(ordinal, phase, job, result):
     base, adverse, r = result["base"], result["adverse"], job["rule"]
     return dict(ordinal=ordinal, phase=phase, family=r["id"] if r["origin"] == "local" else "personal",
         name=r["name"], origin=r["origin"], assets=r["assets"], direction=r["direction"], step=r["step"],
         style=r["style"], model=job["model"], regime=job["regime"], profile=job["profile"],
         parent=job["parent"], why=job["why"], control=job["control"], identity=plan.key(job),
+        economic_sha=digest({k:v for k,v in result.items() if k != "seconds"}),
+        size_sha=digest([[t["asset"], t["entry"], t["qty"]] for t in result["trades"]]),
+        active_days=active_days(result["trades"], result["window"][0]),
+        adverse_indeterminate=adverse["indeterminate"],
         indicators=sorted(set(references([r["long"], r["short"]]))),
         stress=adverse["rate"], **{k: result[k] for k in ("reasons","score","eligible","seconds","signals","signature")},
         **{k: base[k] for k in ("rate","gross_rate","drawdown","count","interval","p","per_day","exposure",
+                                "effective_exposure","max_exposure","binding_caps","indeterminate",
                                 "win_rate","without_best","fees","funding","slippage","spread","months","groups")})
+
+
+def _aliases(event):
+    for ordinal, _, label in event.get("duplicates", []):
+        yield ordinal, "is_control" if label else "candidate"
+
+
+def _project(row, roles):
+    if row["phase"] == "outer":
+        return row | dict(candidate=True, is_control=False, control="")
+    return row | dict(candidate=not row["control"], is_control=bool(row["control"])) | roles.get(row["ordinal"], {})
+
+
+def projected_rows(log):
+    """Un resultado por cargo, con todos sus roles, sin modificar las filas del diario."""
+    roles = {}
+    for event in log.events:
+        for ordinal, role in _aliases(event):
+            roles.setdefault(ordinal, {})[role] = True
+    return [_project(e["row"], roles) for e in log.events if "row" in e]
 
 
 class Study:
@@ -109,9 +151,10 @@ class Study:
         self.pool = []
         self.phase = "created"
         self.jobs, self.identities, self.rows = {}, {}, []
+        self.roles, self.finished = {}, {}
         self.offset = self.attempts = self.calls = self.proposals = self.tokens = self.estimated = 0
         self.local = self.in_outer = False
-        self.counts = dict(done=0, inner=0, discarded=0, controls=0, outer=0)
+        self.counts = dict(done=0, inner=0, discarded=0, controls=0, outer=0, specialists=0, asset_specialists=0)
         self.pending, self.signatures, self.hypotheses = {}, set(), set()
         self.parent = None
         self.usage = dict(seconds=0, cpu=0, memory=0)
@@ -122,13 +165,22 @@ class Study:
         if log.events[-1]["kind"] not in {"created", "paused", *SEALED}:
             self.base["seconds"] += 3
             self.base["cpu"] += 3*(self.c["workers"]+1)
-        self.start = self.saved = monotonic()
-        self.cpu_start = thread_time()
+
+    def _count_candidate(self, r):
+        self.counts["inner"] += r["eligible"]
+        self.counts["discarded"] += not r["eligible"]
+        asset, side = plan.specialization(r, self.c)
+        self.counts["specialists"] += asset or side
+        self.counts["asset_specialists"] += asset
+        if r["count"]:
+            self.signatures.add(r["signature"])
+            if self.parent is None or (r["score"], -r["ordinal"]) > (self.parent["score"], -self.parent["ordinal"]):
+                self.parent = r
 
     def _record(self, e):
         k = e["kind"]
         if "usage" in e:
-            self.usage = e["usage"]
+            self.usage = e["usage"] | dict(cpu=max(self.usage["cpu"], e["usage"]["cpu"]))
         if k in PHASES:
             self.phase = k
             self.events = (self.events+[dict(at=e["at"], state=k, message=e.get("message",""))])[-16:]
@@ -140,23 +192,28 @@ class Study:
                 self.pending[number] = None
                 self.hypotheses.add(job["rule"]["name"])
                 self.identities[plan.key(job)] = number
+            for ordinal, role in _aliases(e):
+                self.roles.setdefault(ordinal, {})[role] = True
+                row = self.finished.get(ordinal)
+                if row and not row[role]:
+                    row[role] = True
+                    if role == "candidate":
+                        self._count_candidate(row)
+                    else:
+                        self.counts["controls"] += 1
         if k == "charge":
             self.attempts += e["size"]
         if k == "finished":
             self.counts["done"] += 1
         if k == "finished" and "row" in e:
-            r = e["row"]
+            r = _project(e["row"], self.roles)
             self.rows.append(r)
             if r["phase"] == "inner":
                 self.pending.pop(r["ordinal"], None)
-                self.counts["controls"] += bool(r["control"])
-                if not r["control"]:
-                    self.counts["inner"] += r["eligible"]
-                    self.counts["discarded"] += not r["eligible"]
-                    if r["count"]:
-                        self.signatures.add(r["signature"])
-                        if self.parent is None or r["score"] > self.parent["score"]:
-                            self.parent = r
+                self.finished[r["ordinal"]] = r
+                self.counts["controls"] += r["is_control"]
+                if r["candidate"]:
+                    self._count_candidate(r)
             else:
                 self.counts["outer"] += 1
         if k == "consult":
@@ -177,11 +234,10 @@ class Study:
     def tick(self, force=False):
         now = monotonic()
         intent = self.command()
-        if intent == "cancelled" or intent == "paused" and not self.in_outer:
-            raise Stop(intent)
+        stopping = intent == "cancelled" or intent == "paused" and not self.in_outer
         if intent == "local" and not self.local:
             self.event("local_only", message="IA suspendida por el titular.")
-        if now-self.saved < .3 and not force:
+        if now-self.saved < .3 and not force and not stopping:
             return
         cpu, memory = 0, 0
         for process, pipe, proc in self.pool:
@@ -190,13 +246,15 @@ class Study:
             clocks = proc.cpu_times()
             cpu += clocks.user+clocks.system
             memory += proc.memory_info().rss/MIB
-        self.usage = dict(seconds=self.base["seconds"]+now-self.start,
-                          cpu=self.base["cpu"]+cpu+thread_time()-self.cpu_start, memory=memory)
+        self.usage = dict(seconds=self.base["seconds"]+(now-self.start),
+                          cpu=max(self.usage["cpu"], self.base["cpu"]+cpu+(thread_time()-self.cpu_start)), memory=memory)
+        if stopping:
+            raise Stop(intent)
         if (self.usage["seconds"] >= self.c["seconds"] or self.usage["cpu"] >= self.c["cpu"]
                 or memory > self.c["ram"] or psutil.virtual_memory().available < 1024*MIB
-                or shutil.disk_usage(self.log.path.parent).free < (RESERVE+4)*MIB):
+                or shutil.disk_usage(self.log.path.parent).free < (RESERVE+32)*MIB):
             raise Limit("Se alcanzó un límite de tiempo, CPU, RAM o disco.")
-        if self.log.path.stat().st_size >= self.log.quota*.80:
+        if self.log.path.stat().st_size >= self.log.quota*.45:
             raise Limit("Se reserva el resto de disco para los informes.")
         if now-self.saved >= 2:
             self.event("checkpoint")
@@ -270,12 +328,23 @@ class Study:
             self.event("quota_limit" if "Cuota" in str(exc) else "local_only",
                        message="Cuota agotada." if "Cuota" in str(exc) else "Sin respuesta segura. Continúa local.")
 
+    def search_stop(self):
+        if self.usage["seconds"] >= self.c["seconds"]*.94:
+            return "Se reserva tiempo para la selección y el cierre."
+        if self.usage["cpu"] >= self.c["cpu"]*.94:
+            return "Se reserva CPU para la selección y el cierre."
+        if self.log.path.stat().st_size >= self.log.quota*.40:
+            return "Se reserva disco para los exteriores y ambos ZIP."
+        return ""
+
     def batch(self, phase, numbers):
         for at in range(0, len(numbers), len(self.pool)):
             group = numbers[at:at+len(self.pool)]
             if self.attempts+len(group) > self.c["trials"]:
                 raise Limit("No queda presupuesto de ensayos.")
             self.tick(True)
+            if phase == "inner" and not self.log.meta.get("replay") and self.search_stop():
+                return
             self.in_outer = phase == "outer"
             for number, (_, pipe, _) in zip(group, self.pool):
                 self.tick(True)
@@ -306,7 +375,7 @@ class Study:
         limit = c["trials"]-reserve
         while "selection" not in self.log.slots:
             self.tick(True)
-            if self.attempts >= limit or self.proposals >= 239960 or self.usage["seconds"] > c["seconds"]*.94:
+            if self.attempts >= limit or self.proposals >= 239960 or self.search_stop():
                 break
             pending = list(self.pending)
             if not pending:
@@ -331,7 +400,7 @@ class Study:
             self.event("analyzing")
         if "selection" not in self.log.slots:
             selected = analytics.freeze(self.rows)[:c["trials"]-self.attempts]
-            self.event("freezing", key="selection", selected=selected, message="Agenda o presupuesto de búsqueda agotado.",
+            self.event("freezing", key="selection", selected=selected, message=self.search_stop() or "Agenda o presupuesto de búsqueda agotado.",
                        seal=digest([c, [self.jobs[n] for n in selected]]))
         selection = self.log.slots["selection"]
         numbers = selection["selected"]
@@ -358,6 +427,9 @@ class Study:
             self.event("finished", key="r"+str(i), summary=summary, detail=detail)
 
     def run(self):
+        self.start = self.saved = monotonic()
+        self.cpu_start = thread_time()
+        self.usage = self.base.copy()
         try:
             self.event("preflight")
             preflight(self.log.path.parent, self.c)

@@ -7,6 +7,7 @@ const rlTree=path=>path.split('.').reduce((obj,k)=>obj[k],rl.rule);
 function rlAssign(path,v){
   const parts=path.split('.'),key=parts.pop();
   (parts.length?rlTree(parts.join('.')):rl.rule)[key]=v;
+  rl.json=null;
 }
 function rlNode(op){
   const test=()=>({op:'gt',left:'close',right:'ema:20'});
@@ -25,7 +26,7 @@ function rlRef(path,ref){
   const clocks={'':'Base',...Object.fromEntries(rl.rule.context.map(k=>[k,rlStep[k]]))};
   return `<div class="rl-ref" data-ref="${path}">
     <select aria-label="Indicador" data-refkey="name">${options(refs,name)}</select>
-    ${period?`<input type="number" aria-label="Período" min="2" max="250" step="1" value="${period}" data-refkey="period">`:''}
+    ${rl.opt.periods[name]?`<input type="number" aria-label="Período" min="2" max="250" step="1" value="${period??''}" data-refkey="period" required>`:''}
     <select aria-label="Temporalidad del indicador" data-refkey="native">${options(clocks,native||'')}</select></div>`;
 }
 function rlCondition(path,n,optional=false){
@@ -43,15 +44,15 @@ function rlCondition(path,n,optional=false){
     children=`<div class="row wrap">${rlRef(path+'.level',n.level)}<select ${field('side','Dirección')}>${options({long:'Long',short:'Short'},n.side)}</select></div>`;
   }else if(op==='window'){
     children=`<div class="row wrap"><select ${field('zone','Zona horaria')}>${options(['UTC','America/New_York'],n.zone)}</select>
-      <input type="time" ${field('start','Desde')} value="${n.start}"><input type="time" ${field('end','Hasta')} value="${n.end}"></div>`;
+      <input type="time" ${field('start','Desde')} value="${n.start}" required><input type="time" ${field('end','Hasta')} value="${n.end}" required></div>`;
   }else{
     children=`<div class="row wrap">${rlRef(path+'.left',n.left)}<span class="muted">con</span>
-      ${typeof n.right==='string'?rlRef(path+'.right',n.right):`<input ${field('right','Umbral')} type="number" step="any" value="${n.right}">`}
+      ${typeof n.right==='string'?rlRef(path+'.right',n.right):`<input ${field('right','Umbral')} type="number" step="any" value="${n.right??''}" required>`}
       ${btn(typeof n.right==='string'?'Usar número':'Usar indicador','rlThreshold','','text',rlArg(path))}</div>`;
   }
   return `<div class="rl-node"><div class="row wrap">
     <select data-op="${path}" aria-label="Tipo de condición">${options(rlOps,op)}</select>
-    ${'bars' in n?`<label class="row"><input ${field('bars','Velas')} type="number" min="1" max="500" value="${n.bars}"> velas</label>`:''}
+    ${'bars' in n?`<label class="row"><input ${field('bars','Velas')} type="number" min="1" max="500" value="${n.bars??''}" required> velas</label>`:''}
     ${optional?ibtn('Quitar condición','rlDrop','close',rlArg(path)):''}</div>${children}</div>`;
 }
 function rlDescribe(n){
@@ -118,15 +119,14 @@ function rlEditor(reset=true){
   $$('[data-node]',rl.root).forEach(input=>{
     const path=input.dataset.node;
     input.oninput=()=>{
-      if(input.type==='number'&&!input.value)return;
-      const v=input.type==='number'?input.valueAsNumber:input.type==='checkbox'?input.checked:path==='step'?+input.value:input.value;
-      rlAssign(path,v);rl.json=null;
+      const v=input.type==='number'?(input.value?input.valueAsNumber:null):input.type==='checkbox'?input.checked:path==='step'?+input.value:input.value;
+      rlAssign(path,v);
       if(path==='direction'&&v!=='both')rl.side=v;
       if(path==='style'||path==='step'){
         const steps=rl.opt.schema.oneOf.map(x=>x.properties).filter(p=>p.style.const===r.style);
         const defaults=steps.find(p=>p.step.const===r.step)||steps[0];
         r.step=defaults.step.const;
-        r.hold=clamp(r.hold,defaults.hold.minimum||1,defaults.hold.maximum);
+        if(r.hold!==null)r.hold=clamp(r.hold,defaults.hold.minimum||1,defaults.hold.maximum);
         r.context=r.context.filter(m=>m>r.step);
         toast('Revisá el contexto y la duración ajustada antes de validar.');
       }
@@ -142,10 +142,10 @@ function rlEditor(reset=true){
   });
   $$('[data-ref]',rl.root).forEach(box=>{
     const value=k=>$(`[data-refkey="${k}"]`,box)?.value;
-    box.onchange=e=>{
+    box.oninput=e=>{
       const name=value('name'),native=value('native'),changed=e.target.dataset.refkey==='name';
       const period=rl.opt.periods[name]&&(changed?rl.opt.periods[name]:value('period'));
-      rlAssign(box.dataset.ref,name+(period?':'+period:'')+(native?'@'+native:''));
+      rlAssign(box.dataset.ref,name+(rl.opt.periods[name]?':'+period:'')+(native?'@'+native:''));
       if(changed)rlEditor(false);
     };
   });
@@ -169,7 +169,7 @@ actions.rlRulePick=(b,k)=>{
 actions.rlMode=(_,mode)=>{rl.mode=mode;rlEditor();};
 actions.rlSide=(_,side)=>{rl.side=side;rlEditor(false);};
 actions.rlCreate=(_,path)=>{rlAssign(path,rlNode('gt'));rlEditor(false);};
-actions.rlThreshold=(_,path)=>{const node=rlTree(path);node.right=typeof node.right==='number'?'close':0;rlEditor(false);};
+actions.rlThreshold=(_,path)=>{rlAssign(path+'.right',typeof rlTree(path).right==='string'?0:'close');rlEditor(false);};
 actions.rlNewChild=(_,path)=>{rlTree(path).args.push(rlNode('gt'));rlEditor(false);};
 actions.rlDrop=(_,path)=>{
   if(path.includes('.args.'))rlTree(path.slice(0,path.lastIndexOf('.'))).splice(+path.split('.').at(-1),1);
@@ -178,7 +178,10 @@ actions.rlDrop=(_,path)=>{
 };
 function rlRuleText(){
   if(rl.mode==='json')return $('#rlJson').value;
-  for(const el of $$('[data-node], [data-refkey]'))if(!el.reportValidity())throw new Error('Revisá los campos de la regla.');
+  for(const el of $$('[data-node], [data-refkey]',rl.root)){
+    if(!el.reportValidity())throw new Error('Revisá los campos de la regla.');
+    if(el.type==='number'&&el.dataset.node)rlAssign(el.dataset.node,el.valueAsNumber);
+  }
   return JSON.stringify(rl.rule);
 }
 const rlValid=()=>rlApi('validate',{text:rlRuleText()});

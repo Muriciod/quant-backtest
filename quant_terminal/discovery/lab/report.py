@@ -13,10 +13,17 @@ from ..alpha.export import _Bounded, _lines
 from ..config import canonical, digest
 from ..journal import Limit, _safe
 from ..resources import MIB
+from . import plan, study
 
 
 def adjusted(row, attempts):
     return min(1., row["p"]*attempts) if row["p"] is not None else None
+
+
+def overlap(a, b):
+    first, second = int(a, 16), int(b, 16)
+    union = (first | second).bit_count()
+    return (first & second).bit_count()/union if union else None
 
 
 def comparisons(log):
@@ -38,18 +45,37 @@ def comparisons(log):
         def scaled(key):
             return base["rate"]-r["rate"]*base[key]/r[key] if r[key] and base[key] else None
         yield dict(parent=base["ordinal"], child=r["ordinal"], label=label, control=bool(r["control"]) or label!=r["why"],
+                   activity_jaccard=overlap(base["active_days"], r["active_days"]),
                    delta=r["rate"]-base["rate"], without_cost=r["gross_rate"]-base["gross_rate"],
                    matched_frequency=scaled("count"), matched_exposure=scaled("exposure"), seconds=r["seconds"])
 
 
+def exposure(rows):
+    active = {r["identity"]: r for r in rows if r["count"]}
+    comparison, equal = [], 0
+    caps = Counter()
+    for r in active.values():
+        caps.update(r["binding_caps"])
+        parent = active.get(r["parent"])
+        if parent and r["profile"] != parent["profile"]:
+            comparison.append(r["rate"]-parent["rate"])
+            equal += r["size_sha"] == parent["size_sha"]
+    return dict(same=equal, compared=len(comparison), binding=caps,
+                peak=max((r["max_exposure"] for r in active.values()), default=None),
+                median_delta=median(comparison) if comparison else None)
+
+
 def totals(log):
-    rows = [e["row"] for e in log.events if "row" in e]
+    rows = study.projected_rows(log)
     attempts = sum(e["size"] for e in log.events if e["kind"] == "charge")
     calls = [e for e in log.events if e["kind"] == "consult"]
     calibration = [e["summary"] for e in log.events if "summary" in e]
     outer = [r for r in rows if r["phase"] == "outer"]
     inner = [r for r in rows if r["phase"] == "inner"]
-    candidates = [r for r in inner if not r["control"]]
+    candidates = [r for r in inner if r["candidate"]]
+    controls = sum(r["is_control"] for r in inner)
+    hashes = {r["phase"][0]+str(r["ordinal"]): r["economic_sha"] for r in rows}
+    specialists = sum(any(plan.specialization(r, log.meta["config"])) for r in candidates)
     axes = {}
     for key in ("style", "step", "model", "direction", "regime", "origin", "leverage", "asset"):
         values = defaultdict(list)
@@ -67,12 +93,19 @@ def totals(log):
         proposals=sum(e["count"] for e in log.events if e["kind"]=="proposed"),
         duplicates=sum(len(e["duplicates"]) for e in log.events if e["kind"]=="proposed"),
         leaders=sorted(candidates, key=lambda r: -r["score"])[:10],
-        trials=attempts, inner=len(inner), tested=len(candidates), controls=len(inner)-len(candidates),
+        trials=attempts, inner=len(inner), tested=len(candidates), controls=controls,
+        dual_role=controls+len(candidates)-len(inner), exposure=exposure(candidates),
+        economic_sha=digest(hashes) if hashes else None, specialists=specialists,
+        automatic=not log.meta["config"]["specific"] and not log.meta.get("replay") and
+                  (len(log.meta["config"]["assets"]) > 1 or len(log.meta["config"]["directions"]) > 1),
+        unfinished=max(0, sum(len(e.get("jobs", [])) for e in log.events)-len(inner)),
+        indeterminate=sum(bool(r["indeterminate"] or r["adverse_indeterminate"]) for r in candidates),
         inactive=sum(not r["count"] for r in candidates), distinct=len({r["signature"] for r in candidates if r["count"]}),
         gross=sum(r["gross_rate"] > 0 for r in candidates), net=sum(r["rate"] > 0 for r in candidates),
         stable=sum(r["eligible"] for r in candidates), ai=sum(r["origin"] == "codex" for r in candidates),
         reasons=Counter(reason for r in candidates for reason in r["reasons"]), axes=axes,
         selected=log.slots.get("selection", {}).get("selected", []), outer=outer,
+        stop=log.slots.get("selection", {}).get("message", ""),
         calls=len(calls), tokens=sum(e["tokens"].get("input_tokens",0)+e["tokens"].get("output_tokens",0)
             for e in log.events if e["kind"] == "answer"), estimated=sum(e["estimate"] for e in calls),
         families=Counter(r["family"] for r in candidates), calibration=calibration, fingerprint=log.result_hash)
@@ -90,12 +123,16 @@ def markdown(info):
               else "Simulación ficticia · enero a marzo interior y abril exterior de 2019 sintético")
     lines = ["# ASD-06 · Informe de investigación", "", source,
         "Reproducción interior aislada." if info["replay"] else "Estado de cierre · "+info["status"]+".",
+        info["stop"],
         f"Se registraron {info['proposals']} propuestas y {info['duplicates']} duplicados. "
         f"Quedaron {info['unprocessed']} cargos sin resultado. Los cierres parciales no promueven candidatas.",
         "", "## Balance interior", "",
         f"Se cargaron {info['trials']} ensayos. De {info['tested']} estrategias y variantes, "
         f"{info['gross']} tuvieron retorno bruto positivo, {info['net']} neto positivo y {info['stable']} superaron los filtros. "
-        f"Se midieron {info['controls']} controles. Hubo {info['inactive']} sin cierres y {info['distinct']} trayectorias distintas con actividad.",
+        f"Se midieron {info['controls']} controles. {info['dual_role']} filas tienen ambos roles y se cobraron una sola vez. "
+        f"Hubo {info['inactive']} reglas sin cierres y {info['distinct']} trayectorias distintas con actividad. "
+        f"{info['indeterminate']} configuraciones presentaron ejecuciones indeterminadas en algún escenario. "
+        f"Quedaron {info['unfinished']} propuestas únicas sin resultado interior.",
         "", "Las cifras cuentan variantes dependientes. El efectivo devuelve 0 %. No se suman saldos entre configuraciones.",
         "", "## Familias y motivos de descarte", ""]
     for values in (info["families"], info["reasons"]):
@@ -107,6 +144,21 @@ def markdown(info):
     for key, label in dict(asset="Activo", direction="Dirección", style="Modalidad", step="Minutos", leverage="Apalancamiento",
                            regime="Régimen", model="Modelo", origin="Origen").items():
         lines.append(f"- {label} · "+", ".join(f"{r['label']} {r['median']:.2%} (n={r['count']})" for r in info["axes"][key]))
+    size = info["exposure"]
+    lines.extend(["", "## Exposición y cobertura de la búsqueda", ""])
+    if size["peak"] is not None:
+        lines.append(f"Exposición efectiva máxima de entrada {size['peak']:.2%} del saldo. "
+                     "Límites que determinaron el tamaño de las entradas · "
+                     +", ".join(f"{k} {v}" for k,v in size["binding"].items())+".")
+    if size["compared"]:
+        lines.append(f"En {size['same']} de {size['compared']} variantes de margen y apalancamiento con actividad "
+                     f"las cantidades y entradas fueron idénticas a las de la base. Mediana de la diferencia de retorno "
+                     f"neto frente a la base {100*size['median_delta']:.4f} puntos porcentuales.")
+    else:
+        lines.append("Sin pares activos suficientes para comparar el cambio de perfil de margen.")
+    if info["automatic"]:
+        lines.append(f"Variantes de especialización por símbolo o lado evaluadas · {info['specialists']}. "
+                     "El presupuesto puede interrumpir la agenda antes de llegar a todos los especialistas.")
     lines.extend(["", "## Primeras por criterio interior", ""])
     for row in info["leaders"]:
         lines.append(f"- #{row['ordinal']} · {row['family']} · {row['style']} · {row['step']} min · {row['model']} · "
@@ -114,7 +166,9 @@ def markdown(info):
                      +(", ".join(row["reasons"]) or "supera filtros interiores"))
     lines.extend(["", "Ver resultados.csv y estrategias.jsonl para las reglas y motivos individuales. "
                   "En contrastes.jsonl, delta es hijo menos padre. Las columnas matched comparan el padre frente "
-                  "al hijo escalado a igual número de cierres o tiempo expuesto. Son diagnósticos contables.",
+                  "al hijo escalado a igual número de cierres o tiempo expuesto. Son diagnósticos contables. "
+                  "activity_jaccard mide la intersección dividida por la unión de días, símbolos y lados con entradas. "
+                  "Una coincidencia alta no significa que los precios de ejecución hayan sido los mismos.",
                   "", "## Exterior", ""])
     if not info["outer"]:
         lines.append("Sin resultados exteriores. No se evaluaron descartes para completar el informe.")
@@ -128,7 +182,8 @@ def markdown(info):
         "Margen, liquidación, orden intravela y marca del funding son aproximaciones. Escalping limitado. "
         "Intervalos descriptivos por bloques de siete días y ajuste Bonferroni por todos los intentos. "
         "Sin intervalos fiables con pocos bloques. Los análisis de sensibilidad no modifican el ranking.",
-        "", "Huella de resultados `"+info["fingerprint"]+"`."])
+        "", "Huella económica sin duraciones `"+(info["economic_sha"] or "sin resultados")+"`.",
+        "Huella de detalles incluidos los tiempos `"+info["fingerprint"]+"`."])
     return "\n".join(lines)
 
 
@@ -146,11 +201,13 @@ def safe_row(row, attempts):
 
 
 def csv_rows(rows, attempts):
-    yield "\ufeffordinal,fase,familia,paso_min,direccion,modelo,apalancamiento,bruto,neto,adverso,drawdown,cierres,elegible,p_ajustada,motivos\r\n"
+    yield "\ufeffordinal,fase,familia,paso_min,direccion,modelo,apalancamiento,bruto,neto,adverso,drawdown,cierres,elegible,p_ajustada,motivos,rol_principal_interior,control,exposicion_efectiva,exposicion_maxima,ejecuciones_dudosas_base,ejecuciones_dudosas_adversas,sha_economica\r\n"
     for r in rows:
         fields = [r[k] for k in ("ordinal", "phase", "family", "step", "direction", "model")]
         fields += [r["profile"]["leverage"], r["gross_rate"], r["rate"], r["stress"], r["drawdown"],
-                   r["count"], r["eligible"], adjusted(r, attempts), " | ".join(r["reasons"])]
+                   r["count"], r["eligible"], adjusted(r, attempts), " | ".join(r["reasons"]), r["candidate"] and r["phase"]=="inner",
+                   r["is_control"], r["effective_exposure"], r["max_exposure"], r["indeterminate"],
+                   r["adverse_indeterminate"], r["economic_sha"]]
         yield ",".join("" if v is None else str(v) for v in fields)+"\r\n"
 
 
@@ -182,7 +239,7 @@ def export(log, full=False):
     family = f"{title}-{tag}-"
     folder = log.path.parent
     name = family+("privado" if full else "resumen")
-    manifest = dict(study=title, version=log.meta["version"], hash=log.result_hash, full=full, tag=tag,
+    manifest = dict(study=title, version=log.meta["version"], revision=log.meta["revision"], hash=log.result_hash, full=full, tag=tag,
                     protocol=log.meta["protocol"], data=log.meta["manifest"], timezone="UTC", units="USDT, fracción, ms")
     for prior in folder.glob(name+"-*.zip"):
         with _safe(prior).open("rb") as f:
@@ -190,11 +247,11 @@ def export(log, full=False):
                 raise ValueError("Paquete anterior alterado.")
         return prior
     remaining = log.quota-log.path.stat().st_size-sum(p.stat().st_size for p in folder.glob(family+"*"))
-    room = min(remaining, shutil.disk_usage(folder).free-10240*MIB)
+    room = min(remaining, shutil.disk_usage(folder).free-study.RESERVE*MIB)
     if room < MIB//4:
         raise Limit("Presupuesto insuficiente para exportar.")
     partial = folder/(family+uuid4().hex+".part")
-    rows = [e["row"] for e in log.events if "row" in e]
+    rows = study.projected_rows(log)
     count = summary["trials"]
     if not full:
         for key in ("outer", "leaders"):
@@ -206,7 +263,7 @@ def export(log, full=False):
                 yield canonical(dict(ordinal=ordinal, **(job | dict(rule=job["rule"] if full else public_rule(job["rule"])))))+"\n"
     try:
         with partial.open("xb") as stream:
-            with ZipFile(_Bounded(stream, folder, room), "w", ZIP_DEFLATED, compresslevel=4) as archive:
+            with ZipFile(_Bounded(stream, folder, room, reserve_mib=study.RESERVE), "w", ZIP_DEFLATED, compresslevel=4) as archive:
                 files = _Files(archive)
                 files.writestr("manifest.json", canonical(manifest))
                 files.writestr("informe.md", md)

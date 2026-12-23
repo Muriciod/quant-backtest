@@ -19,7 +19,15 @@ def test_package_requires_discovery_and_native_extensions(tmp_path_factory, monk
     tmp_path = tmp_path_factory.mktemp("bundle")
     monkeypatch.setattr(build, "check_bundle", lambda bundle: None)
     root = tmp_path / "QuantTerminal" / "_internal"
-    files = ["_sqlite3.pyd", "sqlite3.dll", "quant_terminal/ui/50-agent.js"]
+    with pytest.raises(ValueError, match="ASD-06"):
+        build.package(tmp_path)
+    for name in build.lab_resources():
+        path = root/name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes((build.ROOT/name).read_bytes())
+    with pytest.raises(ValueError, match="New_York"):
+        build.package(tmp_path)
+    files = ["tzdata/zoneinfo/America/New_York", "_sqlite3.pyd", "sqlite3.dll", "quant_terminal/ui/50-agent.js"]
     files.extend(str(path.relative_to(build.ROOT)) for path in (build.HERE/"ui").glob("6*-discovery*"))
     for name in files:
         path = root/name
@@ -47,6 +55,10 @@ def test_package_requires_discovery_and_native_extensions(tmp_path_factory, monk
         build.package(tmp_path)
     for source in (build.HERE/"ui").glob("8*-diagnosis*"):
         (root/source.relative_to(build.ROOT)).write_bytes(b"QA")
+    with pytest.raises(ValueError, match=r"ui/8[3-6]-"):
+        build.package(tmp_path)
+    for source in (build.HERE/"ui").glob("8[3-6]-*"):
+        (root/source.relative_to(build.ROOT)).write_bytes(b"QA")
     build.package(tmp_path)
     with ZipFile(next(tmp_path.glob("*.zip"))) as z:
         readme = z.read("QuantTerminal/LEEME.txt").decode("utf8")
@@ -54,6 +66,8 @@ def test_package_requires_discovery_and_native_extensions(tmp_path_factory, monk
         assert "Alpha Discovery V2" in readme and "Iniciar Deep Research" in readme
         assert "Multi-Strategy Alpha Discovery" in readme and "ASD-05" in readme
         assert "Diagnóstico del investigador" in readme and "CAL-032" in readme
+        assert "Research Lab" in readme and "ASD-06" in readme and "CAL-033" in readme
+        assert "INICIAR INVESTIGACIÓN HISTÓRICA" in readme
 
 
 @pytest.mark.parametrize("name", ["QuantTerminal/../otro.exe", "otra.exe", "QuantTerminal/./otro.exe",

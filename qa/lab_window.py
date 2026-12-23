@@ -149,6 +149,18 @@ def synthetic(p, pause=False):
     p.wait_for_selector('[data-node="name"]')
     assert "FLOW" in p.input_value('[data-node="name"]')
     p.fill('[data-node="name"]',"Flujo de prueba")
+    threshold = p.locator('[aria-label="Umbral"]').first
+    value = threshold.input_value()
+    threshold.fill("")
+    threshold.press("Tab")
+    click(p,"rlReview")
+    p.wait_for_function("document.querySelector('#toast').textContent.includes('campos de la regla')")
+    assert not p.locator("dialog[open]").count()
+    click(p,"rlSide","short")
+    click(p,"rlSide","long")
+    assert threshold.input_value() == "", "Un umbral borrado no debe reaparecer con el valor anterior."
+    threshold.fill(value)
+    threshold.press("Tab")
     for key in ("ETH","NEAR","AVAX","LINK"):
         click(p,"rlRulePick",key)
     click(p,"rlBacktest")
@@ -187,6 +199,11 @@ def finish(p,root):
     for key in ("controls","skipped","all"):
         p.select_option("[data-filter=filter]",key)
         p.wait_for_selector("#rlRows table")
+    p.locator("#rlFilters summary").press("Enter")
+    p.select_option("[data-filter=status]", "control")
+    p.wait_for_function("document.querySelectorAll('#rlRows [data-compare]').length===11")
+    p.select_option("[data-filter=status]", "")
+    p.wait_for_function("document.querySelectorAll('#rlRows [data-compare]').length===12")
     p.locator("[data-compare]").first.check()
     p.locator("[data-compare]").nth(1).check()
     click(p,"rlContrast")
