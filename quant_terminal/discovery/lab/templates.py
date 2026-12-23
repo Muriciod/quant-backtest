@@ -126,8 +126,8 @@ def _blocks(key, sign, context):
                     dict(op="consecutive", bars=3, arg=above("roc:6", 0)),
                     _cmp("roc:6", "le" if positive else "ge", 0))
     if key == "failed_breakout":
-        return side(None, body, sequence(opposing, _cmp("close", cross, zone), 4),
-                    dict(op="consecutive", bars=5, arg=broken))
+        event = "failed_" + pullback + ":4"
+        return side(None, body, _cmp(event, "eq", sign), _cmp(event, "eq", -sign))
     if key == "flow_activity":
         return side(above("flow", sign * .12), _cmp("count_relative:20", "gt", 1), active,
                     _cmp("flow", reverse, -sign * .10))

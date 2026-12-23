@@ -157,6 +157,10 @@ def fingerprint(rule):
     spec = validate(rule)
     for key in ("id", "version", "origin", "context", *_TEXT):
         del spec[key]
+    if spec["stop"] == "structure":
+        del spec["atr_mult"]
+    if spec["target"] == "structure":
+        del spec["reward"]
     spec["assets"] = [asset for asset in ASSETS if asset in spec["assets"]]
     for side in ("long", "short"):
         if spec["direction"] not in (side, "both"):

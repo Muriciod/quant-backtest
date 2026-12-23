@@ -338,3 +338,72 @@ def test_a_cancelled_sequence_cannot_be_reused(api):
     out = rules.signals(rule, frame)
     assert out.long.tolist() == [False, False, True, False, False]
     assert out.exit_long.tolist() == [False, False, False, True, False]
+
+
+@pytest.mark.parametrize("side", ["long", "short"])
+@pytest.mark.parametrize("tail,entry,invalid", [
+    ([98, 97, 95, 96, 97], False, True),
+    ([98, 97, 95, 96, 99], True, False),
+    ([98, 99], True, False),
+    ([98, 98.25, 98.5, 97, 98.25], False, True),
+    ([98, 97, 95, 96, 97, 99], False, False),
+])
+def test_failed_breakout_keeps_the_original_level_for_both_decisions(api, side, tail, entry, invalid):
+    _, rules, templates = api
+    # Soporte 98,75 confirmado en la quinta barra. La recuperación exige superar ese precio.
+    prices = np.array([101, 100, 99, 100, 101, 101, 101, 101, 101] + tail, float)
+    if side == "short":
+        prices = 200 - prices
+    frame = candles(prices=prices).assign(open=prices, high=prices + .25, low=prices - .25)
+    frame.iloc[-1, frame.columns.get_loc("open")] += -.1 if side == "long" else .1
+    rule = templates.make("failed_breakout", "day", 15) | dict(direction=side)
+    result = rules.signals(rule, frame)
+    assert result[side].tolist() == [False] * (len(prices) - 1) + [entry]
+    assert result["exit_" + side].iloc[-1] == invalid
+
+
+def test_fingerprint_tracks_only_active_exit_parameters(api):
+    _, rules, templates = api
+    reaction = templates.make("reaction", "day", 15)
+    for stop, target in (("structure", "structure"), ("atr", "structure"),
+                         ("structure", "fixed"), ("atr", "fixed")):
+        rule = reaction | dict(stop=stop, target=target)
+        key = rules.fingerprint(rule)
+        assert (key == rules.fingerprint(rule | {"reward": 4.0})) == (target == "structure")
+        assert (key == rules.fingerprint(rule | {"atr_mult": 3.0})) == (stop == "structure")
+
+
+@pytest.mark.parametrize("first,last,trend", [
+    (1, 1.05, "flat"), (1, .95, "flat"), (.59, .649, "transition"), (.53, .477, "transition"),
+    (1, 1.05000000001, "transition"), (1, .94999999999, "transition"),
+    (.59, .649000001, "up"), (.53, .476999999, "down"),
+])
+def test_decimal_regime_thresholds(api, first, last, trend):
+    indicators, _, _ = api
+    frame = candles(1440, prices=[first] * 20 + [last, first])
+    frame["low"] = frame["mark_low"] = np.minimum(frame.open, frame.close) * .99
+    assert indicators.Panel(frame, 1440).regimes().trend.iloc[-1] == trend
+
+
+@pytest.mark.parametrize("extreme", ["high", "low"])
+@pytest.mark.parametrize("size,expected", [(2, 1), (2.01, 1), (3, 0)])
+def test_equal_extremes_wait_for_a_second_confirmed_pivot(api, extreme, size, expected):
+    indicators, rules, _ = api
+    frame = candles(prices=[100] * 9)
+    sign = 1 if extreme == "high" else -1
+    frame[extreme] = 100 + sign * np.array([.5, 1, 2, 1, .5, 1, size, 1, .5])
+    ref = "equal_" + extreme
+    series = indicators.Panel(frame, 15).get(ref)
+    assert series.iloc[:8].isna().all()
+    assert series.iloc[-1] == expected
+    inverted = dict(op="not", arg=compare(ref, "eq", 1))
+    assert rules.signals(single(api, inverted), frame).long.tolist() == [False] * 8 + [not expected]
+
+
+@pytest.mark.parametrize("field", ["high", "mark_high", "volume", "count"])
+def test_aggregation_rejects_corrupt_components_before_reducing(api, field):
+    indicators, _, _ = api
+    frame = candles(n=4)
+    frame.iloc[1, frame.columns.get_loc(field)] = 1 if field.endswith("high") else -1
+    with pytest.raises(ValueError):
+        indicators.aggregate(frame, 15, 60)

@@ -32,7 +32,7 @@ Cada indicador se declara donde se usa, con su período en velas nativas tras `:
 | `retest` | `level` es un precio. El cierre rompe el nivel en dirección `side` y lo congela. Solo cuenta el primer toque posterior, dentro de `bars` velas, si el cierre sostiene la ruptura. Una ruptura nueva reemplaza a la anterior. |
 | `window` | Hora de cierre entre `start` incluido y `end` excluido, en formato HH:MM. Se admite cruce de medianoche. `zone` acepta UTC o America/New_York con el horario de verano de cada fecha. |
 
-Los plazos de los operadores van de 1 a 500 velas. `rules.fingerprint` omite identidad, textos, versión, autoría, la rama deshabilitada y la lista de contextos, pues las referencias ya llevan su temporalidad. Ordena activos y argumentos conmutativos, y unifica constantes enteras equivalentes. La huella identifica reglas normalizadas. La coincidencia efectiva de señales se mide aparte.
+Los plazos de los operadores van de 1 a 500 velas. `rules.fingerprint` omite identidad, textos, versión, autoría, la rama deshabilitada y la lista de contextos, pues las referencias ya llevan su temporalidad. El stop estructural excluye `atr_mult` de la huella y el objetivo estructural excluye `reward`. Ordena activos y argumentos conmutativos, y unifica constantes enteras equivalentes. La huella identifica reglas normalizadas. La coincidencia efectiva de señales se mide aparte.
 
 ## Disponibilidad y cálculo
 
@@ -52,7 +52,8 @@ Se reutilizan la EMA y la [estructura confirmada de ASD-05](../quant_terminal/di
 | `obv`, `delta`, `cvd`, `flow` | OBV acumulado según variación del cierre. Delta de dos veces el volumen comprador agresivo menos el volumen total. CVD acumulado desde el inicio del segmento. Flujo relativo igual a delta sobre volumen. |
 | `support`, `resistance`, `hh`, `hl`, `lh`, `ll` | Últimos pivotes estrictos con dos velas a cada lado, publicados al completar las dos derechas. Cambios del último extremo confirmado. `support_gap` y `resistance_gap` miden distancias absolutas desde mínimo y máximo en ATR14. |
 | `donchian_high`, `donchian_low`, `opening_high`, `opening_low` | Extremos de las n velas previas o del rango inicial completo de 09:30 a 10:00 de Nueva York, todos los días. |
-| `bos`, `choch`, `sweep`, `equal_high`, `equal_low` | Cruce al cierre del pivote anterior, ruptura opuesta a la última, incursión más allá del pivote y recuperación, o pivotes a no más de 5 pb. `premium` y `discount` sitúan el cierre respecto del punto medio entre pivotes ordenados. |
+| `bos`, `choch`, `sweep`, `equal_high`, `equal_low` | Cruce al cierre del pivote anterior, ruptura opuesta a la última, incursión más allá del pivote y recuperación, o pivotes a no más de 5 pb. Las comparaciones entre extremos quedan sin determinar hasta el segundo pivote confirmado del mismo tipo. `premium` y `discount` sitúan el cierre respecto del punto medio entre pivotes ordenados. |
+| `failed_low`, `failed_high` | La ruptura congela el soporte o la resistencia anterior durante las n velas siguientes. El primer cierre de regreso dentro del rango indica +1 para soporte o −1 para resistencia. Si los n+1 cierres siguen estrictamente fuera, el evento de signo opuesto invalida en el vencimiento. Una ruptura del mismo lado durante la espera no reemplaza el nivel. |
 | `fvg`, `block`, `fvg_retest`, `block_retest` | Brecha entre extremos de tres velas de al menos 5 pb con cuerpo intermedio a favor. Para el bloque, ruptura con cuerpo de al menos un ATR14 tras vela contraria, cuyo rango completo define la zona. Primer retorno hasta seis velas después, sin atravesar el extremo opuesto y con cierre favorable fuera de la zona. |
 
 Los eventos firmados usan +1 para avance, −1 para descenso y 0 sin evento. Los indicadores booleanos usan 1 y 0. Las zonas son interpretaciones mecánicas de las velas. No acreditan órdenes pendientes, identidad ni intención de los participantes. Footprint, profundidad, OI, funding y marca quedan fuera de los predictores. Marca y funding pertenecen a la contabilidad.
@@ -75,7 +76,7 @@ Salvo Swing Trend Following, las fichas parten de 15 min y 4 h de permanencia m�
 | Swing Trend Following | EMA20 diaria, mínimo ascendente o máximo descendente de 4 h en las últimas 24 velas, recuperación de EMA8 horaria en hasta seis velas y RSI14 favorable. Máximo 72 h, mitad a 1R, traslado al punto de equilibrio y stop móvil. |
 | Compression Breakout | En las últimas cinco velas, ancho relativo inferior a 3 % y percentil menor que 30. Cruce de banda con percentil desde 30 e importe relativo superior a 1,2. |
 | Multi-Timeframe Momentum | ROC6 superior favorable, ROC6 inferior persistente tres velas e histograma alineado. Cerrar si se pierde el impulso inferior. |
-| Failed Breakout | Recuperar el pivote en hasta cuatro velas tras la ruptura contraria. Invalidar tras cinco cierres fuera. |
+| Failed Breakout | Recuperar el nivel original con cuerpo favorable en hasta cuatro velas tras la ruptura contraria. Invalidar tras cinco cierres fuera de ese nivel, incluido el de ruptura. |
 | Flow + Activity | Flujo favorable superior a 12 % en magnitud, importe relativo superior a 1,2 y recuento relativo superior a uno. |
 | Support and Resistance Reaction | Extremo a no más de 0,35 ATR14 del pivote, cuerpo y cierre a favor, stop y objetivo estructurales. |
 | Trend Continuation After Consolidation | EMA8 y EMA21 alineadas, pendiente SMA20 favorable, ancho menor que 4 % con percentil inferior a 30 y ruptura del canal de 10 velas dentro de seis velas. |

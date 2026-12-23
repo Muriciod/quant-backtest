@@ -1,4 +1,5 @@
 """Variables de una sola serie continua. Los índices siempre denotan aperturas UTC."""
+from decimal import Decimal
 import json
 from pathlib import Path
 import re
@@ -12,7 +13,7 @@ SCHEMA = json.loads(Path(__file__).with_name("strategy.schema.json").read_text(e
 REFERENCE = re.compile(SCHEMA["$defs"]["ref"]["pattern"])
 PERIODS = dict(ema=20, sma=20, rsi=14, roc=6, slope=20, adx=14, atr=14, std=20,
                upper=20, lower=20, width=20, vol_pct=50, vwap_z=20, relative=20,
-               count_relative=20, donchian_high=20, donchian_low=20)
+               count_relative=20, donchian_high=20, donchian_low=20, failed_low=4, failed_high=4)
 UNITS = {
     name: unit for unit, group in {
         "price": "open high low close ema sma upper lower vwap_day vwap_week vwap_anchor "
@@ -26,7 +27,7 @@ UNITS = {
         "quote": "quote",
         "count": "count",
         "flag": "hh hl lh ll equal_high equal_low premium discount",
-        "event": "bos choch sweep fvg fvg_retest block block_retest",
+        "event": "bos choch sweep fvg fvg_retest block block_retest failed_low failed_high",
     }.items() for name in group.split()
 }
 OHLC = ("open", "high", "low", "close")
@@ -61,13 +62,6 @@ def _check_frame(frame, step):
         field = frame[key]
         if field.dtype.kind not in "fiu" or not np.isfinite(field.to_numpy(dtype=float, na_value=np.nan)).all():
             raise ValueError(f"Valores ausentes o no finitos en {key}.")
-
-
-def _validated(frame, step):
-    _check_frame(frame, step)
-    idx = frame.index
-    if not ((idx[1:] - idx[:-1]) == pd.Timedelta(minutes=step)).all():
-        raise ValueError("Separá los tramos antes de calcular indicadores.")
     data = frame.loc[:, list(FIELDS)].astype(float)
     for prefix in ("", "mark_"):
         o, h, low, c = (data[prefix + k] for k in OHLC)
@@ -83,7 +77,7 @@ def _validated(frame, step):
 
 def aggregate(frame, source, step):
     """Agrega operaciones y marcas sin completar artificialmente un inicio, hueco o final."""
-    _check_frame(frame, source)
+    frame = _check_frame(frame, source)
     if type(step) is not int or step not in STEPS or step % source:
         raise ValueError("Agregación fuera de la cuadrícula UTC autorizada.")
     if source == step:
@@ -122,10 +116,35 @@ def _structure_series(frame, atr):
     for level, high, low, equal, name in ((top, "hh", "lh", "equal_high", "swing_high_equal"),
                                            (base, "hl", "ll", "equal_low", "swing_low_equal")):
         change = level.diff()
-        s[high] = (change > 0).where(change.notna())
-        s[low] = (change < 0).where(change.notna())
-        s[equal] = s[name].where(level.notna())
+        # Dos pivotes idénticos no producen cambio de precio, pero sí la marca de igualdad.
+        pair = (change.fillna(0).ne(0) | s[name]).cummax()
+        s[high] = (change > 0).where(pair)
+        s[low] = (change < 0).where(pair)
+        s[equal] = s[name].where(pair)
     return {k: v.astype(float) for k, v in s.items() if k in UNITS and k != "atr"}
+
+
+def _failed_breakout(close, pivot, bos, sign, bars):
+    """Un quiebre conserva su pivote hasta la primera recuperación o el vencimiento."""
+    price = sign * close.to_numpy()
+    levels = sign * pivot.to_numpy()
+    event = np.zeros(len(close))
+    free = 0
+    for start in np.flatnonzero(bos.to_numpy() == -sign):
+        if start < free:
+            continue
+        level = levels[start - 1]
+        end = start + bars
+        for i in range(start + 1, min(end + 1, len(close))):
+            if price[i] > level:
+                event[i] = sign
+                free = i + 1
+                break
+        else:
+            free = end + 1
+            if end < len(close) and (price[start:end + 1] < level).all():
+                event[end] = -sign
+    return pd.Series(event, index=close.index).where(pivot.shift().notna())
 
 
 def _opening(frame, step, name):
@@ -156,8 +175,10 @@ class Panel:
 
     def __init__(self, frame, step):
         self.step = step
-        self.frames = {step: _validated(frame, step)}
+        self.frames = {step: _check_frame(frame, step)}
         self.index = frame.index
+        if not ((self.index[1:] - self.index[:-1]) == pd.Timedelta(minutes=step)).all():
+            raise ValueError("Separá los tramos antes de calcular indicadores.")
         self._series = {}
         self._aligned = {}
         self._regimes = None
@@ -256,19 +277,22 @@ class Panel:
             return h.shift().rolling(n).max()
         if name == "donchian_low":
             return low.shift().rolling(n).min()
+        if name in ("failed_low", "failed_high"):
+            pivot, sign = ("support", 1) if name == "failed_low" else ("resistance", -1)
+            return _failed_breakout(c, get(pivot), get("bos"), sign, n)
         return _opening(f, step, name)
 
     def regimes(self):
         if self._regimes is None:
             daily = self._frame(1440).close
-            first = daily.shift(20)
-            vol = daily.pct_change(fill_method=None).rolling(20).std(ddof=1) * np.sqrt(365)
-            trend = np.select([daily * 10 > first * 11, daily * 10 < first * 9,
-                               abs(daily - first) * 20 <= first],
-                              ["up", "down", "flat"], default="transition")
+            # Los límites inclusivos se comparan con la representación decimal del cierre.
+            prices = [Decimal(str(price)) for price in daily]
+            trend = ["up" if last * 10 > first * 11 else "down" if last * 10 < first * 9
+                     else "flat" if abs(last - first) * 20 <= first else "transition"
+                     for first, last in zip(prices, prices[20:])]
+            vol = daily.pct_change(fill_method=None).rolling(20).std(ddof=1).iloc[20:] * np.sqrt(365)
             risk = np.select([vol >= .70, vol < .35], ["high", "low"], default="normal")
-            labels = pd.DataFrame(dict(trend=trend, volatility=risk), index=daily.index)
-            labels = labels.iloc[20:]
-            labels = labels.set_axis(labels.index + pd.Timedelta(days=1))
+            labels = pd.DataFrame(dict(trend=trend, volatility=risk),
+                                  index=vol.index + pd.Timedelta(days=1), dtype="string")
             self._regimes = labels.reindex(self.index, method="ffill").fillna("unknown")
         return self._regimes
