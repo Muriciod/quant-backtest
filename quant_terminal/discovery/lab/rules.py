@@ -155,6 +155,10 @@ def loads(text):
 def fingerprint(rule):
     """Identidad de reglas ejecutables, independiente de la autoría y metadatos."""
     spec = validate(rule)
+    # Day y Swing se solapan a 24 h. Scalping de 15 min también admite un cierre intradía.
+    day = _HOLDS.get(("day", spec["step"]))
+    if day and spec["hold"] <= day["maximum"]:
+        spec["style"] = "day"
     for key in ("id", "version", "origin", "context", *_TEXT):
         del spec[key]
     if spec["stop"] == "structure":

@@ -11,7 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_calibration_controls_never_initiate_market_preflight(tmp_path,monkeypatch):
+    from quant_terminal.discovery.alpha import runtime as base
     from quant_terminal.discovery.multi import contract,data
+    # La prueba cubre ambos presupuestos sin depender de la RAM libre del escritorio.
+    hw = dict(physical=8, logical=16, ram=32000, available=24000, free=42000)
+    monkeypatch.setattr(base, "hardware", lambda root: hw)
     for target,key in ((contract,"preflight"),(data,"preflight"),(data,"load")):
         monkeypatch.setattr(target,key,lambda *_:pytest.fail("No acceder a precios."))
     app = Terminal(ROOT,tmp_path/"config.json")
@@ -22,6 +26,10 @@ def test_calibration_controls_never_initiate_market_preflight(tmp_path,monkeypat
             check = app.call("cal_check",dict(config={},budget=dict(preset=preset)))
             assert check["ok"] and check["data"]["proof"] is None
             assert check["data"]["budget"]["seconds"]<=28800
+        with monkeypatch.context() as low:
+            low.setitem(hw,"available",6800)
+            blocked = app.call("cal_check",dict(config={},budget=dict(preset="night")))
+            assert not blocked["ok"] and "Memoria insuficiente" in blocked["error"]
         for payload in ({"source":"asd05"},{"law":"evaluation"},{"seed":0},{"workers":4}):
             assert not app.call("cal_check",dict(config=payload,budget={"preset":"test"}))["ok"]
         assert not app.call("cal_audit",{"id":"..\\entrada"})["ok"]

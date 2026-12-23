@@ -4,7 +4,9 @@
 
 ## Investigación histórica real de futuros
 
-Abrí **Research Lab** para preparar una investigación ASD-06 con históricos de desarrollo, simular reglas propias o consultar el diagnóstico CAL-033. El perfil local trabaja sin cuota y se detiene a las ocho horas como máximo. Seguí la [guía de Research Lab](guia-asd-06.md) para elegir datos, configurar el presupuesto, reanudar y exportar el informe. Las herramientas anteriores permanecen en Discovery Lab. Usá [Configuración de Codex y seguridad](codex-cli-033.md) para entender el bloqueo automático cuando no se acredita aislamiento.
+Abrí **Research Lab → Investigación**. Para preparar ASD-07, elegí **Futuros reales**, **Procesamiento local** y **Deep Research · 8 h**. Revisá datos, recursos y límites. El botón **INICIAR INVESTIGACIÓN ADAPTATIVA** abre el resumen. La investigación espera tu confirmación. También podés simular reglas propias o consultar CAL-034 por separado.
+
+La [guía de Research Lab](guia-asd-07.md) explica cómo configurar, pausar, reanudar, leer el descarte de una estrategia y compartir el ZIP compacto. Consultá [Codex y protección de gasto](codex-cli-034.md) para distinguir el modo local del automático. Para una investigación anterior usá **Historial** y la [guía de ASD-06](guia-asd-06.md). Las herramientas previas permanecen en Discovery Lab.
 
 ## Abrir por primera vez
 

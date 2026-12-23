@@ -39,6 +39,8 @@ PAUSES = {
 
 # Solo documentos publicados hasta 0.24.0 y guías locales revisadas.
 ANNEXES = {
+    "guia-asd-07", "protocolo-asd-07", "protocolo-cal-034", "validacion-cal-034", "diagnostico-asd-06",
+    "factibilidad-asd-07", "preflight-asd-07", "qa-asd-07", "codex-cli-034", "auditoria-asd-06",
     "guia-asd-06", "protocolo-asd-06", "protocolo-cal-033", "validacion-cal-033", "auditoria-cal-032",
     "reglas-asd-06", "preflight-asd-06", "qa-asd-06", "codex-cli-033",
     "guia-cal-032", "protocolo-cal-032", "auditoria-asd-05", "diagnostico-cal-032", "validacion-cal-032",

@@ -2,6 +2,16 @@
 
 Quant Backtest es mi laboratorio para investigar estrategias de criptomonedas. Su motor de Python prueba reglas de compra y venta con datos históricos de precio y volumen. En cada momento usa la información que ya estaba disponible, simula los costos de operar y genera reportes que permiten repetir y revisar cada prueba.
 
+## Quant Terminal 0.34.0 · Adaptive Alpha Research Engine
+
+**Research Lab → Futuros reales → Procesamiento local → Deep Research · 8 h** prepara [ASD-07](docs/protocolo-asd-07.md). El inicio requiere confirmación personal en el EXE. El paquete portable se construye con la [guía de compilación](docs/quant-terminal-build.md). La carpeta de datos de desarrollo permanece separada del programa.
+
+- BTC, ETH, NEAR, AVAX y LINK, futuros perpetuos USDⓈ-M en 15 min, 1 h, 4 h y 1 día. Se investiga persistencia multidiaria, reversión del movimiento residual y recuperación tras shocks. Swing recibe el 60 % de las propuestas iniciales y Day el 40 %. Scalping requiere un ejercicio ficticio.
+- Los lotes usan solo el desarrollo para proponer contrastes y descartar repeticiones. Se registran entradas, pagos, márgenes, motivos de descarte y requisitos de cada modelo. La cuenta simulada parte de 10.000 USDT. El laboratorio local funciona con cero invocaciones remotas. [Estado de Codex](docs/codex-cli-034.md).
+- **Estado científico exploratorio.** El [diagnóstico de ASD-06](docs/diagnostico-asd-06.md) explica el agotamiento y el fallo diario. La selección se congela antes de un eventual exterior de 2024, ya utilizado. [CAL-034](docs/validacion-cal-034.md) recuperó tres de cinco mecanismos fuertes en un piloto reducido. Quedan pendientes la evaluación final de calibración y una muestra económica independiente. Se preservan 2025 y 2026.
+
+[Guía de Research Lab](docs/guia-asd-07.md) · [Fundamento](docs/factibilidad-asd-07.md) · [Datos](docs/preflight-asd-07.md) · [Verificación técnica](docs/qa-asd-07.md) · [Protocolo de calibración](docs/protocolo-cal-034.md)
+
 ## Quant Terminal 0.33.0 · Autonomous AI Research Lab
 
 La [primaria ASD-06 auditada](docs/auditoria-asd-06.md) finalizó sin candidatas. El [informe de entrega](docs/informe-0.33.0.md) conserva la configuración original de Research Lab y la distribución portable. Las simulaciones ficticias siguen disponibles sin históricos. Una nueva búsqueda histórica requiere registro y autorización prospectivos.

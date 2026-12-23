@@ -33,6 +33,8 @@ def longest(values, sign):
 
 
 def stats(account, spans, start, mid, end):
+    from .portfolio import Portfolio
+    allocation = account.reconcile() if isinstance(account, Portfolio) else None
     trades = account.trades
     totals = {k: float(sum((D(t[k]) for t in trades), D(0))) for k in FLOWS}
     if abs(totals["net"]-float(account.cash-CAPITAL)) > 1e-8:
@@ -64,11 +66,14 @@ def stats(account, spans, start, mid, end):
     vol = float(daily_return.std(ddof=1)) if days >= 2 else 0
     downside = float(np.sqrt(np.mean(np.minimum(0, daily_return)**2)))
     annualized = (1+net)**(365/days)-1 if days >= 365 and net > -1 else None
-    active = sum(t["exit"]-t["entry"] for t in trades)
+    active = sum((t["exit"]-t["entry"])*(float(allocation["accounts"][t["asset"]]["initial"])/capital
+                  if allocation else 1) for t in trades)
     exposures = [float(t["exposure"]) for t in trades]
     curve = np.cumsum(amounts)
     underwater = curve < np.maximum.accumulate(np.maximum(0, curve))
     return dict(initial=capital, final=float(account.cash), **totals, pnl=totals["net"], rate=net,
+        portfolio=allocation, positive=positive, negative=negative, wins=int((profits>0).sum()),
+        losses=int((profits<0).sum()),
         gross_rate=totals["gross"]/capital, count=count, win_rate=float(np.mean(profits > 0)) if count else None,
         break_even=int(np.sum(profits == 0)), profit_factor=positive/negative if negative else None,
         expectancy=totals["net"]/count if count else None, annualized=annualized, drawdown=drawdown,
@@ -109,14 +114,92 @@ def judge(base, adverse, outer=False):
     return dict(reasons=reasons, eligible=not reasons, score=score)
 
 
+def overlap(a, b):
+    first, second = int(a, 16), int(b, 16)
+    union = (first | second).bit_count()
+    return (first & second).bit_count()/union if union else None
+
+
+def exclusion(row, chosen):
+    for other in chosen:
+        if row["signature"] == other["signature"] or (row.get("signals") and row["signals"] == other["signals"]):
+            return f"Señales o trayectoria compartidas con #{other['ordinal']}"
+        if row.get("family") and row["family"] == other["family"]:
+            return f"Misma familia que #{other['ordinal']}"
+        if (overlap(row.get("active_days","0"), other.get("active_days","0")) or 0) >= .8:
+            return f"Solapamiento de entradas con #{other['ordinal']}"
+    return "Cupo cubierto" if len(chosen) >= 3 else ""
+
+
 def freeze(rows):
     selected = []
-    signatures = set()
     for row in sorted(rows, key=lambda r: (-r["score"], r["ordinal"])):
         if (row.get("phase", "inner") == "inner" and row["eligible"]
-                and row.get("candidate", not row.get("control")) and row["signature"] not in signatures):
-            selected.append(row["ordinal"])
-            signatures.add(row["signature"])
+                and row.get("candidate", not row.get("control")) and not exclusion(row, selected)):
+            selected.append(row)
             if len(selected) == 3:
                 break
-    return selected
+    return [r["ordinal"] for r in selected]
+
+
+CAUSES = {
+    "A":"Pérdida anterior a costos", "B":"El bruto no cubre los costos",
+    "C":"Dependencia de una operación", "D":"Resultado localizado en el tiempo",
+    "E":"Muestra insuficiente", "F":"Sensibilidad a parámetros",
+    "G":"Deterioro bajo estrés", "H":"Riesgo excesivo",
+    "I":"Fallo de entrenamiento", "J":"Datos de ejecución insuficientes",
+}
+
+
+def _terms(node):
+    if not node:
+        return 0
+    if "args" in node:
+        return sum(map(_terms, node["args"]))
+    if "arg" in node:
+        return _terms(node["arg"])
+    if "then" in node:
+        return _terms(node["first"])+_terms(node["then"])
+    return 1
+
+
+def evaluate(base, adverse, job, outer, training, fits, training_ok):
+    """Score de ASD-07. Comparaciones de sensibilidad y modelo en la barrera interior."""
+    original = judge(base, adverse, outer)
+    reasons = original["reasons"]
+    rule = job["rule"]
+    terms = max(sum(map(_terms,rule[s].values())) for s in ("long","short") if rule["direction"] in ("both",s))
+    complexity = terms + int(job["regime"]!="any") + 2*int(job["model"] not in ("rule","simple"))
+    left, right = base["halves"]
+    dispersion = abs(left["net"]-right["net"])
+    best = max(0., base["rate"]-base["without_best"])
+    score = original["score"]-.5*dispersion-.5*best-.00005*complexity
+    if not training_ok:
+        reasons.append("entrenamiento inviable")
+    if base["blocks"] < 8:
+        reasons.append("bloques insuficientes")
+    if not base["exposure"]:
+        reasons.append("sin exposición")
+    if not base["expectancy"] or base["expectancy"] < 0:
+        reasons.append("expectativa no positiva")
+    if score <= 0:
+        reasons.append("puntuación no positiva")
+    if any(a.get("portfolio") and not a["portfolio"]["solvent"] for a in (base,adverse)):
+        reasons.append("insolvencia")
+    count = base["count"]
+    causes = dict(A=base["gross"]<0, B=base["gross"]>0 and base["rate"]<=0,
+        C=base["rate"]>0 and base["without_best"]<=0,
+        D=base["rate"]>0 and min(left["net"],right["net"])<=0,
+        E="muestra insuficiente" in reasons or base["blocks"]<8,
+        G=base["rate"]>0 and adverse["rate"]<=0, H="riesgo" in reasons or "insolvencia" in reasons,
+        I=not training_ok, J="ejecución indeterminada" in reasons or not base["blocks"])
+    cost = sum(base[k] for k in ("fees","slippage","spread","penalty"))-base["funding"]
+    payoff = ((base["positive"]/base["wins"])/(base["negative"]/base["losses"])
+              if base["wins"] and base["losses"] else None)
+    edge = dict(complexity=complexity, dispersion=dispersion, best=best, baseline=original["score"],
+        gross_expectancy=base["gross"]/count if count else None, payoff=payoff,
+        cost_share=cost/abs(base["gross"]) if base["gross"] else None, total_cost=cost,
+        causes=[code for code, active in causes.items() if active],
+        **{k:sum(x[k] for x in training) for k in ("fits_ok","fits_failed")},
+        **{k:sum(x[k] for x in fits) for k in ("predictions","abstentions","accepted","opportunities")})
+    return dict(score=score, reasons=reasons, eligible=not reasons, edge=edge)

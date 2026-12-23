@@ -97,9 +97,9 @@ class _Filter:
             test = self.scaler.transform(x)
             pred = self.model.predict(test) if ridge else self.model.predict_proba(test)[:, 1] - .5
         except (ArithmeticError, RuntimeError, ValueError) as error:
-            return side, info | dict(eligible=False, reason=f"fallo de predicción ({type(error).__name__})")
+            return side, info | dict(eligible=False, prediction_failed=True, reason=f"fallo de predicción ({type(error).__name__})")
         if not np.isfinite(pred).all():
-            return side, info | dict(eligible=False, reason="pronóstico no finito")
+            return side, info | dict(eligible=False, prediction_failed=True, reason="pronóstico no finito")
         threshold = .002 if ridge else .05
         side[rows - start] = np.where(abs(pred) >= threshold, np.sign(pred), 0)
         info.update(predictions=len(rows), abstentions=len(side) - int(np.count_nonzero(side)),

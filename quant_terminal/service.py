@@ -27,7 +27,7 @@ OPTIONS = {"theme": ["dark", "light"], "mode": ["simple", "advanced"],
 DEFAULTS = {key: values[0] for key, values in OPTIONS.items()} | dict(
     favorites=ASSETS, layers=["v"], interval="1h", motion=True, contrast=False, large=False, welcomed=False)
 HEAVY = {"lab_cli", "lab_options", "lab_history", "lab_start", "lab_resume", "lab_report", "lab_results",
-         "lab_detail", "lab_export", "lab_replay", "lab_connection", "lab_library", "market", "latest", "datasets", "verify", "book", "footprint", "simulate", "document", "library",
+         "lab_detail", "lab_candles", "lab_packet", "lab_export", "lab_replay", "lab_connection", "lab_library", "market", "latest", "datasets", "verify", "book", "footprint", "simulate", "document", "library",
          "agent_verify", "agent_export", "agent_archive", "agent_detail",
          "discovery_verify", "discovery_export", "discovery_detail", "discovery_history",
          "discovery_window", "discovery_decisions", "discovery_decision", "discovery_funded", "discovery_study",

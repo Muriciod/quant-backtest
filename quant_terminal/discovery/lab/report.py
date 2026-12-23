@@ -13,17 +13,12 @@ from ..alpha.export import _Bounded, _lines
 from ..config import canonical, digest
 from ..journal import Limit, _safe
 from ..resources import MIB
-from . import plan, study
+from . import analytics, calibration34, mechanisms, plan, study
+from .analytics import overlap
 
 
 def adjusted(row, attempts):
     return min(1., row["p"]*attempts) if row["p"] is not None else None
-
-
-def overlap(a, b):
-    first, second = int(a, 16), int(b, 16)
-    union = (first | second).bit_count()
-    return (first & second).bit_count()/union if union else None
 
 
 def comparisons(log):
@@ -57,12 +52,118 @@ def exposure(rows):
     for r in active.values():
         caps.update(r["binding_caps"])
         parent = active.get(r["parent"])
-        if parent and r["profile"] != parent["profile"]:
+        if (parent and r["profile"] != parent["profile"] and not r["profile"].get("allocation")
+                and not r["profile"].get("volatility")):
             comparison.append(r["rate"]-parent["rate"])
             equal += r["size_sha"] == parent["size_sha"]
     return dict(same=equal, compared=len(comparison), binding=caps,
                 peak=max((r["max_exposure"] for r in active.values()), default=None),
                 median_delta=median(comparison) if comparison else None)
+
+
+def identity(log):
+    if log.meta["config"]["source"] == "calibration":
+        return "CAL-033" if study.archived(log) else "CAL-034"
+    return "ASD-06" if study.archived(log) else "ASD-07"
+
+
+def insights(log, inner, candidates):
+    rows = {r["ordinal"]:r for r in inner}
+    contrasts, features = defaultdict(list), defaultdict(list)
+    seen = set()
+    for pair in comparisons(log):
+        if not pair["control"]:
+            continue
+        parent, child = pair["parent"], pair["child"]
+        key = parent,child,pair["label"]
+        if key in seen:
+            continue
+        seen.add(key)
+        contrasts[pair["label"]].append(-pair["delta"])
+        removed = set(rows[parent]["indicators"])-set(rows[child]["indicators"])
+        added = set(rows[child]["indicators"])-set(rows[parent]["indicators"])
+        if len(removed)==1 and not added and pair["label"].startswith(("sin ","trigger · ","confirm · ","setup · ")):
+            features[removed.pop()].append(-pair["delta"])
+
+    def counts(groups):
+        return [dict(label=k, median=median(v), positive=sum(x>0 for x in v), count=len(v))
+                for k,v in sorted(groups.items(),key=lambda pair:(-len(pair[1]),pair[0]))]
+
+    def redundant(k):
+        groups = Counter(r[k] for r in candidates if r["count"])
+        return sum(n-1 for n in groups.values())
+
+    fits = {key:sum(r.get("edge",{}).get(key,0) for r in inner)
+            for key in ("fits_ok","fits_failed","predictions","opportunities","accepted","abstentions")}
+    reasons = Counter(s for r in inner for s in r.get("training_reasons",[]))
+    activity = []
+    for style in sorted({r["style"] for r in candidates if "blocks" in r}):
+        subset = [r for r in candidates if r["style"]==style]
+        activity.append(dict(label=style, count=len(subset), closures=median(r["count"] for r in subset),
+            exposure=median(r["exposure"] for r in subset), blocks=median(r["blocks"] for r in subset),
+            signatures=len({r["signature"] for r in subset if r["count"]})))
+    return dict(contrasts=counts(contrasts), increments=counts(features), fits=fits, activity=activity,
+        training_reasons=reasons, causes=Counter(c for r in candidates for c in r.get("edge",{}).get("causes",[])),
+        repeated_trajectories=redundant("signature"), repeated_signals=redundant("signals"),
+        non_positive_gross=sum(r["gross_rate"]<=0 for r in candidates),
+        batches=sum(e["kind"]=="batch_complete" for e in log.events),
+        adaptive=sum(bool(r.get("generation")) for r in candidates),
+        vetoed=sum(bool(r.get("exclusion")) for r in candidates),
+        selection_seal=log.slots.get("selection",{}).get("seal"))
+
+
+def _insights_text(info):
+    lines = ["", "## Mecanismos y evidencia interior", "",
+        f"{info['batches']} lotes completos y {info['adaptive']} variantes adaptativas evaluadas. "
+        f"{info['simulations']} simulaciones contables completas, contando los dos escenarios de cada cargo finalizado. "
+        f"{info['vetoed']} elegibles sin plaza tras aplicar diversidad y presupuesto.",
+        f"Entre reglas con actividad hay {info['repeated_signals']} repeticiones de señal y "
+        f"{info['repeated_trajectories']} repeticiones de trayectoria. Las firmas se incluyen en resultados.jsonl.", ""]
+    if info["activity"]:
+        lines.extend(["Medianas por regla. Los bloques de siete días comparten mercado y no son observaciones independientes.", "",
+            "| Modalidad | Reglas | Cierres | Tiempo expuesto | Bloques | Trayectorias activas distintas |",
+            "|---|---:|---:|---:|---:|---:|"])
+        for r in info["activity"]:
+            lines.append(f"| {r['label']} | {r['count']} | {r['closures']:g} | {r['exposure']:.2%} | {r['blocks']:g} | {r['signatures']} |")
+        lines.extend(["", "Causas de descarte. Una configuración puede tener varias.", ""])
+    for code,n in sorted(info["causes"].items()):
+        lines.append(f"- {code} · {analytics.CAUSES[code]} · {n}")
+    f = info["fits"]
+    lines.extend(["", "## Entrenamiento y filtros", "",
+        f"Interiores y controles · {f['fits_ok']} ajustes válidos y {f['fits_failed']} inviables, incluyendo reutilizaciones. "
+        f"{f['predictions']} predicciones. Se aceptaron {f['accepted']} de {f['opportunities']} señales. "
+        f"Abstenciones por barra, incluidos faltantes y umbrales · {f['abstentions']}."])
+    for reason,n in info["training_reasons"].items():
+        lines.append(f"- {reason} · {n} configuraciones")
+    for label, key in (("Variable retirada", "increments"),("Control", "contrasts")):
+        lines.extend(["", f"### {label}", "", "Mediana del neto de la propuesta menos el del comparador, en puntos porcentuales. "
+            "Solo pares interiores realizados. Los contrastes comparten observaciones y pueden modificar la actividad. "
+            "Una diferencia positiva es descriptiva.", ""])
+        if not info[key]:
+            lines.append("Sin pares completos para este contraste.")
+            continue
+        lines.extend([f"| {label} | Pares | Diferencia positiva | Mediana |", "|---|---:|---:|---:|"])
+        for row in info[key]:
+            lines.append(f"| {row['label']} | {row['count']} | {row['positive']} | {row['median']*100:+.4f} |")
+    lines.extend(["", "R divide la ganancia neta por el riesgo inicial, cantidad por distancia de stop más reserva adversa de "
+                  "costos y salto. MFE y MAE están en distancias iniciales. La cartera distribuye un único saldo ficticio. "
+                  "El control pasivo compra una vez por tramo con el mismo límite de tamaño."])
+    return lines
+
+
+def _calibration_text(info,status):
+    verdict = info["assessment"]
+    groups = verdict["by_case"]
+    lines = [f"# CAL-034 · {info['stage']}", "",
+        f"Estado · {status}. Paneles completos · {verdict['done']} de {verdict['planned']}. "
+        f"Se registraron {info['trials']} cargos, {info['unprocessed']} sin resultado. {info['stop']}", "",
+        f"Dictamen · {verdict['status']}. Ver resumen.json para límites pareados y comparación de 12 y 20 propuestas. "
+        "La evaluación reducida compara propuestas en mercados ficticios. La confirmación económica sigue pendiente.",
+        "", "| Escenario | Agenda | n | Exactas | Funcionales | Candidaturas |", "|---|---|---:|---:|---:|---:|"]
+    for name,group in groups.items():
+        for arm,v in group["arms"].items():
+            lines.append(f"| {name} | {arm} | {v['exact']['n']} | {v['exact']['k']} | {v['functional']['k']} | {v['candidate']['k']} |")
+    return "\n".join(lines)
 
 
 def totals(log):
@@ -77,24 +178,33 @@ def totals(log):
     hashes = {r["phase"][0]+str(r["ordinal"]): r["economic_sha"] for r in rows}
     specialists = sum(any(plan.specialization(r, log.meta["config"])) for r in candidates)
     axes = {}
-    for key in ("style", "step", "model", "direction", "regime", "origin", "leverage", "asset"):
+    for key in ("style", "step", "model", "direction", "regime", "origin", "leverage", "asset", "side"):
         values = defaultdict(list)
         for r in candidates:
-            if key == "asset":
-                for asset in r["assets"]:
-                    values[asset].append(r["groups"].get("asset", {}).get(asset, 0)/10000)
+            if key in ("asset","side"):
+                scope = r["assets"] if key=="asset" else (("long","short") if r["direction"]=="both" else [r["direction"]])
+                for name in scope:
+                    values[name].append(r["groups"].get(key, {}).get(name, 0)/10000)
             else:
                 label = r["profile"]["leverage"] if key == "leverage" else r[key]
                 values[str(label)].append(r["rate"])
         axes[key] = [dict(label=k, count=len(v), median=median(v), positive=sum(x > 0 for x in v))
                      for k,v in sorted(values.items(), key=lambda pair: -median(pair[1]))]
-    return dict(source=log.meta["config"]["source"], status=log.events[-1]["kind"], spent=log.events[-1].get("usage", {}),
-        replay=bool(log.meta.get("replay")), unprocessed=attempts-len(rows)-135*len(calibration),
+    title = identity(log)
+    stage = log.meta["config"].get("stage","development")
+    stop = log.slots.get("selection", {}).get("message", "")
+    if log.events[-1]["kind"] != "completed":
+        stop = log.events[-1].get("message") or "Detención del titular."
+    return dict(source=log.meta["config"]["source"], study=title, stage=stage,
+        simulations=2*len(rows), **insights(log, inner, candidates),
+        assessment=calibration34.assess(calibration,stage) if title=="CAL-034" else None,
+        status=log.events[-1]["kind"], spent=log.events[-1].get("usage", {}),
+        replay=bool(log.meta.get("replay")), unprocessed=attempts-len(rows)-(calibration34.COST if title=="CAL-034" else 135)*len(calibration),
         proposals=sum(e["count"] for e in log.events if e["kind"]=="proposed"),
         duplicates=sum(len(e["duplicates"]) for e in log.events if e["kind"]=="proposed"),
         leaders=sorted(candidates, key=lambda r: -r["score"])[:10],
         trials=attempts, inner=len(inner), tested=len(candidates), controls=controls,
-        dual_role=controls+len(candidates)-len(inner), exposure=exposure(candidates),
+        dual_role=controls+len(candidates)-len(inner), exposure=exposure(inner),
         economic_sha=digest(hashes) if hashes else None, specialists=specialists,
         automatic=not log.meta["config"]["specific"] and not log.meta.get("replay") and
                   (len(log.meta["config"]["assets"]) > 1 or len(log.meta["config"]["directions"]) > 1),
@@ -105,7 +215,7 @@ def totals(log):
         stable=sum(r["eligible"] for r in candidates), ai=sum(r["origin"] == "codex" for r in candidates),
         reasons=Counter(reason for r in candidates for reason in r["reasons"]), axes=axes,
         selected=log.slots.get("selection", {}).get("selected", []), outer=outer,
-        stop=log.slots.get("selection", {}).get("message", ""),
+        stop=stop,
         calls=len(calls), tokens=sum(e["tokens"].get("input_tokens",0)+e["tokens"].get("output_tokens",0)
             for e in log.events if e["kind"] == "answer"), estimated=sum(e["estimate"] for e in calls),
         families=Counter(r["family"] for r in candidates), calibration=calibration, fingerprint=log.result_hash)
@@ -113,6 +223,8 @@ def totals(log):
 
 def markdown(info):
     status = dict(completed="completada", limited="límite alcanzado", cancelled="cancelada", failed="fallida")[info["status"]]
+    if info["study"] == "CAL-034":
+        return _calibration_text(info,status)
     if info["source"] == "calibration":
         lines = ["# CAL-033 · Comprobación ficticia de desarrollo", "",
                  f"Estado · {status}. Paneles completos · {len(info['calibration'])} de 18. "
@@ -124,7 +236,7 @@ def markdown(info):
         return "\n".join(lines)
     source = ("Futuros perpetuos reales · 2023 interior y 2024 exterior congelado" if info["source"] == "historical"
               else "Simulación ficticia · enero a marzo interior y abril exterior de 2019 sintético")
-    lines = ["# ASD-06 · Informe de investigación", "", source,
+    lines = [f"# {info['study']} · Informe de investigación", "", source,
         ("Reproducción interior aislada. " if info["replay"] else "")+"Estado de cierre · "+status+".",
         info["stop"],
         f"Se registraron {info['proposals']} propuestas y {info['duplicates']} duplicados. "
@@ -142,11 +254,13 @@ def markdown(info):
         lines.extend(f"- {k} · {n}" for k,n in values.items())
         lines.append("")
     lines.extend(["## Comparaciones interiores", "",
-        "Mediana del retorno neto por configuración. Para cada activo se mide su contribución al capital inicial de la cuenta. "
+        "Mediana del retorno neto por configuración. Para cada activo y lado se mide su contribución al capital inicial, incluida la inactividad. "
         "La composición de cada grupo puede diferir. El apalancamiento configurado no es exposición efectiva.", ""])
-    for key, label in dict(asset="Activo", direction="Dirección", style="Modalidad", step="Minutos", leverage="Apalancamiento",
+    for key, label in dict(asset="Activo", side="Lado operado", direction="Dirección de la política", style="Modalidad", step="Minutos", leverage="Apalancamiento",
                            regime="Régimen", model="Modelo", origin="Origen").items():
         lines.append(f"- {label} · "+", ".join(f"{r['label']} {r['median']:.2%} (n={r['count']})" for r in info["axes"][key]))
+    if info["study"]=="ASD-07":
+        lines.extend(_insights_text(info))
     size = info["exposure"]
     lines.extend(["", "## Exposición y cobertura de la búsqueda", ""])
     if size["peak"] is not None:
@@ -173,6 +287,8 @@ def markdown(info):
                   "activity_jaccard mide la intersección dividida por la unión de días, símbolos y lados con entradas. "
                   "Una coincidencia alta no significa que los precios de ejecución hayan sido los mismos.",
                   "", "## Exterior", ""])
+    lines.append(f"Políticas congeladas · {len(info['selected'])}. Evaluadas · {len(info['outer'])}. "
+                 f"Con filtros superados · {sum(r['eligible'] for r in info['outer'])}.")
     if not info["outer"]:
         lines.append("Sin resultados exteriores. No se evaluaron descartes para completar el informe.")
     for row in info["outer"]:
@@ -181,8 +297,9 @@ def markdown(info):
     lines.extend(["", "## Asistencia y límites", "",
         f"{info['ai']} propuestas asistidas evaluadas, {info['calls']} consultas. Tokens observados {info['tokens']}, "
         f"estimación de entrada {info['estimated']}. La cuota restante no se deduce del recuento.",
-        "", "Muestra reutilizada. CAL-032 desfavorable y CAL-033 reducida. Sin confirmación independiente. "
-        "Margen, liquidación, orden intravela y marca del funding son aproximaciones. Escalping limitado. "
+        "", ("Muestra reutilizada, incluido 2024 en ASD-06. " if info["source"]=="historical" else "Ejercicio artificial. ")
+        +"Sin confirmación independiente. CAL-032 desfavorable y pilotos reducidos posteriores. "
+        "Margen, liquidación, orden intravela y marca del funding son aproximaciones. Scalping solo en ficticios. "
         "Intervalos descriptivos por bloques de siete días y ajuste Bonferroni por todos los intentos. "
         "Sin intervalos fiables con pocos bloques. Los análisis de sensibilidad no modifican el ranking.",
         "", "Huella económica sin duraciones `"+(info["economic_sha"] or "sin resultados")+"`.",
@@ -237,7 +354,7 @@ def export(log, full=False):
     if log.events[-1]["kind"] not in ("completed","limited","cancelled","failed") or type(full) is not bool:
         raise ValueError("Esperá el cierre antes de exportar.")
     summary = totals(log)
-    title = "CAL-033" if summary["source"] == "calibration" else "ASD-06"
+    title = summary["study"]
     tag = digest([log.head, log.result_hash])[:16]
     family = f"{title}-{tag}-"
     folder = log.path.parent
@@ -264,6 +381,17 @@ def export(log, full=False):
         for e in log.events:
             for ordinal, job in e.get("jobs", []):
                 yield canonical(dict(ordinal=ordinal, **(job | dict(rule=job["rule"] if full else public_rule(job["rule"])))))+"\n"
+    def hypotheses():
+        shared = {n for e in log.events for n,_,label in e.get("duplicates",[]) if not label}
+        for e in log.events:
+            for ordinal, job in e.get("jobs",[]):
+                if job["control"] and ordinal not in shared:
+                    continue
+                r = job["rule"] if full else public_rule(job["rule"])
+                yield canonical(dict(ordinal=ordinal, parent=job["parent"], reason=job["why"],
+                    family=r["id"], entry=[r["long"],r["short"]], risk_bp=r["risk_bp"],
+                    horizon_minutes=r["hold"]*r["step"], origin=r["origin"], hypothesis=r["hypothesis"],
+                    limitations=r["limitations"], refutation=r["refutation"], rationale=r["rationale"]))+"\n"
     try:
         with partial.open("xb") as stream:
             with ZipFile(_Bounded(stream, folder, room, reserve_mib=study.RESERVE), "w", ZIP_DEFLATED, compresslevel=4) as archive:
@@ -278,6 +406,18 @@ def export(log, full=False):
                 if not full:
                     config.pop("model")
                 files.writestr("configuracion.json", canonical(config))
+                if not study.archived(log):
+                    files.writestr("protocolo.md", study.registered(log.meta["config"]))
+                    files.writestr("datos.json", canonical(dict(source=summary["source"], manifest=log.meta["manifest"],
+                        interior="2023" if summary["source"]=="historical" else None,
+                        registries=mechanisms.CATALOG if title=="ASD-07" else None, protocol=log.meta["protocol"],
+                        signature=log.meta["signature"], seal=summary["selection_seal"])))
+                    _lines(files, "hipotesis.jsonl", hypotheses())
+                    if title=="ASD-07":
+                        files.writestr("seleccion.json", canonical(log.slots.get("selection",{})))
+                    if full:
+                        files.writestr("privado.json",canonical(log.meta))
+                        _lines(files,"eventos.jsonl",(canonical(e)+"\n" for e in log.events))
                 _lines(files, "contrastes.jsonl", (canonical(r)+"\n" for r in comparisons(log)))
                 _lines(files, "resultados.csv", csv_rows(rows, count))
                 _lines(files, "estrategias.jsonl", proposals())

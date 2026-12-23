@@ -14,7 +14,7 @@ from .library import archive
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "quant_terminal"
 ASSETS = ROOT / "build" / "terminal-assets"
-VERSION = "0.33.0"
+VERSION = "0.34.0"
 
 
 def version_info():
@@ -152,19 +152,23 @@ def check_diagnosis(bundle):
 
 
 def lab_resources():
-    from .discovery.lab import data, runtime
+    from .discovery.lab import calibration34, data, runtime, study
     return {"quant_terminal/discovery/lab/strategy.schema.json":"37ec06a0b5831f70a764bf791fa11f1af573a55e0eefd25f4f027a07ec8e48ee",
             "docs/protocolo-asd-06.md":"a9e6e0268bb84b24f06457e988d2866cfd377bc1deb3d07638e97bef27531888",
             "docs/protocolo-cal-033.md":"26e796d037dff44f84487f4e33e7beef4d4d7088ae86134091e7c2cba4887cdf",
             "results/discovery-0.33.0/coverage.json":data.MANIFEST,
-            "results/discovery-0.33.0/calibration.json":runtime.CALIBRATION}
+            "results/discovery-0.33.0/calibration.json":runtime.CALIBRATION,
+            "docs/protocolo-asd-07.md":study.PROTOCOL_SHA,
+            "docs/protocolo-cal-034.md":calibration34.PROTOCOL,
+            "results/discovery-0.34.0/preflight.json":study.PREFLIGHT,
+            "results/discovery-0.34.0/calibration.json":runtime.PILOT}
 
 
 def check_lab(bundle):
     for name,expected in lab_resources().items():
         path = bundle/"_internal"/name
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=expected:
-            raise ValueError(f"Falta o cambió el recurso ASD-06 {path.name}.")
+            raise ValueError(f"Falta o cambió el recurso ASD-06 o ASD-07 {path.name}.")
 
 
 def package(destination):
@@ -187,17 +191,18 @@ def package(destination):
         "Quant Terminal " + VERSION + " · Windows x64\n\n"
         "1. Extraé la carpeta completa. Dejá el ejecutable junto a la carpeta _internal.\n"
         "2. Abrí QuantTerminal.exe con doble clic. Requiere WebView2 Runtime y .NET Framework 4.6.2 o posterior.\n"
-        "3. Para ASD-06 elegí Research Lab > Futuros reales > Procesamiento local. Revisá las reglas y el presupuesto.\n"
-        "   Presioná INICIAR INVESTIGACIÓN HISTÓRICA y confirmá. Se usan los datos locales de QuantBacktest/ASD-06/frames.\n"
+        "3. Para ASD-07 elegí Research Lab > Futuros reales > Procesamiento local > Deep Research (8 h).\n"
+        "   Presioná INICIAR INVESTIGACIÓN ADAPTATIVA y confirmá. Se usan los datos locales de QuantBacktest/ASD-06/frames.\n"
         "   Para trabajar en segundo plano elegí Minimizar y continuar. Pausar permite reanudar desde Historial.\n"
         "   El resumen para compartir queda en %LOCALAPPDATA%\\QuantTerminal\\discovery\\lab. Conservá el ZIP privado.\n"
         "   En Discovery Lab > Diagnóstico del investigador elegí Abrir diagnóstico para ver CAL-032.\n"
         "   Seguir una señal explica el descarte. Exportar ZIP compacto genera el informe para compartir.\n"
-        "   La reserva nocturna de CAL-032 ya se consumió. Research Lab > Diagnóstico muestra CAL-033.\n"
+        "   La reserva nocturna de CAL-032 ya se consumió. Research Lab > Diagnóstico muestra CAL-033 y CAL-034.\n"
+        "   La evaluación final ficticia es independiente. Las decisiones de ASD-06 se conservan en Historial.\n"
         "   Historial ASD-05 > Auditar lee resultados anteriores de Multi-Strategy Alpha Discovery.\n"
         "   Iniciar Deep Research pertenece a otra campaña y no es necesario para auditar.\n"
         "   Los historiales de Alpha Discovery V2 e Investigación nocturna conservan ASD-04 y ASD-03.\n"
-        "4. Para ASD-06 dejá la PC encendida y sin suspensión. Mantené abierta o minimizada la ventana.\n"
+        "4. Para ASD-07 dejá la PC encendida y sin suspensión. Mantené abierta o minimizada la ventana.\n"
         "   Si pausaste, abrí el mismo EXE y usá Research Lab > Historial. Cancelar es definitivo.\n"
         "   El informe local y los originales son privados. Revisá informe.md antes de compartirlo.\n"
         "5. Ver investigación ASD-02 abre el estudio cerrado. Decisiones permite revelar el desenlace.\n"

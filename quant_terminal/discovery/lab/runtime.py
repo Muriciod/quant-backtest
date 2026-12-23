@@ -1,6 +1,5 @@
 """Interfaz del laboratorio. Solo se aceptan identificadores y parámetros cerrados."""
 from contextlib import closing
-from copy import deepcopy
 from hashlib import sha256
 import json
 import os
@@ -11,12 +10,86 @@ from uuid import uuid4
 import psutil
 
 from ..config import digest
-from ..journal import Journal, SEALED, Limit, acquire, ids, location, _safe
+from ..journal import Journal, SEALED, Limit, acquire, ids, location, _open, _safe
 from ..resources import hardware
 from . import codex, data, indicators, plan, report, rules, study, templates
 
 
 CALIBRATION = "29b1ca6c131db3473a33830e35a169b34e51d04242a86971d5c70b71e2975c90"
+
+
+PILOT = "7d6827ec8ed04fcac391b406cada369fb2def24277ecad63c9f4f59c966ea128"
+PUBLIC = data.PUBLIC.parents[1]/"discovery-0.34.0"
+
+
+# Ensayos ficticios/min de qa.lab_scale34, dos rondas completas por perfil.
+RATES = {1: 221.424, 2: 342.916, 4: 396.465}
+
+
+def recommended(hw):
+    limit = min(16384,hw["ram"]//2,hw["available"]-1024)
+    slots = max(1,min(hw["physical"]//2,hw["logical"]//2,(limit-1536)//1024))
+    rates = {n:rate for n,rate in RATES.items() if n<=slots}
+    workers = min(n for n,rate in rates.items() if rate>=.95*max(rates.values()))
+    return plan.configure(dict(source="historical", workers=workers, cpu=28800*(workers+1),
+        storage=max(32,min(8192,(hw["free"]-study.RESERVE-256)//128*128)),
+        ram=max(512,min(1536+workers*1024,limit//128*128))))
+
+
+def candles(log, p):
+    if (set(p)!={"id","phase","ordinal","trade"} or type(p["trade"]) is not int
+            or type(p["ordinal"]) is not int or p["phase"] not in ("inner","outer")
+            or study.archived(log)):
+        raise ValueError("Elegí una operación registrada de ASD-07.")
+    c = log.meta["config"]
+    outer = p["phase"]=="outer"
+    if (c["source"]=="calibration" or outer and
+            p["ordinal"] not in log.slots.get("selection",{}).get("selected",[])):
+        raise ValueError("Operación fuera del conjunto evaluado.")
+    key = p["phase"][0]+str(p["ordinal"])
+    detail = log.detail(key)
+    if not 0 <= p["trade"] < len(detail["trades"]):
+        raise ValueError("Número de operación inválido.")
+    trade = detail["trades"][p["trade"]]
+    asset, step = trade["asset"], log.slots[key]["row"]["step"]
+    if asset not in c["assets"] or step not in c["steps"]:
+        raise ValueError("Contrato ajeno a la sesión.")
+    loader = data.historical if c["source"]=="historical" else data.synthetic
+    frame, _ = loader(asset,step,outer)
+    span = next((s for s in detail["spans"] if s[0]<=trade["signal"]<=trade["exit"]<s[1]), None)
+    if not span:
+        raise ValueError("Falta el tramo completo.")
+    ms = data.MINUTE*step
+    start = max(span[0],trade["signal"]-20*ms)
+    stop = min(span[1],trade["exit"]+11*ms)
+    clocks = frame.index.as_unit("ms").asi8
+    view = frame.loc[(clocks>=start)&(clocks<stop), ["open","high","low","close"]]
+    if not 0<len(view)<=240 or trade["entry"] not in view.index.as_unit("ms").asi8:
+        raise ValueError("No coincide la apertura con el calendario de ejecución.")
+    return dict(asset=asset, step=step, candles=[[int(t.timestamp()*1000),*values]
+                for t,*values in view.itertuples(name=None)])
+
+
+def authorize(root, p, config, resume=False):
+    if config["source"]=="historical" and p.get("confirm")!="ASD-07":
+        raise ValueError("Confirmá personalmente la exploración de futuros ASD-07.")
+    reserved = config.get("stage")=="evaluation"
+    study.require_app(config)
+    if reserved and p.get("confirm")!="CAL-034":
+        raise ValueError("Confirmá la evaluación final reservada CAL-034.")
+    if (config.get("duration")=="intensive" or config["seconds"]>28800) and p.get("intensive") is not True:
+        raise ValueError("Confirmá por separado el presupuesto intensivo.")
+    if reserved:
+        if (config["trials"],config["seconds"],config["cpu"],config["storage"]) != (361440,86400,86400,4096):
+            raise ValueError("La reserva requiere su presupuesto exacto.")
+        for sid in ids(root):
+            if resume and sid==p["id"]:
+                continue
+            # Solo la cabecera. La exclusión mutua del perfil se mantiene hasta el cierre.
+            with closing(_open(root/(sid+".sqlite3"))) as db:
+                row = db.execute("SELECT event FROM events WHERE seq=1").fetchone()
+                if not row or json.loads(row[0])["meta"]["config"].get("stage")=="evaluation":
+                    raise ValueError("La evaluación final ya está registrada. Conservá su diario y reanudala si corresponde.")
 
 
 def snapshot(runner, active):
@@ -28,6 +101,10 @@ def snapshot(runner, active):
         phase = "interrupted"
     usage = runner.usage
     return dict(id=log.id, state=phase, active=active, source=config["source"], budget=config["trials"],
+                version=log.meta["version"], study=report.identity(log), archived=study.archived(log),
+                duration=config.get("duration","deep"), stage=config.get("stage","development"),
+                batchDone=runner.batch_done, stop=log.slots.get("selection",{}).get("message",""), current=runner.current,
+                duplicates=runner.proposals-len(runner.jobs), stagnant=runner.memory.dry if runner.memory else 0,
                 seconds=config["seconds"], created=log.events[0]["at"], saved=last["at"], usage=usage,
                 events=runner.events, trials=runner.attempts, proposed=runner.proposals, variants=len(runner.jobs),
                 distinct=len(runner.signatures), **runner.counts, hypotheses=len(runner.hypotheses),
@@ -157,14 +234,16 @@ class Lab:
             try:
                 if resume:
                     log = study.load(self.root, p["id"], True)
+                    if study.archived(log):
+                        raise study.Incompatible("Diario de otra revisión, solo para consulta.")
                     if log.events[-1]["kind"] in SEALED:
                         raise ValueError("Esta campaña está cerrada.")
+                    authorize(self.root,p,log.meta["config"],True)
                     if log.meta["config"]["calls"] and p.get("consent") is not True:
                         log.append("local_only", message="Reanudación con protección estricta.")
                 else:
                     config = plan.configure(p["config"])
-                    if config["source"] == "historical" and p.get("confirm") != "ASD-06":
-                        raise ValueError("Confirmá personalmente la exploración de futuros.")
+                    authorize(self.root,p,config)
                     if config["calls"] and not codex.probe()["ready"]:
                         config.update(mode="local", calls=0, consent=False)
                     log = study.create(self.root, config, replay)
@@ -180,7 +259,7 @@ class Lab:
                         except (ValueError, Limit, OSError) as exc:
                             self.current["export_error"] = str(exc)[:160]
                         self.current.update(active=False, workers=0)
-                self.thread = Thread(target=work, daemon=False, name="ASD-06")
+                self.thread = Thread(target=work, daemon=False, name=report.identity(log))
                 self.thread.start()
                 return self.current.copy()
             except BaseException:
@@ -203,7 +282,8 @@ class Lab:
                 markets = data.inventory()
             except (ValueError, OSError):
                 markets = []
-            return dict(defaults=deepcopy(plan.DEFAULT), hardware=hardware(self.root), grids=markets,
+            hw = hardware(self.root)
+            return dict(defaults=recommended(hw), hardware=hw, rates=RATES, grids=markets,
                         templates=templates.library(), units=indicators.UNITS, periods=indicators.PERIODS,
                         active=self.current.copy() if self.active else None, schema=indicators.SCHEMA)
         if action == "cli":
@@ -246,8 +326,12 @@ class Lab:
             except subprocess.TimeoutExpired as exc:
                 raise ValueError("Se agotó el plazo de una consulta.") from exc
         if action == "published":
-            raw = data.PUBLIC.with_name("calibration.json").read_bytes()
-            if sha256(raw).hexdigest() != CALIBRATION:
+            version = p.get("version","0.33.0")
+            if version not in ("0.33.0","0.34.0"):
+                raise ValueError("Versión desconocida.")
+            new = version=="0.34.0"
+            raw = ((PUBLIC if new else data.PUBLIC.parent)/"calibration.json").read_bytes()
+            if sha256(raw).hexdigest() != (PILOT if new else CALIBRATION):
                 raise ValueError("Cambió el resultado publicado.")
             return json.loads(raw)
         if action == "start":
@@ -283,12 +367,23 @@ class Lab:
         log = self._read(p["id"])
         if log.events[-1]["kind"] not in SEALED:
             raise ValueError("Informe disponible al cierre.")
+        if action == "candles":
+            return candles(log,p)
+        if action == "packet":
+            if study.archived(log) or log.meta["config"]["source"]=="calibration":
+                raise ValueError("Solo se comparten interiores de ASD-07.")
+            c = log.meta["config"]
+            return codex.compress([r for r in study.projected_rows(log) if r["phase"]=="inner"],
+                dict(calls=0,trials=0,allowed={k:c[k] for k in ("styles","steps","assets","directions")}), c["context"])
         if action == "export":
             with closing(acquire(self.root)):
                 return report.export(study.load(self.root, log.id, True), p["full"]).name
         if action == "report":
             info = report.totals(log)
-            return dict(summary=info, markdown=report.markdown(info))
+            md = report.markdown(info)
+            if len(info["calibration"])>18:
+                info["calibration"]=info["calibration"][:18]
+            return dict(summary=info, markdown=md)
         if action == "results":
             return results(log, p)
         if action in ("detail", "replay"):
@@ -299,11 +394,14 @@ class Lab:
             detail = log.detail(key)
             job = next(j for e in log.events for i,j in e.get("jobs", []) if i == n)
             if action == "replay":
+                if study.archived(log):
+                    raise study.Incompatible("El historial de 0.33 se conserva en modo lectura.")
                 if p["phase"] != "inner":
                     raise ValueError("Solo se reproduce el interior.")
                 detail.pop("seconds")
                 config = log.meta["config"] | dict(mode="local", calls=0, consent=False, trials=1, workers=1,
-                                                 rules=[], specific=False)
+                                                 rules=[], specific=False, duration="deep", seconds=min(28800,log.meta["config"]["seconds"]),
+                                                 cpu=min(144000,log.meta["config"]["cpu"]))
                 return self._launch(dict(config=config, confirm=p.get("confirm")),
                                     replay=dict(expected=digest(detail), job=job))
             rows = study.projected_rows(log)

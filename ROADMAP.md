@@ -195,6 +195,13 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 - Conservar sin cambios la [noche CAL-032](docs/auditoria-cal-032.md) y [CAL-033](docs/validacion-cal-033.md). El acceso directo a pares recuperó la interacción conocida en un panel. Faltan replicación independiente y precisión para certificar la decisión. Validar nuevas hipótesis sobre interacciones desconocidas solo tras otro registro.
 - La auditoría de la primera noche concilia huellas, cargos, controles compartidos y selección congelada. Conservar su cierre sin candidatas. La suficiencia del entrenamiento tras huecos y la calibración son temas para un eventual protocolo nuevo. No repetir descartes ni usar el exterior para ajustar otra regla. Estudiar la factibilidad de una muestra independiente y una eventual evaluación prospectiva en 2027 solo con autorización. Sin usar 2025 o 2026. Mantener la integración automática con IA cerrada hasta demostrar aislamiento y resolver el mecanismo de gasto.
 
+## 0.34.0 · Adaptive Alpha Research Engine
+
+- [ASD-07](docs/protocolo-asd-07.md) incorpora tres mecanismos, memoria por lotes, especialistas, filtros de régimen, evaluación de modelos antes de elegir, carteras con capital común y diagnóstico económico. Los perfiles de recursos se verifican por equivalencia de resultados. El [preflight](docs/preflight-asd-07.md) excluye Scalping histórico.
+- El siguiente paso económico depende del inicio personal de ASD-07 desde Research Lab. Al cerrar, conciliar el ZIP compacto y los cargos contra el diario. Conservar todos los resultados. Si no hay finalistas, dejar cerrado el exterior. Si las hay, respetar la selección previa y tratar 2024 como muestra reutilizada.
+- [CAL-034](docs/validacion-cal-034.md) sigue sin certificación. La evaluación reservada de 2.008 paneles requiere una decisión aparte. Codex automático requiere garantías de aislamiento y gasto. Mantener operativos el camino local y el intercambio manual.
+- Una validación prospectiva en 2027 requeriría protocolo, datos genuinamente independientes, calibración suficiente, evaluación de cobertura y costos y una nueva autorización. Mantener sin acceso 2025 y 2026. No conectar estas reglas con el agente, cuentas ni servicios.
+
 ## Hitos condicionales, sin implementación ni autorización de ejecución
 
 | Versión | Línea | Condición previa |
@@ -202,7 +209,7 @@ El objetivo de largo plazo es validar ventajas económicas sostenibles exclusiva
 | Pospuesto | Prediction Market Research | Estudiar factibilidad de fuentes, costos, reglas de resolución y alcance permitido |
 | Sin versión asignada | AI Market Analyst | Investigación contextual separada del buscador y del agente |
 | Sin versión asignada | Live Paper Trading | Autorización específica, candidato elegible y protocolo prospectivo aprobado |
-| 0.34.0 | Prop Firm Simulator | Reglas verificadas y candidatos que justifiquen evaluarlas |
+| Sin versión asignada | Prop Firm Simulator | Reglas verificadas y candidatos que justifiquen evaluarlas |
 
 ## Criterios para investigaciones posteriores
 

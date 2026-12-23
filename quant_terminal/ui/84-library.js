@@ -47,6 +47,7 @@ function rlAdd(r){
     if(rl.beforeCal)Object.assign(c,rl.beforeCal);
     rl.beforeCal=null;
   }
+  if(r.style==='scalp')c.source='synthetic';
   c.mode='manual';c.preset='local';c.consent=false;c.specific=true;
   const union=(a,b)=>[...new Set([...a,...b])];
   c.assets=union(c.assets,r.assets);c.styles=union(c.styles,[r.style]);

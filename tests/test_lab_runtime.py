@@ -246,3 +246,118 @@ def test_forced_selection_in_synthetic_fixture_reaches_only_one_outer_report(lab
         assert "detalle/o1.json" in z.namelist() and "detalle/i1.json" not in z.namelist()
         assert b"Texto privado" not in b"".join(z.read(name) for name in z.namelist())
         assert json.loads(z.read("resumen.json"))["selected"] == [1]
+
+
+def test_new_summary_explains_economics_and_ships_immutable_protocol(lab):
+    log = sealed(lab)
+    summary = report.totals(log)
+    assert summary["study"]=="ASD-07" and summary["simulations"]==4
+    assert summary["gross"]+summary["non_positive_gross"]==summary["tested"]
+    assert summary["fits"]["fits_failed"]==0
+    path = report.export(log)
+    assert path.name.startswith("ASD-07-")
+    with ZipFile(path) as archive:
+        assert b"ASD-07" in archive.read("protocolo.md")
+        assert json.loads(archive.read("datos.json"))["source"]=="synthetic"
+        assert json.loads(archive.read("hipotesis.jsonl").splitlines()[0])["origin"]=="human"
+        assert "Mecanismos" in archive.read("informe.md").decode()
+        row = json.loads(archive.read("resultados.jsonl").splitlines()[0])
+        assert "edge" in row and "payoff" in row["edge"] and "r" in row
+        assert b"personalcode" not in b"".join(archive.read(k) for k in archive.namelist())
+
+
+def test_candles_are_limited_to_the_paid_contract_and_duration(lab, monkeypatch):
+    log = sealed(lab)
+    ref = dict(id=log.id, phase="inner",ordinal=1, trade=0)
+    first = log.detail("i1")["trades"][0]
+    def forbidden(*args):
+        pytest.fail("No se deben abrir mercados históricos para un gráfico ficticio.")
+    monkeypatch.setattr(study.data,"historical",forbidden)
+    out = lab.request("candles",ref)
+    assert out["asset"]==first["asset"] and 1 <= len(out["candles"]) <= 240
+    assert first["entry"] in [b[0] for b in out["candles"]]
+    for p in ({"phase":"outer"},{"trade":-1},{"trade":True},{"trade":10**9},{"ordinal":9999},{"year":2025}):
+        with pytest.raises(ValueError):
+            lab.request("candles",ref|p)
+
+
+def test_manual_package_contains_only_validated_interiors(lab):
+    log = sealed(lab)
+    text = lab.request("packet",dict(id=log.id))
+    assert "ASD-07" in text and "Texto privado" not in text and "personalcode" not in text
+    assert json.loads(text)["summary"]["trials"]==2
+
+
+def test_reserve_requires_exe_and_separate_action_and_no_previous_diary(lab, monkeypatch):
+    import sys
+    config = dict(source="calibration",stage="evaluation",trials=361440,seconds=86400,storage=4096,
+                  cpu=86400,duration="intensive")
+    with pytest.raises(ValueError,match="EXE"):
+        lab.request("start",dict(config=config, confirm="CAL-034", intensive=True))
+    monkeypatch.setattr(sys,"frozen",True,raising=False)
+    with pytest.raises(ValueError,match="Confirmá"):
+        lab.request("start",dict(config=config))
+    with pytest.raises(ValueError,match="intensivo"):
+        lab.request("start",dict(config=config, confirm="CAL-034"))
+    assert not lab.active and not lab.request("history",{})
+    # Una cabecera ficticia representa una interrupción previa, sin generar paneles reservados.
+    filled = plan.configure(config)
+    old = study.Journal.create(lab.root,dict(config=filled,version=study.VERSION,revision=study.REVISION,
+        protocol=study.protocol(filled),signature=digest(filled),budget=dict(storage=4096)))
+    old.append("paused")
+    with pytest.raises(ValueError,match="registrada"):
+        lab.request("start",dict(config=config,confirm="CAL-034",intensive=True))
+    assert not lab.active and len(lab.request("history",{}))==1
+
+
+def test_review_exposes_separate_pilots_by_version(lab):
+    new = lab.request("published",dict(version="0.34.0"))
+    assert len(new["runs"])==18 and new["charged"]==3240 and not new["aggregate"]["ready"]
+    assert len(lab.request("published",dict(version="0.33.0"))["rows"])==18
+    with pytest.raises(ValueError):
+        lab.request("published",dict(version="other"))
+
+
+def test_resources_and_preferred_settings_keep_reserves():
+    hw=dict(ram=32000,physical=8,logical=16,available=4600,free=13000)
+    c=runtime.recommended(hw)
+    assert c["source"]=="historical" and c["duration"]=="deep" and c["seconds"]==28800
+    assert c["storage"]+10240<=hw["free"] and c["ram"]+1024<=hw["available"]
+    assert c["workers"]<=4 and c["trials"]==120000 and c["mode"]=="local"
+    assert c==plan.configure(c)
+
+
+def test_compact_explains_both_sides_training_support_and_dual_origins(lab):
+    log = study.create(lab.root,spec())
+    runner = study.Study(log, lambda:"", lambda _:None)
+    job = plan.basic(runner.c,runner.c["rules"][0]) | dict(model="ridge")
+    runner.propose([job | dict(control="sin régimen"), job])
+    runner.event("charge", size=1, ordinal=1, stage="inner")
+    result = engine.Simulator("synthetic").run(job)
+    runner.event("finished", row=study.compact(1,"inner",runner.jobs[1],result), key="i1", detail=result)
+    runner.event("completed", fingerprint=log.result_hash)
+    with ZipFile(report.export(log)) as z:
+        info = json.loads(z.read("resumen.json"))
+        assert info["tested"] == info["dual_role"] == 1
+        assert json.loads(z.read("hipotesis.jsonl"))["ordinal"]==1
+        row = json.loads(z.read("resultados.jsonl"))
+        assert len(row["training_plan"])==3
+        for part, original in zip(row["training_plan"], result["training"], strict=True):
+            for k in ("asset","cutoff","samples","minimum","purge","class_counts","eligible"):
+                assert part[k] == original[k]
+        assert set(x["label"] for x in info["axes"]["side"])=={"long","short"}
+        activity, = info["activity"]
+        assert activity["label"]=="day" and activity["closures"]==result["base"]["count"]
+        assert activity["blocks"]==result["base"]["blocks"]
+        assert "Texto privado" not in z.read("informe.md").decode()
+
+
+@pytest.mark.parametrize("available,physical,workers", [(7800,8,4),(6200,8,2),(9500,4,2),(4200,8,1)])
+def test_only_profiled_workers_fit_memory_and_spare_physical_cores(monkeypatch,available,physical,workers):
+    hw = dict(ram=32768,available=available,logical=physical*2,physical=physical,free=15000)
+    monkeypatch.setattr(runtime,"RATES",{1:110.,2:170.,4:200.},raising=False)
+    c=runtime.recommended(hw)
+    assert c["workers"]==workers and c["ram"]+1024<=available
+    assert c["storage"]+10240<=hw["free"] and c["cpu"]==c["seconds"]*(workers+1)
+    monkeypatch.setattr(runtime,"RATES",{1:110.,2:114.,4:115.})
+    assert runtime.recommended(hw)["workers"]==1

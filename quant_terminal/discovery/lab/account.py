@@ -1,4 +1,4 @@
-"""Cuenta de ASD-06. Un saldo, una posición y pagos con el reloj real del contrato."""
+"""Una posición por saldo y pagos con el reloj real del contrato."""
 from collections import Counter
 from decimal import Decimal as D, ROUND_DOWN, localcontext
 
@@ -16,8 +16,9 @@ def number(x):
 
 
 class Account:
-    def __init__(self, rule, profile, scenario):
+    def __init__(self, rule, profile, scenario, *, initial=CAPITAL, passive=False):
         self.rule, self.profile = rule, profile
+        self.passive = passive
         self.leverage = profile["leverage"]
         self.cross = profile["margin"] == "cross"
         if (type(self.leverage) is not int or self.leverage not in (1, 2, 3, 5, 10)
@@ -34,7 +35,7 @@ class Account:
         self.delay = SPEC["entry_delay_bars"][side]
         self.penalty = D(SPEC["liquidation_bp"][side])/BPS
         self.multiplier = SPEC["adverse_maintenance_multiplier"] if side == "adverse" else 1
-        self.cash = self.peak = CAPITAL
+        self.cash = self.peak = self.initial = initial
         self.drawdown = ZERO
         self.veto = Counter()
         self.trades = []
@@ -67,6 +68,14 @@ class Account:
                 raise ValueError("Señales fuera de calendario.")
             sides.append(signal.long.to_numpy(dtype=np.int8)-signal.short.to_numpy(dtype=np.int8))
             arrays[asset] = {k: f[k].to_numpy() for f in (frame, signal) for k in f}
+        if self.passive:
+            # Una compra por compartimento hasta el último precio ejecutable del tramo.
+            hold = stop-start-self.delay-1
+            if hold > 0:
+                asset = order[0]
+                with localcontext(ACCOUNTING_CONTEXT):
+                    self._trade(asset, arrays[asset], payments[asset], base, start, start+self.delay, 1, bars, hold)
+            return
         end = stop-self.delay-r["hold"]
         if end <= start:
             return
@@ -89,7 +98,7 @@ class Account:
                     free = result+1
                     self.next_open = base+(result+r["cooldown"])*bars
 
-    def _trade(self, asset, f, payments, base, sig, entry, side, bars):
+    def _trade(self, asset, f, payments, base, sig, entry, side, bars, passive_hold=None):
         r = self.rule
         price = number(f["open"][entry])
         fill = price*(1+side*self.friction)
@@ -111,8 +120,9 @@ class Account:
         initial = self.cash
         unit_risk = distance+price*self.reserve
         ref_price = max(price, fill, mark)
+        scale = D(".5") if self.profile.get("volatility") and f["volatility"][sig] == "high" else D(1)
         limits = {
-            "riesgo": initial*r["risk_bp"]/BPS/unit_risk,
+            "riesgo": initial*r["risk_bp"]*scale/BPS/unit_risk,
             "exposición": initial*self.ceiling/ref_price,
             "volumen": number(f["quote"][sig])*SPEC["participation_bp"]/BPS/ref_price,
             "margen": initial*(1-D(SPEC["reserve_bp"])/BPS)/(D(1)/self.leverage+2*(self.friction+self.fee))/ref_price,
@@ -183,6 +193,9 @@ class Account:
             return
         minimum = opening_buffer
         invalid = f["exit_long" if side > 0 else "exit_short"]
+        initial_stop = stop
+        if self.passive:
+            due = entry+passive_hold
         for i in range(entry, due+1):
             clock = base+i*bars
             op, marking = number(f["open"][i]), number(f["mark_open"][i])
@@ -195,7 +208,7 @@ class Account:
             if room <= 0:
                 close(q, op, clock, "liquidación")
                 break
-            if side*(op-stop) <= 0:
+            if not self.passive and side*(op-stop) <= 0:
                 close(q, op, clock, "stop")
                 break
             if staged is not None:
@@ -208,10 +221,10 @@ class Account:
                 if size:
                     close(size, ref, clock, reason)
                 staged = None
-            if i == due or self.frozen or (i-self.delay > sig and invalid[i-self.delay]):
+            if i == due or self.frozen or (not self.passive and i-self.delay > sig and invalid[i-self.delay]):
                 close(q, op, clock, "riesgo" if self.frozen else "vencimiento" if i == due else "invalidación")
                 break
-            if side*(op-goal) >= 0:
+            if not self.passive and side*(op-goal) >= 0:
                 close(q, goal, clock, "objetivo")
                 break
             # No usar extremos ni pagos de una barra después de una salida en su apertura.
@@ -233,6 +246,8 @@ class Account:
             # El extremo favorable sobrevivido solo sirve como pico para observaciones posteriores.
             best = number(f["mark_"+high][i])
             self.peak = max(self.peak, initial+realized-fee+floor+q*(best-fill))
+            if self.passive:
+                continue
             bad, good = side*(weak-stop) <= 0, side*(strong-goal) >= 0
             ambiguous += int(bad and good)
             if bad or good:
@@ -259,6 +274,8 @@ class Account:
         uncertain = [role for role, idx in fills if f["quote"][idx] <= 0 or "count" in f and f["count"][idx] <= 0]
         self.trades.append(dict(asset=asset, side="long" if side > 0 else "short", signal=base+(sig+1)*bars,
             entry=at, exit=exits[-1]["at"], reason=reason, payments=paid, exits=exits, ambiguous=ambiguous,
+            initial_stop=None if self.passive else str(initial_stop), initial_target=None if self.passive else str(goal),
+            risk_scale=str(scale),
             binding_cap=binding, indeterminate=uncertain,
             regime=f["trend"][sig], volatility=f["volatility"][sig], leverage=self.leverage,
             **{k: str(v) for k, v in dict(qty=units*side, ref=price, fill=fill, margin=margin, nominal=amount,

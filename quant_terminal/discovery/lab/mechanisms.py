@@ -120,7 +120,12 @@ def _comparators(job):
             side["setup"] = _test("roc:7"+suffix, "gt" if sign == 1 else "lt", 0)
         yield "tendencia simple", dict(rule=_each(rule, simple))
         yield "riesgo reducido por volatilidad", dict(profile=job["profile"] | {"volatility":True})
-        yield "pasiva", {"variant":"passive", "regime":"any", "model":"rule"}
+        # La referencia compra una vez por tramo. No depende del disparador ni de las salidas del padre.
+        def passive(side, sign):
+            side.update(trigger=_test("close","gt" if sign==1 else "lt",0), setup=None, confirm=None)
+        hold = (30 if rule["style"]=="scalp" else 1440)//rule["step"]
+        ref = _each(rule, passive) | dict(hold=hold, cooldown=0, partial=False, breakeven=False, trailing=False)
+        yield "pasiva", {"variant":"passive", "regime":"any", "model":"rule", "rule":ref}
     if rule["id"] == "recovery":
         def remove_break(side, sign):
             side["trigger"] = side["trigger"]["first"]

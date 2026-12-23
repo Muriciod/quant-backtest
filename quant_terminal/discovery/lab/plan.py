@@ -1,4 +1,4 @@
-"""Agenda finita. Los pares compiten antes de que el ranking pueda podar a sus padres."""
+"""Contrato de presupuestos. La agenda finita de ASD-06 se conserva como referencia."""
 from copy import deepcopy
 from itertools import product
 import re
@@ -11,9 +11,11 @@ DEFAULT = dict(source="synthetic", mode="local", preset="local", seconds=28800, 
                cpu=57600, ram=4096, storage=2048, workers=1, calls=0, context=8192, model="gpt-5-mini",
                consent=False, styles=["day", "swing"], steps=[60, 240, 15, 1440], assets=list(ASSETS),
                directions=["long","short"], models=list(MODELS), leverages=[1, 2, 3, 5, 10],
-               margins=["isolated","cross"], variable=True, rules=[], specific=False)
-RANGES = dict(seconds=(10, 28800), trials=(1, 120000), cpu=(10, 86400), ram=(512, 16384),
-              storage=(32, 8192), workers=(1, 2), calls=(0, 25), context=(4096, 65536))
+               margins=["isolated","cross"], variable=True, rules=[], specific=False, duration="deep",
+               weights=dict(swing=45, day=40, scalp=15), stage="development")
+PROFILES = dict(quick=900, explore=7200, deep=28800, intensive=86400, custom=86400)
+RANGES = dict(seconds=(10, 86400), trials=(1, 120000), cpu=(10, 432000), ram=(512, 16384),
+              storage=(32, 8192), workers=(1, 4), calls=(0, 25), context=(4096, 65536))
 DOMAINS = dict(styles=tuple(rules.STEPS), steps=(1, 5, 15, 60, 240, 1440), assets=ASSETS,
                directions=("long", "short"), models=MODELS, leverages=(1, 2, 3, 5, 10),
                margins=("isolated", "cross"))
@@ -31,8 +33,21 @@ def configure(options):
             or type(c["model"]) is not str or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}", c["model"])):
         raise ValueError("Revisá la fuente, el perfil y el modelo.")
     for k, (low, high) in RANGES.items():
+        if k == "trials" and c["source"] == "calibration" and c["stage"] == "evaluation":
+            high = 361440
         if type(c[k]) is not int or not low <= c[k] <= high:
             raise ValueError(f"Revisá {k} ({low}–{high}).")
+    weights = c["weights"]
+    if (type(weights) is not dict or weights.keys()!=DEFAULT["weights"].keys()
+            or any(type(n) is not int or n < 0 for n in weights.values()) or sum(weights.values()) != 100):
+        raise ValueError("Los tres porcentajes deben ser enteros no negativos y sumar 100.")
+    if (type(c["duration"]) is not str or c["duration"] not in PROFILES or
+            c["seconds"] > PROFILES[c["duration"]] or c["stage"] not in ("development","evaluation")
+            or c["source"]!="calibration" and c["stage"]!="development"):
+        raise ValueError("Duración o etapa fuera del registro.")
+    if "cpu" in options and c["cpu"] > 5*c["seconds"]:
+        raise ValueError("El límite de CPU no puede superar cinco veces el tiempo activo.")
+    c["cpu"] = min(5*c["seconds"], c["cpu"])
     for key, domain in DOMAINS.items():
         values = c[key]
         if (type(values) is not list or not values or len(values) > len(domain)
@@ -41,14 +56,21 @@ def configure(options):
             raise ValueError("Selección vacía, repetida o inválida en "+key)
     if any(not set(c["steps"]).intersection(rules.STEPS[s]) for s in c["styles"]):
         raise ValueError("Elegí una temporalidad compatible con cada modalidad.")
+    if c["source"] == "historical" and ("scalp" in c["styles"] or min(c["steps"]) < 15):
+        raise ValueError("Scalping requiere datos de ejecución adicionales. Disponible en sintéticos.")
+    if not any(weights[k] for k in c["styles"]) and not c["specific"]:
+        raise ValueError("Asigná presupuesto a una modalidad habilitada.")
     if type(c["rules"]) is not list or len(c["rules"]) > 10 or c["specific"] and not c["rules"]:
         raise ValueError("Elegí entre una y diez reglas para comparar.")
     c["rules"] = [rules.validate(r) | {"origin": "human"} for r in c["rules"]]
     for rule in c["rules"]:
         allowed(rule, c)
     if c["source"] == "calibration":
-        c.update(mode="local", preset="local", trials=min(5000, c["trials"]), seconds=min(c["seconds"],3600),
-                 storage=min(c["storage"],1024), cpu=min(c["cpu"],7200), rules=[], specific=False, workers=1)
+        final = c["stage"] == "evaluation"
+        seconds = 86400 if final else 1800
+        c.update(mode="local", preset="local", trials=min(361440 if final else 3240, c["trials"]),
+                 seconds=min(c["seconds"],seconds), storage=min(c["storage"],4096 if final else 256),
+                 cpu=min(c["cpu"],seconds), rules=[], specific=False, workers=1)
     if c["mode"] != "codex" or not c["consent"] or c["specific"]:
         c.update(calls=0, consent=False)
     else:

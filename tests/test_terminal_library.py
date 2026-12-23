@@ -33,7 +33,12 @@ def test_library_covers_all_versions_and_original_decisions():
 def test_offline_package_is_limited_to_reviewed_material_and_explains_pauses():
     raw = archive(ROOT)
     files = raw["documents"]
-    assert len(files) == 95
+    assert len(files) == 105
+    assert {"guia-asd-07.md", "protocolo-asd-07.md", "protocolo-cal-034.md", "validacion-cal-034.md",
+            "diagnostico-asd-06.md", "factibilidad-asd-07.md", "preflight-asd-07.md", "qa-asd-07.md",
+            "codex-cli-034.md", "auditoria-asd-06.md"} <= files.keys()
+    assert 'data-doc="guia-asd-07.md"' in files["quant-terminal-user-guide.md"]["body"]
+    assert 'data-doc="codex-cli-034.md"' in files["guia-asd-07.md"]["body"]
     assert {"guia-asd-06.md", "protocolo-asd-06.md", "protocolo-cal-033.md", "validacion-cal-033.md",
             "auditoria-cal-032.md", "reglas-asd-06.md", "preflight-asd-06.md", "qa-asd-06.md",
             "codex-cli-033.md"} <= files.keys()

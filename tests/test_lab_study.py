@@ -18,7 +18,7 @@ def config(**settings):
     return dict(assets=["BTC"], steps=[60], styles=["day"], seconds=600, trials=4, ram=1024, storage=64) | settings
 
 
-@pytest.mark.parametrize("options", [dict(trials=120001), dict(cpu=86401), dict(workers=3), dict(seconds=28801),
+@pytest.mark.parametrize("options", [dict(trials=120001), dict(cpu=86401), dict(workers=5), dict(seconds=28801),
                                      dict(steps=[5]), dict(assets=["BTCUSDT"]), dict(calls=26), dict(consent=1),
                                      dict(source="outer"), dict(model="--danger"), dict(rules=[{}])])
 def test_reject_unregistered_settings(options):
@@ -145,3 +145,48 @@ def test_default_schedule_reaches_specialists_before_repeating_other_windows():
     assert any(j["model"] == "hist" for j in initial)
     assert any(j["profile"]["leverage"] == 10 for j in initial)
     assert any(all(plan.specialization(j["rule"], c)) for j in initial)
+
+
+def test_two_workers_refill_without_reordering_results_or_overcharging(root,monkeypatch):
+    log=study.create(root,config(workers=2,trials=7))
+    runner=study.Study(log,lambda:"",lambda _:None)
+    jobs=study.research.Memory(runner.c).batch()[0]
+    runner.propose(jobs)
+    calls=[]
+    class Pipe:
+        number=None
+        def send(self, request):
+            assert self.number is None
+            phase,job=request
+            last=log.events[-1]
+            assert last["kind"]=="charge" and phase==last["stage"]
+            self.number=last["ordinal"]
+            assert runner.jobs[self.number]==job
+            calls.append(self.number)
+        def recv(self):
+            calls.append(-self.number)
+            self.number=None
+            return {},{}
+    runner.pool=[(None,Pipe(),None) for _ in range(2)]
+    monkeypatch.setattr(runner,"tick",lambda force:None)
+    monkeypatch.setattr(runner,"receive",lambda p:p.recv())
+    monkeypatch.setattr(study,"compact",lambda i,*a:dict(ordinal=i,phase="inner",control="test"))
+    runner.batch("inner",list(range(1,8)))
+    assert calls[:4]==[1,2,-1,3]
+    assert [n for n in calls if n<0]==list(range(-1,-8,-1))
+    saved=study.load(root,log.id,True)
+    assert [e["ordinal"] for e in saved.events if e["kind"]=="charge"]==list(range(1,8))
+    assert list(saved.slots)==["i"+str(n) for n in range(1,8)]
+    assert runner.attempts==7 and not runner.in_outer
+
+
+def test_quantitative_workers_inherit_normal_priority_with_one_thread(monkeypatch):
+    seen=[]
+    class Pipe:
+        def send(self,x): pass
+        def recv(self): raise EOFError
+        def close(self): pass
+    monkeypatch.setattr(study,"initialize",lambda threads,saving=False:seen.append((threads,saving)))
+    monkeypatch.setattr(study,"_watch",lambda p:None)
+    study._worker(Pipe(),"synthetic")
+    assert seen==[(1,False)]

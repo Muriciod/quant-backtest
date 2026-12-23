@@ -1,12 +1,14 @@
 /* Cada lienzo usa las dimensiones reales de su contenedor y la densidad de Windows. */
 // WebView2 puede cambiar la densidad sin emitir resize ni change de resolución.
 let density=window.devicePixelRatio;
-setInterval(()=>{
+function checkCanvasDensity(){
   if(!document.hidden && density!==window.devicePixelRatio) {
     density=window.devicePixelRatio;
     repaint?.();
   }
-},500);
+}
+window.addEventListener('resize',checkCanvasDensity);
+setInterval(checkCanvasDensity,500);
 
 function surface(el) {
   const w = el.clientWidth, h = el.clientHeight, scale = window.devicePixelRatio || 1;

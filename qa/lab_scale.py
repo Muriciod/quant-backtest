@@ -9,12 +9,15 @@ from quant_terminal.discovery.lab import report, runtime, study
 from .window import LOCAL
 
 
-def check(workers):
-    folder = location(LOCAL/"qa-033"/("agenda-"+uuid4().hex[:10]))
+def check(workers, adaptive=False):
+    folder = location(LOCAL/"qa-034"/("agenda-"+uuid4().hex[:10]))
     lab = runtime.Lab(folder)
     print(folder, flush=True)
     c = dict(source="synthetic", mode="local", steps=[60], styles=["day"], assets=["BTC","ETH"],
-             trials=75, seconds=1200, ram=2048, storage=128, workers=workers)
+             trials=145, seconds=1200, ram=2048, storage=128, workers=workers)
+    if adaptive:
+        c = dict(source="synthetic",mode="local",trials=1803,seconds=3000,ram=1536+1024*workers,
+                 storage=1024,workers=workers)
     before = monotonic()
     state = lab.request("start", dict(config=c))
     lab.thread.join(c["seconds"]+120)
@@ -23,11 +26,11 @@ def check(workers):
     assert state["id"] == end["id"] and end["state"] == "completed", end
     log = study.load(lab.root, state["id"], True)
     assert not end["calls"] and log.meta["config"]["source"] == "synthetic"
-    assert "e1" in log.slots and "selection" in log.slots
+    assert end["batches"] and "selection" in log.slots
     seal = log.slots["selection"]
     assert not any(e["kind"] == "proposed" for e in log.events[seal["seq"]:])
     assert not any(e.get("stage") == "outer" for e in log.events[:seal["seq"]])
-    assert end["trials"] == end["done"] == 72+len(seal["selected"])
+    assert end["trials"] == end["done"] == c["trials"]-3+len(seal["selected"])
     compact = lab.root/end["package"]
     private = lab.root/lab.request("export", dict(id=log.id, full=True))
     for item in (compact, private):
@@ -40,7 +43,16 @@ def check(workers):
             value = log.detail(key)
             value.pop("seconds")
             economics[key] = digest(value)
-    assert report.totals(log)["economic_sha"] == digest(economics)
+    totals = report.totals(log)
+    assert totals["economic_sha"] == digest(economics)
+    if adaptive:
+        assert end["batches"]>5 and end["fits_ok"] and end["fits_failed"]
+        assert end["specialists"] and end["asset_specialists"] and totals["adaptive"] and not end["calls"]
+        assert set(totals["families"])=={"recovery","persistence","residual"}
+        assert len(totals["activity"])==2
+        print("Lotes", end["batches"], "modelos",end["fits_ok"],end["fits_failed"],
+              "adaptadas",totals["adaptive"],"especialistas",end["specialists"],"principales",totals["tested"],
+              "duplicados",end["duplicates"],"selección",seal["selected"],flush=True)
     print("Procesos", workers, "tiempo", round(monotonic()-before, 2),
           "cargos", end["trials"], "controles", end["controls"], "propuestas", end["proposed"],
           "tiempos", end["usage"], "bytes", sizes, "huella económica", digest(economics), flush=True)
@@ -49,9 +61,10 @@ def check(workers):
 
 if __name__ == "__main__":
     parser = ArgumentParser()
-    parser.add_argument("--workers", type=int, choices=(1, 2), default=1)
+    parser.add_argument("--workers", type=int, choices=(1, 2, 4), default=1)
+    parser.add_argument("--adaptive",action="store_true")
     parser.add_argument("--compare")
     args = parser.parse_args()
-    actual = check(args.workers)
+    actual = check(args.workers,args.adaptive)
     if args.compare:
         assert actual == args.compare

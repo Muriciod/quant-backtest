@@ -3,7 +3,7 @@ const rlFilter={inner:'Mejores interiores',outer:'Mejores exteriores',all:'Todas
   sample:'Muestra insuficiente',skipped:'Sin evaluar exteriormente',controls:'Controles interiores'};
 const rlSort={score:'Criterio registrado',rate:'Mayor neto',gross_rate:'Mayor bruto',stress:'Mayor neto adverso',drawdown:'Menor caída',
   count:'Más cierres',per_day:'Mayor frecuencia',ordinal:'Orden de registro'};
-const rlAxes={asset:'Activo',direction:'Dirección',style:'Modalidad',step:'Temporalidad',leverage:'Apalancamiento',regime:'Filtro de régimen',model:'Modelo',origin:'Origen'};
+const rlAxes={asset:'Activo',side:'Lado operado',direction:'Dirección de la política',style:'Modalidad',step:'Temporalidad',leverage:'Apalancamiento',regime:'Filtro de régimen',model:'Modelo',origin:'Origen'};
 const rlOrigins={human:'Humana',codex:'Codex',local:'Local'};
 function rlPeriod(phase){
   const year=rl.summary.source==='historical';
@@ -27,9 +27,9 @@ function rlBars(items,format=pc){
 }
 actions.rlBar=(b,k)=>dialog(esc(k),`<p>${esc(b.title)}</p>`);
 function rlPlotAxis(axis){
-  const labels={style:rlStyle,step:rlStep,model:rlModel,direction:rlSide,origin:rlOrigins,regime:rlRegime};
+  const labels={style:rlStyle,step:rlStep,model:rlModel,direction:rlSide,side:rlSide,origin:rlOrigins,regime:rlRegime};
   const items=rl.summary.axes[axis].map(r=>[labels[axis]?.[r.label]??r.label+(axis==='leverage'?'×':''),r.median,`${r.positive} positivos de ${r.count} casos`]);
-  return rlBars(items)+`<small>${axis==='asset'?'Mediana de la contribución al capital inicial de la cuenta.':'Mediana del retorno neto por configuración.'} Comparación interior descriptiva. Grupos con distinta composición.</small>`;
+  return rlBars(items)+`<small>${['asset','side'].includes(axis)?'Mediana de la contribución al capital inicial, incluidas las reglas sin actividad.':'Mediana del retorno neto por configuración.'} Comparación interior descriptiva. Grupos con distinta composición.</small>`;
 }
 function rlSearch(){
   const f=rl.filters;
@@ -62,19 +62,20 @@ async function rlResults(seq){
   const rep=await rlApi('report',{id:rl.sid});
   if(!rlCurrent(seq))return;
   const s=rl.summary=rep.summary;
-  const intro=rlPanel(rlSource[s.source]+' · '+rlPhases[s.status],`<div class="metrics">
+  const intro=rlPanel(esc(s.study)+' · '+rlSource[s.source]+' · '+rlPhases[s.status],`<div class="metrics">
       ${metric('Ensayos',num(s.trials,0),num(s.unprocessed,0)+' sin resultado')}
       ${metric('Configuraciones',num(s.tested,0),num(s.controls,0)+' controles')}
       ${metric('Bruto positivo',num(s.gross,0),'Interior')+metric('Neto positivo',num(s.net,0),'Interior')}
       ${metric('Superan filtros',num(s.stable,0),'Interior')}
       ${metric('Exteriores',num(s.outer.length,0),s.status==='completed'?s.outer.filter(r=>r.eligible).length+' candidatas':'Sin promoción')}</div>
+      ${s.stop?note(esc(s.stop),'info'):''}
       ${s.dual_role?`<small>${num(s.dual_role,0)} configuraciones sirven también de control. El diario registra un único cargo por resultado.</small>`:''}
       ${s.indeterminate?note(num(s.indeterminate,0)+' configuraciones con ejecuciones inciertas. Se excluyen de la selección.','shield','warn'):''}
       ${s.automatic&&!s.specialists&&s.source!=='calibration'?note('Esta sesión no llegó a evaluar variantes especializadas por símbolo y dirección.','info'):''}
       <details><summary>Leer informe y limitaciones</summary><pre>${esc(rep.markdown)}</pre></details>
       <small>Variantes dependientes · ${num(s.duplicates,0)} duplicados · ${num(s.inactive,0)} inactivas · ${num(s.calls,0)} consultas de IA · ${rlDuration(s.spent.seconds||0)} activos. Ambos ZIP contienen CSV, JSON, Markdown y HTML.</small>`,rlExportButtons());
   if(s.source==='calibration'){
-    rlFrame(rlPanel('CAL-033 · Desarrollo ficticio · '+rlPhases[s.status],`<pre>${esc(rep.markdown)}</pre>`,rlExportButtons()));
+    rlFrame(rlPanel(esc(s.study)+' · '+(s.stage==='evaluation'?'Evaluación reservada':'Desarrollo ficticio')+' · '+rlPhases[s.status],`<pre>${esc(rep.markdown)}</pre>`,rlExportButtons()));
     return;
   }
   const best=s.leaders.slice(0,6);
@@ -88,9 +89,26 @@ async function rlResults(seq){
   const axes=s.tested?`<div class="rl-plots">${rlPanel('Resultado por grupo',`<div id="rlGroup" class="stack">${rlPlotAxis('asset')}</div>`,
     '<select id="rlAxis" aria-label="Agrupar por">'+options(rlAxes,'asset')+'</select>')}
     ${rlPanel('Primeras por criterio interior',rlList(['Regla','Neto','Adverso','Cierres'],best.map(r=>[rlInspect(r,'#'+r.ordinal+' · '+r.name),rlRate(r.rate),rlRate(r.stress),num(r.count,0)])))}</div>`:'';
+  const evidence=s.study==='ASD-07'?rlPanel('Evidencia económica',`
+    <div class="rl-fields">
+      ${metric('Trayectorias repetidas',num(s.repeated_trajectories,0),'Entre reglas activas')}
+      ${metric('Ajustes inviables',num(s.fits.fits_failed,0),'Controles incluidos')}
+      ${metric('Reglas adaptadas',num(s.adaptive,0),s.batches+' lotes completos')}
+    </div>
+    ${s.activity.length?rlList(['Modalidad','Reglas','Cierres','Tiempo expuesto','Bloques de 7 días','Trayectorias distintas'],s.activity.map(a=>
+      [rlStyle[a.label],num(a.count,0),num(a.closures,1),pc(a.exposure),num(a.blocks,1),num(a.signatures,0)])):''}
+    <small>Medianas por regla para cierres, tiempo y bloques. Los bloques comparten mercados y fechas.</small>
+    <details><summary>Descarte por causa y comparación de componentes</summary>
+      <div class="stack">${Object.entries(s.causes).map(([k,n])=>rlStat(esc(k+' · '+rlCauses[k]),num(n,0))).join('')}
+        ${s.increments.length?rlList(['Variable retirada','Pares','Δ neto mediano','Mejora'],s.increments.map(x=>
+          [esc(x.label),x.count,rlRate(x.median),x.positive])):'<small>Sin pares completos con retiro de una sola variable.</small>'}
+        <small>Los motivos se pueden superponer. La diferencia es el neto de cada propuesta menos el de su control interior. Las comparaciones comparten datos y pueden cambiar la exposición.</small>
+        ${Object.entries(s.training_reasons).map(([k,n])=>rlStat(esc(k),num(n,0))).join('')}
+      </div>
+    </details>`,btn('Paquete manual','rlInteriorPacket','document','sm')):'';
   rlFrame(intro+note(s.replay?'Reproducción interior aislada. No abre el exterior.':s.outer.length?'Exploración histórica o ficticia sin confirmación independiente. La lista exterior contiene solo las reglas congeladas.':
     'Sin evaluación exterior. Las estrategias no seleccionadas conservan sus resultados interiores.','shield')+
-    rlPanel('Explorador de resultados',rlSearch(),rlGo('history','Otros diarios','clock','text'))+axes+sizing);
+    rlPanel('Explorador de resultados',rlSearch(),rlGo('history','Otros diarios','clock','text'))+evidence+axes+sizing);
   if($('#rlAxis'))$('#rlAxis').onchange=e=>$('#rlGroup').innerHTML=rlPlotAxis(e.target.value);
   $('#rlFilters').ontoggle=e=>rl.more=e.target.open;
   $$('[data-filter]').forEach(el=>{
@@ -150,3 +168,9 @@ actions.rlExport=(b,kind)=>pending(b,async()=>{
     btn('Cerrar','close')+btn('Abrir carpeta','rlFolder','folder','primary'));
 });
 actions.rlDetail=(_,key)=>{const [phase,n]=key.split('-');rl.detail={phase,ordinal:+n};rl.tradeOffset=0;return rlOpen('detail');};
+actions.rlInteriorPacket=b=>pending(b,async()=>{
+  const packet=await rlApi('packet',{id:rl.sid});
+  dialog('Intercambio manual',`<div class="stack"><p>Revisá el resumen de desarrollo antes de copiarlo. No contiene datos exteriores ni diarios. Podés validar la respuesta JSON en el editor.</p>
+    ${rlField('Paquete de investigación',`<textarea class="mono" readonly rows="12" id="rlTransfer">${esc(packet)}</textarea>`)}</div>`,'rl-wide');
+  $('#rlTransfer').select();
+});

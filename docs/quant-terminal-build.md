@@ -1,4 +1,4 @@
-# Compilar Quant Terminal 0.33.0 para Windows
+# Compilar Quant Terminal 0.34.0 para Windows
 
 Si ya tenés el ejecutable, seguí la [guía de uso](quant-terminal-user-guide.md). Esta página está destinada a quien quiera reconstruirlo desde el código.
 
@@ -35,16 +35,16 @@ $env:PYTHONPATH = (Resolve-Path src).Path
 Versiones fijadas en [requirements-build.txt](../quant_terminal/requirements-build.txt). El proceso prepara la biblioteca offline y los avisos en `build\terminal-assets`, valida versiones, aplica [QuantTerminal.spec](../quant_terminal/QuantTerminal.spec), comprueba recursos críticos y archivos prohibidos y crea las siguientes salidas.
 
 - `dist\QuantTerminal\QuantTerminal.exe` y sus dependencias.
-- `dist\QuantTerminal-0.33.0-windows-x64.zip` con la carpeta completa.
-- `dist\QuantTerminal-0.33.0-windows-x64.zip.sha256` para comprobar el ZIP concreto.
+- `dist\QuantTerminal-0.34.0-windows-x64.zip` con la carpeta completa.
+- `dist\QuantTerminal-0.34.0-windows-x64.zip.sha256` para comprobar el ZIP concreto.
 
 Una compilación conserva las salidas anteriores. Si ya existen, usá por ejemplo `.\build\desktop\Scripts\python.exe -m quant_terminal.build --dist build\segunda-entrega`. Extraé el ZIP nuevo antes de probarlo. La detección automática del proyecto busca junto al ejecutable y hasta dos directorios superiores. Fuera de esa ubicación elegí **Datos → Localizar carpetas**. Las marcas de tiempo de Windows y del ZIP pueden cambiar el hash entre compilaciones.
 
 Para contrastar el ZIP local con su archivo de control, compará las dos cadenas hexadecimales.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\dist\QuantTerminal-0.33.0-windows-x64.zip
-Get-Content -LiteralPath .\dist\QuantTerminal-0.33.0-windows-x64.zip.sha256
+Get-FileHash -Algorithm SHA256 -LiteralPath .\dist\QuantTerminal-0.34.0-windows-x64.zip
+Get-Content -LiteralPath .\dist\QuantTerminal-0.34.0-windows-x64.zip.sha256
 ```
 
 La marca original está en [mark.svg](../quant_terminal/ui/mark.svg). El archivo `icon.ico` de varias resoluciones ya está versionado. Para regenerarlo opcionalmente, instalá `Pillow==13.0.0` en el entorno de pruebas y ejecutá `.\.venv\Scripts\python.exe -m quant_terminal.make_icon`. La aplicación distribuida no usa Pillow.
@@ -63,7 +63,9 @@ py -3.11 -m venv .venv
 
 ### Discovery Lab
 
-En 0.33.0 el paquete verifica por SHA-256 el esquema de estrategias, ambos protocolos y los dos JSON públicos de cobertura y calibración. Exige los archivos de interfaz y la zona horaria de Nueva York. La única excepción de `coverage.json` se limita al inventario publicado de ASD-06 y su huella. Quedan excluidos NPZ, históricos, credenciales, diarios, preferencias y capturas. La biblioteca local suma nueve documentos. [Guía de Research Lab](guia-asd-06.md).
+En 0.34.0 la preparación comprueba nueve recursos por SHA-256. Son el esquema de estrategias, los cuatro protocolos ASD-06, CAL-033, ASD-07 y CAL-034, el inventario y piloto de 0.33 y el preflight y piloto de 0.34. También exige los archivos de interfaz y la zona horaria de Nueva York. La única excepción para `coverage.json` corresponde al inventario aprobado de ASD-06 con su huella. Se excluyen NPZ, históricos, credenciales, diarios, preferencias y capturas. La biblioteca local contiene 105 documentos. [Guía de Research Lab](guia-asd-07.md).
+
+Para probar el investigador sin mercado ejecutá `python -m qa.lab_scale` en el entorno de pruebas. La comparación larga de uno, dos y cuatro trabajadores se encuentra en `qa.lab_scale34`. Emplea precios artificiales, requiere un perfil de QA fuera del repositorio y conserva sus salidas. El [procedimiento de integración](qa-asd-07.md) separa explícitamente los ejercicios del acceso histórico. No repitas el QA económico, el piloto único ni las campañas reservadas al reconstruir la aplicación.
 
 En 0.32.0 la preparación contrasta comparador, receta, escenarios, evidencia del piloto y decisión antes de PyInstaller. El verificador del bundle exige los recursos CAL-032, ambos protocolos y los tres JSON de evidencia necesarios sin red. La biblioteca incorpora cinco documentos nuevos. Los diarios y ZIP personales se mantienen fuera del paquete. El [informe de aceptación](informe-0.32.0.md) identifica la compilación verificada.
 
@@ -71,8 +73,8 @@ Para probar el ZIP recién generado usá una carpeta externa vacía y un perfil 
 
 ```powershell
 $py = (Resolve-Path .\.venv\Scripts\python.exe).Path
-$zip = (Resolve-Path .\build\segunda-entrega\QuantTerminal-0.33.0-windows-x64.zip).Path
-$qa = Join-Path $env:LOCALAPPDATA ("QuantBacktest\qa-033\" + [guid]::NewGuid().ToString("N"))
+$zip = (Resolve-Path .\build\segunda-entrega\QuantTerminal-0.34.0-windows-x64.zip).Path
+$qa = Join-Path $env:LOCALAPPDATA ("QuantBacktest\qa-034\" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $qa | Out-Null
 & $py -c "from qa.portable import extract; from pathlib import Path; import sys; print(extract(*map(Path,sys.argv[1:])))" $zip $qa
 $exe = Join-Path $qa 'QuantTerminal\QuantTerminal.exe'
@@ -81,9 +83,9 @@ $exe = Join-Path $qa 'QuantTerminal\QuantTerminal.exe'
 & $py -m qa.lab_recovery --exe $exe
 ```
 
-`qa.lab_window` abre Research Lab con `--research` en un perfil aislado. Con históricos solo revisa el cuadro de confirmación. Con `--missing` comprueba la ausencia de Codex y de archivos de mercado en el perfil de prueba. El flujo de trabajo que sí inicia es ficticio. El segundo arranque verifica la reanudación, las exportaciones y el gráfico navegable por teclado. Las capturas y comprobaciones de resolución y escala quedan bajo `%LOCALAPPDATA%\QuantBacktest\qa-033`.
+`qa.lab_window` abre Research Lab con `--research` en un perfil aislado. Con históricos solo revisa el cuadro de confirmación. Con `--missing` comprueba la ausencia de Codex y de archivos de mercado en el perfil de prueba. El flujo de trabajo que sí inicia es ficticio. El segundo arranque verifica la reanudación, las exportaciones y el gráfico navegable por teclado. Las capturas y comprobaciones de resolución y escala quedan bajo `%LOCALAPPDATA%\QuantBacktest\qa-034`.
 
-`qa.lab_recovery` interrumpe solo la instancia ficticia del perfil de prueba. Verifica que los cargos persistan, que las claves terminadas no se dupliquen y que el cierre normal guarde la pausa y deje de ejecutar los procesos. La escala de 100 %, 125 % y 150 % se prueba en el WebView2 del ejecutable mediante el ajuste de la superficie de visualización. No se cambia el escalado de Windows. El [informe de aceptación de 0.33.0](informe-0.33.0.md) incluye las huellas y los límites de estas pruebas.
+`qa.lab_recovery` interrumpe solo la instancia ficticia del perfil de prueba. Verifica que los cargos persistan, que las claves terminadas no se dupliquen y que el cierre normal guarde la pausa y deje de ejecutar los procesos. La escala de 100 %, 125 % y 150 % se prueba en el WebView2 del ejecutable mediante el ajuste de la superficie de visualización. No se cambia el escalado de Windows. La [verificación de ASD-07](qa-asd-07.md) describe los alcances y límites.
 
 `qa.cal_history --exe RUTA` es una comprobación adicional y privada del titular. Requiere el diario y ZIP originales de la primaria, lee sus huellas y prueba **Auditar** sobre copias verificadas temporales. Las capturas del recorrido ficticio quedan en el perfil local. `qa.cal_publication` reconstruye únicamente los agregados del piloto cerrado, sin volver a abrir la reserva. No ejecutar una calibración reservada para probar el empaquetado. Los recorridos históricos de versiones anteriores se documentan a continuación como referencia.
 

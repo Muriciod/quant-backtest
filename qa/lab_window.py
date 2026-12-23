@@ -1,4 +1,4 @@
-"""Verificación de escritorio de ASD-06 en un perfil nuevo. Solo inicia mercados ficticios."""
+"""Verificación de escritorio de ASD-07 en un perfil nuevo. Solo inicia mercados ficticios."""
 import argparse
 from hashlib import file_digest
 import json
@@ -27,6 +27,11 @@ def screen(p, title, all_sizes=False):
         p.view.send("Emulation.setDeviceMetricsOverride",
                     dict(width=round(w/s), height=round(h/s), deviceScaleFactor=s, mobile=False))
         key = f"{title}-{w}-{s}"
+        # WebView2 puede notificar la densidad después del cambio de tamaño.
+        p.wait_for_function("""()=>[...(document.querySelector('dialog[open]')||document)
+            .querySelectorAll('canvas')].every(e=>!e.clientWidth || !e.clientHeight ||
+             (Math.abs(e.width/devicePixelRatio-e.clientWidth)+Math.abs(e.height/devicePixelRatio-e.clientHeight)<=2))""",
+            timeout=5000)
         row = inspect(p,key,p.folder if s == 1 else None)
         # Los botones dentro de tablas tienen su propia barra horizontal.
         clipped = p.evaluate("""()=>[...document.querySelectorAll('button,input,select,canvas')]
@@ -57,22 +62,45 @@ def prepare(p, folder, checks, errors, exe):
         assert Path(psutil.Process(p.host_pid).exe()).samefile(exe)
     p.folder,p.checks=folder,checks
     p.view=viewport(p,1366,768)
-    p.wait_for_selector("[data-do=rlLaunch]")
+    p.wait_for_selector("[data-do=rlLaunch], main .empty")
+    assert p.locator("[data-do=rlLaunch]").count(),p.inner_text("main")[:500]
     p.wait_for_function("!document.querySelector('#rlCliLine')?.textContent.includes('Comprobando')", timeout=90000)
 
 
 def tour(p,root,missing):
-    assert "INICIAR INVESTIGACIÓN HISTÓRICA" in p.inner_text("[data-do=rlLaunch]")
+    assert "INICIAR INVESTIGACIÓN ADAPTATIVA" in p.inner_text("[data-do=rlLaunch]")
+    assert p.input_value('[data-setting=duration]')=="deep"
+    assert "60 %" in p.inner_text("#rlWeights") and "40 %" in p.inner_text("#rlWeights")
+    assert p.is_disabled('[data-do=rlPick][data-value=scalp]')
+    assert p.is_disabled('[data-do=rlPick][data-value="5"]')
+    assert "Human Strategy Lab" in p.inner_text(".rl-options-source")
     if missing:
         assert p.is_disabled("[data-do=rlLaunch]")
         assert not request(p,"cli")["installed"]
     else:
         assert p.is_enabled("[data-do=rlLaunch]")
         click(p,"rlLaunch")
-        assert "2024" in p.inner_text("dialog[open]")
+        assert "2024" in p.inner_text("dialog[open]") and "ASD-07" in p.inner_text("dialog[open]")
+        assert "08:00:00" in p.inner_text("dialog[open]")
+        screen(p,"confirmacion")
         p.locator("dialog [data-do=close]").last.press("Enter")
     assert not ids(root)
     screen(p,"inicio",True)
+    for duration, clock in (("quick","00:15:00"),("explore","02:00:00"),("intensive","24:00:00"),("deep","08:00:00")):
+        p.select_option('[data-setting="duration"]',duration)
+        assert p.inner_text("#rlTime")==clock
+    click(p,"rlChoose","calibration")
+    click(p,"rlChoose","evaluation")
+    assert "24:00:00" in p.inner_text(".rl-launch")
+    click(p,"rlLaunch")
+    p.wait_for_selector("dialog[open] #rlIntensive")
+    assert not p.is_checked("#rlIntensive")
+    p.keyboard.press("Escape")
+    click(p,"rlChoose","development")
+    assert "00:30:00" in p.inner_text(".rl-launch")
+    click(p,"rlChoose","historical")
+    assert p.inner_text("#rlTime")=="08:00:00"
+    assert not ids(root)
     # Mover el foco antes de que termine el guardado reproduce el uso rápido del teclado.
     p.evaluate("""()=>{
         document.querySelector('#bar [data-do=theme]').click()
@@ -100,17 +128,22 @@ def tour(p,root,missing):
     p.select_option("#rlPreset","balanced")
     click(p,"rlApply")
     p.wait_for_selector(".rl-launch")
-    assert selected()==before and p.input_value('[data-setting=preset]')=="balanced"
+    assert selected()==before and p.get_attribute('[data-do=rlChoose][data-value=codex]','aria-pressed')=="true"
     assert "Gasto adicional cero" in p.inner_text(".rl-launch")
     click(p,"rlChoose","local")
-    assert selected()==before and p.input_value('[data-setting=preset]')=="local"
+    assert selected()==before and p.get_attribute('[data-do=rlChoose][data-value=local]','aria-pressed')=="true"
     click(p,"rlPick","NEAR")
     click(p,"rlPick","15")
     assert not ids(root)
     tab(p,"science")
     p.wait_for_selector("[data-do=rlDevelopment]")
     assert p.locator(".rl tbody tr").count()==18
+    assert "CAL-034" in p.inner_text(".rl-body")
     screen(p,"diagnostico",True)
+    click(p,"rlSwitchPilot")
+    p.get_by_text("CAL-033 · Evaluación sintética cerrada").wait_for()
+    click(p,"rlSwitchPilot")
+    p.wait_for_selector("[data-do=rlDevelopment]")
     click(p,"theme")
     tab(p,"templates")
     p.wait_for_selector(".rl-catalog")
@@ -192,11 +225,11 @@ def synthetic(p, pause=False):
     click(p,"rlChoose","synthetic")
     if not p.locator("#rlAdvanced[open]").count():
         p.locator("#rlAdvanced summary").press("Enter")
-    for key,val in {"seconds":600,"trials":15,"ram":1024,"storage":96}.items():
+    for key,val in {"seconds":600,"trials":15,"workers":1,"ram":1024,"storage":96}.items():
         x=p.locator(f'[data-setting="{key}"]')
         x.fill(str(val))
         x.press("Tab")
-    assert "Iniciar simulación" in p.inner_text("[data-do=rlLaunch]")
+    assert "INICIAR INVESTIGACIÓN ADAPTATIVA" in p.inner_text("[data-do=rlLaunch]")
     click(p,"rlLaunch")
     assert "ficticio" in p.inner_text("dialog[open]")
     click(p,"rlConfirm")
@@ -221,6 +254,13 @@ def finish(p,root):
     click(p,"rlReport")
     p.wait_for_selector("#rlRows table")
     screen(p,"informe",True)
+    p.select_option("#rlAxis","side")
+    assert "Long" in p.inner_text("#rlGroup") and "Short" in p.inner_text("#rlGroup")
+    assert "Tiempo expuesto" in p.inner_text(".rl-body")
+    click(p,"rlInteriorPacket")
+    p.wait_for_selector("#rlTransfer")
+    assert "ASD-07" in p.input_value("#rlTransfer") and "Flujo de prueba" not in p.input_value("#rlTransfer")
+    p.keyboard.press("Escape")
     for key in ("controls","skipped","all"):
         p.select_option("[data-filter=filter]",key)
         p.wait_for_selector("#rlRows table")
@@ -251,7 +291,11 @@ def finish(p,root):
     p.locator("#rlEquity").press("ArrowLeft")
     p.locator("#rlEquity").press("Enter")
     p.wait_for_selector("dialog[open] table")
-    screen(p,"operacion")
+    p.wait_for_selector("#rlCandles canvas")
+    p.wait_for_function("""()=>document.querySelector('#rlCandles small')?.textContent.includes('UTC')""")
+    p.locator("#rlCandles canvas").press("ArrowLeft")
+    assert "Stop" in p.inner_text("#rlCandles") and "Objetivo" in p.inner_text("#rlCandles")
+    screen(p,"operacion",True)
     p.keyboard.press("Escape")
     click(p,"rlReplay")
     p.wait_for_selector("[data-do=rlReplayYes]")
@@ -262,13 +306,40 @@ def finish(p,root):
     print("Ensayos",state["trials"],"huella",s.result_hash,flush=True)
 
 
+def development_panel(p,root):
+    click(p,"rlChoose","calibration")
+    assert p.locator('[data-value=development][aria-pressed=true]').count()==1
+    if not p.locator("#rlAdvanced[open]").count():
+        p.locator("#rlAdvanced summary").press("Enter")
+    trials=p.locator('[data-setting="trials"]')
+    trials.fill("180")
+    trials.press("Tab")
+    click(p,"rlLaunch")
+    assert "mercados ficticios de desarrollo" in p.inner_text("dialog[open]")
+    assert not p.locator("#rlIntensive").count()
+    click(p,"rlConfirm")
+    p.wait_for_selector("[data-do=rlReport]", timeout=360000)
+    status=request(p,"status")
+    assert status["state"]=="limited" and status["stage"]=="development" and status["done"]==1,status
+    log=Journal.load(root,status["id"],True)
+    assert status["trials"]==180 and not status["calls"] and len(ids(root))==1
+    assert log.slots["f0"]["seq"]<log.slots["r0"]["seq"]
+    assert log.slots["f0"]["seal"]==log.slots["r0"]["summary"]["seal"]
+    assert report.verify(root/status["package"])["hash"]==log.result_hash
+    click(p,"rlReport")
+    p.wait_for_selector(".rl-body pre")
+    assert "1 de 18" in p.inner_text(".rl-body pre")
+    screen(p,"calibracion",True)
+    print("Desarrollo CAL-034",status["trials"],"cargos, una elección congelada",flush=True)
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--exe",type=Path)
     parser.add_argument("--missing",action="store_true")
-    parser.add_argument("--only",choices=["tour","campaign","both"],default="both")
+    parser.add_argument("--only",choices=["tour","campaign","both","calibration"],default="both")
     args=parser.parse_args()
-    folder=location(LOCAL/"qa-033"/("lab-"+uuid4().hex[:10]))
+    folder=location(LOCAL/"qa-034"/("lab-"+uuid4().hex[:10]))
     profile=folder/"profile"
     root=profile/"QuantTerminal/discovery/lab"
     isolated(profile)
@@ -277,11 +348,13 @@ def main():
     try:
         with launch(profile,args.exe,missing=args.missing,research=True) as p:
             prepare(p,folder,checks,errors,args.exe)
-            if args.only!="campaign":
+            if args.only in ("tour","both"):
                 tour(p,root,args.missing)
-            if args.only!="tour":
+            if args.only=="calibration":
+                development_panel(p,root)
+            if args.only in ("campaign","both"):
                 sid=synthetic(p,True)
-        if args.only!="tour":
+        if args.only in ("campaign","both"):
             with launch(profile,args.exe,missing=args.missing,research=True) as p:
                 prepare(p,folder,checks,errors,args.exe)
                 tab(p,"history")

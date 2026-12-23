@@ -67,7 +67,7 @@ def test_package_requires_discovery_and_native_extensions(tmp_path_factory, monk
         assert "Multi-Strategy Alpha Discovery" in readme and "ASD-05" in readme
         assert "Diagnóstico del investigador" in readme and "CAL-032" in readme
         assert "Research Lab" in readme and "ASD-06" in readme and "CAL-033" in readme
-        assert "INICIAR INVESTIGACIÓN HISTÓRICA" in readme
+        assert "INICIAR INVESTIGACIÓN ADAPTATIVA" in readme and "ASD-07" in readme and "CAL-034" in readme
 
 
 @pytest.mark.parametrize("name", ["QuantTerminal/../otro.exe", "otra.exe", "QuantTerminal/./otro.exe",
